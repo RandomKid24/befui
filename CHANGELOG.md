@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.25.0 - 2026-12-02
+
+Budget bars
+
+- **Added:** Budget bars: spent against budget, one animated bar per line. Blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Rows arrive one by one and amounts count up. (Budget bars)
+
+```bash
+npx github:RandomKid24/befui add budget-bars --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.24.0 - 2026-11-26
 
 Counting numbers, title reveal and a paint grid

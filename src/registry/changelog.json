@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.25.0",
+    "date": "2026-12-02",
+    "title": "Budget bars",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Budget bars: spent against budget, one animated bar per line. Blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Rows arrive one by one and amounts count up.",
+        "slugs": [
+          "budget-bars"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.24.0",
     "date": "2026-11-26",
     "title": "Counting numbers, title reveal and a paint grid",

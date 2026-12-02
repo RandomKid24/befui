@@ -123,6 +123,10 @@
   "breadcrumb": [
     "icons"
   ],
+  "budget-bars": [
+    "charts",
+    "number-ticker"
+  ],
   "bullet-chart": [
     "charts"
   ],

@@ -5891,6 +5891,37 @@ export default function BoxPlotChartDemo() {
 }
 ```
 
+## Budget bars (`budget-bars`)
+Spent against budget, one animated bar per line: blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Amounts count up and rows arrive one by one.
+- Group: Data
+- Add: `npx github:RandomKid24/befui add budget-bars`
+- Import: `import { BudgetBars } from '@/components/ui/budget-bars'`
+- Also needs: charts, number-ticker
+
+Example:
+
+```tsx
+import { BudgetBars } from '@/components/ui/budget-bars';
+
+/** Under budget is blue, close is amber, past it is red with a hatched overflow and a tick where the budget was. */
+export default function BudgetBarsDemo() {
+  return (
+    <BudgetBars
+      className="w-[36rem] max-w-full"
+      items={[
+        { label: 'Space booking', spent: 70000, budget: 3650000 },
+        { label: 'Stall design', spent: 10000, budget: 111000 },
+        { label: 'Local travel', spent: 100000, budget: 111000 },
+        { label: 'Banner design', spent: 112000, budget: 111000 },
+        { label: 'Gifting', spent: 170000, budget: 111000 },
+        { label: 'Machine transportation', spent: 111111, budget: 10000 },
+        { label: 'Travel', spent: 10000000, budget: 111000 },
+      ]}
+    />
+  );
+}
+```
+
 ## Bullet chart (`bullet-chart`)
 A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll.
 - Group: Data

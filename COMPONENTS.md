@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **314 React components**, **269 with an HTML tag** (`<bef-*>`), **121 Flutter widgets**, and **42 page blocks**.
+Every befui component and block. **315 React components**, **269 with an HTML tag** (`<bef-*>`), **121 Flutter widgets**, and **42 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -210,7 +210,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tool-call` | A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand. | ✓ | ✓ |
 | `voice-wave` | Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle. | ✓ | ✓ |
 
-## Data (92, 15 on Flutter)
+## Data (93, 15 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -224,6 +224,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `bar-list` | Ranked list with a bar behind each row: top pages, products, sources, countries. | ✓ | ✓ |
 | `bar-race` | Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom. | ✓ |  |
 | `box-plot-chart` | Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers. | ✓ |  |
+| `budget-bars` | Spent against budget, one animated bar per line: blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Amounts count up and rows arrive one by one. |  |  |
 | `bullet-chart` | A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll. | ✓ |  |
 | `bump-chart` | Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it. | ✓ |  |
 | `butterfly-chart` | Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle. | ✓ |  |

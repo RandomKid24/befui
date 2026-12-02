@@ -32,3 +32,11 @@ it('hatches pending bars and keeps the label on the last real one', () => {
   expect(screen.getByRole('img', { name: 'Wed: no data yet' })).toBeInTheDocument();
   expect(screen.getByText('7')).toBeInTheDocument();
 });
+
+it('budget bars say used, close or over in words, with the real figures', async () => {
+  const { BudgetBars } = await import('@/components/ui/budget-bars');
+  render(<BudgetBars items={[{ label: 'A', spent: 50, budget: 100 }, { label: 'B', spent: 90, budget: 100 }, { label: 'C', spent: 150, budget: 100 }]} />);
+  expect(screen.getByLabelText('A: ₹50 of ₹100, 50% used')).toBeTruthy();
+  expect(screen.getByLabelText('B: ₹90 of ₹100, 90% used')).toBeTruthy();
+  expect(screen.getByLabelText('C: ₹150 of ₹100, 50% over budget')).toBeTruthy();
+});

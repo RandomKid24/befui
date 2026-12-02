@@ -71,6 +71,7 @@ export const manifest: Record<string, [file: string, name: string]> = {
   "bef-microsoft-icon": [ "brand-icons", "MicrosoftIcon" ],
   "bef-linkedin-icon": [ "brand-icons", "LinkedinIcon" ],
   "bef-breadcrumb": [ "breadcrumb", "Breadcrumb" ],
+  "bef-budget-bars": [ "budget-bars", "BudgetBars" ],
   "bef-bullet-chart": [ "bullet-chart", "BulletChart" ],
   "bef-bump-chart": [ "bump-chart", "BumpChart" ],
   "bef-butterfly-chart": [ "butterfly-chart", "ButterflyChart" ],
