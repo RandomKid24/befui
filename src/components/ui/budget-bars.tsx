@@ -70,7 +70,7 @@ export function BudgetBars({ items, format = rupees, warnAt = 0.8, className }: 
               {over && (
                 <>
                   <span className="absolute -top-1 -bottom-1 w-0.5 -translate-x-1/2 rounded-full bg-foreground" style={{ left: `${tick * 100}%`, transform: `translateX(-50%) scaleY(${on ? 1 : 0})`, transition: `transform 400ms ${ease} ${delay + 600}ms` }} />
-                  <span className="pointer-events-none absolute top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-semibold text-background tabular-nums opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" style={{ left: `${tick * 100}%` }}>
+                  <span className="pointer-events-none absolute top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-semibold text-background tabular-nums opacity-0 shadow-md transition-opacity duration-(--dur-fast) group-hover:opacity-100 group-focus-visible:opacity-100" style={{ left: `${tick * 100}%` }}>
                     Budget {format(it.budget)}
                   </span>
                 </>
