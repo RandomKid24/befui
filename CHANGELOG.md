@@ -9,7 +9,7 @@ Each release ends with a command that copies its components into your app. `--fo
 
 Budget bars
 
-- **Added:** Budget bars: spent against budget, one animated bar per line. Blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Rows arrive one by one and amounts count up. (Budget bars)
+- **Added:** Budget bars: spent against budget, one animated bar per line. Blue while fine, amber when close, full red once over, with a plain pill, the amount spent counting up, and what is left or over under the bar. (Budget bars)
 
 ```bash
 npx github:RandomKid24/befui add budget-bars --force

@@ -5892,7 +5892,7 @@ export default function BoxPlotChartDemo() {
 ```
 
 ## Budget bars (`budget-bars`)
-Spent against budget, one animated bar per line: blue while fine, amber when close, red with a hatched overflow and a tick at the budget once over. Amounts count up and rows arrive one by one.
+Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar.
 - Group: Data
 - Add: `npx github:RandomKid24/befui add budget-bars`
 - Import: `import { BudgetBars } from '@/components/ui/budget-bars'`
@@ -5903,7 +5903,7 @@ Example:
 ```tsx
 import { BudgetBars } from '@/components/ui/budget-bars';
 
-/** Under budget is blue, close is amber, past it is red with a hatched overflow and a tick where the budget was. */
+/** Blue is under budget, amber is close, red is over. The end of the track is the budget. */
 export default function BudgetBarsDemo() {
   return (
     <BudgetBars

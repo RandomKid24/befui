@@ -1,6 +1,6 @@
 import { BudgetBars } from '@/components/ui/budget-bars';
 
-/** Under budget is blue, close is amber, past it is red with a hatched overflow and a tick where the budget was. */
+/** Blue is under budget, amber is close, red is over. The end of the track is the budget. */
 export default function BudgetBarsDemo() {
   return (
     <BudgetBars
