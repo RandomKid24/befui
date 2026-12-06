@@ -22,34 +22,36 @@ function Hero() {
     [blocks.length, 'whole screens', '/blocks'],
     [flutterSlugs.length, 'Flutter widgets', '/flutter'],
   ];
+  const headline = (
+<h1 id="hero-title" className="font-display text-[clamp(3.5rem,12.5vw,9.5rem)] font-bold leading-[0.88] tracking-[-0.05em]">
+            Copy it.
+            <br />
+            <span className="relative inline-block text-(--ink-accent)">
+              Own it.
+              <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="hero-stroke absolute -bottom-1 left-0 h-[0.09em] w-full overflow-visible">
+                <path pathLength={1} d="M2 9 C 30 3, 52 12, 84 7 S 140 3, 198 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h1>
+  );
   const intro = (
     <>
-      <h1 id="hero-title" className="font-display text-[2.75rem] font-bold leading-[0.96] tracking-[-0.035em] sm:text-6xl xl:text-[4.5rem]">
-        Components you copy,
-        <br />
-        then{' '}
-        <span className="relative inline-block text-primary">
-          own
-          <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="hero-stroke absolute -bottom-1 left-0 h-3 w-full overflow-visible">
-            <path pathLength={1} d="M2 9 C 30 3, 52 12, 84 7 S 140 3, 198 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-          </svg>
-        </span>
-        .
-      </h1>
-      <p className="font-display mt-5 text-pretty text-lg text-muted-foreground">
-        {components.length} React components built on Radix and Tailwind. Each one is a single file that goes into your project, so you change it like your own code.
+      <p className="font-display max-w-xl text-pretty text-xl text-white/75">
+        {components.length} React components on Radix and Tailwind. Each is one file that goes into your project, so you change it like your own code.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button asChild size="lg"><Link to="/docs">Get started <ArrowRightIcon draw /></Link></Button>
-        <Button asChild size="lg" variant="outline"><Link to="/components">Browse components</Link></Button>
+        <Button asChild size="lg" variant="outline" className="border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link to="/components">Browse components</Link></Button>
       </div>
     </>
   );
   return (
-    <section className="hero-sheet relative overflow-hidden border-b" aria-labelledby="hero-title">
-      <div className="relative mx-auto max-w-[88rem] px-4 pb-10 pt-10 sm:px-6 sm:pt-14">
-        <div className="hero-in"><Showcase intro={intro} /></div>
-        <p className="mt-12 max-w-2xl border-t pt-5 text-[15px] text-muted-foreground">
+    <section className="hero-ink relative border-b" aria-labelledby="hero-title">
+      <div className="relative mx-auto max-w-[88rem] px-4 pb-10 pt-10 sm:px-6 sm:pt-16">
+        <div className="hero-in">
+          <Showcase headline={headline} intro={intro} />
+        </div>
+        <p className="mt-14 max-w-2xl border-t border-black/10 pt-5 text-[15px] text-muted-foreground">
           {facts.map(([n, label, to], i) => (
             <React.Fragment key={label}>
               {i > 0 && (i === facts.length - 1 ? ', and ' : ', ')}

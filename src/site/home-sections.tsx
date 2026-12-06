@@ -293,12 +293,12 @@ export function Close() {
     ['sheet', '07 of 07'],
   ];
   return (
-    <section className="hero-sheet relative overflow-hidden border-t" aria-labelledby="close">
+    <section className="ink relative overflow-hidden bg-background text-foreground" aria-labelledby="close">
       <div className={`${wrap} relative pb-24 pt-20`}>
         <SheetHead n={7} tag="your project" />
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-end">
           <div className="min-w-0">
-            <h2 id="close" className="font-display text-5xl font-bold leading-[0.96] tracking-[-0.035em] sm:text-7xl xl:text-[5.5rem]">Start with one file</h2>
+            <h2 id="close" className="font-display text-[clamp(3.25rem,10vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.05em]">Start with<br />one <span className="text-(--ink-accent)">file</span></h2>
             <p className={lede}>Run the command, open the file it adds, and change whatever you like. Nothing in your project depends on a befui package.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button asChild size="lg"><Link to="/docs">Read the setup guide <ArrowRightIcon draw /></Link></Button>

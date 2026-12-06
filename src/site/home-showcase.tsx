@@ -15,7 +15,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
  * The hero's working part. A strip of real components runs one after another on a stage; click one, or search all of
  * them, and that one runs instead. Beside it the install command always names whatever is on stage.
  */
-export function Showcase({ intro }: { intro: React.ReactNode }) {
+export function Showcase({ headline, intro }: { headline: React.ReactNode; intro: React.ReactNode }) {
   const still = React.useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver, []);
   const [slug, setSlug] = React.useState(TOUR[0]!);
   const [auto, setAuto] = React.useState(!still);
@@ -45,20 +45,23 @@ export function Showcase({ intro }: { intro: React.ReactNode }) {
 
   const cmd = CMD + slug;
   return (
-    <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-center">
-      <div className="min-w-0">
-        {intro}
-        <div className="mt-8">
-          <p className="mb-2 font-mono text-[11px] text-muted-foreground">One command copies the one on stage</p>
-          <div className="flex items-center gap-2 rounded-md border-2 border-foreground bg-background py-1.5 pe-1.5 ps-3.5 shadow-[4px_4px_0_0_var(--primary)]">
-            <code className="min-w-0 flex-1 font-mono text-[12.5px] [overflow-wrap:anywhere]"><span className="text-primary">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
-            <CopyButton value={cmd} className="size-8 shrink-0" />
+    <div>
+      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
+        {headline}
+        <div className="min-w-0 lg:max-w-xl lg:justify-self-end lg:pb-3">
+          {intro}
+          <div className="mt-8">
+            <p className="mb-2 font-mono text-[11px] text-white/60">One command copies the one on stage</p>
+            <div className="flex items-center gap-2 rounded-md border-2 border-white/80 bg-white/[0.04] py-1.5 pe-1.5 ps-3.5 shadow-[4px_4px_0_0_var(--primary)]">
+              <code className="min-w-0 flex-1 font-mono text-[12.5px] text-white [overflow-wrap:anywhere]"><span className="text-(--ink-accent)">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
+              <CopyButton value={cmd} className="size-8 shrink-0 border-white/25 bg-transparent text-white hover:bg-white/10" />
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="min-w-0" data-held={held || undefined} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-        <div className="overflow-hidden rounded-xl border bg-card shadow-xl shadow-black/[0.05] dark:shadow-black/40">
+      <div className="mt-12 min-w-0" data-held={held || undefined} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+        <div className="overflow-hidden rounded-xl border bg-card text-foreground shadow-2xl shadow-black/30 ring-1 ring-white/10">
           <div className="flex items-stretch border-b bg-muted/40">
             <div role="tablist" aria-label="Components to try" className="flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {TOUR.map((s) => (

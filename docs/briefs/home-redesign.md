@@ -18,3 +18,8 @@ Rival swap: another library cannot show this without a source file per component
 - Drop the 314/42/121 stat banner (AI tell); counts stay in one sentence.
 - Drop numbered 1-2-3 steps (AI tell); replace with what `add <component>` writes into the project, read from the registry (files it needs, npm deps).
 - No new fonts, no new colours: tokens only (DESIGN.md). No invented facts: every number from the registry.
+
+## Round 2 (user: "it's the same")
+Round 1 changed the hero's insides only; layout, colour and scale were unchanged, so it read as the same page. Round 2 changes the composition:
+- Ink band hero (fixed dark in both themes), headline at 9.5rem, pitch + CTAs + install in the right column, full-width stage hanging over the band's lower edge.
+- Closing section mirrors it as an ink band (`.ink` re-points tokens locally, so components inside follow).

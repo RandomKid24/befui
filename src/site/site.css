@@ -57,3 +57,15 @@
 .src-scroll { animation: try-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both, src-drift 26s 1.2s ease-in-out infinite alternate; }
 [data-held] .src-scroll { animation-play-state: running, paused; }
 @media (prefers-reduced-motion: reduce) { .src-scroll { animation: none; } }
+
+/* the hero band: fixed ink in both themes, the live stage hangs over its lower edge */
+.hero-ink { --ink: #0b0d12; --ink-accent: color-mix(in oklab, var(--primary) 50%, white); color: #f4f6fb;
+  background: linear-gradient(var(--ink) 0 calc(100% - 16rem), transparent calc(100% - 16rem)); }
+.hero-ink::before { content: ''; position: absolute; inset: 0 0 16rem 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 80px 80px; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.hero-ink :is(.hero-stroke path) { stroke: var(--ink-accent); }
+
+/* a section that stays ink in both themes: the tokens are re-pointed, so every component inside follows */
+.ink { --ink-accent: color-mix(in oklab, var(--primary) 50%, white); --background: #0b0d12; --foreground: #f4f6fb; --muted-foreground: #a3aec0; --border: rgb(255 255 255 / 0.16); --input: rgb(255 255 255 / 0.22); --secondary: rgb(255 255 255 / 0.08); }
+.ink .text-primary { color: var(--ink-accent); }
