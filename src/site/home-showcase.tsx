@@ -4,6 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { components } from '@/registry';
 import { cn } from '@/lib/utils';
 import { Link } from './router';
+import { highlight } from './code';
 
 const CMD = 'npx github:RandomKid24/befui add ';
 const TOUR = ['date-picker', 'area-chart', 'otp-input', 'stat-card', 'tag-input', 'gauge', 'stepper', 'prompt-input'];
@@ -31,12 +32,16 @@ export function Showcase({ intro }: { intro: React.ReactNode }) {
     return () => clearTimeout(t);
   }, [auto, held, slug]);
 
-  const [lines, setLines] = React.useState<Record<string, number>>({});
+  const [src, setSrc] = React.useState<Record<string, string>>({});
   React.useEffect(() => {
     let live = true;
-    if (lines[shown] === undefined) entry.loadSource().then((t) => live && setLines((x) => ({ ...x, [shown]: t.trimEnd().split('\n').length }))).catch(() => {});
+    if (src[shown] === undefined) entry.loadSource().then((t) => live && setSrc((x) => ({ ...x, [shown]: t.trimEnd() }))).catch(() => {});
     return () => { live = false; };
   }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  const text = src[shown];
+  const lineCount = text ? text.split('\n').length : undefined;
+  // only the top of the file is drawn; the full file is one click away
+  const code = React.useMemo(() => (text ? highlight(text.split('\n').slice(0, 70).join('\n')) : null), [text]);
 
   const cmd = CMD + slug;
   return (
@@ -52,7 +57,7 @@ export function Showcase({ intro }: { intro: React.ReactNode }) {
         </div>
       </div>
 
-      <div className="min-w-0" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      <div className="min-w-0" data-held={held || undefined} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
         <div className="overflow-hidden rounded-xl border bg-card shadow-xl shadow-black/[0.05] dark:shadow-black/40">
           <div className="flex items-stretch border-b bg-muted/40">
             <div role="tablist" aria-label="Components to try" className="flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -80,13 +85,25 @@ export function Showcase({ intro }: { intro: React.ReactNode }) {
               <datalist id={`${id}-all`}>{components.map((c) => <option key={c.slug} value={c.slug} label={c.name} />)}</datalist>
             </label>
           </div>
-          <div className={cn('grid max-h-[26rem] min-h-[20rem] place-items-center overflow-auto p-5 sm:p-8', shown === slug ? 'transition-opacity duration-(--dur-base)' : 'opacity-50 transition-opacity delay-150 duration-(--dur-base)')} aria-busy={shown !== slug}>
-            <React.Suspense fallback={<Skeleton className="h-40 w-full max-w-md" aria-label={`Loading ${entry.name}`} />}>
-              <div key={entry.slug} className="try-in w-full max-w-xl"><entry.Demo /></div>
-            </React.Suspense>
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
+            <div className={cn('grid max-h-[26rem] min-h-[20rem] place-items-center overflow-auto p-5 sm:p-8', shown === slug ? 'transition-opacity duration-(--dur-base)' : 'opacity-50 transition-opacity delay-150 duration-(--dur-base)')} aria-busy={shown !== slug}>
+              <React.Suspense fallback={<Skeleton className="h-40 w-full max-w-md" aria-label={`Loading ${entry.name}`} />}>
+                <div key={entry.slug} className="try-in w-full max-w-xl"><entry.Demo /></div>
+              </React.Suspense>
+            </div>
+            <div className="flex min-w-0 flex-col border-t bg-muted/30 max-lg:h-52 lg:h-[26rem] lg:border-s lg:border-t-0" aria-label={`Source of ${entry.name}`} role="group">
+              <p className="flex items-center gap-2 border-b px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
+                <span aria-hidden className="size-1.5 rounded-full bg-success" />
+                <span className="min-w-0 truncate">src/components/ui/<span className="text-foreground">{entry.slug}.tsx</span></span>
+                <span className="ms-auto shrink-0">yours</span>
+              </p>
+              <div className="src-pane relative min-h-0 flex-1 overflow-hidden" aria-hidden>
+                <pre key={entry.slug} className="src-scroll try-in px-3.5 py-3 font-mono text-[11.5px] leading-[1.65] text-foreground/90">{code ?? '\n\n'}</pre>
+              </div>
+            </div>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t bg-muted/40 px-4 py-3 text-[13px]">
-            <p className="min-w-0" aria-live="polite"><span className="font-semibold">{entry.name}</span> <span className="text-muted-foreground">· ui/{entry.slug}.tsx · {lines[shown] ?? '...'} lines · adds {entry.requires.length ? list(entry.requires) : 'nothing else'}</span></p>
+            <p className="min-w-0" aria-live="polite"><span className="font-semibold">{entry.name}</span> <span className="text-muted-foreground">· ui/{entry.slug}.tsx · {lineCount ?? '...'} lines · adds {entry.requires.length ? list(entry.requires) : 'nothing else'}</span></p>
             <Link to={`/components/${entry.slug}`} className="font-medium underline underline-offset-4">Open the page</Link>
           </div>
         </div>

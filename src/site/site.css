@@ -50,3 +50,10 @@
   .sec-in { animation: sec-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
 }
 @media (prefers-reduced-motion: reduce) { .sec-in { animation: none; } }
+
+/* the hero's file pane: the source drifts upward and back while nobody is touching the stage */
+.src-pane { container-type: size; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 90%, transparent); }
+@keyframes src-drift { from { transform: translateY(0) } to { transform: translateY(min(0px, calc(100cqh - 100%))) } }
+.src-scroll { animation: try-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both, src-drift 26s 1.2s ease-in-out infinite alternate; }
+[data-held] .src-scroll { animation-play-state: running, paused; }
+@media (prefers-reduced-motion: reduce) { .src-scroll { animation: none; } }

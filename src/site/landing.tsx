@@ -49,40 +49,60 @@ function Hero() {
     <section className="hero-sheet relative overflow-hidden border-b" aria-labelledby="hero-title">
       <div className="relative mx-auto max-w-[88rem] px-4 pb-10 pt-10 sm:px-6 sm:pt-14">
         <div className="hero-in"><Showcase intro={intro} /></div>
-        <dl className="mt-12 grid max-w-xl grid-cols-3 border-t pt-6">
-          {facts.map(([n, label, to]) => (
-            <Link key={label} to={to} className="group pe-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&+&]:border-s [&+&]:ps-4 sm:[&+&]:ps-6">
-              <dd className="font-display text-3xl font-bold tabular-nums leading-none tracking-tight">{n}</dd>
-              <dt className="mt-1.5 text-[13px] text-muted-foreground underline-offset-4 group-hover:text-foreground group-hover:underline">{label}</dt>
-            </Link>
+        <p className="mt-12 max-w-2xl border-t pt-5 text-[15px] text-muted-foreground">
+          {facts.map(([n, label, to], i) => (
+            <React.Fragment key={label}>
+              {i > 0 && (i === facts.length - 1 ? ', and ' : ', ')}
+              <Link to={to} className="font-medium text-foreground underline underline-offset-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"><span className="tabular-nums">{n}</span> {label}</Link>
+            </React.Fragment>
           ))}
-        </dl>
+          . Copy any of it.
+        </p>
       </div>
     </section>
   );
 }
 
-/** How it works, as three plain steps. No tiles: numerals, a rule between them, and the real command. */
-function Steps() {
-  const steps: [string, string, React.ReactNode][] = [
-    ['Pick one', `Browse the library or search it. Every page runs the real component, with its variants and a playground.`, <Link to="/components" className="font-medium underline underline-offset-4">Browse components</Link>],
-    ['Copy it', 'One command adds the file, plus anything it needs, to src/components/ui. Or paste the source by hand.', <code className="block overflow-x-auto whitespace-nowrap rounded border bg-background px-2.5 py-1.5 font-mono text-[12px]"><span className="text-primary">$</span> npx github:RandomKid24/befui add date-picker</code>],
-    ['Change it', 'From here it is your code. Edit the markup, the classes or the motion. There is no package to upgrade and no props to fight.', <Link to="/docs" className="font-medium underline underline-offset-4">Setup guide</Link>],
+/** What one `add` writes into a project, read from the registry. A tree, not three numbered tiles. */
+function Lands() {
+  const c = components.find((x) => x.slug === 'date-picker')!;
+  const files = [c.slug, ...c.requires];
+  const promises: [string, string][] = [
+    ['Nothing to upgrade', 'The files are copied, not linked. There is no package version to chase and no breaking release to wait out.'],
+    ['Edit anything', 'Markup, classes, motion, behaviour. When you change a file, it is simply your change.'],
+    ['Delete what you do not use', 'Each component carries only what it needs. Remove one and the rest still build.'],
   ];
   return (
-    <section className="mx-auto max-w-[88rem] px-4 py-20 sm:px-6" aria-labelledby="steps">
-      <SheetHead n={2} tag="three steps" />
-      <h2 id="steps" className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl">From the page to your project in a minute</h2>
-      <ol className="mt-10 grid gap-y-10 md:grid-cols-3">
-        {steps.map(([title, body, extra], i) => (
-          <li key={title} className="sec-in border-t pt-5 md:pe-8 md:[&+&]:border-s md:[&+&]:ps-8" style={{ animationDelay: `${i * 60}ms` }}>
-            <span className="font-display text-5xl font-bold tabular-nums leading-none text-primary/80">{i + 1}</span>
-            <h3 className="font-display mt-4 text-xl font-semibold">{title}</h3>
-            <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted-foreground">{body}</p>
-            <div className="mt-4 text-[13px]">{extra}</div>
-          </li>
-        ))}
-      </ol>
+    <section className="mx-auto max-w-[88rem] px-4 py-20 sm:px-6" aria-labelledby="lands">
+      <SheetHead n={2} tag="what one add writes" />
+      <h2 id="lands" className="font-display max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl">One command, a few files, all of them yours</h2>
+      <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
+        <div className="sec-in min-w-0">
+          <code className="block overflow-x-auto whitespace-nowrap rounded-t-lg border border-b-0 bg-muted/40 px-4 py-2.5 font-mono text-[12.5px]"><span className="text-primary">$</span> npx github:RandomKid24/befui add {c.slug}</code>
+          <div className="rounded-b-lg border bg-card px-4 py-4 font-mono text-[12.5px] leading-7" role="group" aria-label={`Files that ${c.slug} adds`}>
+            <p className="text-muted-foreground">src/components/ui/</p>
+            <ul>
+              {files.map((f, i) => (
+                <li key={f} className="flex items-baseline gap-2 ps-2">
+                  <span aria-hidden className="text-muted-foreground/60">{i === files.length - 1 ? '└─' : '├─'}</span>
+                  <span className={i === 0 ? 'font-semibold text-foreground' : 'text-foreground/80'}>{f}.tsx</span>
+                  {i === 0 && <span className="ms-auto text-[11px] text-primary">the one you asked for</span>}
+                </li>
+              ))}
+            </ul>
+            {c.deps.length > 0 && <p className="mt-2 border-t pt-2 text-[11.5px] text-muted-foreground">npm: {c.deps.join(', ')}</p>}
+          </div>
+          <p className="mt-4 text-[13px] text-muted-foreground">Prefer to paste by hand? Every component page shows the same source. <Link to="/docs" className="font-medium text-foreground underline underline-offset-4">Setup guide</Link></p>
+        </div>
+        <dl className="grid content-start gap-y-7">
+          {promises.map(([t, d], i) => (
+            <div key={t} className="sec-in border-t pt-4" style={{ animationDelay: `${i * 60}ms` }}>
+              <dt className="font-display text-xl font-semibold">{t}</dt>
+              <dd className="mt-1.5 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground">{d}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <p className="mt-10 text-[13px] text-muted-foreground">Working with an AI coding tool? <Link to="/ai" className="font-medium text-foreground underline underline-offset-4">It can install these for you</Link>.</p>
     </section>
   );
@@ -119,7 +139,7 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Steps />
+      <Lands />
       <Shelf />
       <BlocksViewer />
       <Theme />
