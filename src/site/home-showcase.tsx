@@ -40,13 +40,13 @@ export function Showcase({ intro }: { intro: React.ReactNode }) {
 
   const cmd = CMD + slug;
   return (
-    <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-center">
+    <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-center">
       <div className="min-w-0">
         {intro}
         <div className="mt-8">
           <p className="mb-2 font-mono text-[11px] text-muted-foreground">One command copies the one on stage</p>
           <div className="flex items-center gap-2 rounded-md border-2 border-foreground bg-background py-1.5 pe-1.5 ps-3.5 shadow-[4px_4px_0_0_var(--primary)]">
-            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px]"><span className="text-primary">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
+            <code className="min-w-0 flex-1 font-mono text-[12.5px] [overflow-wrap:anywhere]"><span className="text-primary">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
             <CopyButton value={cmd} className="size-8 shrink-0" />
           </div>
         </div>
