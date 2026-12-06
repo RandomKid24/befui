@@ -476,11 +476,18 @@ export function BlocksIndex() {
 /* ------------------------------------------------------------ dashboards */
 
 export function DashboardsIndex() {
+  const mods = React.useMemo(() => [...new Set(dashboards.map((d) => d.module))], []);
+  const [sel, setSel] = React.useState<string[]>([]);
+  const shown = sel.length ? dashboards.filter((d) => sel.includes(d.module)) : dashboards;
   return (
     <div className="mx-auto max-w-[88rem] px-4 py-10 sm:px-6">
       <h1 className={h1}>Dashboards</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">Whole screens, each with its own layout and its own way of reading the data. Open one to use it, then copy the source.</p>
-      <div className="mt-8"><BlockGrid items={dashboards} base="/dashboards" /></div>
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="max-sm:-mx-1 max-sm:overflow-x-auto max-sm:px-1 max-sm:pb-1 max-sm:[&>*]:flex-nowrap max-sm:[&>*]:whitespace-nowrap"><ChipGroup options={mods} value={sel} onValueChange={setSel} /></div>
+        <p className="text-[13px] tabular-nums text-muted-foreground" aria-live="polite">{shown.length} of {dashboards.length} dashboards</p>
+      </div>
+      <div className="mt-6"><BlockGrid items={shown} base="/dashboards" /></div>
     </div>
   );
 }
