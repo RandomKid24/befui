@@ -69,3 +69,6 @@
 /* a section that stays ink in both themes: the tokens are re-pointed, so every component inside follows */
 .ink { --ink-accent: color-mix(in oklab, var(--primary) 50%, white); --background: #0b0d12; --foreground: #f4f6fb; --muted-foreground: #a3aec0; --border: rgb(255 255 255 / 0.16); --input: rgb(255 255 255 / 0.22); --secondary: rgb(255 255 255 / 0.08); }
 .ink .text-primary { color: var(--ink-accent); }
+
+/* a full-width ink band for a section that is not the hero */
+.ink-band { --ink-accent: color-mix(in oklab, var(--primary) 50%, white); background: #0b0d12; color: #f4f6fb; }

@@ -75,9 +75,9 @@ function Lands() {
     ['Delete what you do not use', 'Each component carries only what it needs. Remove one and the rest still build.'],
   ];
   return (
-    <section className="mx-auto max-w-[88rem] px-4 py-20 sm:px-6" aria-labelledby="lands">
+    <section className="mx-auto max-w-[88rem] px-4 py-24 sm:px-6" aria-labelledby="lands">
       <SheetHead n={2} tag="what one add writes" />
-      <h2 id="lands" className="font-display max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl">One command, a few files, all of them yours</h2>
+      <h2 id="lands" className="font-display max-w-4xl text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">One command,<br />a few files,<br />all yours.</h2>
       <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
         <div className="sec-in min-w-0">
           <code className="block overflow-x-auto whitespace-nowrap rounded-t-lg border border-b-0 bg-muted/40 px-4 py-2.5 font-mono text-[12.5px]"><span className="text-primary">$</span> npx github:RandomKid24/befui add {c.slug}</code>
@@ -118,9 +118,9 @@ function Theme() {
   const bench = useBench();
   return (
     <section className="border-b bg-muted/40" aria-labelledby="theme">
-      <div className="mx-auto max-w-[88rem] px-4 py-20 sm:px-6">
+      <div className="mx-auto max-w-[88rem] px-4 py-24 sm:px-6">
         <SheetHead n={5} tag="src/index.css" />
-        <h2 id="theme" className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl">A few CSS lines are the whole theme</h2>
+        <h2 id="theme" className="font-display max-w-4xl text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">A few CSS lines<br />are the whole theme.</h2>
         <p className="font-display mt-3 max-w-xl text-pretty text-lg text-muted-foreground">
           Pick a colour, a corner and a density. The page you are reading restyles as you go, and the CSS on the left is all you paste into your project.
         </p>

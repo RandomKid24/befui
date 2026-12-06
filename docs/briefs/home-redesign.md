@@ -23,3 +23,9 @@ Rival swap: another library cannot show this without a source file per component
 Round 1 changed the hero's insides only; layout, colour and scale were unchanged, so it read as the same page. Round 2 changes the composition:
 - Ink band hero (fixed dark in both themes), headline at 9.5rem, pitch + CTAs + install in the right column, full-width stage hanging over the band's lower edge.
 - Closing section mirrors it as an ink band (`.ink` re-points tokens locally, so components inside follow).
+
+## Round 3 (full overhaul)
+Page rhythm ink / light / light / ink / light / light / ink. One title scale (clamp 2.75-6rem, -0.045em) for every section.
+- Families: type-scale accordion index (one open at a time) replaces the master/detail column.
+- Screens: ink band, tab row over one full-width live frame (design width 1360).
+- Lands, theme, FAQ: same title scale; FAQ column widened so "Questions" does not hyphenate.

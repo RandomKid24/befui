@@ -45,70 +45,74 @@ const Placeholders = () => (
 );
 
 /**
- * The library as a shelf: the nine families run down the left as type with their real counts, and the chosen family
- * lays out live components on the right, set like a specimen sheet with a rule and a name over each one.
+ * The library as an index: nine families set as large type with their real counts. Opening one lays its real components
+ * out underneath, so the list is the navigation and the specimen sheet in one.
  */
 export function Shelf() {
-  const [picked, setCat] = React.useState<Category>('Inputs');
-  // the list answers at once, and the family on show stays put (dimmed) until the next one's code has arrived
-  const cat = React.useDeferredValue(picked);
+  const [open, setOpen] = React.useState<Category | null>('Inputs');
   const [ref, near] = useNear<HTMLElement>();
-  const picks = SHELF[cat].map((s) => components.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
-  const count = components.filter((c) => c.category === cat).length;
   return (
-    <section ref={ref} className="mx-auto max-w-[88rem] px-4 py-20 sm:px-6" aria-labelledby="shelf">
+    <section ref={ref} className="mx-auto max-w-[88rem] px-4 py-24 sm:px-6" aria-labelledby="shelf">
       <SheetHead n={3} tag="src/components/ui/" />
-      <h2 id="shelf" className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl">
-        {components.length} components, running
+      <h2 id="shelf" className="font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">
+        {components.length} components,<br />running.
       </h2>
-      <p className="font-display mt-3 max-w-xl text-pretty text-lg text-muted-foreground">
-        These are the real components, not screenshots. Pick a family and use them. {flutterSlugs.length} of them also exist as Flutter widgets.
+      <p className="font-display mt-5 max-w-xl text-pretty text-lg text-muted-foreground">
+        The real components, not screenshots. Open a family and use them. {flutterSlugs.length} of them also exist as Flutter widgets.
       </p>
-      <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <ul className="grid max-lg:grid-flow-col max-lg:overflow-x-auto max-lg:border-b lg:content-start lg:border-t" aria-label="Component families">
-          {ORDER.map((c) => {
-            const n = components.filter((x) => x.category === c).length;
-            return (
-              <li key={c} className="max-lg:shrink-0">
+      <ol className="mt-14 border-t" aria-label="Component families">
+        {ORDER.map((c, i) => {
+          const isOpen = open === c;
+          const all = components.filter((x) => x.category === c);
+          const picks = SHELF[c].map((s) => components.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
+          return (
+            <li key={c} className="border-b">
+              <h3>
                 <button
-                  type="button"
-                  aria-pressed={c === picked}
-                  onClick={() => setCat(c)}
-                  className="relative flex w-full items-baseline justify-between gap-4 whitespace-nowrap px-1 py-2.5 text-start text-sm text-muted-foreground outline-none transition-[color,padding] duration-(--dur-fast) before:absolute before:start-0 before:top-1/2 before:h-4 before:w-0.5 before:-translate-y-1/2 before:bg-primary before:opacity-0 before:transition-opacity hover:text-foreground focus-visible:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground aria-pressed:before:opacity-100 max-lg:px-3 max-lg:before:hidden lg:border-b lg:aria-pressed:ps-3"
+                  type="button" id={`fam-${c}`} aria-expanded={isOpen} aria-controls={`fam-${c}-panel`}
+                  onClick={() => setOpen(isOpen ? null : c)}
+                  className="group flex w-full items-center gap-4 py-4 text-start outline-none focus-visible:bg-secondary/60 sm:gap-6 sm:py-5"
                 >
-                  <span>{c}</span>
-                  <span className="text-xs font-normal tabular-nums text-muted-foreground">{n}</span>
+                  <span className="w-6 font-mono text-xs tabular-nums text-muted-foreground sm:w-8">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-[clamp(2rem,5.5vw,4.75rem)] font-bold leading-none tracking-[-0.04em] transition-[color,transform] duration-(--dur-base) ease-out group-hover:translate-x-2 group-hover:text-primary group-aria-expanded:text-primary">{c}</span>
+                  <span className="ms-auto font-mono text-sm tabular-nums text-muted-foreground">{all.length}</span>
+                  <span aria-hidden className="relative size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary">
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current" />
+                    <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform duration-(--dur-base) group-aria-expanded:scale-y-0" />
+                  </span>
                 </button>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b pb-3">
-            <p className="text-[13px] text-muted-foreground">
-              <span className="font-medium text-foreground">{cat}.</span> {picks.length} of {count} shown, {components.filter((c) => c.category === cat && hasFlutter(c.slug)).length} with a Flutter widget.
-            </p>
-            <Link to="/components" className="text-[13px] font-medium underline underline-offset-4">All {components.length} components</Link>
-          </div>
-          <div className={cat === picked ? 'transition-opacity duration-200' : 'opacity-50 transition-opacity delay-150 duration-200'} aria-busy={cat !== picked}>
-            <React.Suspense fallback={<Placeholders />}>
-              {near ? (
-                <div key={cat} className="gap-x-12 pt-2 md:columns-2" data-stage>
-                  {picks.map((p, i) => (
-                    <figure key={p.slug} className="mb-8 break-inside-avoid border-t pt-3">
-                      <figcaption className="mb-4 flex items-baseline justify-between gap-4">
-                        <span className="text-sm font-semibold"><span className="me-2.5 font-mono text-[11px] font-normal tabular-nums text-muted-foreground">{String(i + 1).padStart(2, '0')}</span>{p.name}</span>
-                        <Link to={`/components/${p.slug}`} className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{p.slug}</Link>
-                      </figcaption>
-                      <div className="lg:-m-2 lg:max-h-[23rem] lg:overflow-auto lg:p-2"><p.Demo /></div>
-                    </figure>
-                  ))}
+              </h3>
+              <div id={`fam-${c}-panel`} role="region" aria-labelledby={`fam-${c}`} className="grid transition-[grid-template-rows] duration-(--dur-base) ease-out" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
+                <div className="min-h-0 overflow-hidden">
+                  {isOpen && (
+                    <div className="pb-10 pt-2 ps-0 sm:ps-14">
+                      <React.Suspense fallback={<Placeholders />}>
+                        {near ? (
+                          <div className="gap-x-12 md:columns-2 2xl:columns-3" data-stage>
+                            {picks.map((p) => (
+                              <figure key={p.slug} className="mb-8 break-inside-avoid border-t pt-3">
+                                <figcaption className="mb-4 flex items-baseline justify-between gap-4">
+                                  <span className="text-sm font-semibold">{p.name}</span>
+                                  <Link to={`/components/${p.slug}`} className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{p.slug}</Link>
+                                </figcaption>
+                                <div className="-m-2 max-h-[20rem] overflow-auto p-2"><p.Demo /></div>
+                              </figure>
+                            ))}
+                          </div>
+                        ) : <Placeholders />}
+                      </React.Suspense>
+                      <p className="mt-2 text-[13px] text-muted-foreground">
+                        {picks.length} of {all.length} shown, {all.filter((x) => hasFlutter(x.slug)).length} with a Flutter widget.{' '}
+                        <Link to="/components" className="font-medium text-foreground underline underline-offset-4">All {components.length} components</Link>
+                      </p>
+                    </div>
+                  )}
                 </div>
-              ) : <Placeholders />}
-            </React.Suspense>
-          </div>
-        </div>
-      </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

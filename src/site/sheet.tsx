@@ -1,12 +1,12 @@
 import * as React from 'react';
 
 /** The strip over each home page section: sheet number, the file or folder the section is about, and a rule. */
-export function SheetHead({ n, tag }: { n: number; tag: string }) {
+export function SheetHead({ n, tag, dark }: { n: number; tag: string; dark?: boolean }) {
   return (
-    <p className="mb-7 flex items-center gap-3 font-mono text-[11px] text-muted-foreground">
-      <span className="font-medium tabular-nums text-primary">{String(n).padStart(2, '0')}</span>
+    <p className={`mb-7 flex items-center gap-3 font-mono text-[11px] ${dark ? 'text-white/60' : 'text-muted-foreground'}`}>
+      <span className={`font-medium tabular-nums ${dark ? 'text-(--ink-accent)' : 'text-primary'}`}>{String(n).padStart(2, '0')}</span>
       <span>{tag}</span>
-      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span aria-hidden className={`h-px flex-1 ${dark ? 'bg-white/15' : 'bg-border'}`} />
     </p>
   );
 }

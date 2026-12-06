@@ -131,10 +131,10 @@ export function OpenTheFile() {
 // ---- Blocks ----------------------------------------------------------------------------------------------------
 
 /** Renders children at a laptop width and scales the frame to fit when the page is wide enough; on a phone it renders at its own width. */
-function ScaledFrame({ children, height }: { children: React.ReactNode; height: number }) {
+function ScaledFrame({ children, height, design = 1200 }: { children: React.ReactNode; height: number; design?: number }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = React.useState(1);
-  const DESIGN = 1200;
+  const DESIGN = design;
   React.useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -147,7 +147,7 @@ function ScaledFrame({ children, height }: { children: React.ReactNode; height: 
   const scaled = scale < 1;
   return (
     <>
-    <Dim className="mb-2 max-lg:hidden">{DESIGN}px wide, shown at {Math.round(scale * 100)}%</Dim>
+    <Dim className="mb-2 text-white/60! max-lg:hidden">{DESIGN}px wide, shown at {Math.round(scale * 100)}%</Dim>
     <div ref={ref} className="relative overflow-hidden rounded-lg border bg-background" style={{ height }}>
       <div
         className="origin-top-left overflow-auto [transform:translateZ(0)]"
@@ -162,7 +162,7 @@ function ScaledFrame({ children, height }: { children: React.ReactNode; height: 
 
 const FEATURED = ['analytics-dashboard', 'sales-dashboard', 'project-overview', 'finance-dashboard', 'ecommerce-dashboard', 'hrms-overview', 'campaign-performance', 'lead-pipeline', 'billing-page', 'checkout-page'];
 
-/** A list of whole screens with the chosen one running live beside it. */
+/** Whole screens on an ink band: a row of names over one wide live frame, so the screen is the loudest thing on the page. */
 export function BlocksViewer() {
   const featured = FEATURED.map((s) => blocks.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
   const [slug, setSlug] = React.useState(featured[0]!.slug);
@@ -170,43 +170,37 @@ export function BlocksViewer() {
   const shown = React.useDeferredValue(slug);
   const b = featured.find((x) => x.slug === shown)!;
   return (
-    <section className={`${wrap} border-t py-20`} aria-labelledby="blocks">
-      <SheetHead n={4} tag="src/blocks/" />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="blocks" className={h2}>{blocks.length} whole screens</h2>
-          <p className={lede}>Pick one and it runs here, built only from the components above, with mock data you swap for your own API.</p>
+    <section className="ink-band" aria-labelledby="blocks">
+      <div className={`${wrap} py-24`}>
+        <SheetHead n={4} tag="src/blocks/" dark />
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="blocks" className="font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">{blocks.length} whole<br />screens.</h2>
+          <p className="font-display max-w-md text-pretty text-lg text-white/70">Pick one and it runs here, built only from the components above, with mock data you swap for your own API.</p>
         </div>
-        <Button asChild variant="ghost" size="sm"><Link to="/blocks">All {blocks.length} blocks <ArrowRightIcon draw /></Link></Button>
-      </div>
-      <div className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <ul className="grid max-lg:grid-flow-col max-lg:overflow-x-auto max-lg:border-b lg:border-t">
+        <ul className="mt-12 flex gap-x-7 overflow-x-auto border-b border-white/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Screens">
           {featured.map((x) => (
-            <li key={x.slug} className="max-lg:shrink-0">
+            <li key={x.slug} className="shrink-0">
               <button
-                type="button"
-                aria-current={x.slug === slug}
-                onClick={() => setSlug(x.slug)}
-                className="relative w-full whitespace-nowrap px-1 py-2.5 text-start text-sm text-muted-foreground outline-none transition-[color,padding] duration-(--dur-fast) before:absolute before:start-0 before:top-1/2 before:h-4 before:w-0.5 before:-translate-y-1/2 before:bg-primary before:opacity-0 before:transition-opacity hover:text-foreground focus-visible:bg-muted aria-[current=true]:font-semibold aria-[current=true]:text-foreground aria-[current=true]:before:opacity-100 max-lg:px-3 max-lg:before:hidden lg:border-b lg:whitespace-normal lg:aria-[current=true]:ps-3"
+                type="button" aria-current={x.slug === slug} onClick={() => setSlug(x.slug)}
+                className="relative whitespace-nowrap py-3 text-sm text-white/60 outline-none transition-colors duration-(--dur-fast) after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--ink-accent) after:transition-transform after:duration-(--dur-base) hover:text-white focus-visible:text-white focus-visible:underline aria-[current=true]:text-white aria-[current=true]:after:scale-x-100"
               >
                 {x.name}
               </button>
             </li>
           ))}
         </ul>
-        <div className="min-w-0">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <p className="max-w-xl text-[13px] leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">{b.name}.</span> {b.description} <span className="text-muted-foreground">Built from {list(b.uses)}.</span></p>
-            <Link to={`/blocks/${b.slug}`} className="text-[13px] font-medium underline underline-offset-4">Open the block</Link>
-          </div>
-          <div className={shown === slug ? 'transition-opacity duration-200' : 'opacity-50 transition-opacity delay-150 duration-200'} aria-busy={shown !== slug}>
-          <ScaledFrame height={640}>
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <p className="max-w-2xl text-[13px] leading-relaxed text-white/65"><span className="font-medium text-white">{b.name}.</span> {b.description} Built from {list(b.uses)}.</p>
+          <Link to={`/blocks/${b.slug}`} className="text-[13px] font-medium text-white underline underline-offset-4">Open the block</Link>
+        </div>
+        <div className={`mt-5 text-foreground ${shown === slug ? 'transition-opacity duration-200' : 'opacity-50 transition-opacity delay-150 duration-200'}`} aria-busy={shown !== slug}>
+          <ScaledFrame height={720} design={1360}>
             <React.Suspense fallback={<Skeleton className="h-[36rem] w-full" aria-label={`Loading ${b.name}`} />}>
               <b.Demo key={b.slug} />
             </React.Suspense>
           </ScaledFrame>
-          </div>
         </div>
+        <p className="mt-6 text-[13px]"><Link to="/blocks" className="font-medium text-white underline underline-offset-4">All {blocks.length} blocks</Link></p>
       </div>
     </section>
   );
@@ -262,10 +256,10 @@ export function Agents() {
 
 export function Faq() {
   return (
-    <section className={`${wrap} py-20`} aria-labelledby="faq">
+    <section className={`${wrap} py-24`} aria-labelledby="faq">
       <SheetHead n={6} tag="questions" />
-      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <h2 id="faq" className={h2}>Questions</h2>
+      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
+        <h2 id="faq" className="font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">Questions</h2>
         <Accordion
           defaultOpen={['own']}
           items={[
