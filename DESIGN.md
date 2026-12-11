@@ -49,6 +49,8 @@ Rules: text on `--primary` is `--primary-foreground`; status colours always come
 
 Onest for text and headings, JetBrains Mono for code and keys. The scale follows Tailwind: 11 (labels, uppercase with tracking), 12, 13 (dense UI), 14 (default), 16, 18, 20, 24, 30, 36+. Weights: 400 body, 500 labels and buttons, 600 titles. Headlines use tight tracking (`-0.02em` and up). Numbers in tables and stats use tabular figures.
 
+**Where each goes:** Onest (`font-sans`) is every piece of UI text, headings, buttons, tables and numbers. JetBrains Mono (`font-mono`) is code, keys, IDs, paths and CLI commands only, never body copy. Two families, no third. Use the `--font-sans` / `--font-mono` tokens, not literal names. Load both once from Google Fonts in `<head>` (see `index.html`); the theme CSS only names them. Flutter uses bundled Inter.
+
 ## Shape and space
 
 - **Radius:** `--radius` is 8px. Small is 6, large 10, cards and dialogs 14, pills fully round. Inputs, buttons and menus are 8.

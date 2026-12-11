@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.26.0",
+    "date": "2026-12-11",
+    "title": "Fonts guide",
+    "entries": [
+      {
+        "kind": "changed",
+        "text": "Design rules now say which fonts befui uses and where: Onest for all UI text and numbers, JetBrains Mono for code, keys and paths only, how to load them, and which size scale to follow. Also in llms.txt, design.md and the MCP design rules.",
+        "slugs": []
+      }
+    ]
+  },
+  {
     "version": "1.25.0",
     "date": "2026-12-02",
     "title": "Budget bars",

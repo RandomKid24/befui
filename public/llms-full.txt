@@ -33,6 +33,18 @@ Components alone do not make a good screen. A page of headings, rules and grey s
 - Seed realistic demo data when the backend is empty in development, and say it is demo data. A design cannot be judged, by you or the user, on a screen with nothing in it.
 - Before you call it done, look at the result: one clear focal point, at least two surface levels, colour carrying status, no section that is only a sentence, and it holds up at phone width.
 
+## Fonts (what befui uses, and where)
+
+Two families, nothing else. Do not add a third.
+- **Onest** (`font-sans`, the page default): all UI text, headings, buttons, labels, table cells, numbers. Weights 400 body, 500 labels and buttons, 600 titles and headlines. Headlines use tight tracking (`tracking-tight`, -0.02em and up).
+- **JetBrains Mono** (`font-mono`): code, keys, IDs, file paths, CLI commands, kbd, API tokens. Weights 400 and 500. Never for body copy or headings.
+- Numbers in tables, stats and prices: keep Onest and add `tabular-nums` (already on `table`, `output`, `time`, `kbd`, `[data-tabular]`) so digits line up.
+- Sizes: 11 (uppercase labels, tracked), 12, 13 (dense UI), 14 (default), 16, 18, 20, 24, 30, 36+. One scale per page, do not invent in-between sizes.
+- Use the tokens, never a literal family: `font-sans`, `font-mono`, or `var(--font-sans)` / `var(--font-mono)` in CSS. Plain HTML components get the same families from the CDN css.
+- Load them once, in `<head>` (the theme CSS from `init` only names them, it does not download them):
+  `<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />`
+  Flutter widgets use bundled Inter instead (`flutter/assets/fonts`), set by the befui theme.
+
 ## Rules that save a debugging round
 - Wrap the app once in `<TooltipProvider>` (tooltip) and render `<Toaster />` once, then call `toast.success('Saved')` anywhere (toast).
 - Sidebar, AppShell: put `SidebarProvider` above them. Dialog and Sheet are the same primitive; use `SheetContent` for a side drawer.

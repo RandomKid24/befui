@@ -5,6 +5,12 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.26.0 - 2026-12-11
+
+Fonts guide
+
+- **Changed:** Design rules now say which fonts befui uses and where: Onest for all UI text and numbers, JetBrains Mono for code, keys and paths only, how to load them, and which size scale to follow. Also in llms.txt, design.md and the MCP design rules.
+
 ## 1.25.0 - 2026-12-02
 
 Budget bars
