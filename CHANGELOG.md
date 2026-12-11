@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.27.0 - 2026-12-11
+
+Order pipeline table
+
+- **Added:** Order pipeline table: orders in a pipeline, one row each. Customer with avatar, value with a note, a segmented stage bar with the current stage named, how many days an order has been stuck, owner, due date, and view, edit and delete buttons on hover. (Order pipeline table)
+
+```bash
+npx github:RandomKid24/befui add order-pipeline-table --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.26.0 - 2026-12-11
 
 Fonts page and guide

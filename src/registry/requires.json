@@ -517,6 +517,11 @@
     "icons",
     "progress"
   ],
+  "order-pipeline-table": [
+    "avatar",
+    "badge",
+    "icons"
+  ],
   "order-summary": [],
   "order-tracker": [
     "icons"

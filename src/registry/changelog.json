@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.27.0",
+    "date": "2026-12-11",
+    "title": "Order pipeline table",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Order pipeline table: orders in a pipeline, one row each. Customer with avatar, value with a note, a segmented stage bar with the current stage named, how many days an order has been stuck, owner, due date, and view, edit and delete buttons on hover.",
+        "slugs": [
+          "order-pipeline-table"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.26.0",
     "date": "2026-12-11",
     "title": "Fonts page and guide",
