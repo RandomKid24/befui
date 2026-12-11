@@ -79,7 +79,7 @@ export function OrderPipelineTable({ orders, stages, onView, onEdit, onDelete, c
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="font-medium tabular-nums">{o.value}</div>
-                  {o.valueNote && <div className="text-xs text-muted-foreground">{o.valueNote}</div>}
+                  {o.valueNote && <div className="whitespace-nowrap text-xs text-muted-foreground">{o.valueNote}</div>}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
