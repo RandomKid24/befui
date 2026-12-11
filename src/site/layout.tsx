@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { Github } from 'lucide-react';
-import { BarChartIcon, BefMark, BellIcon, BlocksIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, ListIcon, BookIcon, CommandKeyIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
+import { BarChartIcon, BefMark, BellIcon, BlocksIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, ListIcon, BookIcon, CommandKeyIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Kbd } from '@/components/ui/kbd';
@@ -77,6 +77,7 @@ function SearchPalette({ open, setOpen }: { open: boolean; setOpen: (o: boolean)
           <CommandItem onSelect={() => pick('/blocks')}><BlocksIcon /> All blocks</CommandItem>
           <CommandItem onSelect={() => pick('/icons')}><SparkleIcon /> Icons</CommandItem>
           <CommandItem onSelect={() => pick('/themes')}><PaletteIcon /> Themes</CommandItem>
+          <CommandItem onSelect={() => pick('/fonts')}><TypeIcon /> Fonts</CommandItem>
           <CommandItem onSelect={() => pick('/ai')}><ZapIcon /> Use with AI</CommandItem>
           <CommandItem onSelect={() => pick('/recipes')}><LayersIcon /> Recipes</CommandItem>
           <CommandItem onSelect={() => pick('/html')}><CodeIcon /> Use from HTML and htmx</CommandItem>
@@ -200,7 +201,7 @@ export function SidebarNav({ path, onNavigate }: { path: string; onNavigate?: ()
       {to.startsWith('/components/') && NEW_SLUGS.has(to.slice(12)) && <span className="ml-2 rounded-full bg-primary/10 px-1.5 py-px align-middle text-[10px] font-semibold text-primary">New</span>}
     </Link>
   );
-  const top = [['/docs', 'Getting started', BookIcon], ['/components', 'All components', ComponentsIcon], ['/blocks', 'All blocks', BlocksIcon], ['/icons', 'Icons', SparkleIcon], ['/themes', 'Themes', PaletteIcon], ['/ai', 'Use with AI', ZapIcon], ['/html', 'HTML and htmx', CodeIcon], ['/flutter', 'Flutter', PhoneIcon], ['/changelog', 'Changelog', ClockIcon]] as const;
+  const top = [['/docs', 'Getting started', BookIcon], ['/components', 'All components', ComponentsIcon], ['/blocks', 'All blocks', BlocksIcon], ['/icons', 'Icons', SparkleIcon], ['/themes', 'Themes', PaletteIcon], ['/fonts', 'Fonts', TypeIcon], ['/ai', 'Use with AI', ZapIcon], ['/html', 'HTML and htmx', CodeIcon], ['/flutter', 'Flutter', PhoneIcon], ['/changelog', 'Changelog', ClockIcon]] as const;
   const platformTop = platform
     ? ([[`/${platform}`, platform === 'html' ? 'HTML overview' : 'Flutter overview', platform === 'html' ? CodeIcon : PhoneIcon], ['/components', 'React components', ComponentsIcon], ['/themes', 'Themes', PaletteIcon], ['/ai', 'Use with AI', ZapIcon]] as const)
     : null;
@@ -339,6 +340,7 @@ export function Shell({ path, docs, wide, children }: { path: string; docs: bool
             {navLink('/dashboards', 'Dashboards', '/dashboards')}
             {navLink('/recipes', 'Recipes', '/recipes')}
             {navLink('/icons', 'Icons', '/icons')}
+            {navLink('/fonts', 'Fonts', '/fonts')}
             {navLink('/ai', 'AI', '/ai')}
             {navLink('/html', 'HTML', '/html')}
             {navLink('/flutter', 'Flutter', '/flutter')}
@@ -375,7 +377,7 @@ export function Shell({ path, docs, wide, children }: { path: string; docs: bool
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <Logo />
           <nav className={cn('mt-4 grid gap-1 lg:hidden', docs && 'border-b pb-4')}>
-            {[['/docs', 'Docs'], ['/components', 'Components'], ['/blocks', 'Blocks'], ['/dashboards', 'Dashboards'], ['/recipes', 'Recipes'], ['/icons', 'Icons'], ['/ai', 'Use with AI'], ['/html', 'HTML and htmx'], ['/flutter', 'Flutter'], ['/changelog', 'Changelog']].map(([to, label]) => (
+            {[['/docs', 'Docs'], ['/components', 'Components'], ['/blocks', 'Blocks'], ['/dashboards', 'Dashboards'], ['/recipes', 'Recipes'], ['/icons', 'Icons'], ['/fonts', 'Fonts'], ['/ai', 'Use with AI'], ['/html', 'HTML and htmx'], ['/flutter', 'Flutter'], ['/changelog', 'Changelog']].map(([to, label]) => (
               <Link key={to} to={to} onClick={() => setMenuOpen(false)} aria-current={path.startsWith(to!) ? 'page' : undefined} className="rounded-md px-2.5 py-2 text-sm font-medium hover:bg-secondary aria-[current=page]:bg-primary-soft aria-[current=page]:text-accent-foreground">{label}</Link>
             ))}
           </nav>

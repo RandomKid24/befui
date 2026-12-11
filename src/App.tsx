@@ -18,6 +18,7 @@ const DashboardsIndex = named(pages, 'DashboardsIndex');
 const DashboardPage = named(pages, 'DashboardPage');
 const IconsPage = named(() => import('@/site/icons-page'), 'IconsPage');
 const ThemesPage = named(() => import('@/site/themes-page'), 'ThemesPage');
+const FontsPage = named(() => import('@/site/fonts-page'), 'FontsPage');
 const AiPage = named(() => import('@/site/ai-page'), 'AiPage');
 const ChangelogPage = named(() => import('@/site/changelog-page'), 'ChangelogPage');
 const HtmlPage = named(() => import('@/site/html-page'), 'HtmlPage');
@@ -28,7 +29,7 @@ const FlutterComponentPage = named(() => import('@/site/platform'), 'FlutterComp
 const HtmlComponentPage = named(() => import('@/site/platform'), 'HtmlComponentPage');
 
 const chunks: Record<string, () => Promise<unknown>> = {
-  icons: () => import('@/site/icons-page'), themes: () => import('@/site/themes-page'), ai: () => import('@/site/ai-page'),
+  icons: () => import('@/site/icons-page'), themes: () => import('@/site/themes-page'), fonts: () => import('@/site/fonts-page'), ai: () => import('@/site/ai-page'),
   changelog: () => import('@/site/changelog-page'), html: () => import('@/site/html-page'), recipes: () => import('@/site/recipes-page'),
   flutter: () => import('@/site/flutter-page'),
 };
@@ -73,6 +74,7 @@ export default function App() {
   else if (section === 'flutter') page = slug ? <FlutterComponentPage slug={slug} /> : <FlutterPage />;
   else if (section === 'changelog') page = <ChangelogPage />;
   else if (section === 'icons') page = <IconsPage />;
+  else if (section === 'fonts') page = <FontsPage />;
   else if (section === 'themes') page = <ThemesPage />;
   else if (section === 'dashboards') page = slug ? <DashboardPage slug={slug} /> : <DashboardsIndex />;
   else if (section === 'blocks') page = slug ? <BlockPage slug={slug} /> : <BlocksIndex />;

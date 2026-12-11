@@ -7,8 +7,9 @@ Each release ends with a command that copies its components into your app. `--fo
 
 ## 1.26.0 - 2026-12-11
 
-Fonts guide
+Fonts page and guide
 
+- **Added:** Fonts page in the navbar: the two families befui uses (Onest, JetBrains Mono), which one goes where, the size scale, numbers, and how to load them.
 - **Changed:** Design rules now say which fonts befui uses and where: Onest for all UI text and numbers, JetBrains Mono for code, keys and paths only, how to load them, and which size scale to follow. Also in llms.txt, design.md and the MCP design rules.
 
 ## 1.25.0 - 2026-12-02
