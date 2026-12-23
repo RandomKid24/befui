@@ -53,6 +53,7 @@
   "dropped onOpen (uses setTrail, trail)"
  ],
  "hierarchy": [
+  "dropped onMove (uses setNodes)",
   "MANUAL actions uses add"
  ],
  "live-chart": [

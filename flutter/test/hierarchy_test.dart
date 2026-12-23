@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:befui_flutter/befui/hierarchy.dart';
+import 'package:befui_flutter/befui/tree_select.dart';
 
 import 'support.dart';
 
@@ -68,5 +70,85 @@ void main() {
     await t.enterText(find.byType(EditableText), 'zzz');
     await t.pumpAndSettle();
     expect(find.textContaining('Nothing matches'), findsOneWidget);
+  });
+
+  String shape(List<BefHierarchyNode> list) =>
+      list.map((n) => n.children.isEmpty ? n.id : '${n.id}(${shape(n.children)})').join(' ');
+
+  test('befMoveNode puts a node where it was dropped, and never inside itself', () {
+    expect(shape(befMoveNode(_nodes, (id: 'infra', parent: 'eng', index: 2))), 'co(eng(sec infra) ops(wh))');
+    expect(shape(befMoveNode(_nodes, (id: 'wh', parent: 'sec', index: 0))), 'co(eng(infra sec(wh)) ops)');
+    expect(shape(befMoveNode(_nodes, (id: 'ops', parent: null, index: 0))), 'ops(wh) co(eng(infra sec))');
+    expect(befMoveNode(_nodes, (id: 'eng', parent: 'sec', index: 0)), same(_nodes));
+  });
+
+  testWidgets('a row is moved by drag and by Alt with the arrows', (t) async {
+    var nodes = _nodes;
+    await t.pumpWidget(
+      framed(
+        (_) => StatefulBuilder(
+          builder: (context, set) =>
+              BefHierarchy(nodes: nodes, openLevels: 3, onMove: (_, next) => set(() => nodes = next)),
+        ),
+      ),
+    );
+    // the test platform is Android, so a drag starts with a long press
+    final g = await t.startGesture(t.getCenter(find.text('Warehouse')));
+    await t.pump(const Duration(milliseconds: 600));
+    await g.moveTo(t.getCenter(find.text('Security')) + const Offset(0, 4));
+    await t.pump();
+    await g.moveTo(t.getCenter(find.text('Security')));
+    await t.pump();
+    await g.up();
+    await t.pumpAndSettle();
+    expect(shape(nodes), 'co(eng(infra sec(wh)) ops)');
+
+    Focus.of(t.element(find.text('Operations'))).requestFocus();
+    await t.pump();
+    await t.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+    await t.pumpAndSettle();
+    expect(shape(nodes), 'co(ops eng(infra sec(wh)))');
+  });
+
+  testWidgets('tree select: ticking a parent ticks everything under it', (t) async {
+    var value = <String>{};
+    await t.pumpWidget(
+      framed(
+        (_) => StatefulBuilder(
+          builder: (context, set) => BefTreeSelect(
+            nodes: _nodes,
+            value: value,
+            multiple: true,
+            openLevels: 3,
+            placeholder: 'Pick teams',
+            onChanged: (v) => set(() => value = v),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('Pick teams'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Engineering'));
+    await t.pumpAndSettle();
+    expect(value, {'infra', 'sec', 'eng'});
+    expect(find.text('1 picked'), findsOneWidget);
+    await t.tap(find.text('Security'));
+    await t.pumpAndSettle();
+    expect(value, {'infra'});
+  });
+
+  testWidgets('tree select: one pick closes it', (t) async {
+    var value = <String>{};
+    await t.pumpWidget(
+      framed((_) => BefTreeSelect(nodes: _nodes, value: value, openLevels: 3, onChanged: (v) => value = v)),
+    );
+    await t.tap(find.text('Select'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Security'));
+    await t.pumpAndSettle();
+    expect(value, {'sec'});
+    expect(find.text('Security'), findsNothing);
   });
 }

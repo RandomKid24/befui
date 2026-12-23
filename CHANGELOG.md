@@ -5,6 +5,19 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.29.0 - 2026-12-23
+
+Tree select, drag to move, and five new dashboards
+
+- **Added:** Tree select: a form field that picks from a tree, such as a department, a location or a category. Pick one, or many with tick boxes where a parent ticks everything under it. With search, and the ids go out with the form. For React, HTML and Flutter. (Tree select)
+- **Added:** Hierarchy: drag a row before, after or into another one to move it, or hold Alt with the arrow keys. The numbers add up again, a parent can never go inside its own child, and you can refuse a move. It can also show tick boxes. For React, HTML and Flutter. (Hierarchy)
+- **Added:** Five dashboards, each with its own way of working: Reorg planner (drag teams and see what changes), Kitchen pass (paper orders on a rail), Energy day (a 24-hour clock you turn), Incident room (play an outage back) and Ward board (a hospital floor plan).
+
+```bash
+npx github:RandomKid24/befui add tree-select hierarchy --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.28.0 - 2026-12-23
 
 Hierarchy, and HTML and Flutter brought up to date

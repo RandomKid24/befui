@@ -1,0 +1,10 @@
+<div class="grid w-80 max-w-full gap-5">
+  <div class="grid gap-1.5">
+    <bef-label for="tree-one">Department</bef-label>
+    <bef-tree-select id="tree-one" class="w-full" :nodes='[{"id":"eng","label":"Engineering","children":[{"id":"platform","label":"Platform","children":[{"id":"infra","label":"Infrastructure"},{"id":"security","label":"Security"}]},{"id":"mobile","label":"Mobile apps"},{"id":"qa","label":"Quality"}]},{"id":"ops","label":"Operations","children":[{"id":"warehouse","label":"Warehouse"},{"id":"support","label":"Customer support"}]},{"id":"people","label":"People"},{"id":"finance","label":"Finance","children":[{"id":"payroll","label":"Payroll"},{"id":"tax","label":"Tax"}]}]' :value='["security"]' placeholder="Choose a department" search-placeholder="Search departments" emit="change"></bef-tree-select>
+  </div>
+  <div class="grid gap-1.5">
+    <bef-label for="tree-many">Who can see this policy</bef-label>
+    <bef-tree-select id="tree-many" class="w-full" multiple :nodes='[{"id":"eng","label":"Engineering","children":[{"id":"platform","label":"Platform","children":[{"id":"infra","label":"Infrastructure"},{"id":"security","label":"Security"}]},{"id":"mobile","label":"Mobile apps"},{"id":"qa","label":"Quality"}]},{"id":"ops","label":"Operations","children":[{"id":"warehouse","label":"Warehouse"},{"id":"support","label":"Customer support"}]},{"id":"people","label":"People"},{"id":"finance","label":"Finance","children":[{"id":"payroll","label":"Payroll"},{"id":"tax","label":"Tax"}]}]' :value='["ops","warehouse","support","mobile"]' placeholder="Choose departments" search-placeholder="Search departments" emit="change"></bef-tree-select>
+  </div>
+</div>

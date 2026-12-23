@@ -117,6 +117,7 @@ import '../examples/toggle_group.dart' as e_toggle_group;
 import '../examples/token_meter.dart' as e_token_meter;
 import '../examples/tool_call.dart' as e_tool_call;
 import '../examples/tooltip.dart' as e_tooltip;
+import '../examples/tree_select.dart' as e_tree_select;
 import '../examples/tree_view.dart' as e_tree_view;
 import '../examples/typewriter.dart' as e_typewriter;
 import '../examples/uptime_bar.dart' as e_uptime_bar;
@@ -423,7 +424,7 @@ final List<GalleryEntry> entries = [
     'hierarchy',
     'Hierarchy',
     'Data',
-    'Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.',
+    'Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.',
     e_hierarchy.example,
   ),
   GalleryEntry(
@@ -912,6 +913,13 @@ final List<GalleryEntry> entries = [
     'Overlays',
     'Hint on hover and focus. Optional title, keyboard shortcut, light style and arrow, plus an (i) InfoTip and a TruncatedText that only shows a tooltip when cut off.',
     e_tooltip.example,
+  ),
+  GalleryEntry(
+    'tree-select',
+    'Tree select',
+    'Inputs',
+    'Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.',
+    e_tree_select.example,
   ),
   GalleryEntry(
     'tree-view',

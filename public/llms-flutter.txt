@@ -3326,10 +3326,10 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 ```
 
 ### Hierarchy (`hierarchy`)
-Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.
+Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.
 - Add: `npx github:RandomKid24/befui add hierarchy --flutter`
 - Import: `import 'befui/hierarchy.dart';` (classes: BefHierarchyNode, BefHierarchy)
-- Also copies: core.dart, icons.dart, theme.dart, input.dart
+- Also copies: checkbox.dart, core.dart, icons.dart, theme.dart, input.dart
 
 Example:
 
@@ -3400,10 +3400,12 @@ class _Demo extends StatefulWidget {
 
 class _DemoState extends State<_Demo> {
   String _selected = 'security';
+  List<BefHierarchyNode> _nodes = _company;
 
   @override
   Widget build(BuildContext context) => BefHierarchy(
-    nodes: _company,
+    nodes: _nodes,
+    onMove: (move, next) => setState(() => _nodes = move.parent == null ? _nodes : next),
     selected: _selected,
     onSelect: (node, path) => setState(() => _selected = node.id),
     openLevels: 2,
@@ -8779,6 +8781,91 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
         const SizedBox(height: 10),
         groups[i].$2,
       ],
+    ],
+  );
+}
+```
+
+### Tree select (`tree-select`)
+Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.
+- Add: `npx github:RandomKid24/befui add tree-select --flutter`
+- Import: `import 'befui/tree_select.dart';` (classes: BefTreeSelect)
+- Also copies: dropdown_menu.dart, core.dart, icons.dart, theme.dart, hierarchy.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/hierarchy.dart';
+import 'befui/label.dart';
+import 'befui/tree_select.dart';
+
+Widget example(BuildContext context) => const _Demo();
+
+const _departments = [
+  BefHierarchyNode(
+    id: 'eng',
+    label: 'Engineering',
+    children: [
+      BefHierarchyNode(
+        id: 'platform',
+        label: 'Platform',
+        children: [
+          BefHierarchyNode(id: 'infra', label: 'Infrastructure'),
+          BefHierarchyNode(id: 'security', label: 'Security'),
+        ],
+      ),
+      BefHierarchyNode(id: 'mobile', label: 'Mobile apps'),
+      BefHierarchyNode(id: 'qa', label: 'Quality'),
+    ],
+  ),
+  BefHierarchyNode(
+    id: 'ops',
+    label: 'Operations',
+    children: [
+      BefHierarchyNode(id: 'warehouse', label: 'Warehouse'),
+      BefHierarchyNode(id: 'support', label: 'Customer support'),
+    ],
+  ),
+  BefHierarchyNode(id: 'people', label: 'People'),
+];
+
+class _Demo extends StatefulWidget {
+  const _Demo();
+  @override
+  State<_Demo> createState() => _DemoState();
+}
+
+class _DemoState extends State<_Demo> {
+  Set<String> _one = {'security'};
+  Set<String> _many = {'ops', 'warehouse', 'support', 'mobile'};
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const BefLabel('Department'),
+      const SizedBox(height: 6),
+      BefTreeSelect(
+        nodes: _departments,
+        value: _one,
+        onChanged: (v) => setState(() => _one = v),
+        placeholder: 'Choose a department',
+        searchPlaceholder: 'Search departments',
+      ),
+      const SizedBox(height: 20),
+      const BefLabel('Who can see this policy'),
+      const SizedBox(height: 6),
+      BefTreeSelect(
+        nodes: _departments,
+        value: _many,
+        onChanged: (v) => setState(() => _many = v),
+        multiple: true,
+        placeholder: 'Choose departments',
+        searchPlaceholder: 'Search departments',
+      ),
     ],
   );
 }

@@ -1718,15 +1718,16 @@ Contribution-style grid for daily activity. Cells pop in column by column.
 ```
 
 ## Hierarchy (hierarchy)
-Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.
+Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.
 ```html
 <bef-hierarchy class="w-[26rem] max-w-full" aria-label="Departments" :nodes='[{"id":"co","label":"Northwind Retail","description":"Meera Iyer, CEO","icon":"<bef-building-icon></bef-building-icon>","value":3,"children":[{"id":"eng","label":"Engineering","description":"Aarav Mehta","icon":"<bef-layers-icon></bef-layers-icon>","value":2,"children":[{"id":"platform","label":"Platform","description":"Rohan Das","value":4,"children":[{"id":"infra","label":"Infrastructure","value":6},{"id":"security","label":"Security","value":3}]},{"id":"mobile","label":"Mobile apps","description":"Diya Rao","value":9},{"id":"qa","label":"Quality","value":5}]},{"id":"ops","label":"Operations","description":"Kabir Shah","icon":"<bef-briefcase-icon></bef-briefcase-icon>","value":4,"children":[{"id":"warehouse","label":"Warehouse","value":22},{"id":"support","label":"Customer support","value":14}]},{"id":"people","label":"People","description":"Isha Nair","icon":"<bef-users-icon></bef-users-icon>","value":6},{"id":"finance","label":"Finance","description":"Nikhil Patil","icon":"<bef-wallet-icon></bef-wallet-icon>","value":7}]}]' selected="security" :default-expanded="2" searchable search-placeholder="Search departments" value-label="people" emit="select"></bef-hierarchy>
 <script type="module">
   const tree = document.querySelector('bef-hierarchy');
   const nodes = JSON.parse(tree.getAttribute(':nodes'));
   const find = (list, id) => list.reduce((hit, n) => hit ?? (n.id === id ? n : find(n.children ?? [], id)), undefined);
-  // actions returns markup, so clicks are caught on the tree
-  tree.props = { actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
+  const listOf = (list, id) => (list.some((n) => n.id === id) ? list : list.reduce((hit, n) => hit ?? listOf(n.children ?? [], id), undefined));
+  // actions returns markup, so clicks are caught on the tree; onMove makes the rows draggable
+  tree.props = { onMove, actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
   tree.addEventListener('click', (e) => {
     const id = e.target.closest('[data-add]')?.dataset.add;
     if (!id) return;
@@ -1736,6 +1737,14 @@ Vertical tree for any parent and child data: departments and sub-departments, lo
     tree.setAttribute(':nodes', JSON.stringify(nodes));
     tree.setAttribute(':selected', JSON.stringify(child.id));
   });
+  function onMove({ id, parent, index }) {
+    if (!parent) return; // keep one company at the top
+    const from = listOf(nodes, id);
+    const node = from.find((n) => n.id === id);
+    (find(nodes, parent).children ??= []).splice(index, 0, { ...node }); // in at the new place first, so index still counts right
+    from.splice(from.indexOf(node), 1);
+    tree.setAttribute(':nodes', JSON.stringify(nodes));
+  }
 </script>
 ```
 
@@ -4283,6 +4292,21 @@ Spotlight a part of the page and step through it with a card, for product walkth
 Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members.
 ```html
 <bef-transfer-list class="w-[40rem] max-w-full" :items='[{"value":"viewer","label":"Viewer","disabled":false},{"value":"commenter","label":"Commenter","disabled":false},{"value":"editor","label":"Editor","disabled":false},{"value":"billing-admin","label":"Billing admin","disabled":false},{"value":"workspace-admin","label":"Workspace admin","disabled":true},{"value":"auditor","label":"Auditor","disabled":false},{"value":"support-agent","label":"Support agent","disabled":false},{"value":"developer","label":"Developer","disabled":false}]' :value='["viewer","editor"]' :titles='["Roles","Assigned"]' emit="change"></bef-transfer-list>
+```
+
+## Tree select (tree-select)
+Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.
+```html
+<div class="grid w-80 max-w-full gap-5">
+  <div class="grid gap-1.5">
+    <bef-label for="tree-one">Department</bef-label>
+    <bef-tree-select id="tree-one" class="w-full" :nodes='[{"id":"eng","label":"Engineering","children":[{"id":"platform","label":"Platform","children":[{"id":"infra","label":"Infrastructure"},{"id":"security","label":"Security"}]},{"id":"mobile","label":"Mobile apps"},{"id":"qa","label":"Quality"}]},{"id":"ops","label":"Operations","children":[{"id":"warehouse","label":"Warehouse"},{"id":"support","label":"Customer support"}]},{"id":"people","label":"People"},{"id":"finance","label":"Finance","children":[{"id":"payroll","label":"Payroll"},{"id":"tax","label":"Tax"}]}]' :value='["security"]' placeholder="Choose a department" search-placeholder="Search departments" emit="change"></bef-tree-select>
+  </div>
+  <div class="grid gap-1.5">
+    <bef-label for="tree-many">Who can see this policy</bef-label>
+    <bef-tree-select id="tree-many" class="w-full" multiple :nodes='[{"id":"eng","label":"Engineering","children":[{"id":"platform","label":"Platform","children":[{"id":"infra","label":"Infrastructure"},{"id":"security","label":"Security"}]},{"id":"mobile","label":"Mobile apps"},{"id":"qa","label":"Quality"}]},{"id":"ops","label":"Operations","children":[{"id":"warehouse","label":"Warehouse"},{"id":"support","label":"Customer support"}]},{"id":"people","label":"People"},{"id":"finance","label":"Finance","children":[{"id":"payroll","label":"Payroll"},{"id":"tax","label":"Tax"}]}]' :value='["ops","warehouse","support","mobile"]' placeholder="Choose departments" search-placeholder="Search departments" emit="change"></bef-tree-select>
+  </div>
+</div>
 ```
 
 ## Tree table (tree-table)

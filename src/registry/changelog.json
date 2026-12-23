@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.29.0",
+    "date": "2026-12-23",
+    "title": "Tree select, drag to move, and five new dashboards",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Tree select: a form field that picks from a tree, such as a department, a location or a category. Pick one, or many with tick boxes where a parent ticks everything under it. With search, and the ids go out with the form. For React, HTML and Flutter.",
+        "slugs": [
+          "tree-select"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Hierarchy: drag a row before, after or into another one to move it, or hold Alt with the arrow keys. The numbers add up again, a parent can never go inside its own child, and you can refuse a move. It can also show tick boxes. For React, HTML and Flutter.",
+        "slugs": [
+          "hierarchy"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Five dashboards, each with its own way of working: Reorg planner (drag teams and see what changes), Kitchen pass (paper orders on a rail), Energy day (a 24-hour clock you turn), Incident room (play an outage back) and Ward board (a hospital floor plan).",
+        "slugs": []
+      }
+    ]
+  },
+  {
     "version": "1.28.0",
     "date": "2026-12-23",
     "title": "Hierarchy, and HTML and Flutter brought up to date",

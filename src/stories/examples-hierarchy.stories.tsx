@@ -6,7 +6,7 @@ const meta = {
   title: "Data/Hierarchy",
   component: Demo,
   tags: ['autodocs'],
-  parameters: { layout: 'centered', docs: { description: { component: "Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control." } } },
+  parameters: { layout: 'centered', docs: { description: { component: "Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control." } } },
 } satisfies Meta<typeof Demo>;
 export default meta;
 

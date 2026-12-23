@@ -64,10 +64,12 @@ class _Demo extends StatefulWidget {
 
 class _DemoState extends State<_Demo> {
   String _selected = 'security';
+  List<BefHierarchyNode> _nodes = _company;
 
   @override
   Widget build(BuildContext context) => BefHierarchy(
-    nodes: _company,
+    nodes: _nodes,
+    onMove: (move, next) => setState(() => _nodes = move.parent == null ? _nodes : next),
     selected: _selected,
     onSelect: (node, path) => setState(() => _selected = node.id),
     openLevels: 2,

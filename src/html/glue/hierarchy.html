@@ -2,8 +2,9 @@
   const tree = document.querySelector('bef-hierarchy');
   const nodes = JSON.parse(tree.getAttribute(':nodes'));
   const find = (list, id) => list.reduce((hit, n) => hit ?? (n.id === id ? n : find(n.children ?? [], id)), undefined);
-  // actions returns markup, so clicks are caught on the tree
-  tree.props = { actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
+  const listOf = (list, id) => (list.some((n) => n.id === id) ? list : list.reduce((hit, n) => hit ?? listOf(n.children ?? [], id), undefined));
+  // actions returns markup, so clicks are caught on the tree; onMove makes the rows draggable
+  tree.props = { onMove, actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
   tree.addEventListener('click', (e) => {
     const id = e.target.closest('[data-add]')?.dataset.add;
     if (!id) return;
@@ -13,4 +14,12 @@
     tree.setAttribute(':nodes', JSON.stringify(nodes));
     tree.setAttribute(':selected', JSON.stringify(child.id));
   });
+  function onMove({ id, parent, index }) {
+    if (!parent) return; // keep one company at the top
+    const from = listOf(nodes, id);
+    const node = from.find((n) => n.id === id);
+    (find(nodes, parent).children ??= []).splice(index, 0, { ...node }); // in at the new place first, so index still counts right
+    from.splice(from.indexOf(node), 1);
+    tree.setAttribute(':nodes', JSON.stringify(nodes));
+  }
 </script>

@@ -4,7 +4,6 @@
 :root {
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
-  --dur-base: .25s;
   --dur-fast: .15s;
   --font-weight-medium: 500;
   --foreground: #0f172a;
@@ -58,9 +57,6 @@
 .shrink-0 {
   flex-shrink: 0;
 }
-.cursor-pointer {
-  cursor: pointer;
-}
 .items-center {
   align-items: center;
 }
@@ -104,36 +100,18 @@
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
 }
-.transition-\[opacity\,
-translate\] {
-  transition-property: opacity,translate;
-  transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
-  transition-duration: var(--tw-duration,var(--default-transition-duration));
-}
 .transition-colors {
   transition-property: color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
   transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
   transition-duration: var(--tw-duration,var(--default-transition-duration));
 }
-.duration-\(--dur-base\) {
-  --tw-duration: var(--dur-base);
-  transition-duration: var(--dur-base);
-}
 .duration-\(--dur-fast\) {
   --tw-duration: var(--dur-fast);
   transition-duration: var(--dur-fast);
 }
-.ease-out {
-  --tw-ease: cubic-bezier(.22, 1, .36, 1);
-  transition-timing-function: cubic-bezier(.22,1,.36,1);
-}
 .outline-none {
   --tw-outline-style: none;
   outline-style: none;
-}
-.select-none {
-  -webkit-user-select: none;
-  user-select: none;
 }
 .group-focus-within\/row\:flex:is(:where(.group\/row):focus-within *) {
   display: flex;

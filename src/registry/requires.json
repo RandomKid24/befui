@@ -377,7 +377,8 @@
   "heatmap": [],
   "hierarchy": [
     "icons",
-    "input"
+    "input",
+    "motion-hooks"
   ],
   "histogram-chart": [
     "area-chart",
@@ -899,6 +900,11 @@
     "button",
     "checkbox",
     "icons"
+  ],
+  "tree-select": [
+    "hierarchy",
+    "icons",
+    "popover"
   ],
   "tree-table": [
     "icons"

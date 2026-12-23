@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **317 React components**, **315 with an HTML tag** (`<bef-*>`), **122 Flutter widgets**, and **42 page blocks**.
+Every befui component and block. **318 React components**, **316 with an HTML tag** (`<bef-*>`), **123 Flutter widgets**, and **42 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -46,7 +46,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tree-view` | Nested expandable list with animated open and close. | ✓ | ✓ |
 | `user-menu` | Avatar button for the topbar that opens a menu with name, email, your links and Sign out. | ✓ | ✓ |
 
-## Inputs (59, 34 on Flutter)
+## Inputs (60, 35 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -109,6 +109,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `toggle` | Two-state button for favourite, bold or mute. Announces its state to screen readers. | ✓ | ✓ |
 | `toggle-group` | A row of toggles where one or several can be pressed, for formatting toolbars. | ✓ | ✓ |
 | `transfer-list` | Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members. | ✓ |  |
+| `tree-select` | Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support. | ✓ | ✓ |
 
 ## Display (73, 29 on Flutter)
 
@@ -250,7 +251,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `health-vitals` | Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter. | ✓ |  |
 | `heat-calendar` | One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select. | ✓ |  |
 | `heatmap` | Contribution-style grid for daily activity. Cells pop in column by column. | ✓ |  |
-| `hierarchy` | Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control. | ✓ | ✓ |
+| `hierarchy` | Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control. | ✓ | ✓ |
 | `histogram-chart` | Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn. | ✓ |  |
 | `india-map` | India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state. | ✓ |  |
 | `kanban` | Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library. | ✓ | ✓ |

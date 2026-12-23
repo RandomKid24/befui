@@ -40,6 +40,7 @@ export default function HierarchyDemo() {
       nodes={nodes}
       selected={selected}
       onSelect={(n) => setSelected(n.id)}
+      onMove={(to, next) => { if (to.parent) setNodes(next); }}
       defaultExpanded={2}
       searchable
       searchPlaceholder="Search departments"

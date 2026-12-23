@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 
+import 'checkbox.dart';
 import 'core.dart';
 import 'icons.dart';
 import 'input.dart';
@@ -27,6 +30,41 @@ class BefHierarchyNode {
   /// Badge or status at the end of the row.
   final Widget? meta;
   final List<BefHierarchyNode> children;
+
+  BefHierarchyNode withChildren(List<BefHierarchyNode> children) => BefHierarchyNode(
+    id: id,
+    label: label,
+    description: description,
+    icon: icon,
+    value: value,
+    meta: meta,
+    children: children,
+  );
+}
+
+/// Where a node went: under [parent] (the top level when it is null), before the item that was at [index].
+typedef BefHierarchyMove = ({String id, String? parent, int index});
+
+/// The tree with one node moved. Gives the same list back for a move into itself.
+List<BefHierarchyNode> befMoveNode(List<BefHierarchyNode> nodes, BefHierarchyMove move) {
+  final path = _pathTo(nodes, move.id);
+  if (path.isEmpty || _pathTo([path.last], move.parent).isNotEmpty) return nodes;
+  final node = path.last;
+  final owner = path.length > 1 ? path[path.length - 2] : null;
+  final old = (owner?.children ?? nodes).indexOf(node);
+  // taking it out shifts the ones after it
+  final at = owner?.id == move.parent && old < move.index ? move.index - 1 : move.index;
+  List<BefHierarchyNode> rebuild(List<BefHierarchyNode> list, String? of) {
+    final next = [
+      for (final n in list)
+        if (n != node)
+          n.children.isNotEmpty || n.id == move.parent ? n.withChildren(rebuild(n.children, n.id)) : n,
+    ];
+    if (of == move.parent) next.insert(at, node);
+    return next;
+  }
+
+  return rebuild(nodes, null);
 }
 
 /// Any parent and child data as a vertical tree: departments, locations, categories, accounts. Lines join each child to
@@ -43,6 +81,9 @@ class BefHierarchy extends StatefulWidget {
     this.valueLabel,
     this.formatValue,
     this.actions,
+    this.onMove,
+    this.checked,
+    this.onCheck,
   });
   final List<BefHierarchyNode> nodes;
   final String? selected;
@@ -63,6 +104,16 @@ class BefHierarchy extends StatefulWidget {
 
   /// Buttons at the end of a row.
   final List<Widget> Function(BefHierarchyNode node)? actions;
+
+  /// Lets a row be dragged under another parent (after a long press on a phone), or moved with Alt and the arrow keys.
+  /// Gets the move and the tree with it applied. Ignore a call to refuse it.
+  final void Function(BefHierarchyMove move, List<BefHierarchyNode> nodes)? onMove;
+
+  /// Ids that are ticked. Gives every row a tick box; a ticked parent stands for everything under it.
+  final Set<String>? checked;
+
+  /// Gets every ticked id, parents included once all of their children are.
+  final ValueChanged<Set<String>>? onCheck;
 
   @override
   State<BefHierarchy> createState() => _BefHierarchyState();
@@ -103,16 +154,16 @@ List<BefHierarchyNode> _prune(List<BefHierarchyNode> nodes, String q) => [
     if ('${n.label} ${n.description ?? ''}'.toLowerCase().contains(q))
       n
     else if (_prune(n.children, q) case final kids when kids.isNotEmpty)
-      BefHierarchyNode(
-        id: n.id,
-        label: n.label,
-        description: n.description,
-        icon: n.icon,
-        value: n.value,
-        meta: n.meta,
-        children: kids,
-      ),
+      n.withChildren(kids),
 ];
+
+Iterable<String> _leaves(BefHierarchyNode n) => n.children.isEmpty ? [n.id] : n.children.expand(_leaves);
+
+/// Every ticked leaf: a ticked parent counts for all of its leaves.
+Iterable<String> _tickedLeaves(List<BefHierarchyNode> nodes, Set<String> ids) =>
+    nodes.expand((n) => ids.contains(n.id) ? _leaves(n) : _tickedLeaves(n.children, ids));
+
+enum _Drop { before, inside, after }
 
 class _BefHierarchyState extends State<BefHierarchy> {
   late Set<String> _open;
@@ -156,6 +207,80 @@ class _BefHierarchyState extends State<BefHierarchy> {
     _totals = out;
   }
 
+  (String over, _Drop where)? _slot;
+
+  void _move(BefHierarchyMove m) {
+    final next = befMoveNode(widget.nodes, m);
+    if (identical(next, widget.nodes)) return;
+    if (m.parent case final parent?) _open.add(parent);
+    widget.onMove!(m, next);
+  }
+
+  /// Moves that need no drag: one place up or down, into the item above, or out next to the parent.
+  Map<String, (LogicalKeyboardKey, BefHierarchyMove)> _steps(BuildContext context, _Row r) {
+    final id = r.node.id;
+    final owner = r.path.length > 1 ? r.path[r.path.length - 2] : null;
+    final grand = r.path.length > 2 ? r.path[r.path.length - 3] : null;
+    final list = owner?.children ?? widget.nodes;
+    final i = list.indexOf(r.node);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return {
+      if (i > 0) ...{
+        'Move up': (LogicalKeyboardKey.arrowUp, (id: id, parent: owner?.id, index: i - 1)),
+        'Move into ${list[i - 1].label}': (
+          rtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight,
+          (id: id, parent: list[i - 1].id, index: list[i - 1].children.length),
+        ),
+      },
+      if (i < list.length - 1)
+        'Move down': (LogicalKeyboardKey.arrowDown, (id: id, parent: owner?.id, index: i + 2)),
+      if (owner != null)
+        'Move out of ${owner.label}': (
+          rtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft,
+          (id: id, parent: grand?.id, index: (grand?.children ?? widget.nodes).indexOf(owner) + 1),
+        ),
+    };
+  }
+
+  _Drop _where(BuildContext row, Offset pointer) {
+    final box = row.findRenderObject()! as RenderBox;
+    final part = box.globalToLocal(pointer).dy / box.size.height;
+    return part < 0.28 ? _Drop.before : (part < 0.72 ? _Drop.inside : _Drop.after);
+  }
+
+  void _drop(_Row r, String id, _Drop where) {
+    final owner = r.path.length > 1 ? r.path[r.path.length - 2] : null;
+    final i = (owner?.children ?? widget.nodes).indexOf(r.node);
+    final n = r.node;
+    _move(switch (where) {
+      _Drop.before => (id: id, parent: owner?.id, index: i),
+      _Drop.inside => (id: id, parent: n.id, index: n.children.length),
+      _Drop.after when n.children.isNotEmpty && _open.contains(n.id) => (id: id, parent: n.id, index: 0),
+      _Drop.after => (id: id, parent: owner?.id, index: i + 1),
+    });
+  }
+
+  /// true, false, or null for some of them.
+  bool? _ticked(BefHierarchyNode n, Set<String> on) {
+    final mine = _leaves(n);
+    return mine.every(on.contains) ? true : (mine.any(on.contains) ? null : false);
+  }
+
+  void _tick(BefHierarchyNode n) {
+    final on = _tickedLeaves(widget.nodes, widget.checked!).toSet();
+    final mine = _leaves(n); // while searching these are only the ones on screen
+    mine.every(on.contains) ? on.removeAll(mine) : on.addAll(mine);
+    final out = <String>{};
+    bool visit(BefHierarchyNode x) {
+      final all = x.children.isEmpty ? on.contains(x.id) : x.children.map(visit).toList().every((v) => v);
+      if (all) out.add(x.id);
+      return all;
+    }
+
+    widget.nodes.forEach(visit);
+    widget.onCheck?.call(out);
+  }
+
   void _toggle(String id) => setState(() => _open.contains(id) ? _open.remove(id) : _open.add(id));
 
   @override
@@ -178,6 +303,7 @@ class _BefHierarchyState extends State<BefHierarchy> {
     }
 
     walk(shown, const [], const []);
+    final ticks = widget.checked == null ? null : _tickedLeaves(widget.nodes, widget.checked!).toSet();
     final all = _branches(widget.nodes).toSet();
     final allOpen = _open.containsAll(all);
 
@@ -235,7 +361,17 @@ class _BefHierarchyState extends State<BefHierarchy> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final r in rows)
-                _row(context, r, open: open.contains(r.node.id), onWay: way.contains(r.node.id)),
+                _movable(
+                  context,
+                  r,
+                  _row(
+                    context,
+                    r,
+                    open: open.contains(r.node.id),
+                    onWay: way.contains(r.node.id),
+                    ticks: ticks,
+                  ),
+                ),
             ],
           ),
         ),
@@ -243,7 +379,86 @@ class _BefHierarchyState extends State<BefHierarchy> {
     );
   }
 
-  Widget _row(BuildContext context, _Row r, {required bool open, required bool onWay}) {
+  /// Makes a row something to drag, something to drop on, and something the keyboard and screen readers can move.
+  Widget _movable(BuildContext context, _Row r, Widget row) {
+    final id = r.node.id;
+    if (widget.onMove == null || _q.isNotEmpty) return KeyedSubtree(key: ValueKey(id), child: row);
+    final c = context.bef;
+    final steps = _steps(context, r);
+    final touch = switch (Theme.of(context).platform) {
+      TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia => true,
+      _ => false,
+    };
+    final feedback = Transform.translate(
+      offset: const Offset(12, 8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: c.card,
+          borderRadius: BorderRadius.circular(BefRadius.md),
+          border: Border.all(color: c.border),
+          boxShadow: BefShadow.md,
+        ),
+        child: Text(r.node.label, style: BefText.style(context, weight: FontWeight.w500)),
+      ),
+    );
+    final faded = Opacity(opacity: 0.4, child: row);
+    return Semantics(
+      key: ValueKey(id),
+      container: true,
+      customSemanticsActions: {
+        for (final MapEntry(key: label, value: (_, move)) in steps.entries)
+          CustomSemanticsAction(label: label): () => _move(move),
+      },
+      child: CallbackShortcuts(
+        bindings: {
+          for (final (key, move) in steps.values) SingleActivator(key, alt: true): () => _move(move),
+        },
+        child: DragTarget<String>(
+          onWillAcceptWithDetails: (d) => !r.path.any((n) => n.id == d.data), // not into itself
+          onMove: (d) {
+            if (r.path.any((n) => n.id == d.data)) return;
+            final slot = (id, _where(_rowKeys[id]!.currentContext!, d.offset));
+            if (slot != _slot) setState(() => _slot = slot);
+          },
+          onLeave: (_) => setState(() => _slot = null),
+          onAcceptWithDetails: (d) {
+            final where = _where(_rowKeys[id]!.currentContext!, d.offset);
+            setState(() => _slot = null);
+            _drop(r, d.data, where);
+          },
+          builder: (context, _, _) => KeyedSubtree(
+            key: _rowKeys.putIfAbsent(id, GlobalKey.new),
+            child: touch
+                ? LongPressDraggable<String>(
+                    data: id,
+                    dragAnchorStrategy: pointerDragAnchorStrategy,
+                    feedback: feedback,
+                    childWhenDragging: faded,
+                    child: row,
+                  )
+                : Draggable<String>(
+                    data: id,
+                    dragAnchorStrategy: pointerDragAnchorStrategy,
+                    feedback: feedback,
+                    childWhenDragging: faded,
+                    child: row,
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  final _rowKeys = <String, GlobalKey>{};
+
+  Widget _row(
+    BuildContext context,
+    _Row r, {
+    required bool open,
+    required bool onWay,
+    required Set<String>? ticks,
+  }) {
     final c = context.bef;
     final n = r.node;
     final branch = n.children.isNotEmpty;
@@ -252,10 +467,14 @@ class _BefHierarchyState extends State<BefHierarchy> {
     final total = _totals[n.id];
     final line = Color.lerp(c.background, c.mutedForeground, 0.4)!;
     final format = widget.formatValue ?? (num v) => '$v';
+    final ticked = ticks == null ? false : _ticked(n, ticks);
+    final slot = _slot?.$1 == n.id ? _slot!.$2 : null;
+    final edge = BorderSide(color: c.primary, width: 2);
     return Semantics(
-      key: ValueKey(n.id),
       container: true,
-      selected: selected,
+      selected: ticks == null ? selected : null,
+      checked: ticks == null ? null : ticked == true,
+      mixed: ticks == null ? null : ticked == null,
       expanded: branch ? open : null,
       child: CustomPaint(
         painter: _LinesPainter(
@@ -311,6 +530,7 @@ class _BefHierarchyState extends State<BefHierarchy> {
               child: BefPressable(
                 pressScale: 1,
                 onPressed: () {
+                  if (ticks != null) return _tick(n);
                   if (widget.onSelect == null) {
                     if (branch && _q.isEmpty) _toggle(n.id);
                     return;
@@ -322,6 +542,16 @@ class _BefHierarchyState extends State<BefHierarchy> {
                   constraints: const BoxConstraints(minHeight: 42),
                   margin: const EdgeInsets.symmetric(vertical: 1),
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  // where a dragged row will land
+                  foregroundDecoration: switch (slot) {
+                    null => null,
+                    _Drop.before => BoxDecoration(border: Border(top: edge)),
+                    _Drop.after => BoxDecoration(border: Border(bottom: edge)),
+                    _Drop.inside => BoxDecoration(
+                      border: Border.fromBorderSide(edge),
+                      borderRadius: BorderRadius.circular(BefRadius.md),
+                    ),
+                  },
                   decoration: BoxDecoration(
                     color: selected
                         ? c.accent
@@ -333,6 +563,14 @@ class _BefHierarchyState extends State<BefHierarchy> {
                   ),
                   child: Row(
                     children: [
+                      if (ticks != null) ...[
+                        ExcludeSemantics(
+                          child: IgnorePointer(
+                            child: BefCheckbox(value: ticked, onChanged: (_) {}),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
                       if (n.icon != null) ...[
                         BefIcon(n.icon!, size: 16, color: selected ? c.accentForeground : c.mutedForeground),
                         const SizedBox(width: 10),

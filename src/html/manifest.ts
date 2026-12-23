@@ -297,6 +297,7 @@ export const files: Record<string, string> = {
   "tooltip": "TooltipProvider Tooltip InfoTip TruncatedText",
   "tour": "Tour",
   "transfer-list": "TransferList",
+  "tree-select": "TreeSelect",
   "tree-table": "TreeTable",
   "tree-view": "TreeView",
   "treemap": "Treemap",

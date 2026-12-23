@@ -2765,6 +2765,50 @@ export default function TransferListDemo() {
 }
 ```
 
+## Tree select (`tree-select`)
+Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.
+- Group: Inputs
+- Add: `npx github:RandomKid24/befui add tree-select`
+- Import: `import { TreeSelect } from '@/components/ui/tree-select'`
+- Also needs: hierarchy, icons, popover
+
+Example:
+
+```tsx
+import * as React from 'react';
+import type { HierarchyNode } from '@/components/ui/hierarchy';
+import { Label } from '@/components/ui/label';
+import { TreeSelect } from '@/components/ui/tree-select';
+
+const departments: HierarchyNode[] = [
+  { id: 'eng', label: 'Engineering', children: [
+    { id: 'platform', label: 'Platform', children: [{ id: 'infra', label: 'Infrastructure' }, { id: 'security', label: 'Security' }] },
+    { id: 'mobile', label: 'Mobile apps' },
+    { id: 'qa', label: 'Quality' },
+  ] },
+  { id: 'ops', label: 'Operations', children: [{ id: 'warehouse', label: 'Warehouse' }, { id: 'support', label: 'Customer support' }] },
+  { id: 'people', label: 'People' },
+  { id: 'finance', label: 'Finance', children: [{ id: 'payroll', label: 'Payroll' }, { id: 'tax', label: 'Tax' }] },
+];
+
+export default function TreeSelectDemo() {
+  const [one, setOne] = React.useState(['security']);
+  const [many, setMany] = React.useState(['ops', 'warehouse', 'support', 'mobile']);
+  return (
+    <div className="grid w-80 max-w-full gap-5">
+      <div className="grid gap-1.5">
+        <Label htmlFor="tree-one">Department</Label>
+        <TreeSelect id="tree-one" className="w-full" nodes={departments} value={one} onChange={setOne} placeholder="Choose a department" searchPlaceholder="Search departments" />
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="tree-many">Who can see this policy</Label>
+        <TreeSelect id="tree-many" className="w-full" multiple nodes={departments} value={many} onChange={setMany} placeholder="Choose departments" searchPlaceholder="Search departments" />
+      </div>
+    </div>
+  );
+}
+```
+
 ## Accordion (`accordion`)
 Collapsible sections with a smooth height animation. Single or multiple open.
 - Group: Display
@@ -6736,11 +6780,11 @@ export default function HeatmapDemo() {
 ```
 
 ## Hierarchy (`hierarchy`)
-Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.
+Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.
 - Group: Data
 - Add: `npx github:RandomKid24/befui add hierarchy`
-- Import: `import { Hierarchy } from '@/components/ui/hierarchy'`
-- Also needs: icons, input
+- Import: `import { moveNode, Hierarchy } from '@/components/ui/hierarchy'`
+- Also needs: icons, input, motion-hooks
 
 Example:
 
@@ -6787,6 +6831,7 @@ export default function HierarchyDemo() {
       nodes={nodes}
       selected={selected}
       onSelect={(n) => setSelected(n.id)}
+      onMove={(to, next) => { if (to.parent) setNodes(next); }}
       defaultExpanded={2}
       searchable
       searchPlaceholder="Search departments"
