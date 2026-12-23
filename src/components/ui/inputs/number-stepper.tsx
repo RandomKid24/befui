@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { MinusIcon, PlusIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 

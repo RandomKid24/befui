@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ArrowRight, Check, Download, Plus, Trash2, Zap } from 'lucide-react';
+import { ArrowRightIcon, CheckIcon, DownloadIcon, PlusIcon, TrashIcon, ZapIcon } from '@/components/ui/icons';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -21,17 +21,17 @@ const button: Item[] = [
   { title: 'Link', code: '<Button variant="link">Link</Button>', node: <B variant="link">Link</B> },
   { title: 'Soft', code: '<Button variant="soft">Soft</Button>', node: <B variant="soft">Soft</B> },
   { title: 'Dark', code: '<Button variant="dark">Dark</Button>', node: <B variant="dark">Dark</B> },
-  { title: 'Glow', code: '<Button variant="glow"><Zap /> Glow</Button>', node: <B variant="glow"><Zap /> Glow</B> },
+  { title: 'Glow', code: '<Button variant="glow"><ZapIcon /> Glow</Button>', node: <B variant="glow"><ZapIcon /> Glow</B> },
   { title: 'Shine', code: '<Button variant="shine">Shine</Button>', node: <B variant="shine">Shine</B> },
   { title: 'Brutal', code: '<Button variant="brutal">Brutal</Button>', node: <B variant="brutal">Brutal</B> },
   { title: '3D press', code: '<Button variant="raised">3D press</Button>', node: <B variant="raised">3D press</B> },
   { title: 'Neon outline', code: '<Button variant="outlineGlow">Neon outline</Button>', node: <B variant="outlineGlow">Neon outline</B> },
   { title: 'Pill', code: '<Button shape="pill">Get started</Button>', node: <B shape="pill">Get started</B> },
   { title: 'Pill outline', code: '<Button shape="pill" variant="outline">Learn more</Button>', node: <B shape="pill" variant="outline">Learn more</B> },
-  { title: 'Icon only', code: '<Button size="icon" variant="outline" aria-label="Add"><Plus /></Button>', node: <B size="icon" variant="outline" aria-label="Add"><Plus /></B> },
-  { title: 'Leading icon', code: '<Button><Download /> Export</Button>', node: <B><Download /> Export</B> },
-  { title: 'Trailing icon', code: '<Button variant="outline">Continue <ArrowRight /></Button>', node: <B variant="outline">Continue <ArrowRight /></B> },
-  { title: 'Danger small', code: '<Button variant="destructive" size="sm"><Trash2 /> Remove</Button>', node: <B variant="destructive" size="sm"><Trash2 /> Remove</B> },
+  { title: 'Icon only', code: '<Button size="icon" variant="outline" aria-label="Add"><PlusIcon /></Button>', node: <B size="icon" variant="outline" aria-label="Add"><PlusIcon /></B> },
+  { title: 'Leading icon', code: '<Button><DownloadIcon /> Export</Button>', node: <B><DownloadIcon /> Export</B> },
+  { title: 'Trailing icon', code: '<Button variant="outline">Continue <ArrowRightIcon /></Button>', node: <B variant="outline">Continue <ArrowRightIcon /></B> },
+  { title: 'Danger small', code: '<Button variant="destructive" size="sm"><TrashIcon /> Remove</Button>', node: <B variant="destructive" size="sm"><TrashIcon /> Remove</B> },
   { title: 'Extra small', code: '<Button size="xs">Extra small</Button>', node: <B size="xs">Extra small</B> },
   { title: 'Small', code: '<Button size="sm">Small</Button>', node: <B size="sm">Small</B> },
   { title: 'Large', code: '<Button size="lg">Large</Button>', node: <B size="lg">Large</B> },
@@ -45,7 +45,7 @@ const badge: Item[] = (['default', 'outline', 'primary', 'success', 'warning', '
   node: <Badge variant={v}>{v[0].toUpperCase() + v.slice(1)}</Badge>,
 })).concat([
   { title: 'With dot', code: '<Badge variant="success" dot>Approved</Badge>', node: <Badge variant="success" dot>Approved</Badge> },
-  { title: 'With icon', code: '<Badge variant="info"><Check /> Verified</Badge>', node: <Badge variant="info"><Check /> Verified</Badge> },
+  { title: 'With icon', code: '<Badge variant="info"><CheckIcon /> Verified</Badge>', node: <Badge variant="info"><CheckIcon /> Verified</Badge> },
 ]);
 
 const alert: Item[] = [

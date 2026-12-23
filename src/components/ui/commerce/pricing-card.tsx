@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { CheckIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/badge';
 import { BorderBeam } from '@/components/ui/border-beam';

@@ -84,6 +84,8 @@ const icons = {
   info: <InfoIcon className="size-4 text-info" />,
 };
 
+const none: typeof items = []; // what a server draws: toasts only exist in the browser
+
 export function Toaster() {
   const list = React.useSyncExternalStore(
     (cb) => {
@@ -91,6 +93,7 @@ export function Toaster() {
       return () => listeners.delete(cb);
     },
     () => items,
+    () => none,
   );
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2">

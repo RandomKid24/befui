@@ -1,8 +1,7 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
-import { ReportSection, ReportView, type ReportMeta } from '@/components/ui/report-view';
+import { ReportView, type ReportMeta } from '@/components/ui/report-view';
 
 export interface TimesheetRow { project: string; /** Hours for each day of the week, in order. */ hours: number[]; billable?: boolean }
 export interface TimesheetReportProps extends ReportMeta {

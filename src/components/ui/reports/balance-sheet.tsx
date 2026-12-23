@@ -1,8 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { cn } from '@/lib/utils';
-import { ReportSection, ReportView, type ReportMeta } from '@/components/ui/report-view';
+import { ReportView, type ReportMeta } from '@/components/ui/report-view';
 
 export interface BalanceLine { label: string; amount: number }
 export interface BalanceSection { title: string; lines: BalanceLine[] }
@@ -49,4 +48,3 @@ export function BalanceSheet({ assets, liabilities, equity, currency = 'INR', lo
   );
 }
 
-const th = 'h-8 px-5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground';

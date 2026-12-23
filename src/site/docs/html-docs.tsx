@@ -1,8 +1,5 @@
 import * as React from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { CodeBlock } from './code';
-import { Link } from '@/site/shell/router';
 
 // The HTML build of every component: <bef-*> tags that work in plain HTML and htmx. The examples are generated from the React ones (npm run html:demos),
 // the CSS is cut out of the built stylesheet (npm run build:html). Delete this file and its uses in pages.tsx and App.tsx to remove the HTML tab.

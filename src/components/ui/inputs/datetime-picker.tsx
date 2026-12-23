@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Calendar, startOfDay } from '@/components/ui/calendar';
 import { CalendarIcon } from '@/components/ui/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';

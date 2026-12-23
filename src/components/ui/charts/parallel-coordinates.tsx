@@ -86,7 +86,7 @@ export function ParallelCoordinates({
         ))}
       </svg>
       <div className="mt-1 min-h-5 text-center text-xs text-muted-foreground" aria-live="polite">
-        {hr ? <><span className="font-medium text-foreground">{hr.name}</span>{axes.map((a, i) => ` · ${a.label} ${(a.format ?? String)(hr.values[a.key] ?? 0)}`).join('')}</> : 'Hover a line'}
+        {hr ? <><span className="font-medium text-foreground">{hr.name}</span>{axes.map((a) => ` · ${a.label} ${(a.format ?? String)(hr.values[a.key] ?? 0)}`).join('')}</> : 'Hover a line'}
       </div>
       {groups && groups.length > 1 && (
         <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">

@@ -25,7 +25,6 @@ const SEED: Task[] = [
   { id: 13, name: 'Press kit', who: 'Zoe Park', start: 4, len: 3, hue: 230 },
   { id: 14, name: 'Launch plan', who: 'Zoe Park', start: 8, len: 3, hue: 150 },
 ];
-const TODAY = 4.4;
 
 /** Two tasks for the same person that share a week, and which weeks they share. */
 const overlaps = (ts: Task[]) => {

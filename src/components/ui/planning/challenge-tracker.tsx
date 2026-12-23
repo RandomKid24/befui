@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/components/ui/format';
 import { CheckIcon, XIcon } from '@/components/ui/icons';

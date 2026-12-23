@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Progress } from '@/components/ui/progress';
 import { Reveal } from '@/components/ui/reveal';
-import { STYLE_ID, applyTheme, themeCss, themes, type Tokens } from '@/site/shell/theme-apply';
+import { STYLE_ID, applyTheme, themeCss, themes } from '@/site/shell/theme-apply';
 
 export { themeCss };
 

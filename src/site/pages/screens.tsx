@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Toaster } from '@/components/ui/toast';
@@ -14,7 +15,7 @@ const lists = { blocks, dashboards };
 
 function ScreenGrid({ items, base }: { items: Screen[]; base: Kind }) {
   return (
-    <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 2xl:grid-cols-3">
+    <ul className={cn('grid gap-x-6 gap-y-10 md:grid-cols-2', base === 'blocks' ? 'xl:grid-cols-3' : '2xl:grid-cols-3')}>
       {items.map((b) => (
         <li key={b.slug}>
           <Link to={`/${base}/${b.slug}`} className="group block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50">

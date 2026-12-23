@@ -1,6 +1,6 @@
 {
   "name": "befui",
-  "version": "1.10.0",
+  "version": "1.33.0",
   "license": "MIT",
   "description": "Copy-paste React components (Radix, Tailwind 4, CSS variables) with a CLI, MCP server and llms.txt for AI tools.",
   "homepage": "https://github.com/RandomKid24/befui#readme",
@@ -66,7 +66,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "lucide-react": "^0.562.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "tailwind-merge": "^3.3.1"

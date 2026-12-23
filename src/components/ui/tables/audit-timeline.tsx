@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { auditDay, auditTime, type AuditEntry } from '@/components/ui/audit-log';
 import { cn } from '@/lib/utils';
 

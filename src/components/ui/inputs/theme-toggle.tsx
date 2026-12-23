@@ -21,14 +21,18 @@ function revealFrom(x: number, y: number, apply: () => void) {
   for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
 }
 
+const listeners = new Set<() => void>();
+const subscribe = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
+const isDark = () => document.documentElement.classList.contains('dark');
+
 /** Current theme and a setter. Toggles the `dark` class on <html> and remembers the choice in localStorage under "theme".
  *  Pass the click event to `toggle` and the new theme spreads from the clicked element. */
 export function useTheme() {
-  const [dark, setDark] = React.useState(() => document.documentElement.classList.contains('dark'));
+  const dark = React.useSyncExternalStore(subscribe, isDark, () => false); // a server cannot know, so it draws the light icon
   const set = React.useCallback((next: boolean) => {
     document.documentElement.classList.toggle('dark', next);
     try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch { /* private mode */ }
-    setDark(next);
+    listeners.forEach((cb) => cb());
   }, []);
   const toggle = (e?: React.MouseEvent) => {
     const box = e?.currentTarget.getBoundingClientRect();

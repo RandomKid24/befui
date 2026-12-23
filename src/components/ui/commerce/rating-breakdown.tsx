@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { StarIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { useChartIn } from '@/components/ui/charts';

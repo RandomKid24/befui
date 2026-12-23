@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { AlertIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';

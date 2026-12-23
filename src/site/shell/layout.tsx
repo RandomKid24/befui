@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
-import { Github } from 'lucide-react';
+import { GithubIcon } from '@/components/ui/brand-icons';
 import { BarChartIcon, BefMark, BellIcon, BlocksIcon, CalendarIcon, CreditCardIcon, FileTextIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, TableIcon, ListIcon, BookIcon, CommandKeyIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -229,6 +229,7 @@ function Toc({ path }: { path: string }) {
   const [active, setActive] = React.useState('top');
   React.useEffect(() => {
     const main = document.querySelector('main');
+    setItems([]);
     if (!main) return;
     let io: IntersectionObserver | undefined;
     let seen = '';
@@ -239,7 +240,7 @@ function Toc({ path }: { path: string }) {
       if (key === seen) return;
       seen = key;
       hs.forEach((h) => { h.id ||= (h.textContent ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
-      setItems([{ id: 'top', text: 'Overview' }, ...hs.map((h) => ({ id: h.id, text: (h.textContent ?? '').replace(/^\d+/, '').trim() }))]);
+      setItems([{ id: 'top', text: 'Overview' }, ...hs.map((h) => ({ id: h.id, text: (h.textContent ?? '').replace(/^\d+(?=[A-Z])/, '').trim() }))]);
       setActive('top');
       io?.disconnect();
       io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-80px 0px -65% 0px' });
@@ -285,7 +286,7 @@ export function Footer() {
         <div className="col-span-2 grid content-start gap-3 md:col-span-1">
           <Logo />
           <p className="max-w-xs text-muted-foreground">React components and whole work screens, copied into your project with one command. MIT licensed.</p>
-          <a href={REPO} target="_blank" rel="noreferrer" className={cn(a, 'inline-flex items-center gap-1.5')}><Github className="size-4" /> Source on GitHub</a>
+          <a href={REPO} target="_blank" rel="noreferrer" className={cn(a, 'inline-flex items-center gap-1.5')}><GithubIcon className="size-4" /> Source on GitHub</a>
         </div>
         {FOOT.map(([title, links]) => (
           <nav key={title} aria-label={title} className="grid content-start gap-2">
@@ -351,7 +352,7 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
             </Button>
             <Tooltip content="GitHub">
               <Button asChild variant="ghost" size="icon-sm">
-                <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a>
+                <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
               </Button>
             </Tooltip>
             <Tooltip content={dark ? 'Light mode' : 'Dark mode'}>

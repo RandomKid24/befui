@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { cn } from '@/lib/utils';
 
 /**
  * Text that arrives word by word, each word fading up out of a soft blur, with a caret that follows the last word.

@@ -30,7 +30,7 @@ export function OnboardingCarousel({
   const start = React.useRef<number | null>(null);
   const last = i === slides.length - 1;
   const go = (n: number) => setI(Math.min(slides.length - 1, Math.max(0, n)));
-  const dir = () => (getComputedStyle(document.documentElement).direction === 'rtl' ? -1 : 1);
+  const dir = () => (typeof document !== 'undefined' && getComputedStyle(document.documentElement).direction === 'rtl' ? -1 : 1);
 
   return (
     <div className={cn('flex min-h-[32rem] w-full max-w-sm flex-col overflow-hidden rounded-3xl border bg-card', className)} role="group" aria-roledescription="carousel" aria-label="Welcome">

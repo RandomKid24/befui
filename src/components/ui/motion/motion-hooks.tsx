@@ -56,14 +56,12 @@ export function useDragLift<S>({ locate, drop }: { locate: (x: number, y: number
     const from = { x: e.clientX, y: e.clientY };
     const touch = e.pointerType === 'touch';
     let ghost: HTMLElement | null = null;
-    let origin = { x: 0, y: 0 };
     let slot: S | null = null;
     let lastX = from.x;
     let tilt = 0;
 
     const lift = () => {
       const r = el.getBoundingClientRect();
-      origin = { x: r.left, y: r.top };
       ghost = el.cloneNode(true) as HTMLElement;
       for (const a of ['data-card', 'data-row', 'data-flip', 'id', 'tabindex']) ghost.removeAttribute(a);
       ghost.setAttribute('aria-hidden', 'true');

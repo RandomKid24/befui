@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { PlusIcon, TrashIcon, XIcon } from '@/components/ui/icons';
+import { PlusIcon, TrashIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 
 export const tagColors = {

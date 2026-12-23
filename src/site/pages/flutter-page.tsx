@@ -1,6 +1,11 @@
+import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { SearchIcon } from '@/components/ui/icons';
+import { Input } from '@/components/ui/input';
 import { CodeBlock, Command } from '@/site/docs/code';
 import { flutterSlugs } from '@/site/docs/platform-lists';
 import { Link } from '@/site/shell/router';
+import { h1, h2 } from './parts';
 
 const title = (slug: string) => slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
@@ -35,18 +40,37 @@ const RULES: [string, string][] = [
 
 /** The /flutter page: how to use the Flutter widgets. Each widget has its own Flutter page. */
 export function FlutterPage() {
+  const [q, setQ] = React.useState('');
+  const [all, setAll] = React.useState(false);
+  const shown = flutterSlugs.filter((x) => title(x).toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <article>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Use in Flutter</h1>
+      <h1 className={h1}>Use in Flutter</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         The befui components as Flutter widgets, for your Android and iOS apps. Copy-paste, like the React ones: one Dart file per widget, with the same design, in your project.
       </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" onClick={() => document.getElementById('get-started')?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90">How to add one</button>
-        <span className="inline-flex h-9 items-center text-sm text-muted-foreground">{flutterSlugs.length} widgets, rendered by Flutter</span>
+      <div className="max-w-3xl">
+      <h2 className={h2}>1. Add a widget</h2>
+      <p className="mb-3 text-[13px] text-muted-foreground">In the folder with your pubspec.yaml. It also copies the shared theme, core and icon files the widget needs:</p>
+      <Command>{'npx github:RandomKid24/befui add button badge --flutter'}</Command>
+      <h2 className={h2}>2. Set the theme once</h2>
+      <CodeBlock dart title="main.dart" code={THEME} />
+      <p className="mt-3 text-[13px] text-muted-foreground">Pick a palette with <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">BefTheme.data(palette: BefPalette.rose)</code>. The font is Inter: add it with google_fonts or as an asset and pass <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">fontFamily</code>. Without it the platform font is used.</p>
+      <h2 className={h2}>3. Use it</h2>
+      <CodeBlock dart title="my_screen.dart" code={USE} />
+      <h2 className={h2}>How it works</h2>
+      <dl className="divide-y border-y text-sm">
+        {RULES.map(([title, text]) => <div key={title} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[12rem_1fr]"><dt className="font-medium">{title}</dt><dd className="text-muted-foreground">{text}</dd></div>)}
+      </dl>
+      <p className="mt-8 text-sm text-muted-foreground">
+        Every widget has its own page with the phone preview, example, source and properties. Run <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">npx github:RandomKid24/befui list --flutter</code> for the list.
+      </p>
       </div>
-      <section aria-label="All Flutter widgets" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {flutterSlugs.map((slug) => (
+      <section aria-label="All Flutter widgets" className="mt-14">
+        <h2 className={h2}>{flutterSlugs.length} widgets</h2>
+        <Input leftIcon={<SearchIcon />} placeholder="Find a widget" aria-label="Find a widget" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+        {shown.slice(0, all ? undefined : 24).map((slug) => (
           <Link key={slug} to={`/flutter/${slug}`} className="group overflow-hidden rounded-xl border bg-card transition-all [contain-intrinsic-size:auto_240px] [content-visibility:auto] hover:-translate-y-0.5 hover:shadow-md">
             <div className="aspect-[4/3] overflow-hidden border-b bg-muted/40">
               <img
@@ -69,29 +93,10 @@ export function FlutterPage() {
             </div>
           </Link>
         ))}
+        </div>
+        {!shown.length && <p className="text-sm text-muted-foreground">No widget by that name.</p>}
+        {!all && shown.length > 24 && <Button variant="outline" className="mt-5" onClick={() => setAll(true)}>Show all {shown.length}</Button>}
       </section>
-      <div id="get-started" className="max-w-3xl scroll-mt-20">
-      <h2 className="mb-4 mt-14 text-xl font-semibold tracking-tight">1. Add a widget</h2>
-      <p className="mb-3 text-[13px] text-muted-foreground">In the folder with your pubspec.yaml. It also copies the shared theme, core and icon files the widget needs:</p>
-      <Command>{'npx github:RandomKid24/befui add button badge --flutter'}</Command>
-      <h2 className="mb-4 mt-10 text-xl font-semibold tracking-tight">2. Set the theme once</h2>
-      <CodeBlock dart title="main.dart" code={THEME} />
-      <p className="mt-3 text-[13px] text-muted-foreground">Pick a palette with <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">BefTheme.data(palette: BefPalette.rose)</code>. The font is Inter: add it with google_fonts or as an asset and pass <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">fontFamily</code>. Without it the platform font is used.</p>
-      <h2 className="mb-4 mt-10 text-xl font-semibold tracking-tight">3. Use it</h2>
-      <CodeBlock dart title="my_screen.dart" code={USE} />
-      <h2 className="mb-4 mt-10 text-xl font-semibold tracking-tight">How it works</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {RULES.map(([title, text]) => (
-          <div key={title} className="rounded-xl border bg-card p-4">
-            <h3 className="text-[13px] font-semibold">{title}</h3>
-            <p className="mt-1 text-[13px] text-muted-foreground">{text}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 text-sm text-muted-foreground">
-        Every widget above has its own page with the phone preview, example, source and properties. Run <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">npx github:RandomKid24/befui list --flutter</code> for the list.
-      </p>
-      </div>
     </article>
   );
 }

@@ -77,7 +77,7 @@ export function IconsPage() {
           {shown.length === 0 ? (
             <EmptyState icon={<SearchIcon />} title="No icon by that name" description="Try 'arrow', 'sun' or 'copy'." />
           ) : (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-6">
+            <div className="grid grid-cols-4 gap-2 xl:grid-cols-6">
               {shown.map((n, i) => {
                 const Icon = icons[n];
                 return (
@@ -86,12 +86,12 @@ export function IconsPage() {
                       type="button"
                       onClick={() => pick(n)}
                       className={cn(
-                        'group flex h-28 w-full flex-col items-center justify-center gap-3 rounded-xl border bg-card outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring/50',
+                        'group flex h-20 w-full flex-col items-center justify-center gap-2 rounded-xl sm:h-28 sm:gap-3 border bg-card outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring/50',
                         active === n && 'border-primary bg-accent',
                       )}
                     >
                       <Icon draw={animate} speed={speed} weight={weight} className={color} style={{ width: px, height: px }} />
-                      <span className="text-[11px] font-medium text-muted-foreground">{n.replace('Icon', '')}</span>
+                      <span className="max-w-full truncate px-1 text-[11px] font-medium text-muted-foreground">{n.replace('Icon', '')}</span>
                     </button>
                   </Reveal>
                 );
@@ -107,7 +107,7 @@ export function IconsPage() {
           <div className="grid gap-1">
             <p className="text-sm font-semibold">{active}</p>
             <p className="text-xs text-muted-foreground">Stroke width {weight}</p>
-            <Slider value={weight} min={1} max={3} step={0.25} onValueChange={setWeight} />
+            <Slider aria-label="Stroke width" value={weight} min={1} max={3} step={0.25} onValueChange={setWeight} />
           </div>
           <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/60 py-1.5 pl-3 pr-1.5">
             <code className="overflow-x-auto whitespace-nowrap font-mono text-xs">{usage}</code>
@@ -120,7 +120,7 @@ export function IconsPage() {
         <h2 className="mb-3 text-xl font-semibold tracking-tight">Use them</h2>
         <p className="mb-3 text-[13px] text-muted-foreground">One file, no dependencies besides the <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">cn</code> helper. Without <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">draw</code> the icons are plain SVG, so the theme CSS is only needed if you want the animation. It also switches off for people who ask for reduced motion.</p>
         <Command>npx github:RandomKid24/befui add icons</Command>
-        <pre className="mt-3 overflow-auto rounded-lg border bg-muted/60 p-4 font-mono text-[12.5px] leading-relaxed">{`import { SearchIcon } from '@/components/ui/icons';\n\n<SearchIcon />                      // 16px, follows text color\n<SearchIcon className="size-6" />      // static, the default\n<SearchIcon draw />                    // redraws on hover\n<SearchIcon draw speed={1500} />       // slower\n<SearchIcon weight={2.5} />            // heavier stroke`}</pre>
+        <pre tabIndex={0} className="mt-3 overflow-auto rounded-lg border bg-muted/60 p-4 font-mono text-[12.5px] leading-relaxed">{`import { SearchIcon } from '@/components/ui/icons';\n\n<SearchIcon />                      // 16px, follows text color\n<SearchIcon className="size-6" />      // static, the default\n<SearchIcon draw />                    // redraws on hover\n<SearchIcon draw speed={1500} />       // slower\n<SearchIcon weight={2.5} />            // heavier stroke`}</pre>
       </section>
     </div>
   );

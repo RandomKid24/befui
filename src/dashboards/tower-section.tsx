@@ -34,7 +34,7 @@ const runs = ([a, b]: [number, number], h: number) => h >= a && h < b;
 /** Hours a timer runs with nobody there. Cooling may start one hour early, so the floor is cool when people arrive. */
 export const wasted = (f: Floor, t: Timer, what: keyof Timer) => Array.from({ length: 24 }, (_, h) => h).filter((h) => runs(t[what], h) && !people(f, h) && !(what === 'cool' && people(f, h + 1))).length;
 export const matched = (f: Floor): Timer => (f.cap ? { light: [f.from, f.to], cool: [Math.max(0, f.from - 1), f.to] } : { light: [0, 0], cool: [0, 0] });
-const use = (f: Floor, t: Timer) => (t.light[1] - t.light[0]) * LIGHT + (t.cool[1] - t.cool[0]) * COOL;
+const use = (t: Timer) => (t.light[1] - t.light[0]) * LIGHT + (t.cool[1] - t.cool[0]) * COOL;
 const time = (h: number) => `${String(h).padStart(2, '0')}:00`;
 const rupees = (v: number) => `₹${Math.round(v).toLocaleString('en-IN')}`;
 
@@ -46,8 +46,8 @@ export default function TowerSection() {
   const t = timers[picked]!;
   const rows = FLOORS.map((x) => { const set = timers[x.n]!; const n = people(x, hour); const lit = runs(set.light, hour), cool = runs(set.cool, hour); return { ...x, now: n, lit, cool, idle: !n && lit, chilled: !n && cool && !people(x, hour + 1) }; });
   const idle = rows.filter((r) => r.idle).length;
-  const day = FLOORS.reduce((s, x) => s + use(x, timers[x.n]!), 0);
-  const was = FLOORS.reduce((s, x) => s + use(x, SET[x.n]!), 0);
+  const day = FLOORS.reduce((s, x) => s + use(timers[x.n]!), 0);
+  const was = FLOORS.reduce((s, x) => s + use(SET[x.n]!), 0);
   const waste = FLOORS.reduce((s, x) => s + wasted(x, timers[x.n]!, 'light') * LIGHT + wasted(x, timers[x.n]!, 'cool') * COOL, 0);
   const kw = rows.reduce((s, r) => s + (r.lit ? LIGHT : 0) + (r.cool ? COOL : 0), 0);
   const inside = rows.reduce((s, r) => s + r.now, 0);

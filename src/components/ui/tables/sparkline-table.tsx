@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { ArrowDownRightIcon, ArrowUpRightIcon } from '@/components/ui/icons';
 import { Sparkline } from '@/components/ui/charts';

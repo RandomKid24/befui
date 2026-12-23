@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { CalendarIcon, ChevronDownIcon } from '@/components/ui/icons';
 import { defaultRangePresets, type RangePreset } from '@/components/ui/date-picker';

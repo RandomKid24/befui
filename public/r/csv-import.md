@@ -57,7 +57,6 @@ type ImportRow = Record<string, string>;
 ## Example
 
 ```tsx
-import * as React from 'react';
 import { CsvImport, type ImportField } from '@/components/ui/csv-import';
 import { toast } from '@/components/ui/toast';
 

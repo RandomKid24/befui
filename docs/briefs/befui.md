@@ -117,3 +117,12 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Chart:** running total against the period before and the target, with single days as a strip under it. Day-against-day marks were tried and dropped: weekdays do not line up, so they were noise.
 - **Checked:** 8 tests for the rules and actions; empty books, 6,000 bills and 1 January opened in a browser; axe in light, dark and at 390.
 - **Next, if this one is liked:** sales and CRM, orders and stock, accounts, people, on the same layout.
+
+## Round of 24 December 2026, version 1.33.0
+- **Asked:** what can we add, and fix our pages.
+- **Found by following our own guide in a new app:** `npm run build` failed. Vite's template refuses unused code and our files had 77 leftovers. In Next.js, toasts, the theme switch and the onboarding carousel broke the build, and with them any dashboard that uses them.
+- **Fixed for good:** the same strict options are on in our own `tsconfig.json`, and a test draws every example, block and dashboard without a browser window.
+- **Pages:** Getting started is a few commands for Vite, Next.js or an existing app. HTML and Flutter pages start with how to begin and have a searchable list. Component lists open as rows on a phone. Every picture was retaken: small demos fill their frame, tall ones show their top. A test fails when a picture is missing.
+- **Learned:** with reduced motion on, our CSS gives every property a tiny transition, so a size read right after setting it is still the old one. Measure a moment later.
+- **Checked:** new Vite app with all components and screens, new Next.js app with a few of them; axe on six pages in light, dark and at 390.
+- **Next:** sales and CRM, orders and stock, accounts, people on the owner overview layout; real web addresses instead of `#/`; a starter that joins the screens into one app.

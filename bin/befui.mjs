@@ -12,7 +12,7 @@
 // befui mcp              run the MCP server (AI tools fetch exact component source)
 // Flags: --dir <src>  --from <url-or-folder>  --css <file>  --force  --no-install  --check
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -23,6 +23,9 @@ const has = (n) => argv.includes(`--${n}`);
 const valueFlags = new Set(['--dir', '--from', '--css', '--theme']);
 const pos = argv.filter((a, i) => !a.startsWith('--') && !valueFlags.has(argv[i - 1]));
 const [cmd, ...names] = pos;
+
+/** The project's main CSS file: the one named, or the usual place in Vite and Next.js. */
+const cssPath = () => flag('css') ?? [join(dir, 'index.css'), join(dir, 'app/globals.css'), join(dir, 'styles/globals.css'), 'src/index.css', 'app/globals.css'].find(existsSync);
 
 const from = (flag('from') ?? process.env.BEFUI_URL ?? DEFAULT_FROM).replace(/\/$/, '');
 const dir = flag('dir', existsSync('src') ? 'src' : '.');
@@ -140,7 +143,7 @@ function animationsIn(css) {
 
 /** Compares the project's CSS with befui's and returns the animations it is missing. */
 async function missingAnimations() {
-  const file = flag('css') ?? [join(dir, 'index.css'), join(dir, 'styles/globals.css'), 'src/index.css', 'app/globals.css'].find(existsSync);
+  const file = cssPath();
   const reg = (await load('init')).files.find((f) => f.path === 'index.css')?.content ?? '';
   if (!file) return { file: null, missing: null, reg };
   const mine = animationsIn(readFileSync(file, 'utf8'));
@@ -396,24 +399,25 @@ if (has('version') || cmd === 'version') {
   const themeName = flag('theme');
   if (has('theme') && (!themeName || themeName.startsWith('--'))) die('Usage: befui init --theme <name>  (see the Themes page for names)');
   const init = await load('init');
+  const css = cssPath() ?? join(dir, 'index.css'), next = css.endsWith('globals.css');
   let themed;
   if (has('theme')) {
     // Check everything before writing anything, so a bad name or an unusual index.css leaves the project untouched.
     const themes = await load('themes');
     if (!themes[themeName]) die(`Unknown theme "${themeName}". Choose one of: ${Object.keys(themes).join(', ')}.`);
-    const target = join(dir, 'index.css');
+    const target = css;
     const base = existsSync(target) && !has('force') ? readFileSync(target, 'utf8') : init.files.find((f) => f.path === 'index.css').content;
     const result = themeCss(base, themes[themeName]);
     if (result.error) die(`Could not apply the theme to ${target}: ${result.error}. Run init --force to start from befui's index.css.`);
     themed = { target, css: result.css };
   }
-  write(init.files);
+  write(init.files.map((f) => (f.path === 'index.css' ? { ...f, path: relative(dir, css) } : f)));
   if (themed) { writeFileSync(themed.target, themed.css); ok(`Theme "${themeName}" applied to ${themed.target}.`); }
-  install(new Set(init.deps));
+  install(new Set(init.deps.filter((d) => !next || d !== '@tailwindcss/vite')));
   ok('Theme and helpers added.');
   await writeAgentRules();
   writeMcpConfig();
-  console.log('  Remaining: import "./index.css" in your entry file and add the "@" alias to src (tsconfig paths + vite resolve.alias).');
+  if (!next) console.log(`  Remaining: import ${css} in your entry file, and point "@" to ${dir} (tsconfig paths + vite resolve.alias).`);
 } else if (cmd === 'diff' && names.length) {
   for (const n of names) if (!validName(n)) die(`"${n}" is not a component name. Run "befui list" to see names.`);
   for (const n of names) {

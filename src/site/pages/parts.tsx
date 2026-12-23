@@ -33,7 +33,7 @@ export const ComponentCard = React.memo(function ComponentCard({ c }: { c: Entry
   return (
     <Link to={`/components/${c.slug}`} className="group block h-full rounded-xl outline-none [contain-intrinsic-size:auto_270px] [content-visibility:auto] focus-visible:ring-2 focus-visible:ring-ring/50">
       <SpotlightCard className="h-full p-0 hover:translate-y-0">
-        <div className="aspect-[8/5] border-b bg-muted/40">
+        <div className="aspect-[8/5] overflow-hidden border-b bg-muted/40">
           <img src={thumb(c.slug, 'light')} alt="" loading="lazy" width={896} height={560} className="size-full object-cover dark:hidden" />
           <img src={thumb(c.slug, 'dark')} alt="" loading="lazy" width={896} height={560} className="hidden size-full object-cover dark:block" />
         </div>

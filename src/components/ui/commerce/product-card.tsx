@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { HeartIcon, ImageIcon, PlusIcon } from '@/components/ui/icons';
 import { Rating } from '@/components/ui/rating';

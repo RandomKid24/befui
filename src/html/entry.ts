@@ -132,7 +132,7 @@ function toReact(node: Node, host: Element): React.ReactNode {
 }
 
 /** What befui.h returns: markup that is already escaped. */
-class Html { constructor(readonly html: string) {} toString() { return this.html; } }
+class Html { readonly html: string; constructor(html: string) { this.html = html; } toString() { return this.html; } }
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const Fragment = Symbol('Fragment');
 function hAttrs(props: Record<string, unknown> | null) {

@@ -5,6 +5,22 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.33.0 - 2026-12-24
+
+Everything builds in a new app
+
+- **Fixed:** All components and screens build in a new Vite app. Its default settings refuse unused code, and 77 leftovers in our files stopped `npm run build`.
+- **Fixed:** Toasts, the theme switch and the onboarding carousel no longer break a Next.js build, and neither do the dashboards that use them. (Toast, Theme toggle, Onboarding carousel)
+- **Changed:** `befui init` finds `src/app/globals.css` in a Next.js app and writes the theme there with `--force`.
+- **Changed:** Getting started is four commands, for a new Vite app, a new Next.js app, or the app you have.
+- **Changed:** Pages are shorter on a phone, the HTML and Flutter lists have a search, and pictures of blocks and components are large enough to read.
+- **Fixed:** Every page has its own name in the browser tab, and a missing page no longer shows the contents of the page before.
+
+```bash
+npx github:RandomKid24/befui add toast theme-toggle onboarding-carousel --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.32.0 - 2026-12-24
 
 A dashboard for daily work

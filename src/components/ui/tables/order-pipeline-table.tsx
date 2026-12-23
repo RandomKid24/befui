@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Avatar, UserInfo } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';

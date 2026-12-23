@@ -1,12 +1,10 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { ReportSection, ReportView, type ReportMeta } from '@/components/ui/report-view';
 
 export type Health = 'on track' | 'at risk' | 'off track';
 const healthTone: Record<Health, string> = { 'on track': 'text-success', 'at risk': 'text-warning', 'off track': 'text-destructive' };
-const healthBg: Record<Health, string> = { 'on track': 'bg-success', 'at risk': 'bg-warning', 'off track': 'bg-destructive' };
 
 export interface Milestone { name: string; due: string; state: 'done' | Health }
 export interface Risk { risk: string; level: 'high' | 'medium' | 'low'; owner: string; plan?: string }

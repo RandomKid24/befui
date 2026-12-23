@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import * as ProgressPrimitive from '@radix-ui/react-progress';
 import { useChartIn } from '@/components/ui/charts';
 import { cn } from '@/lib/utils';

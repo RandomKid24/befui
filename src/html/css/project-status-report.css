@@ -92,10 +92,6 @@
 .bg-secondary {
   background-color: var(--secondary);
 }
-.bg-success,
-.bg-success\/5 {
-  background-color: var(--success);
-}
 .bg-warning,
 .bg-warning\/5 {
   background-color: var(--warning);

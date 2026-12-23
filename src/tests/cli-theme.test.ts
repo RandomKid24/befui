@@ -61,3 +61,27 @@ describe('befui init --theme', () => {
     expect(r.css).toBe(mine);
   });
 });
+
+describe('befui init in a Next.js app', () => {
+  const project = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'befui-next-'));
+    mkdirSync(join(dir, 'src/app'), { recursive: true });
+    writeFileSync(join(dir, 'src/app/globals.css'), 'body { margin: 0 }');
+    const run = (...args: string[]) => spawnSync(process.execPath, [join(root, 'bin/befui.mjs'), 'init', ...args, '--from', from, '--no-install'], { cwd: dir, encoding: 'utf8' });
+    return { run, css: () => readFileSync(join(dir, 'src/app/globals.css'), 'utf8'), stray: () => existsSync(join(dir, 'src/index.css')) };
+  };
+
+  it('leaves your globals.css alone unless told otherwise', () => {
+    const p = project();
+    expect(p.run().stdout).toContain('skip src/app/globals.css');
+    expect(p.css()).toBe('body { margin: 0 }');
+    expect(p.stray()).toBe(false);
+  });
+
+  it('writes the theme into globals.css with --force, and no second file', () => {
+    const p = project();
+    expect(p.run('--force', '--theme', 'rose').status).toBe(0);
+    expect(token(p.css(), ':root, .light {', 'primary')).toBe(themes.rose.light.primary);
+    expect(p.stray()).toBe(false);
+  });
+});

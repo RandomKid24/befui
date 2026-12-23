@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { type DateRange, addDays, startOfDay } from '@/components/ui/calendar';
 import { Combobox, MultiCombobox } from '@/components/ui/combobox';
 import { DateRangePicker } from '@/components/ui/date-picker';
-import { Input, Textarea } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from '@/components/ui/toast';

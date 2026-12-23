@@ -55,7 +55,6 @@ type EventTone = 'primary' | 'success' | 'warning' | 'destructive' | 'muted';
 ## Example
 
 ```tsx
-import * as React from 'react';
 import { EventCalendar, type CalendarEvent } from '@/components/ui/event-calendar';
 import { toast } from '@/components/ui/toast';
 

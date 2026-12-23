@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { useChartIn } from '@/components/ui/charts';
 import { useFlip } from '@/components/ui/motion-hooks';
 import { cn } from '@/lib/utils';

@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { Kanban } from '@/components/ui/kanban';

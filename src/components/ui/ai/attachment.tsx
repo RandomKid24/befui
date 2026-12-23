@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { AlertCircleIcon, FileTextIcon, ImageIcon, XIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 

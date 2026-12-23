@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { ReportSection, ReportView, type ReportMeta } from '@/components/ui/report-view';
 
@@ -18,7 +17,6 @@ export interface IncidentReportProps extends ReportMeta {
 /** Post-incident report: severity, key facts, impact, root cause, a timeline and follow-up actions with owners and a done state. */
 export function IncidentReport({ severity, facts, impact, cause, timeline, actions, ...meta }: IncidentReportProps) {
   const open = actions?.filter((a) => !a.done).length ?? 0;
-  const sev = { SEV1: 'text-destructive', SEV2: 'text-warning', SEV3: 'text-muted-foreground' }[severity];
   return (
     <ReportView {...meta} stats={[{ label: 'Severity', value: severity, tone: severity === 'SEV1' ? 'bad' : severity === 'SEV2' ? 'warn' : undefined }, ...facts.map((f) => ({ label: f.label, value: f.value }))]} footer={actions ? `${open} of ${actions.length} actions open` : undefined}>
       <ReportSection title="Impact"><p className="max-w-prose leading-relaxed">{impact}</p></ReportSection>

@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { VirtualList } from '@/components/ui/virtual-list';
 
 const rows = Array.from({ length: 100_000 }, (_, i) => ({ id: i + 1, name: `Employee ${i + 1}`, dept: ['Design', 'Sales', 'Finance', 'Ops'][i % 4]! }));

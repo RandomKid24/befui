@@ -1,12 +1,11 @@
 import * as React from 'react';
-import { Github } from 'lucide-react';
-import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
-import { CheckIcon } from '@/components/ui/icons';
+import { ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
 import { Progress } from '@/components/ui/progress';
-import { globalCss, utilsSource } from '@/registry';
+import { Segmented } from '@/components/ui/segmented';
+import { globalCss } from '@/registry';
 import { cn } from '@/lib/utils';
 import { Command, CodeBlock } from '@/site/docs/code';
 import { Preview } from '@/site/docs/preview';
@@ -54,46 +53,101 @@ function AccentPicker() {
   );
 }
 
-export function GettingStarted() {
-  const step = (n: number, title: string) => (
-    <h2 className={h2}>
-      <span className="mr-2.5 inline-grid size-6 place-items-center rounded-full bg-secondary align-middle text-xs font-semibold text-muted-foreground">{n}</span>
-      {title}
-    </h2>
+const CLI = 'npx github:RandomKid24/befui';
+const VITE = `import path from 'path';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+});`;
+const USE = `import { Button } from '@/components/ui/button';
+
+export default function Page() {
+  return <Button>Save changes</Button>;
+}`;
+
+type App = 'vite' | 'next' | 'mine';
+const code = 'rounded bg-secondary px-1 py-0.5 font-mono text-xs';
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className={h2}><span className="me-2.5 inline-grid size-6 place-items-center rounded-full bg-secondary align-middle text-xs font-semibold text-muted-foreground">{n}</span>{title}</h2>
+      <div className="grid gap-3 text-sm text-muted-foreground">{children}</div>
+    </section>
   );
+}
+
+export function GettingStarted() {
+  const [app, setApp] = React.useState<App>('vite');
   return (
     <article className="max-w-3xl">
       <Breadcrumb className="mb-4" items={[{ label: 'Docs', href: '#/docs' }, { label: 'Getting started' }]} />
       <h1 className={h1}>Getting started</h1>
-      <p className="mt-3 text-muted-foreground">
-        befui is not an npm package. You copy the files you need into your own project, so there is nothing to version-lock. Setup takes five minutes the first time.
-      </p>
+      <p className="mt-3 text-muted-foreground">One command copies a component into your project as a normal file. There is no package to install or keep up to date.</p>
+      <Segmented<App> className="mt-6" value={app} onValueChange={setApp} options={[{ value: 'vite', label: 'New Vite app' }, { value: 'next', label: 'New Next.js app' }, { value: 'mine', label: 'My app' }]} />
 
-      {step(1, 'Install Tailwind 4')}
-      <p className="mb-3 text-[13px] text-muted-foreground">With Vite. Other bundlers work too, see the Tailwind docs.</p>
-      <Command>npm i tailwindcss @tailwindcss/vite</Command>
+      {app === 'vite' && (
+        <>
+          <Step n={1} title="Create the app">
+            <Command>npm create vite@latest my-app -- --template react-ts</Command>
+            <Command>cd my-app && npm i tailwindcss @tailwindcss/vite @types/node</Command>
+          </Step>
+          <Step n={2} title="Turn on Tailwind and the @ shortcut">
+            <CodeBlock title="vite.config.ts" code={VITE} />
+            <p>And one line in <code className={code}>tsconfig.app.json</code>, inside <code className={code}>compilerOptions</code>:</p>
+            <CodeBlock title="tsconfig.app.json" code={`"paths": { "@/*": ["./src/*"] }`} />
+          </Step>
+          <Step n={3} title="Set up befui">
+            <Command>{`${CLI} init --force`}</Command>
+            <p>Writes the theme into <code className={code}>src/index.css</code>, adds a small helper and the rules for AI tools. <code className={code}>--force</code> replaces the example styles Vite made.</p>
+          </Step>
+        </>
+      )}
+      {app === 'next' && (
+        <>
+          <Step n={1} title="Create the app">
+            <Command>npx create-next-app@latest my-app --ts --tailwind --app --src-dir --import-alias "@/*"</Command>
+            <Command>cd my-app</Command>
+          </Step>
+          <Step n={2} title="Set up befui">
+            <Command>{`${CLI} init --force`}</Command>
+            <p>Writes the theme into <code className={code}>globals.css</code>, adds a small helper and the rules for AI tools. <code className={code}>--force</code> replaces the example styles Next.js made.</p>
+          </Step>
+        </>
+      )}
+      {app === 'mine' && (
+        <>
+          <Step n={1} title="Check two things">
+            <p>Your app uses Tailwind 4, and <code className={code}>@/</code> points to <code className={code}>src</code>. If not, the Vite steps show both.</p>
+          </Step>
+          <Step n={2} title="Set up befui">
+            <Command>{`${CLI} init`}</Command>
+            <p>It never touches a CSS file you already have. In that case, paste this theme into it:</p>
+            <CodeBlock code={globalCss} title="Your main CSS file" maxHeight={220} />
+          </Step>
+        </>
+      )}
 
-      {step(2, 'Install the shared helpers')}
-      <Command>npm i clsx tailwind-merge class-variance-authority lucide-react</Command>
+      <Step n={app === 'vite' ? 4 : 3} title="Add something">
+        <Command>{`${CLI} add button`}</Command>
+        <CodeBlock title="page.tsx" code={USE} />
+        <p>Or start from a finished screen:</p>
+        <Command>{`${CLI} add block:owner-overview`}</Command>
+        <p>Components go to <code className={code}>src/components/ui</code>, screens to <code className={code}>src/blocks</code>, with everything they need.</p>
+      </Step>
 
-      {step(3, 'Add the cn helper')}
-      <p className="mb-3 text-[13px] text-muted-foreground">Merges class names and lets your overrides win over defaults.</p>
-      <CodeBlock code={utilsSource} title="src/lib/utils.ts" />
-
-      {step(4, 'Add the theme')}
-      <p className="mb-3 text-[13px] text-muted-foreground">
-        Paste this into your global CSS. Colors live in variables, so a theme is a handful of lines. Dark mode switches when the <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">dark</code> class is on <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">&lt;html&gt;</code>.
-      </p>
-      <CodeBlock code={globalCss} title="src/index.css" maxHeight={320} />
-
-      {step(5, 'Set up the @ alias')}
-      <p className="mb-3 text-[13px] text-muted-foreground">Components import each other and the helper through <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">@/</code>.</p>
-      <CodeBlock title="vite.config.ts" code={`import path from 'path';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },\n});`} />
-
-      {step(6, 'Copy a component')}
-      <p className="text-[13px] text-muted-foreground">
-        Open any <Link to="/components" className="font-medium text-primary hover:underline">component page</Link>, install the packages it lists, and paste the file into <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">src/components/ui</code>.
-      </p>
+      <div className="mt-10 grid border-y sm:grid-cols-3 sm:divide-x max-sm:divide-y">
+        {([['/dashboards', 'Dashboards', 'Whole work screens'], ['/components', 'Components', 'Every part, by group'], ['/ai', 'Use with AI', 'Let your AI tool add them']] as const).map(([to, name, text]) => (
+          <Link key={to} to={to} className="group flex items-center justify-between gap-3 px-4 py-4 text-sm outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50">
+            <span><span className="block font-medium">{name}</span><span className="text-[13px] text-muted-foreground">{text}</span></span>
+            <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        ))}
+      </div>
 
       <h2 className={h2}>Theming</h2>
       <p className="mb-4 text-[13px] text-muted-foreground">
@@ -109,9 +163,6 @@ export function GettingStarted() {
         </div>
       </Preview>
 
-      <Alert variant="info" title="Why not an npm package?" className="mt-12">
-        Dashboards need small changes everywhere: a denser row, a different empty state. Owning the file beats wrapping a library with overrides.
-      </Alert>
     </article>
   );
 }

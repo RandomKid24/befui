@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { ReportSection, ReportView, type ReportMeta } from '@/components/ui/report-view';
 
@@ -56,4 +55,3 @@ export function PerformanceReview({ employee, goals, competencies, strengths, im
   );
 }
 
-const th = 'h-8 px-5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground';

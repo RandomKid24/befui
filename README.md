@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-326 copy-paste React components, 389 hand-drawn icons and 67 full-page blocks.<br/>
+325 copy-paste React components, 389 hand-drawn icons and 67 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -32,11 +32,11 @@ Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into you
 
 ## Quick start
 
-In your app (Vite or similar, with Tailwind 4):
+In your app (Vite, Next.js or similar, with Tailwind 4):
 
 ```bash
 # 1. one time: theme, helper, and AI rules
-npx github:RandomKid24/befui init          # add --force if you want it to replace an existing src/index.css
+npx github:RandomKid24/befui init          # --force also replaces the CSS file you already have
 
 # 2. add what you need (its npm packages and any components it depends on come along)
 npx github:RandomKid24/befui add button card data-table
@@ -417,6 +417,8 @@ Arrows, status, people, files, media, devices, commerce, charts, text formatting
 
 ## Setup guide, from scratch
 
+On Next.js? `npx create-next-app@latest my-app --ts --tailwind --app --src-dir --import-alias "@/*"`, then `init --force` (it writes the theme into `src/app/globals.css`) and go to step 6.
+
 New to this? Follow these steps in a fresh project. Already have Tailwind 4 and the `@` alias? Skip to [Using components](#using-components).
 
 **1. Create a Vite + React + TypeScript app**
@@ -429,7 +431,7 @@ cd my-app
 **2. Install Tailwind 4**
 
 ```bash
-npm i tailwindcss @tailwindcss/vite
+npm i tailwindcss @tailwindcss/vite @types/node
 ```
 
 **3. Add the `@` alias** (components import each other and the helper through `@/`)
@@ -451,8 +453,6 @@ export default defineConfig({
 ```json
 "paths": { "@/*": ["./src/*"] }
 ```
-
-You will also need `npm i -D @types/node` for the `path` import.
 
 **4. Run init**
 

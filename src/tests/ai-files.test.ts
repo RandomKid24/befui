@@ -114,3 +114,11 @@ describe('MCP server', () => {
     expect(wrong).toMatchObject({ isError: true, text: expect.stringContaining('block:deal-radar') });
   });
 });
+
+describe('index cards', () => {
+  it('has a picture of every component and screen, in light and dark', () => {
+    const names = (JSON.parse(readFileSync('public/r/index.json', 'utf8')) as { name: string }[]).map((i) => i.name).filter((n) => n !== 'icons'); // the icon set has its own page
+    const missing = names.flatMap((n) => ['light', 'dark'].map((m) => `public/thumbs/${n.replace(':', '-')}-${m}.webp`)).filter((f) => !existsSync(f));
+    expect(missing, 'run: node scripts/gen-thumbs.mjs <url> <slug>').toEqual([]);
+  });
+});

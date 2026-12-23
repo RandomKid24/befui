@@ -1,7 +1,11 @@
+import * as React from 'react';
+import { SearchIcon } from '@/components/ui/icons';
+import { Input } from '@/components/ui/input';
 import { Link } from '@/site/shell/router';
 import { CodeBlock } from '@/site/docs/code';
 import { htmlSlugs } from '@/site/docs/platform-lists';
 import { components } from '@/registry';
+import { h1, h2 } from './parts';
 
 const START = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RandomKid24/befui@main/cdn/befui.css">
 <script type="module" src="https://cdn.jsdelivr.net/gh/RandomKid24/befui@main/cdn/befui.js"></script>
@@ -19,40 +23,35 @@ const RULES: [string, string][] = [
 
 /** The /html page: how the <bef-*> build works. Each component has its own HTML page. */
 export function HtmlPage() {
+  const [q, setQ] = React.useState('');
+  const term = q.trim().toLowerCase();
+  const shown = components.filter((c) => htmlSlugs.includes(c.slug) && `${c.name} ${c.slug} ${c.keywords.join(' ')}`.toLowerCase().includes(term));
   return (
     <article>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Use from HTML and htmx</h1>
+      <h1 className={h1}>Use from HTML and htmx</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Every component is also a custom element, <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">&lt;bef-button&gt;</code>, <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">&lt;bef-dialog&gt;</code>, <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">&lt;bef-data-table&gt;</code>.
         One stylesheet and one script, no React in your app. It works with htmx, Django, Rails, PHP and static pages. Components load on demand, so a page with a button and a dialog downloads about 120 KB gzipped.
       </p>
-      <section aria-label="All HTML components" className="mt-8">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight">{htmlSlugs.length} components</h2>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {components.filter((c) => htmlSlugs.includes(c.slug)).map((c) => (
-            <Link key={c.slug} to={`/html/${c.slug}`} className="flex items-baseline justify-between gap-2 rounded-lg border bg-card px-3 py-2 text-sm transition-colors hover:bg-secondary">
-              <span className="font-medium">{c.name}</span>
-              <code className="truncate font-mono text-[11px] text-muted-foreground">&lt;bef-{c.slug}&gt;</code>
-            </Link>
-          ))}
-        </div>
-      </section>
       <div className="max-w-3xl">
-      <h2 className="mb-4 mt-14 text-xl font-semibold tracking-tight">Quick start</h2>
+      <h2 className={h2}>Quick start</h2>
       <CodeBlock html title="index.html" code={START} />
-      <h2 className="mb-4 mt-10 text-xl font-semibold tracking-tight">How props map</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {RULES.map(([title, text]) => (
-          <div key={title} className="rounded-xl border bg-card p-4">
-            <h3 className="text-[13px] font-semibold">{title}</h3>
-            <p className="mt-1 text-[13px] text-muted-foreground">{text}</p>
-          </div>
-        ))}
-      </div>
+      <h2 className={h2}>How props map</h2>
+      <dl className="divide-y border-y text-sm">
+        {RULES.map(([title, text]) => <div key={title} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]"><dt className="font-medium">{title}</dt><dd className="text-muted-foreground">{text}</dd></div>)}
+      </dl>
       <p className="mt-8 text-sm text-muted-foreground">
-        Every component above has its own page with the live tags, the HTML and the CSS it uses. The examples there are generated from the React ones, so they render the same markup.
+        Every component has its own page with the live tags, the HTML and the CSS it uses. The examples there are generated from the React ones, so they render the same markup.
       </p>
       </div>
+      <section aria-label="All HTML components" className="mt-14">
+        <h2 className={h2}>{htmlSlugs.length} components</h2>
+        <Input leftIcon={<SearchIcon />} placeholder="Find a tag" aria-label="Find a tag" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
+        <ul className="mt-4 columns-2 gap-x-8 sm:columns-3 xl:columns-4">
+          {shown.map((c) => <li key={c.slug} className="break-inside-avoid"><Link to={`/html/${c.slug}`} title={`<bef-${c.slug}>`} className="block truncate rounded py-1.5 text-sm outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50">{c.name}</Link></li>)}
+        </ul>
+        {!shown.length && <p className="mt-4 text-sm text-muted-foreground">No component by that name.</p>}
+      </section>
     </article>
   );
 }

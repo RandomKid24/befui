@@ -16,6 +16,12 @@ for (const slug of slugs) {
   await page.evaluate((s) => { location.hash = `/thumb/${s}`; }, slug);
   const el = await page.waitForSelector(`[data-thumb="${slug}"][data-missing], [data-thumb="${slug}"] [data-ready]`, { state: 'attached', timeout: 15000 });
   if (await el.getAttribute('data-missing') !== null) continue;
+  // a sign-in form is lost in a wide picture: step closer until the page fills most of the frame
+  if (screen) for (const w of [1360, 1080, 860, 700]) {
+    await page.setViewportSize({ width: w, height: Math.round(w * 860 / 1360) });
+    await page.waitForTimeout(120);
+    if (await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-ready] *')].filter((e) => !e.children.length).map((e) => e.getBoundingClientRect().bottom)) > innerHeight * 0.8)) break;
+  }
   for (const mode of ['light', 'dark']) {
     await page.evaluate((d) => document.documentElement.classList.toggle('dark', d), mode === 'dark');
     await page.waitForTimeout(350); // charts and counters settle

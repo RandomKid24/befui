@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Segmented } from '@/components/ui/segmented';
 import { Tooltip } from '@/components/ui/tooltip';
 import { GROUPS, NEW_SLUGS, categories, components, type Category, type Entry } from '@/registry';
-import { cn } from '@/lib/utils';
 import { Link } from '@/site/shell/router';
 import { ComponentCard, ComponentRow, NotFound, PrevNext, h1, thumb } from './parts';
 
@@ -17,7 +16,7 @@ const inGroup = (k: Category) => components.filter((c) => c.category === k);
 
 type View = 'grid' | 'list';
 function useView() {
-  const [view, set] = React.useState<View>(() => { try { return localStorage.getItem('befui-view') === 'list' ? 'list' : 'grid'; } catch { return 'grid'; } });
+  const [view, set] = React.useState<View>(() => { try { return (localStorage.getItem('befui-view') as View) ?? (matchMedia('(max-width: 639px)').matches ? 'list' : 'grid'); } catch { return 'grid'; } });
   return [view, (v: View) => { set(v); try { localStorage.setItem('befui-view', v); } catch { /* storage can be blocked */ } }] as const;
 }
 
@@ -49,9 +48,6 @@ const Nothing = ({ onClear }: { onClear: () => void }) => (
   <EmptyState className="mt-10" icon={<SearchIcon />} title="Nothing matches" description="Try a different word." action={<Button variant="outline" size="sm" onClick={onClear}>Clear the filter</Button>} />
 );
 
-/** The pictures frame a 480px canvas in 896px: at this size, show just the canvas. Page-wide demos already fill theirs. */
-const zoom = (c: Entry) => !c.wide && 'scale-[1.7]';
-
 /** One group on the overview: what it is for, and four of its parts. The rest are one click away, on the group's own page. */
 function GroupBand({ k }: { k: Category }) {
   const list = inGroup(k);
@@ -70,8 +66,8 @@ function GroupBand({ k }: { k: Category }) {
           <li key={c.slug}>
             <Link to={`/components/${c.slug}`} className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
               <span className="block aspect-[8/5] overflow-hidden rounded-lg border bg-muted/40 transition-colors group-hover:border-primary/50">
-                <img src={thumb(c.slug, 'light')} alt="" loading="lazy" width={448} height={280} className={cn('size-full object-cover dark:hidden', zoom(c))} />
-                <img src={thumb(c.slug, 'dark')} alt="" loading="lazy" width={448} height={280} className={cn('hidden size-full object-cover dark:block', zoom(c))} />
+                <img src={thumb(c.slug, 'light')} alt="" loading="lazy" width={448} height={280} className="size-full object-cover dark:hidden" />
+                <img src={thumb(c.slug, 'dark')} alt="" loading="lazy" width={448} height={280} className="hidden size-full object-cover dark:block" />
               </span>
               <span className="mt-1.5 block truncate text-[13px] font-medium">{c.name}</span>
             </Link>

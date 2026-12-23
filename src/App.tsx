@@ -40,6 +40,8 @@ const chunks: Record<string, () => Promise<unknown>> = {
 
 const fallback = <div className="h-64 animate-pulse rounded-xl bg-muted/50" aria-hidden />;
 
+const PAGES: Record<string, string> = { docs: 'Getting started', components: 'Components', groups: 'Components', blocks: 'Blocks', dashboards: 'Dashboards', recipes: 'Step by step', html: 'HTML and htmx', flutter: 'Flutter', ai: 'Use with AI', changelog: 'Changelog', icons: 'Icons', fonts: 'Fonts', themes: 'Themes' };
+
 export default function App() {
   const path = useRoute();
   // fetch the docs pages while the browser is idle on the home page
@@ -60,8 +62,8 @@ export default function App() {
 
   // each address names itself in the tab and in shared links
   React.useEffect(() => {
-    const name = home ? '' : section === 'components' || section === 'html' || section === 'flutter'
-      ? (components.find((c) => c.slug === slug)?.name ?? section[0]!.toUpperCase() + section.slice(1)) : section === 'groups' ? (categories.find((c) => c.toLowerCase() === slug) ?? 'Components') : section === 'blocks' || section === 'dashboards' ? ([...blocks, ...dashboards].find((b) => b.slug === slug)?.name ?? section[0]!.toUpperCase() + section.slice(1)) : section ? section[0]!.toUpperCase() + section.slice(1) : '';
+    const all = section === 'components' || section === 'html' || section === 'flutter' ? components : section === 'blocks' || section === 'dashboards' ? [...blocks, ...dashboards] : [];
+    const name = home ? '' : (all.find((x) => x.slug === slug)?.name ?? (section === 'groups' ? categories.find((c) => c.toLowerCase() === slug) : undefined) ?? PAGES[section!] ?? 'Page not found');
     document.title = name ? `${name} · befui` : 'befui · React components and work screens';
   }, [home, section, slug]);
 

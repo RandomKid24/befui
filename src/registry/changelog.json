@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.33.0",
+    "date": "2026-12-24",
+    "title": "Everything builds in a new app",
+    "entries": [
+      { "kind": "fixed", "text": "All components and screens build in a new Vite app. Its default settings refuse unused code, and 77 leftovers in our files stopped `npm run build`.", "slugs": [] },
+      { "kind": "fixed", "text": "Toasts, the theme switch and the onboarding carousel no longer break a Next.js build, and neither do the dashboards that use them.", "slugs": ["toast", "theme-toggle", "onboarding-carousel"] },
+      { "kind": "changed", "text": "`befui init` finds `src/app/globals.css` in a Next.js app and writes the theme there with `--force`.", "slugs": [] },
+      { "kind": "changed", "text": "Getting started is four commands, for a new Vite app, a new Next.js app, or the app you have.", "slugs": [] },
+      { "kind": "changed", "text": "Pages are shorter on a phone, the HTML and Flutter lists have a search, and pictures of blocks and components are large enough to read.", "slugs": [] },
+      { "kind": "fixed", "text": "Every page has its own name in the browser tab, and a missing page no longer shows the contents of the page before.", "slugs": [] }
+    ]
+  },
+  {
     "version": "1.32.0",
     "date": "2026-12-24",
     "title": "A dashboard for daily work",

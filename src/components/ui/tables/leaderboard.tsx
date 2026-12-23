@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Avatar } from '@/components/ui/avatar';
 import { ArrowDownRightIcon, ArrowUpRightIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';

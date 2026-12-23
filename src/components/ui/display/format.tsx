@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 /** Number and unit formatting helpers. Defaults to Indian rupees and en-IN digit grouping (1,25,000); pass `currency` and `locale` to change. */
 
 export const formatCurrency = (n: number, opts: { currency?: string; locale?: string; compact?: boolean; decimals?: number } = {}) => {
