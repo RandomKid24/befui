@@ -12,7 +12,26 @@
     "noEmit": true,
     "types": ["vite/client", "node"],
     "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "paths": {
+      "@/components/ui/*": [
+        "src/components/ui/*",
+        "src/components/ui/layout/*",
+        "src/components/ui/navigation/*",
+        "src/components/ui/inputs/*",
+        "src/components/ui/overlays/*",
+        "src/components/ui/feedback/*",
+        "src/components/ui/display/*",
+        "src/components/ui/tables/*",
+        "src/components/ui/charts/*",
+        "src/components/ui/planning/*",
+        "src/components/ui/reports/*",
+        "src/components/ui/commerce/*",
+        "src/components/ui/time/*",
+        "src/components/ui/ai/*",
+        "src/components/ui/motion/*"
+      ],
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src", "vite.config.ts", "vite.html.config.ts", "vitest.setup.ts", ".storybook"]
 }

@@ -109,6 +109,435 @@
     "motion-hooks"
   ],
   "bar-race": [],
+  "block:admin-shell": [
+    "app-shell",
+    "avatar",
+    "breadcrumb",
+    "button",
+    "calendar",
+    "card",
+    "charts",
+    "date-picker",
+    "dropdown-menu",
+    "icons",
+    "kbd",
+    "sidebar",
+    "stat-card",
+    "timeline"
+  ],
+  "block:analytics-dashboard": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:api-keys-page": [
+    "badge",
+    "button",
+    "card",
+    "copy-button",
+    "empty-state",
+    "icons",
+    "input",
+    "toast"
+  ],
+  "block:billing-page": [
+    "badge",
+    "button",
+    "card",
+    "icons",
+    "progress",
+    "table",
+    "toast"
+  ],
+  "block:calendar-app": [
+    "button",
+    "dialog",
+    "event-calendar",
+    "icons",
+    "input",
+    "label",
+    "segmented"
+  ],
+  "block:campaign-performance": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:chat-app": [
+    "avatar",
+    "badge",
+    "chat"
+  ],
+  "block:checkout-page": [
+    "button",
+    "card",
+    "coupon-input",
+    "input",
+    "label",
+    "order-summary",
+    "radio-group",
+    "toast"
+  ],
+  "block:contact-page": [
+    "accordion",
+    "button",
+    "card",
+    "icons",
+    "input",
+    "label"
+  ],
+  "block:control-tower": [],
+  "block:crm-desk": [
+    "avatar",
+    "button",
+    "checkbox",
+    "desk-kit",
+    "floating-shell",
+    "format",
+    "icons",
+    "kanban",
+    "reveal",
+    "toast"
+  ],
+  "block:ecommerce-dashboard": [
+    "app-shell",
+    "avatar",
+    "badge",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:employee-directory": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "checkbox",
+    "dropdown-menu",
+    "icons",
+    "input",
+    "pagination",
+    "segmented",
+    "table"
+  ],
+  "block:energy-day": [
+    "button",
+    "slider"
+  ],
+  "block:finance-dashboard": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:home-desk": [
+    "button",
+    "desk-kit",
+    "floating-shell",
+    "icons",
+    "paint-grid",
+    "reveal",
+    "smart-home-tiles",
+    "toast"
+  ],
+  "block:hrms-overview": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "sidebar"
+  ],
+  "block:inbox": [
+    "avatar",
+    "button",
+    "empty-state",
+    "icons",
+    "search-input"
+  ],
+  "block:incident-room": [
+    "button",
+    "icons",
+    "input"
+  ],
+  "block:invoice-page": [
+    "button",
+    "icons",
+    "invoice",
+    "toast"
+  ],
+  "block:kanban-board-page": [
+    "avatar",
+    "badge",
+    "dialog",
+    "icons",
+    "input",
+    "kanban",
+    "segmented"
+  ],
+  "block:kitchen-pass": [
+    "button",
+    "motion-hooks"
+  ],
+  "block:landing-page": [
+    "button",
+    "icons",
+    "landing-sections",
+    "navbar"
+  ],
+  "block:lead-pipeline": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "sidebar",
+    "toast"
+  ],
+  "block:leave-approvals": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "empty-state",
+    "icons",
+    "progress",
+    "tabs",
+    "toast"
+  ],
+  "block:leave-request-form": [
+    "alert",
+    "button",
+    "calendar",
+    "card",
+    "combobox",
+    "date-picker",
+    "input",
+    "label",
+    "select",
+    "toast"
+  ],
+  "block:ledger-ops": [
+    "avatar"
+  ],
+  "block:new-hire-form": [
+    "button",
+    "card",
+    "combobox",
+    "input",
+    "label",
+    "select",
+    "toast"
+  ],
+  "block:not-found-page": [
+    "button",
+    "icons"
+  ],
+  "block:notifications-page": [
+    "avatar",
+    "button",
+    "card",
+    "empty-state",
+    "icons",
+    "tabs"
+  ],
+  "block:onboarding-wizard": [
+    "button",
+    "card",
+    "icons",
+    "input",
+    "label",
+    "segmented",
+    "stepper",
+    "switch"
+  ],
+  "block:otp-verify": [
+    "button",
+    "card",
+    "icons",
+    "otp-input"
+  ],
+  "block:pricing-page": [
+    "accordion",
+    "pricing-card",
+    "reveal",
+    "segmented",
+    "toast"
+  ],
+  "block:profile-page": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "description-list",
+    "icons",
+    "tabs",
+    "timeline"
+  ],
+  "block:project-overview": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "sidebar"
+  ],
+  "block:property-desk": [
+    "button",
+    "charts",
+    "desk-kit",
+    "floating-shell",
+    "format",
+    "icons",
+    "line-chart",
+    "number-ticker",
+    "return-calculator",
+    "reveal",
+    "search-input",
+    "segmented",
+    "toast"
+  ],
+  "block:reorg-planner": [
+    "button",
+    "hierarchy",
+    "segmented"
+  ],
+  "block:reports-table": [
+    "badge",
+    "button",
+    "charts",
+    "data-table",
+    "dialog",
+    "dropdown-menu",
+    "filter-bar",
+    "icons",
+    "toast"
+  ],
+  "block:reset-password": [
+    "button",
+    "card",
+    "icons",
+    "input",
+    "label",
+    "password-input"
+  ],
+  "block:sales-dashboard": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:server-error-page": [
+    "button",
+    "card",
+    "error-state",
+    "icons",
+    "timeline"
+  ],
+  "block:settings-page": [
+    "avatar",
+    "button",
+    "card",
+    "input",
+    "label",
+    "phone-input",
+    "select",
+    "switch",
+    "tabs",
+    "toast"
+  ],
+  "block:sign-in": [
+    "alert",
+    "brand-icons",
+    "button",
+    "card",
+    "checkbox",
+    "icons",
+    "input",
+    "label"
+  ],
+  "block:sign-up": [
+    "brand-icons",
+    "button",
+    "card",
+    "checkbox",
+    "icons",
+    "input",
+    "label",
+    "password-input"
+  ],
+  "block:studio-planner": [
+    "avatar"
+  ],
+  "block:task-desk": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:team-page": [
+    "avatar",
+    "button",
+    "card",
+    "icons"
+  ],
+  "block:team-pulse": [
+    "app-shell",
+    "avatar",
+    "button",
+    "icons",
+    "segmented",
+    "sidebar"
+  ],
+  "block:top-nav-layout": [
+    "button",
+    "card",
+    "icons",
+    "navbar",
+    "stat-card",
+    "theme-toggle",
+    "toast",
+    "user-menu"
+  ],
+  "block:trading-desk": [],
+  "block:user-management": [
+    "avatar",
+    "badge",
+    "button",
+    "data-table",
+    "dialog",
+    "dropdown-menu",
+    "icons",
+    "input",
+    "label",
+    "select",
+    "toast"
+  ],
+  "block:vitals-hub": [
+    "icons"
+  ],
+  "block:ward-board": [
+    "button"
+  ],
+  "block:wellbeing-desk": [
+    "challenge-tracker",
+    "checkbox",
+    "desk-kit",
+    "floating-shell",
+    "health-vitals",
+    "icons",
+    "reveal"
+  ],
   "border-beam": [],
   "bottom-nav": [
     "motion-hooks"

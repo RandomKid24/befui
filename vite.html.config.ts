@@ -3,6 +3,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { uiGroups } from './scripts/source.mjs';
 
 // Tailwind's preflight, but only inside bef-* roots (marked data-bef) and Radix portals (menus, dialogs), so the host page keeps its own styles.
 const S = ':where([data-bef], .pv, [data-radix-popper-content-wrapper], [data-radix-portal], [role=dialog], [role=alertdialog])';
@@ -49,7 +50,7 @@ ${scoped}`;
 
 // Builds the standalone bundle: dist/html/befui.js (a small ES module) + chunks/ (one per component file, loaded when its tag first appears) + befui.css.
 export default defineConfig({
-  plugins: [noPreflight(), react(), tailwindcss()],
+  plugins: [uiGroups(), noPreflight(), react(), tailwindcss()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
   publicDir: false,
   define: { 'process.env.NODE_ENV': '"production"' },

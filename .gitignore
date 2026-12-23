@@ -25,3 +25,6 @@ dist-ssr
 dist-storybook
 playwright-report/
 test-results/
+
+# Written by `npm run stories:gen`, which the storybook scripts run first
+.storybook/stories

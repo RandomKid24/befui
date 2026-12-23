@@ -8,7 +8,7 @@ import { files as exportsOf, kebab, manifest } from './manifest';
 // A component's code is only downloaded when its tag first appears on the page (manifest.ts maps tag -> file).
 const camel = (s: string) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
-const loaders = import.meta.glob<Record<string, unknown>>('/src/components/ui/*.tsx'); // lazy: one chunk per file
+const loaders = Object.fromEntries(Object.entries(import.meta.glob<Record<string, unknown>>(['/src/components/ui/*.tsx', '/src/components/ui/*/*.tsx'])).map(([path, load]) => [path.slice(path.lastIndexOf('/') + 1, -4), load])); // lazy: one chunk per file, by slug
 const loaded = new Map<string, React.ElementType>();
 const fileLoads = new Map<string, Promise<void>>();
 const missing = new Set<string>(); // tags met while rendering whose code is not here yet
@@ -19,7 +19,7 @@ const isComponent = (c: unknown) => typeof c === 'function' || (typeof c === 'ob
 function loadFile(file: string) {
   let p = fileLoads.get(file);
   if (!p) {
-    p = loaders[`/src/components/ui/${file}.tsx`]!().then((mod) => {
+    p = loaders[file]!().then((mod) => {
       for (const name of exportsOf[file]!.split(' ')) if (manifest[`bef-${kebab(name)}`] === file && isComponent(mod[name])) loaded.set(`bef-${kebab(name)}`, mod[name] as React.ElementType);
     });
     fileLoads.set(file, p);

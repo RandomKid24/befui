@@ -1,19 +1,18 @@
 // Builds public/r/*.json: one self-contained file per component and block, plus index.json.
 // The CLI (bin/befui.mjs) reads these. Dependencies come from each file's real imports.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { exampleFiles, published, registryText, screenFiles, uiFiles } from './source.mjs';
 import { hasDirective, needsClient } from './use-client.mjs';
 
 // Next.js App Router: a component with state, context, Radix, handlers or browser globals must say 'use client'.
-const lacking = ['src/components/ui', 'src/blocks'].flatMap((dir) =>
-  readdirSync(dir).filter((f) => f.endsWith('.tsx')).map((f) => `${dir}/${f}`).filter((path) => { const src = readFileSync(path, 'utf8'); return needsClient(src) && !hasDirective(src); }),
-);
+const lacking = [...uiFiles().values(), ...screenFiles().values()].filter((path) => { const src = readFileSync(path, 'utf8'); return needsClient(src) && !hasDirective(src); });
 if (lacking.length) throw new Error(`Missing 'use client' in: ${lacking.join(', ')}. Run node scripts/add-use-client.mjs`);
 
 const out = 'public/r';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const reg = readFileSync('src/registry/index.ts', 'utf8');
+const reg = registryText();
 const info = {};
 for (const [, slug, name, cat, desc] of reg.matchAll(/^\s*m\('([^']+)', '([^']+)', '([^']+)', '((?:[^'\\]|\\.)*)'/gm)) info[`ui/${slug}`] = { name, group: cat, description: desc.replace(/\\'/g, "'") };
 for (const [, slug, name, module, desc] of reg.matchAll(/slug: '([^']+)', name: '([^']+)', module: '([^']+)', description: '((?:[^'\\]|\\.)*)'/g)) info[`blocks/${slug}`] = { name, group: module, description: desc.replace(/\\'/g, "'") };
@@ -50,11 +49,11 @@ function analyse(src) {
 
 const items = [];
 const docs = [];
-for (const [kind, dir, prefix] of [['ui', 'src/components/ui', ''], ['blocks', 'src/blocks', 'block:']]) {
-  for (const f of readdirSync(dir)) {
-    if (!f.endsWith('.tsx')) continue;
-    const slug = f.replace('.tsx', '');
-    const content = readFileSync(`${dir}/${f}`, 'utf8');
+const examples = exampleFiles();
+for (const [kind, sources, prefix] of [['ui', uiFiles(), ''], ['blocks', screenFiles(), 'block:']]) {
+  for (const [slug, file] of sources) {
+    const text = readFileSync(file, 'utf8');
+    const content = kind === 'ui' ? published(text) : text;
     const meta = info[`${kind}/${slug}`] ?? { name: slug, group: kind, description: '' };
     const a = analyse(content);
     const entry = {
@@ -64,11 +63,11 @@ for (const [kind, dir, prefix] of [['ui', 'src/components/ui', ''], ['blocks', '
       description: meta.description,
       deps: a.deps,
       requires: a.requires,
-      files: [{ path: `${kind === 'ui' ? 'components/ui' : 'blocks'}/${f}`, content }],
+      files: [{ path: `${kind === 'ui' ? 'components/ui' : 'blocks'}/${slug}.tsx`, content }],
     };
     const exportsList = [...content.matchAll(/^export (?:async )?(?:function|const|class) (\w+)/gm)].map((m) => m[1]);
     let example = '';
-    try { example = readFileSync(`src/examples/${slug}.tsx`, 'utf8'); } catch { /* blocks have no separate example */ }
+    if (kind === 'ui' && examples.has(slug)) example = readFileSync(examples.get(slug), 'utf8'); // blocks have no separate example
     if (slug === 'icons') example = `import { SearchIcon, ArrowRightIcon } from '@/components/ui/icons';\n\n<SearchIcon />                 // 16px, follows text color, static\n<SearchIcon className="size-6" />\n<ArrowRightIcon draw />        // opt-in: redraws on hover\n<SearchIcon weight={2.5} />     // heavier stroke\n\n// All ${exportsList.filter((e) => /^[A-Z]/.test(e) && e !== 'icons').length} icons: ${exportsList.filter((e) => /^[A-Z]/.test(e)).join(', ')}`;
     let htmlExample = '';
     try { htmlExample = readFileSync(`src/html/demos/${slug}.html`, 'utf8').trim(); } catch { /* blocks and the odd component have none */ }
@@ -108,8 +107,8 @@ if (existsSync(FL)) {
   for (const it of items) if (flutterItems.some((x) => x.slug === it.name)) it.flutter = true;
 }
 
-// The docs site lists "copy these files" from real imports, not hand-kept metadata (they drifted: 29 components were missing icons).
-writeFileSync('src/registry/requires.json', JSON.stringify(Object.fromEntries(docs.filter((d) => d.kind === 'ui').map((d) => [d.name, d.requires]).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
+// The docs site lists "copy these files" and what a screen is built with from real imports, not hand-kept metadata (they drifted: 29 components were missing icons).
+writeFileSync('src/registry/requires.json', JSON.stringify(Object.fromEntries(docs.map((d) => [d.name, d.requires]).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
 writeFileSync(`${out}/index.json`, JSON.stringify(items));
 // Theme presets: read by `befui init --theme` and the docs Themes page.
 writeFileSync(`${out}/themes.json`, JSON.stringify(JSON.parse(readFileSync('src/registry/themes.json', 'utf8'))));

@@ -1,16 +1,16 @@
 // Writes src/html/manifest.ts: file -> exports (and from that tag -> file) for every component in src/components/ui, so the HTML build can load a component's code only when its tag shows up.
 import fs from 'node:fs';
+import { uiSources } from './source.mjs';
 
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();
 
 export function buildManifest() {
   const m = {};
-  for (const f of fs.readdirSync('src/components/ui').filter((x) => x.endsWith('.tsx')).sort()) {
-    const src = fs.readFileSync(`src/components/ui/${f}`, 'utf8');
+  for (const [slug, src] of Object.entries(uiSources())) {
     for (const [, name] of src.matchAll(/^export (?:const|function) ([A-Z]\w*)/gm)) {
       if (/^[A-Z][A-Z0-9_]+$/.test(name)) continue; // constants like COUNTRIES
       const tag = `bef-${kebab(name)}`;
-      if (!m[tag]) m[tag] = [f.replace(/\.tsx$/, ''), name];
+      if (!m[tag]) m[tag] = [slug, name];
     }
   }
   return m;

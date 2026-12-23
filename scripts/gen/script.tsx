@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import ts from 'typescript';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { exampleFiles, uiPath } from '../source.mjs';
 import type { Script } from './tag';
 
 const ident = /^[A-Za-z_$][\w$]*$/;
@@ -54,7 +55,7 @@ const kebab = (n: string) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/(
 
 /** What the example file declares at module level and imports from the library. */
 function moduleInfo(slug: string) {
-  const text = fs.readFileSync(`src/examples/${slug}.tsx`, 'utf8');
+  const text = fs.readFileSync(exampleFiles().get(slug)!, 'utf8');
   const sf = ts.createSourceFile(`${slug}.tsx`, text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
   const imports = new Map<string, string>(); // name -> library file
   const stmts: { names: string[]; text: string }[] = [];
@@ -137,7 +138,7 @@ export async function buildScript(slug: string, scripts: Script[], manifest: Rec
     if (name === 'toast' || !new RegExp(`\\b${name}\\b`).test(code)) continue;
     if (`bef-${kebab(name)}` in manifest) prelude.push(`const ${name} = T.${name};`);
     else {
-      const real = (await import(/* @vite-ignore */ `/src/components/ui/${file}.tsx`))[name];
+      const real = (await import(/* @vite-ignore */ uiPath(file)!))[name];
       prelude.push(`const ${name} = ${typeof real === 'function' ? fnSource(real) : JSON.stringify(real)};`);
     }
   }

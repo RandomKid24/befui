@@ -9,7 +9,7 @@ How befui looks and why. Read this before adding a component, a variant or a pag
 3. **Motion explains, it does not decorate.** Things move to show cause and effect: a panel opening, a number counting to its value, a toast arriving. Everything stops for `prefers-reduced-motion`. Nothing loops without a reason (loaders, live data).
 4. **Real states, not just the happy path.** Every input has invalid, disabled and loading. Every list has empty and error.
 5. **Same design on every platform.** React, the `<bef-*>` HTML tags and the Flutter widgets share the same tokens, sizes and radii. A change to a token goes to all three.
-6. **Accessible first.** Radix handles focus, keyboard and ARIA for overlays and menus. The rest follow the same rules, and the test suite runs an accessibility check on every example (`src/examples.a11y.test.tsx`).
+6. **Accessible first.** Radix handles focus, keyboard and ARIA for overlays and menus. The rest follow the same rules, and the test suite runs an accessibility check on every example (`src/tests/examples.a11y.test.tsx`).
 
 ## Colour
 
@@ -96,16 +96,16 @@ The same tokens, as a `BefTheme` extension (`context.bef.primary`). Widgets use 
 
 1. Does an existing component with a new variant cover it? Add the variant.
 2. Build it with tokens only. Check light, dark, a custom palette and RTL.
-3. Add an example in `src/examples/<name>.tsx` with the empty/loading/error states that apply.
+3. Add an example in `src/examples/<group>/<name>.tsx` with the empty/loading/error states that apply.
 4. Run `npm run registry:build` (updates the catalog, `llms.txt`, README counts and `COMPONENTS.md`) and `npm test`.
 5. If it makes sense on a phone, add the Flutter widget and example (see `flutter/`).
 
 ## Tokens added for motion, depth and density
 
-- **Motion:** `--dur-fast` 150ms, `--dur-base` 250ms, `--dur-spring` 400ms, `--dur-slow` 700ms; `--ease-out`, `--ease-spring` (a `linear()` curve with a small overshoot, for toasts, pops and the switch thumb). Use `duration-(--dur-base)` and `ease-spring`; `src/motion-tokens.test.ts` fails on hard-coded `duration-150/200/300/700`. Transitions (not keyframes) are what stay interruptible, so prefer them for anything the user can reverse mid-flight.
+- **Motion:** `--dur-fast` 150ms, `--dur-base` 250ms, `--dur-spring` 400ms, `--dur-slow` 700ms; `--ease-out`, `--ease-spring` (a `linear()` curve with a small overshoot, for toasts, pops and the switch thumb). Use `duration-(--dur-base)` and `ease-spring`; `src/tests/motion-tokens.test.ts` fails on hard-coded `duration-150/200/300/700`. Transitions (not keyframes) are what stay interruptible, so prefer them for anything the user can reverse mid-flight.
 - **Elevation:** `--elev-1..3` are layered shadows; dark mode adds a 1px inner highlight. Tailwind's `shadow-xs/sm/md/lg/xl` map to them.
 - **Accent steps:** `bg-primary-soft` (10%) and `ring-primary-ring` (35%) follow `--primary`.
 - **Press:** `--press` (0.97) on buttons, toggles and switches; hoverable cards use 0.99.
 - **Density:** `--control-h`, `-sm`, `-lg` drive buttons, inputs and selects. Set `data-density="compact"` or `"comfortable"` on any ancestor.
 - **Loading:** `Spinner` appears after 150ms; `SkeletonText`, `SkeletonAvatar` and `SkeletonCard` match real layouts.
-- **Checks:** `src/contrast.test.ts` (muted text >= 4.5:1 on every surface, both modes) and `npm run test:visual` (Playwright screenshots: light, dark, RTL, custom palette; baselines are per platform).
+- **Checks:** `src/tests/contrast.test.ts` (muted text >= 4.5:1 on every surface, both modes) and `npm run test:visual` (Playwright screenshots: light, dark, RTL, custom palette; baselines are per platform).

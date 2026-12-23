@@ -1,8 +1,9 @@
 // Writes flutter/lib/gallery/registry.dart: one entry per flutter/lib/examples/<name>.dart, with the title, category and description of the React component of the same name.
 // Run: node scripts/gen-flutter-gallery.mjs
 import fs from 'node:fs';
+import { registryText } from './source.mjs';
 
-const reg = fs.readFileSync('src/registry/index.ts', 'utf8');
+const reg = registryText();
 const meta = {};
 for (const m of reg.matchAll(/^  m\('([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '([A-Za-z]+)', '((?:[^'\\]|\\.)*)'/gm)) meta[m[1]] = { name: m[2].replace(/\\(.)/g, '$1'), category: m[3], description: m[4].replace(/\\(.)/g, '$1') };
 

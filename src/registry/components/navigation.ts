@@ -1,0 +1,26 @@
+import { m } from '../meta';
+
+export default [
+  m('file-tree', 'File tree', 'Navigation', 'Folder and file tree like an editor sidebar: folders first, file-type icons, open and close, arrow-key navigation, full path on select.', { requires: ['icons'], keywords: ['files', 'folders', 'explorer', 'tree', 'ide', 'sidebar', 'directory'] }),
+  m('org-switcher', 'Org switcher', 'Navigation', 'The workspace dropdown at the top of a sidebar: current workspace and plan, a menu to switch, and a Create workspace row.', { deps: ['@radix-ui/react-dropdown-menu'], requires: ['avatar', 'dropdown-menu', 'icons'], keywords: ['workspace', 'organization', 'team', 'tenant', 'switch', 'account', 'sidebar'] }),
+  m('onboarding-carousel', 'Onboarding carousel', 'Navigation', 'Mobile first-run intro with swipeable slides, dots, Skip and a final Get started button.', { requires: ['button'], keywords: ['intro', 'welcome', 'walkthrough', 'mobile', 'swipe', 'first run'] }),
+  m('user-menu', 'User menu', 'Navigation', 'Avatar button for the topbar that opens a menu with name, email, your links and Sign out.', { requires: ['avatar', 'dropdown-menu', 'icons'], keywords: ['account', 'profile', 'avatar', 'logout', 'topbar', 'sign out'] }),
+  m('scroll-progress', 'Scroll progress', 'Navigation', 'Thin bar that fills as you scroll the page or a container.', { keywords: ['reading', 'indicator', 'article'] }),
+  m('tree-view', 'Tree view', 'Navigation', 'Nested expandable list with animated open and close.', { deps: [], keywords: ['files', 'folders', 'hierarchy', 'org chart', 'nested'] }),
+  m('dock', 'Dock', 'Navigation', 'Icons that grow toward the pointer, like the macOS dock.', { keywords: ['magnify', 'toolbar', 'apps', 'launcher'] }),
+  m('table-of-contents', 'Table of contents', 'Navigation', 'On this page list that highlights the section currently in view.', { keywords: ['scrollspy', 'headings', 'docs', 'anchor', 'outline'] }),
+  m('navbar', 'Navbar', 'Navigation', 'Top bar with brand, links and actions that folds into a menu on small screens.', { requires: ['icons'], keywords: ['header', 'nav', 'menu', 'topbar', 'marketing'], wide: true }),
+  m('menubar', 'Menubar', 'Navigation', 'Desktop-app style bar of menus (File, Edit, View) with shortcuts and checkable items.', { deps: ['@radix-ui/react-menubar'], requires: ['icons'], keywords: ['file menu', 'toolbar', 'app menu', 'desktop'] }),
+  m('navigation-menu', 'Navigation menu', 'Navigation', 'Desktop top-bar menu whose items open mega-menu panels, with keyboard and focus handled.', { deps: ['@radix-ui/react-navigation-menu'], requires: ['icons'], keywords: ['mega menu', 'header', 'nav', 'dropdown', 'marketing'], wide: true }),
+  m('bottom-nav', 'Bottom navigation', 'Navigation', 'Mobile tab bar with icons, labels, an active pill and count badges.', { keywords: ['mobile', 'tab bar', 'app', 'footer nav'] }),
+  m('tabs', 'Tabs', 'Navigation', 'Underline or pill tabs on Radix Tabs.', { deps: ['@radix-ui/react-tabs'], keywords: ['sections', 'switch'] }),
+  m('breadcrumb', 'Breadcrumb', 'Navigation', 'Trail of parent pages.', { deps: [], keywords: ['path', 'trail'] }),
+  m('pagination', 'Pagination', 'Navigation', 'Page buttons with ellipsis for long ranges.', { deps: [], keywords: ['pages', 'next', 'previous'] }),
+  m('stepper', 'Stepper', 'Navigation', 'Horizontal steps for multi-step forms and onboarding.', { deps: [], keywords: ['wizard', 'steps', 'onboarding'] }),
+  m('sidebar-rail', 'Sidebar rail', 'Navigation', 'Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user.', { requires: ['tooltip', 'icons'], keywords: ['rail','icons','compact','app','mobile'] }),
+  m('sidebar-split', 'Sidebar with panel', 'Navigation', 'An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas.', { requires: ['tooltip'], keywords: ['two level','rail','panel','nested','navigation','projects'] }),
+  m('sidebar-workspace', 'Workspace sidebar', 'Navigation', 'The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom.', { requires: ['avatar', 'icons', 'kbd'], keywords: ['notion','linear','favorites','groups','search','workspace'] }),
+  m('sidebar-settings', 'Settings sidebar', 'Navigation', 'Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item.', { requires: [], keywords: ['settings','account','preferences','menu','profile'] }),
+  m('sidebar-docs', 'Docs sidebar', 'Navigation', 'Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags.', { requires: ['badge'], keywords: ['docs','documentation','help','guide','nested','toc'] }),
+  m('stretch-nav', 'Stretch nav', 'Navigation', 'A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up.', { requires: [], keywords: ['tabs', 'segmented', 'highlight', 'animated', 'nav', 'sliding'] }),
+];

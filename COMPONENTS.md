@@ -1,24 +1,23 @@
 # Components
 
-Every befui component and block. **318 React components**, **316 with an HTML tag** (`<bef-*>`), **123 Flutter widgets**, and **42 page blocks**.
+Every befui component and block. **318 React components**, **316 with an HTML tag** (`<bef-*>`), **123 Flutter widgets**, and **54 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
 
-## Layout (8, 0 on Flutter)
+## Layout (7, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `app-shell` | Sidebar, topbar and scrolling content area, plus a page header. | ✓ |  |
 | `floating-shell` | Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer. | ✓ |  |
 | `landing-sections` | Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar. | ✓ |  |
-| `motion-hooks` | The shared motion behind boards, lists and menus: items slide to their new places, a dragged item lifts and follows a mouse or finger, and one highlight stretches to the chosen item. |  |  |
 | `resizable-panels` | Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts. | ✓ |  |
 | `settings-layout` | Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right). | ✓ |  |
 | `sidebar` | Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile. | ✓ |  |
 | `split-pane` | Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical. | ✓ |  |
 
-## Navigation (23, 9 on Flutter)
+## Navigation (22, 8 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -30,7 +29,6 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `navbar` | Top bar with brand, links and actions that folds into a menu on small screens. | ✓ | ✓ |
 | `navigation-menu` | Desktop top-bar menu whose items open mega-menu panels, with keyboard and focus handled. | ✓ |  |
 | `onboarding-carousel` | Mobile first-run intro with swipeable slides, dots, Skip and a final Get started button. | ✓ | ✓ |
-| `order-tracker` | Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones. | ✓ | ✓ |
 | `org-switcher` | The workspace dropdown at the top of a sidebar: current workspace and plan, a menu to switch, and a Create workspace row. | ✓ |  |
 | `pagination` | Page buttons with ellipsis for long ranges. | ✓ | ✓ |
 | `scroll-progress` | Thin bar that fills as you scroll the page or a container. | ✓ |  |
@@ -46,7 +44,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tree-view` | Nested expandable list with animated open and close. | ✓ | ✓ |
 | `user-menu` | Avatar button for the topbar that opens a menu with name, email, your links and Sign out. | ✓ | ✓ |
 
-## Inputs (60, 35 on Flutter)
+## Inputs (59, 34 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -63,7 +61,6 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `color-picker` | Swatches, hex field and the native picker. Always returns a six-digit hex. | ✓ | ✓ |
 | `combobox` | Searchable select, single or multiple, with descriptions under each option. | ✓ |  |
 | `copy-button` | Copies text and morphs to a check. | ✓ | ✓ |
-| `coupon-input` | Promo code field with async validation, an error message and a removable applied chip. | ✓ | ✓ |
 | `currency-input` | Money field that groups digits as you type (1,25,000) and hands you a plain number. | ✓ | ✓ |
 | `date-picker` | Date and date range fields that open a calendar. The range picker has optional quick presets (Last 7 days, This month...) and a day count. Closes on pick. | ✓ | ✓ |
 | `datetime-picker` | One field for a day and a time: calendar on top, time picker below. | ✓ | ✓ |
@@ -111,82 +108,40 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `transfer-list` | Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members. | ✓ |  |
 | `tree-select` | Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support. | ✓ | ✓ |
 
-## Display (73, 29 on Flutter)
+## Display (31, 17 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `accordion` | Collapsible sections with a smooth height animation. Single or multiple open. | ✓ | ✓ |
 | `activity-feed` | Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail. | ✓ | ✓ |
-| `approval-flow` | Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons. | ✓ |  |
-| `attendance-report` | Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals. | ✓ |  |
-| `audit-report` | Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first. | ✓ |  |
 | `avatar` | Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle. | ✓ | ✓ |
 | `badge` | Status pill with semantic colors and an optional dot. | ✓ | ✓ |
-| `balance-sheet` | Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances. | ✓ |  |
-| `border-beam` | A light beam that circles the border. For pricing cards and featured content. | ✓ |  |
 | `brand-icons` | Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists. | ✓ |  |
 | `card` | Bordered surface with header, content and footer parts. | ✓ | ✓ |
 | `carousel` | Scroll-snap slides with arrows and animated dots. | ✓ | ✓ |
-| `challenge-tracker` | A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo. | ✓ |  |
 | `changelog` | Release notes: version and date on the left, tagged New, Improved, Fixed or Removed changes on the right. | ✓ |  |
 | `chat` | Message bubbles with avatars, timestamps, a typing indicator and a composer. Enter sends. | ✓ | ✓ |
 | `code-block` | Code with a title, optional line numbers and a copy button. No highlighter dependency. | ✓ | ✓ |
 | `collapsible` | One section that opens with a smooth height animation. | ✓ | ✓ |
 | `comment-thread` | Nested comments with inline reply boxes, three levels deep. | ✓ | ✓ |
 | `compare` | Before and after slider. Drag or use arrow keys. | ✓ |  |
-| `credit-card` | Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number. | ✓ | ✓ |
 | `description-list` | Label and value pairs for a details panel, in one to three columns, optionally with dividers. | ✓ | ✓ |
 | `diff-viewer` | Before and after text as a unified diff: red removed lines, green added lines, line numbers, and unchanged stretches folded. | ✓ |  |
 | `empty-state` | Dashed placeholder with icon, text and an action. | ✓ | ✓ |
-| `expense-report` | Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category. | ✓ |  |
-| `feedback-report` | Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary. | ✓ |  |
 | `format` | formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration and a signed Currency component. Indian rupees by default. | ✓ |  |
 | `image-gallery` | Masonry grid of images of different heights with a hover zoom and caption. onSelect gives the index. | ✓ |  |
-| `incident-report` | Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners. | ✓ |  |
-| `income-statement` | Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets. | ✓ |  |
-| `inspection-report` | Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check. | ✓ |  |
-| `invoice` | Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines. | ✓ |  |
-| `json-tree` | Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON. | ✓ |  |
 | `kbd` | Keyboard key hint. | ✓ |  |
-| `lab-report` | Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range. | ✓ |  |
 | `markdown` | Renders Markdown text as styled elements with no HTML injection: headings, bold, italic, code, code blocks, lists, quotes and safe links. For AI answers and notes. | ✓ |  |
-| `marquee` | Endless logo or tag scroll with edge fade. Pauses on hover. | ✓ | ✓ |
 | `media-player` | Video or audio player with themed controls: play, seek, time, mute and fullscreen. | ✓ |  |
-| `onboarding-checklist` | Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible. | ✓ | ✓ |
-| `order-summary` | Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button. | ✓ | ✓ |
-| `payroll-summary` | Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department. | ✓ |  |
-| `performance-review` | Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve. | ✓ |  |
-| `pricing-card` | Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam. | ✓ | ✓ |
-| `pricing-comparison` | The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells. | ✓ |  |
-| `product-card` | Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price. | ✓ | ✓ |
 | `profile-card` | Person card with banner, avatar, role, stats and an actions slot. | ✓ | ✓ |
-| `project-status-report` | Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps. | ✓ |  |
-| `rating-breakdown` | Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll. | ✓ | ✓ |
-| `report-card` | School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note. | ✓ |  |
-| `report-view` | The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer. | ✓ |  |
-| `reveal` | Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each. | ✓ |  |
-| `review-inbox` | Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends. | ✓ |  |
-| `sales-report` | Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary. | ✓ |  |
 | `separator` | Horizontal or vertical divider. | ✓ | ✓ |
-| `shimmer-text` | Text with a light sweep passing over it. | ✓ | ✓ |
 | `smart-home-tiles` | Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked. | ✓ |  |
-| `sortable-list` | Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library. | ✓ | ✓ |
-| `spotlight-card` | Card with a glow and border highlight that follow the cursor. | ✓ |  |
-| `sprint-report` | Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped. | ✓ |  |
 | `status-dot` | Small status light with an optional pulse and label. | ✓ | ✓ |
 | `status-page` | A public status page: an all-systems banner worked out from each service, 90-day uptime bars and incident history with updates. | ✓ |  |
-| `stock-report` | Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder. | ✓ |  |
 | `swipe-actions` | List row you swipe left to reveal action buttons. Touch, mouse drag and keyboard. | ✓ | ✓ |
-| `table` | Dense table parts with hover rows, a selected state, footer and caption. | ✓ | ✓ |
 | `tag-manager` | Create, rename, recolor and delete labels, with usage counts. | ✓ |  |
 | `terminal` | Dark terminal window with prompt lines and output. Optional typing animation. | ✓ |  |
-| `test-report` | Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. | ✓ |  |
-| `testimonial-card` | Customer quote with avatar, role and optional star rating. | ✓ | ✓ |
-| `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
-| `timesheet-report` | Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. | ✓ |  |
-| `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
-| `usage-meter` | Plan usage rows for a billing page: used of limit, percent, blue to amber to red as it fills, overage spelled out, unlimited rows. | ✓ |  |
 | `version-log` | Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter. | ✓ |  |
 
 ## AI (17, 12 on Flutter)
@@ -211,114 +166,13 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tool-call` | A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand. | ✓ | ✓ |
 | `voice-wave` | Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle. | ✓ | ✓ |
 
-## Data (95, 16 on Flutter)
-
-| Component | What it is | HTML | Flutter |
-|---|---|:-:|:-:|
-| `area-chart` | Smooth gradient areas, stacked or overlapping, that wipe in on scroll. Hover for a readout across series. | ✓ |  |
-| `audit-log` | Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top. | ✓ |  |
-| `audit-log-detail` | List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field. | ✓ |  |
-| `audit-log-pro` | The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export. | ✓ |  |
-| `audit-log-terminal` | Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red. | ✓ |  |
-| `audit-record-history` | The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time. | ✓ |  |
-| `audit-timeline` | Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box. | ✓ |  |
-| `bar-list` | Ranked list with a bar behind each row: top pages, products, sources, countries. | ✓ | ✓ |
-| `bar-race` | Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom. | ✓ |  |
-| `box-plot-chart` | Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers. | ✓ |  |
-| `budget-bars` | Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar. | ✓ |  |
-| `bullet-chart` | A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll. | ✓ |  |
-| `bump-chart` | Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it. | ✓ |  |
-| `butterfly-chart` | Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle. | ✓ |  |
-| `candlestick-chart` | Open, high, low and close per period. Green closed up, red closed down. Candles grow from their midpoint in sequence; hover for the four numbers. | ✓ |  |
-| `charts` | Sparkline, bar chart and donut in plain SVG. No chart library. | ✓ | ✓ |
-| `chord-chart` | Flow between every pair of items around a circle. Arcs sweep in, then ribbons fade in; hover an item to keep only its ribbons. | ✓ |  |
-| `circle-pack-chart` | One bubble per item, area by value, packed into a cluster. Bubbles pop out from the center biggest first; hover for the share. | ✓ |  |
-| `cohort-table` | Retention triangle: a row per signup group, a column per period, each cell the percent still active and tinted by it. | ✓ |  |
-| `combo-chart` | Bars, smooth lines and smooth areas on one chart, with an optional second scale on the right. Many values read together; hover a month for all of them. | ✓ |  |
-| `comparison-table` | Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages. | ✓ |  |
-| `countdown` | Live countdown with flipping digits. | ✓ | ✓ |
-| `data-table` | Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions. | ✓ |  |
-| `desk-kit` | Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial. | ✓ |  |
-| `dumbbell-chart` | Change per item as two dots joined by a line: before and after, plan and actual. Green when good, red when bad. | ✓ |  |
-| `feature-flag-table` | Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled. | ✓ |  |
-| `file-manager` | Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open. | ✓ |  |
-| `filter-bar` | Removable filter chips with an Add filter menu: pick a field, then a value. | ✓ |  |
-| `forecast-chart` | Solid line for what happened, dashed line inside a shaded band for what is expected. The band is the likely range. | ✓ |  |
-| `funnel-chart` | Conversion funnel with a bar per stage and the step-to-step rate. | ✓ | ✓ |
-| `gantt` | Schedule view with a bar per task, progress fill, weekend shading and a today line. | ✓ |  |
-| `gauge` | Half-circle meter with a needle that swings to the value. | ✓ | ✓ |
-| `half-donut-chart` | A semicircle split into parts with a total under the arch. Half the height of a donut, so it fits dashboard cards. | ✓ |  |
-| `health-vitals` | Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter. | ✓ |  |
-| `heat-calendar` | One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select. | ✓ |  |
-| `heatmap` | Contribution-style grid for daily activity. Cells pop in column by column. | ✓ |  |
-| `hierarchy` | Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control. | ✓ | ✓ |
-| `histogram-chart` | Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn. | ✓ |  |
-| `india-map` | India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state. | ✓ |  |
-| `kanban` | Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library. | ✓ | ✓ |
-| `kpi-strip` | A row of headline numbers sharing one border with dividers between them, with change arrows. The strip at the top of a dashboard. | ✓ |  |
-| `leaderboard` | Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll. | ✓ | ✓ |
-| `line-chart` | Multi-series line or area chart in plain SVG with grid, axis labels, legend and a hover readout. | ✓ | ✓ |
-| `live-chart` | Streaming line chart that slides left as new values arrive. You give it a function for the next value; pause it any time. | ✓ |  |
-| `log-viewer` | Terminal-style log pane: coloured levels with counts as filters, search with marked matches, and a Follow switch that tracks new lines. | ✓ |  |
-| `lollipop-chart` | A bar chart as a thin stick with a dot on the end, sorted largest first. Lighter than bars when there are many items. | ✓ |  |
-| `marimekko-chart` | Stacked 100% bars whose widths also mean something: column width is group size, block height is mix. Columns grow up on scroll. | ✓ |  |
-| `matrix-heatmap` | Rows by columns shaded by value: traffic by hour and weekday, cohort retention. Cells fade in as a wave; hover lights up the row and column. | ✓ |  |
-| `network-graph` | Dots joined by lines for services, people or links. Settled layout (no jitter); hover lights up neighbours, click selects. | ✓ |  |
-| `number-ticker` | Counts up to a value with easing once it scrolls into view. | ✓ | ✓ |
-| `order-pipeline-table` | Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions. | ✓ |  |
-| `orderlane-kanban` | Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library. | ✓ |  |
-| `org-chart` | Reporting tree with connector lines and collapsible teams. | ✓ |  |
-| `outcome-bar` | One thick rounded bar split green and red in proportion (won vs lost), a pale piece for what is still open, a big conversion number above and the counts under each part. | ✓ |  |
-| `pace-chart` | Burn-up for a monthly target: running total, the straight line you should be on, a dashed projection to month end, the target line and an ahead or behind pace chip. | ✓ |  |
-| `parallel-coordinates` | One vertical axis per measure and one line per item crossing each at its value. Compare many measures at once; hover to isolate a line. | ✓ |  |
-| `pareto-chart` | Causes sorted by size as bars plus a running-total line with an 80% mark. Shows which few causes matter most. | ✓ |  |
-| `permission-matrix` | Roles by permissions grid of checkboxes with per-column toggle and locked roles. | ✓ |  |
-| `pie-chart` | Slices of one whole that sweep around on scroll. Hover a slice or legend row and it pulls out. | ✓ |  |
-| `pivot-table` | Cross-tab of your rows: one field down the side, another across the top, sum, count, average, min or max in each cell, with totals and heat shading. | ✓ |  |
-| `progress` | Thin progress bar with four tones. | ✓ | ✓ |
-| `progress-ring` | Circular progress with an eased stroke animation. | ✓ | ✓ |
-| `punch-card-chart` | A grid of dots where dot size is the value, like commits by weekday and hour. Dots pop in on a diagonal wave. | ✓ |  |
-| `radar-chart` | Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series. | ✓ | ✓ |
-| `radial-bar-chart` | Concentric rings, one per goal, that sweep in on scroll. Legend hover highlights a ring; the middle takes any content. | ✓ |  |
-| `radial-line-chart` | A line chart bent into a circle for things that repeat: 24 hours, 12 months. A smooth closed shape grows from the middle. | ✓ |  |
-| `range-gauge` | Speedometer in coloured bands (poor, fair, good) with a needle that swings to the value and a big number. | ✓ |  |
-| `resizable-table` | Table whose columns resize by dragging the header edge or with the arrow keys. Scrolls sideways when wider than the card. | ✓ |  |
-| `return-calculator` | Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes. | ✓ |  |
-| `ridgeline-chart` | One smooth curve per row, overlapping like mountain ridges on a shared scale. Ridges rise in turn; hover one to bring it forward. | ✓ |  |
-| `ring-chart` | Concentric progress rings, one per measure against its own goal (move, exercise, stand). Rings sweep in on scroll. | ✓ |  |
-| `roadmap-timeline` | A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today. | ✓ |  |
-| `rose-chart` | Polar area chart: equal-angle petals whose length is the value. Petals bloom from the center in turn; hover one to read it. | ✓ |  |
-| `sankey-chart` | Flow diagram where ribbon width is the amount: traffic to page to outcome, budget to team. Ribbons draw in; hover follows a flow. | ✓ |  |
-| `saved-views` | Menu of saved table setups: pick one, save the current one under a name, delete. | ✓ |  |
-| `scatter-chart` | Scatter and bubble chart with axis labels, groups by color and a nearest-point hover. Points pop in one by one on scroll. | ✓ |  |
-| `slope-chart` | One line per item between two moments. Steep means big change, crossing means swapped places. Green rose, red fell. | ✓ |  |
-| `sparkline-table` | A table where every row has its own trend line and a green or red change chip. Metrics by team, product or region. | ✓ |  |
-| `stacked-bar-chart` | Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan. | ✓ | ✓ |
-| `stat-card` | KPI tile with value, trend delta and a sparkline slot. | ✓ | ✓ |
-| `stream-chart` | Streamgraph: smooth stacked flows around a center line to show shifts in mix over time. Ripples in from the left; hover a flow to focus it. | ✓ |  |
-| `sunburst-chart` | A hierarchy as concentric rings: each ring splits its parent. Rings sweep outward; hover a slice to light up its parents and children. | ✓ |  |
-| `swimlane-timeline` | Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today. | ✓ |  |
-| `token-usage-chart` | AI spend at a glance: tokens per day split into input, output and cached, with totals and an estimated cost from your prices. | ✓ |  |
-| `tree-table` | Table whose rows have child rows. Expand and collapse branches by click or arrow keys. | ✓ |  |
-| `treemap` | Tiles sized by value, packed to stay square. Budget by team, revenue by product. Spring in on scroll; hover lifts one tile and dims the rest. | ✓ |  |
-| `uptime-bar` | Status-page strip with one tick per day in green, amber or red, the uptime percentage and an incident note on hover. | ✓ | ✓ |
-| `venn-chart` | Two or three overlapping circles with a count in every region: who is in one group, who is in several. | ✓ |  |
-| `virtual-list` | Windowed list that renders only the visible rows. 100,000 items stay smooth. | ✓ |  |
-| `waffle-chart` | A grid of 100 squares, each one percent of the whole. Squares pop in as a wave; hover a legend row to light up its squares. | ✓ |  |
-| `waterfall-chart` | How a start number becomes an end number: green adds, red subtracts, blue totals. Bars drop in one after another with connector lines. | ✓ |  |
-| `webhook-log` | Recent webhook deliveries with status, time and duration. Open one for request and response bodies; failed ones can be resent. | ✓ |  |
-| `word-cloud` | Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters. | ✓ |  |
-| `world-map` | Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country. | ✓ |  |
-| `year-heatmap` | A whole year as small squares, one per day, columns are weeks (the GitHub contributions graph), tinted in five steps by value. | ✓ |  |
-
-## Feedback (14, 9 on Flutter)
+## Feedback (13, 9 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `alert` | Inline message in info, success, warning and danger. | ✓ | ✓ |
 | `banner` | Announcement bar that collapses smoothly when dismissed. | ✓ | ✓ |
 | `chart-skeleton` | Loading placeholder shaped like a bar, line, pie chart or table so the page does not jump when data arrives. | ✓ |  |
-| `confetti` | Burst of confetti from any button, or call fireConfetti(x, y) yourself. | ✓ |  |
 | `cookie-consent` | Bottom-left consent card that remembers Accept or Decline. | ✓ |  |
 | `error-state` | Full-section error or not found screen with a code or icon, explanation and retry actions. | ✓ | ✓ |
 | `loader` | Six loading animations (ring, dots, bars, pulse, orbit, dual), an indeterminate or determinate bar loader, and a loading overlay. | ✓ | ✓ |
@@ -367,57 +221,240 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `week-strip` | Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day. | ✓ | ✓ |
 | `world-clock` | Cities with live local time, a day or night icon and the hour difference from you. | ✓ |  |
 
+## Other (11, 3 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `approval-flow` | Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons. | ✓ |  |
+| `challenge-tracker` | A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo. | ✓ |  |
+| `gantt` | Schedule view with a bar per task, progress fill, weekend shading and a today line. | ✓ |  |
+| `hierarchy` | Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control. | ✓ | ✓ |
+| `kanban` | Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library. | ✓ | ✓ |
+| `onboarding-checklist` | Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible. | ✓ | ✓ |
+| `orderlane-kanban` | Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library. | ✓ |  |
+| `org-chart` | Reporting tree with connector lines and collapsible teams. | ✓ |  |
+| `review-inbox` | Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends. | ✓ |  |
+| `roadmap-timeline` | A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today. | ✓ |  |
+| `swimlane-timeline` | Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today. | ✓ |  |
+
+## Other (64, 11 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `area-chart` | Smooth gradient areas, stacked or overlapping, that wipe in on scroll. Hover for a readout across series. | ✓ |  |
+| `bar-list` | Ranked list with a bar behind each row: top pages, products, sources, countries. | ✓ | ✓ |
+| `bar-race` | Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom. | ✓ |  |
+| `box-plot-chart` | Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers. | ✓ |  |
+| `budget-bars` | Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar. | ✓ |  |
+| `bullet-chart` | A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll. | ✓ |  |
+| `bump-chart` | Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it. | ✓ |  |
+| `butterfly-chart` | Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle. | ✓ |  |
+| `candlestick-chart` | Open, high, low and close per period. Green closed up, red closed down. Candles grow from their midpoint in sequence; hover for the four numbers. | ✓ |  |
+| `charts` | Sparkline, bar chart and donut in plain SVG. No chart library. | ✓ | ✓ |
+| `chord-chart` | Flow between every pair of items around a circle. Arcs sweep in, then ribbons fade in; hover an item to keep only its ribbons. | ✓ |  |
+| `circle-pack-chart` | One bubble per item, area by value, packed into a cluster. Bubbles pop out from the center biggest first; hover for the share. | ✓ |  |
+| `combo-chart` | Bars, smooth lines and smooth areas on one chart, with an optional second scale on the right. Many values read together; hover a month for all of them. | ✓ |  |
+| `desk-kit` | Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial. | ✓ |  |
+| `dumbbell-chart` | Change per item as two dots joined by a line: before and after, plan and actual. Green when good, red when bad. | ✓ |  |
+| `forecast-chart` | Solid line for what happened, dashed line inside a shaded band for what is expected. The band is the likely range. | ✓ |  |
+| `funnel-chart` | Conversion funnel with a bar per stage and the step-to-step rate. | ✓ | ✓ |
+| `gauge` | Half-circle meter with a needle that swings to the value. | ✓ | ✓ |
+| `half-donut-chart` | A semicircle split into parts with a total under the arch. Half the height of a donut, so it fits dashboard cards. | ✓ |  |
+| `health-vitals` | Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter. | ✓ |  |
+| `heat-calendar` | One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select. | ✓ |  |
+| `heatmap` | Contribution-style grid for daily activity. Cells pop in column by column. | ✓ |  |
+| `histogram-chart` | Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn. | ✓ |  |
+| `india-map` | India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state. | ✓ |  |
+| `kpi-strip` | A row of headline numbers sharing one border with dividers between them, with change arrows. The strip at the top of a dashboard. | ✓ |  |
+| `line-chart` | Multi-series line or area chart in plain SVG with grid, axis labels, legend and a hover readout. | ✓ | ✓ |
+| `live-chart` | Streaming line chart that slides left as new values arrive. You give it a function for the next value; pause it any time. | ✓ |  |
+| `lollipop-chart` | A bar chart as a thin stick with a dot on the end, sorted largest first. Lighter than bars when there are many items. | ✓ |  |
+| `marimekko-chart` | Stacked 100% bars whose widths also mean something: column width is group size, block height is mix. Columns grow up on scroll. | ✓ |  |
+| `matrix-heatmap` | Rows by columns shaded by value: traffic by hour and weekday, cohort retention. Cells fade in as a wave; hover lights up the row and column. | ✓ |  |
+| `network-graph` | Dots joined by lines for services, people or links. Settled layout (no jitter); hover lights up neighbours, click selects. | ✓ |  |
+| `outcome-bar` | One thick rounded bar split green and red in proportion (won vs lost), a pale piece for what is still open, a big conversion number above and the counts under each part. | ✓ |  |
+| `pace-chart` | Burn-up for a monthly target: running total, the straight line you should be on, a dashed projection to month end, the target line and an ahead or behind pace chip. | ✓ |  |
+| `parallel-coordinates` | One vertical axis per measure and one line per item crossing each at its value. Compare many measures at once; hover to isolate a line. | ✓ |  |
+| `pareto-chart` | Causes sorted by size as bars plus a running-total line with an 80% mark. Shows which few causes matter most. | ✓ |  |
+| `pie-chart` | Slices of one whole that sweep around on scroll. Hover a slice or legend row and it pulls out. | ✓ |  |
+| `progress` | Thin progress bar with four tones. | ✓ | ✓ |
+| `progress-ring` | Circular progress with an eased stroke animation. | ✓ | ✓ |
+| `punch-card-chart` | A grid of dots where dot size is the value, like commits by weekday and hour. Dots pop in on a diagonal wave. | ✓ |  |
+| `radar-chart` | Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series. | ✓ | ✓ |
+| `radial-bar-chart` | Concentric rings, one per goal, that sweep in on scroll. Legend hover highlights a ring; the middle takes any content. | ✓ |  |
+| `radial-line-chart` | A line chart bent into a circle for things that repeat: 24 hours, 12 months. A smooth closed shape grows from the middle. | ✓ |  |
+| `range-gauge` | Speedometer in coloured bands (poor, fair, good) with a needle that swings to the value and a big number. | ✓ |  |
+| `return-calculator` | Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes. | ✓ |  |
+| `ridgeline-chart` | One smooth curve per row, overlapping like mountain ridges on a shared scale. Ridges rise in turn; hover one to bring it forward. | ✓ |  |
+| `ring-chart` | Concentric progress rings, one per measure against its own goal (move, exercise, stand). Rings sweep in on scroll. | ✓ |  |
+| `rose-chart` | Polar area chart: equal-angle petals whose length is the value. Petals bloom from the center in turn; hover one to read it. | ✓ |  |
+| `sankey-chart` | Flow diagram where ribbon width is the amount: traffic to page to outcome, budget to team. Ribbons draw in; hover follows a flow. | ✓ |  |
+| `scatter-chart` | Scatter and bubble chart with axis labels, groups by color and a nearest-point hover. Points pop in one by one on scroll. | ✓ |  |
+| `slope-chart` | One line per item between two moments. Steep means big change, crossing means swapped places. Green rose, red fell. | ✓ |  |
+| `stacked-bar-chart` | Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan. | ✓ | ✓ |
+| `stat-card` | KPI tile with value, trend delta and a sparkline slot. | ✓ | ✓ |
+| `stream-chart` | Streamgraph: smooth stacked flows around a center line to show shifts in mix over time. Ripples in from the left; hover a flow to focus it. | ✓ |  |
+| `sunburst-chart` | A hierarchy as concentric rings: each ring splits its parent. Rings sweep outward; hover a slice to light up its parents and children. | ✓ |  |
+| `token-usage-chart` | AI spend at a glance: tokens per day split into input, output and cached, with totals and an estimated cost from your prices. | ✓ |  |
+| `treemap` | Tiles sized by value, packed to stay square. Budget by team, revenue by product. Spring in on scroll; hover lifts one tile and dims the rest. | ✓ |  |
+| `uptime-bar` | Status-page strip with one tick per day in green, amber or red, the uptime percentage and an incident note on hover. | ✓ | ✓ |
+| `usage-meter` | Plan usage rows for a billing page: used of limit, percent, blue to amber to red as it fills, overage spelled out, unlimited rows. | ✓ |  |
+| `venn-chart` | Two or three overlapping circles with a count in every region: who is in one group, who is in several. | ✓ |  |
+| `waffle-chart` | A grid of 100 squares, each one percent of the whole. Squares pop in as a wave; hover a legend row to light up its squares. | ✓ |  |
+| `waterfall-chart` | How a start number becomes an end number: green adds, red subtracts, blue totals. Bars drop in one after another with connector lines. | ✓ |  |
+| `word-cloud` | Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters. | ✓ |  |
+| `world-map` | Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country. | ✓ |  |
+| `year-heatmap` | A whole year as small squares, one per day, columns are weeks (the GitHub contributions graph), tinted in five steps by value. | ✓ |  |
+
+## Other (20, 0 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `attendance-report` | Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals. | ✓ |  |
+| `audit-report` | Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first. | ✓ |  |
+| `balance-sheet` | Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances. | ✓ |  |
+| `expense-report` | Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category. | ✓ |  |
+| `feedback-report` | Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary. | ✓ |  |
+| `incident-report` | Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners. | ✓ |  |
+| `income-statement` | Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets. | ✓ |  |
+| `inspection-report` | Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check. | ✓ |  |
+| `invoice` | Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines. | ✓ |  |
+| `lab-report` | Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range. | ✓ |  |
+| `payroll-summary` | Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department. | ✓ |  |
+| `performance-review` | Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve. | ✓ |  |
+| `project-status-report` | Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps. | ✓ |  |
+| `report-card` | School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note. | ✓ |  |
+| `report-view` | The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer. | ✓ |  |
+| `sales-report` | Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary. | ✓ |  |
+| `sprint-report` | Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped. | ✓ |  |
+| `stock-report` | Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder. | ✓ |  |
+| `test-report` | Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. | ✓ |  |
+| `timesheet-report` | Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. | ✓ |  |
+
+## Other (26, 3 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `audit-log` | Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top. | ✓ |  |
+| `audit-log-detail` | List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field. | ✓ |  |
+| `audit-log-pro` | The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export. | ✓ |  |
+| `audit-log-terminal` | Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red. | ✓ |  |
+| `audit-record-history` | The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time. | ✓ |  |
+| `audit-timeline` | Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box. | ✓ |  |
+| `cohort-table` | Retention triangle: a row per signup group, a column per period, each cell the percent still active and tinted by it. | ✓ |  |
+| `comparison-table` | Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages. | ✓ |  |
+| `data-table` | Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions. | ✓ |  |
+| `feature-flag-table` | Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled. | ✓ |  |
+| `file-manager` | Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open. | ✓ |  |
+| `filter-bar` | Removable filter chips with an Add filter menu: pick a field, then a value. | ✓ |  |
+| `json-tree` | Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON. | ✓ |  |
+| `leaderboard` | Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll. | ✓ | ✓ |
+| `log-viewer` | Terminal-style log pane: coloured levels with counts as filters, search with marked matches, and a Follow switch that tracks new lines. | ✓ |  |
+| `order-pipeline-table` | Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions. | ✓ |  |
+| `permission-matrix` | Roles by permissions grid of checkboxes with per-column toggle and locked roles. | ✓ |  |
+| `pivot-table` | Cross-tab of your rows: one field down the side, another across the top, sum, count, average, min or max in each cell, with totals and heat shading. | ✓ |  |
+| `resizable-table` | Table whose columns resize by dragging the header edge or with the arrow keys. Scrolls sideways when wider than the card. | ✓ |  |
+| `saved-views` | Menu of saved table setups: pick one, save the current one under a name, delete. | ✓ |  |
+| `sortable-list` | Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library. | ✓ | ✓ |
+| `sparkline-table` | A table where every row has its own trend line and a green or red change chip. Metrics by team, product or region. | ✓ |  |
+| `table` | Dense table parts with hover rows, a selected state, footer and caption. | ✓ | ✓ |
+| `tree-table` | Table whose rows have child rows. Expand and collapse branches by click or arrow keys. | ✓ |  |
+| `virtual-list` | Windowed list that renders only the visible rows. 100,000 items stay smooth. | ✓ |  |
+| `webhook-log` | Recent webhook deliveries with status, time and duration. Open one for request and response bodies; failed ones can be resent. | ✓ |  |
+
+## Other (11, 5 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `border-beam` | A light beam that circles the border. For pricing cards and featured content. | ✓ |  |
+| `confetti` | Burst of confetti from any button, or call fireConfetti(x, y) yourself. | ✓ |  |
+| `countdown` | Live countdown with flipping digits. | ✓ | ✓ |
+| `marquee` | Endless logo or tag scroll with edge fade. Pauses on hover. | ✓ | ✓ |
+| `motion-hooks` | The shared motion behind boards, lists and menus: items slide to their new places, a dragged item lifts and follows a mouse or finger, and one highlight stretches to the chosen item. |  |  |
+| `number-ticker` | Counts up to a value with easing once it scrolls into view. | ✓ | ✓ |
+| `reveal` | Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each. | ✓ |  |
+| `shimmer-text` | Text with a light sweep passing over it. | ✓ | ✓ |
+| `spotlight-card` | Card with a glow and border highlight that follow the cursor. | ✓ |  |
+| `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
+| `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
+
+## Other (9, 8 on Flutter)
+
+| Component | What it is | HTML | Flutter |
+|---|---|:-:|:-:|
+| `coupon-input` | Promo code field with async validation, an error message and a removable applied chip. | ✓ | ✓ |
+| `credit-card` | Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number. | ✓ | ✓ |
+| `order-summary` | Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button. | ✓ | ✓ |
+| `order-tracker` | Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones. | ✓ | ✓ |
+| `pricing-card` | Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam. | ✓ | ✓ |
+| `pricing-comparison` | The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells. | ✓ |  |
+| `product-card` | Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price. | ✓ | ✓ |
+| `rating-breakdown` | Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll. | ✓ | ✓ |
+| `testimonial-card` | Customer quote with avatar, role and optional star rating. | ✓ | ✓ |
+
 ## Other (1, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `icons` |  |  |  |
 
-## Blocks (42)
+## Blocks (54)
 
 Full screens built from the components, with mock data you swap for your own API.
 
 | Block | Module | What it is |
 |---|---|---|
-| `admin-shell` | Layout | Full app frame: grouped sidebar with nested links, topbar with search, alerts and user menu, and a dashboard page. |
-| `analytics-dashboard` | Dashboard | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
+| `admin-shell` | App frames | Full app frame: grouped sidebar with nested links, topbar with search, alerts and user menu, and a dashboard page. |
 | `api-keys-page` | Account | Create, reveal, copy and revoke keys, with a masked secret and an empty state. |
 | `billing-page` | Account | Current plan with seat and storage usage bars, payment method card and an invoice history table. |
-| `calendar-app` | Productivity | Month and week calendar where you click a day or press New event to add an event in a dialog. |
-| `campaign-performance` | Marketing | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
-| `chat-app` | Messaging | Conversation list with unread badges beside a thread with a composer and a typing indicator. |
-| `checkout-page` | Commerce | Delivery address form with validation, shipping options, coupon code and a live order summary. |
+| `calendar-app` | App pages | Month and week calendar where you click a day or press New event to add an event in a dialog. |
+| `chat-app` | App pages | Conversation list with unread badges beside a thread with a composer and a typing indicator. |
+| `checkout-page` | Shop | Delivery address form with validation, shipping options, coupon code and a live order summary. |
 | `contact-page` | Marketing | Contact form with validation and a confirmation, beside an FAQ accordion. |
-| `crm-desk` | Dashboard | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
-| `ecommerce-dashboard` | Commerce | Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products. |
-| `employee-directory` | HRMS | Searchable table with status filter, row selection, actions and pagination. |
-| `finance-dashboard` | Dashboard | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
-| `home-desk` | Dashboard | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
-| `hrms-overview` | HRMS | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
-| `inbox` | Layout | Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile. |
-| `invoice-page` | Commerce | A full invoice with print, download and send actions. |
-| `kanban-board-page` | Dashboard | Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys. |
-| `landing-page` | Landing | Whole marketing page: navbar, hero, logos, feature grid, stats, FAQ, call to action and footer. |
-| `lead-pipeline` | Marketing | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
-| `leave-approvals` | HRMS | Manager inbox with tabs, balance bars and approve or reject toasts. |
-| `leave-request-form` | HRMS | Date range, approver combobox, multi-select notify list, working-day count and field validation. |
-| `new-hire-form` | HRMS | Sectioned onboarding form with ten dropdowns: selects, searchable comboboxes and a multi-select, plus required-field validation. |
-| `not-found-page` | Layout | A terminal-style 404: block-letter ASCII art with a flickering zero, and a working prompt that searches your routes and suggests close matches. Swap the route list and reuse it for 403 and 500. |
+| `employee-directory` | People | Searchable table with status filter, row selection, actions and pagination. |
+| `inbox` | App pages | Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile. |
+| `invoice-page` | Shop | A full invoice with print, download and send actions. |
+| `kanban-board-page` | App pages | Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys. |
+| `landing-page` | Marketing | Whole marketing page: navbar, hero, logos, feature grid, stats, FAQ, call to action and footer. |
+| `leave-approvals` | People | Manager inbox with tabs, balance bars and approve or reject toasts. |
+| `leave-request-form` | People | Date range, approver combobox, multi-select notify list, working-day count and field validation. |
+| `new-hire-form` | People | Sectioned onboarding form with ten dropdowns: selects, searchable comboboxes and a multi-select, plus required-field validation. |
+| `not-found-page` | Errors | A terminal-style 404: block-letter ASCII art with a flickering zero, and a working prompt that searches your routes and suggests close matches. Swap the route list and reuse it for 403 and 500. |
 | `notifications-page` | Account | Full-page inbox with All and Unread tabs, mark as read and mark all read. |
 | `onboarding-wizard` | Account | Four-step setup (profile, team, preferences, done) with a stepper, validation and values kept when you go back. |
-| `otp-verify` | Auth | Six-digit code entry with a resend countdown, an error state and a success screen. |
+| `otp-verify` | Sign in | Six-digit code entry with a resend countdown, an error state and a success screen. |
 | `pricing-page` | Marketing | Headline, monthly or yearly switch, three plan cards with a highlighted one, and an FAQ. |
 | `profile-page` | Account | Cover and avatar header with actions, then About (details list) and Activity (timeline) tabs. |
-| `project-overview` | Dashboard | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
-| `property-desk` | Dashboard | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
-| `reports-table` | Reports | Searchable, filterable, sortable reports table with row action menus and a details drawer. |
-| `reset-password` | Auth | Four steps: ask for email, check your inbox with a resend timer, choose a new password, done. |
-| `sales-dashboard` | Marketing | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
-| `server-error-page` | Layout | A 500 page with a retry that loads, a status link and a short incident timeline. |
+| `reports-table` | App pages | Searchable, filterable, sortable reports table with row action menus and a details drawer. |
+| `reset-password` | Sign in | Four steps: ask for email, check your inbox with a resend timer, choose a new password, done. |
+| `server-error-page` | Errors | A 500 page with a retry that loads, a status link and a short incident timeline. |
 | `settings-page` | Account | Profile form with photo and phone number, notification switches and language and time zone, in tabs. |
-| `sign-in` | Auth | Login card with validation, loading button and an error alert. |
-| `sign-up` | Auth | Registration card with name, email, password strength meter, terms checkbox, validation and a check-your-inbox confirmation. |
+| `sign-in` | Sign in | Login card with validation, loading button and an error alert. |
+| `sign-up` | Sign in | Registration card with name, email, password strength meter, terms checkbox, validation and a check-your-inbox confirmation. |
 | `team-page` | Marketing | Heading, a grid of team members with roles and short bios, and a hiring call to action. |
-| `top-nav-layout` | Layout | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
+| `top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
-| `wellbeing-desk` | Dashboard | A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. |
+| `analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
+| `campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
+| `control-tower` | Operations | A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. |
+| `crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
+| `ecommerce-dashboard` | Sales | Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products. |
+| `energy-day` | Home and health | A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again. |
+| `finance-dashboard` | Money | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
+| `home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
+| `hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
+| `incident-room` | Operations | An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover. |
+| `kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
+| `lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
+| `ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
+| `project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
+| `property-desk` | Money | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
+| `reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
+| `sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
+| `studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
+| `task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
+| `team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |
+| `trading-desk` | Money | A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards. |
+| `vitals-hub` | Home and health | A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month. |
+| `ward-board` | Operations | A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight. |
+| `wellbeing-desk` | Home and health | A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. |

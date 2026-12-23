@@ -7,13 +7,15 @@ import { finish, notes } from './gen/tag';
 import { format, tidyAttrs } from './gen/format';
 import { buildManifest } from './html-manifest.mjs';
 import { buildScript } from './gen/script';
+import { exampleFiles } from './source.mjs';
 
 // JSX in the examples compiles to __h(...) / __Fragment (see vite.gen.config.ts)
 (globalThis as unknown as Record<string, unknown>).__h = React.createElement;
 (globalThis as unknown as Record<string, unknown>).__Fragment = React.Fragment;
 
 const manifest = buildManifest() as Record<string, [string, string]>;
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync('src/examples').map((f) => f.replace(/\.tsx$/, '')).filter((s) => s !== 'motion-hooks').sort(); // hooks only, so there is no tag to show
+const examples = exampleFiles();
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : [...examples.keys()].filter((s) => s !== 'motion-hooks').sort(); // hooks only, so there is no tag to show
 fs.mkdirSync('src/html/demos', { recursive: true });
 const report: Record<string, string[]> = {};
 for (const slug of slugs) {
@@ -22,7 +24,7 @@ for (const slug of slugs) {
     // hand-written demos (for the few that cannot be generated, like 100,000 rows) win over the generated one
     const overrideFile = `src/html/overrides/${slug}.html`;
     if (fs.existsSync(overrideFile)) { fs.copyFileSync(overrideFile, `src/html/demos/${slug}.html`); continue; }
-    const mod = await import(`/src/examples/${slug}.tsx`);
+    const mod = await import(/* @vite-ignore */ `/${examples.get(slug)}`);
     const Demo = mod.default as React.ComponentType;
     let markup = tidyAttrs(finish(renderToStaticMarkup(<Demo />)));
     const flags = [] as string[];
