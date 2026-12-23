@@ -1,6 +1,6 @@
 # befui
 
-> 326 React components and 66 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 324 components are also HTML tags, and 130 are also Flutter widgets.
+> 326 React components and 67 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 324 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 930 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 940 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -69,7 +69,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ## Start from a finished screen
 
 - Admin app with a sidebar: block:admin-shell, block:top-nav-layout (no sidebar), app-shell
-- Company overview: block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
+- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
 - CRM: block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
 - Stock, orders, delivery: block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
 - Shop: block:ecommerce-dashboard, block:checkout-page, block:invoice-page
@@ -442,7 +442,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tilt-card](https://befui.vercel.app/r/tilt-card.md): 3D card that tilts toward the cursor with a moving sheen
 - [typewriter](https://befui.vercel.app/r/typewriter.md): Types, holds and deletes phrases in a loop
 
-## Dashboards (36)
+## Dashboards (37)
 
 Whole work screens, each built around one job.
 
@@ -491,6 +491,9 @@ Whole work screens, each built around one job.
 - [block:studio-planner](https://befui.vercel.app/r/block-studio-planner.md): A resource planner where the timeline is the interface
 - [block:task-desk](https://befui.vercel.app/r/block-task-desk.md): A personal task list: greeting, a summary strip
 - [block:team-pulse](https://befui.vercel.app/r/block-team-pulse.md): Team progress: three headline numbers
+
+### Daily work
+- [block:owner-overview](https://befui.vercel.app/r/block-owner-overview.md): The first screen of an ERP
 
 ## Blocks (30)
 

@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-326 copy-paste React components, 389 hand-drawn icons and 66 full-page blocks.<br/>
+326 copy-paste React components, 389 hand-drawn icons and 67 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -56,6 +56,12 @@ export default function Page() {
 That is it. `init` also reminds you of the two config lines to add: the `@` import alias and `import './index.css'` in your entry file. If your project already has a `src/index.css` (Vite's template does), see step 4 of the guide. Full walkthrough in the [setup guide](#setup-guide-from-scratch) below.
 
 ## A look around
+
+### A dashboard for daily work
+
+<a href="https://befui.vercel.app/#/dashboards/owner-overview"><img src="public/thumbs/block-owner-overview-light.webp" alt="Owner overview dashboard: five figures, a chart, a table and a list of decisions" width="900"/></a>
+
+The first screen of an ERP, fed by your own rows: `npx github:RandomKid24/befui add block:owner-overview`.
 
 ### Dashboards that take the shape of the job
 
@@ -328,7 +334,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (66)
+### Blocks (67)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -382,6 +388,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
 | `block:ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
 | `block:order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
+| `block:owner-overview` | Daily work | The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows. |
 | `block:people-wall` | Teams | Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead. |
 | `block:project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
 | `block:property-desk` | Money | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |

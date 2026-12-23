@@ -46,7 +46,7 @@ export const TASKS = {
 /** Page to build, and the finished screens to start from. Same format; screens carry `block:`. */
 export const RECIPES = {
   'Admin app with a sidebar': 'block:admin-shell; block:top-nav-layout (no sidebar); app-shell',
-  'Company overview': 'block:analytics-dashboard; block:sales-dashboard; block:finance-dashboard; block:team-pulse',
+  'ERP or business home screen, company overview': 'block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows); block:analytics-dashboard; block:sales-dashboard; block:finance-dashboard; block:team-pulse',
   'CRM': 'block:deal-radar (deals by closing date); block:revenue-studio (the funnel as the screen); block:lead-pipeline (inbox and stages); block:crm-desk; block:campaign-performance',
   'Stock, orders, delivery': 'block:warehouse-floor (racks as a floor); block:order-trail (one order and its papers); block:control-tower (shipments on a map); block:train-loader (what may stand where)',
   'Shop': 'block:ecommerce-dashboard; block:checkout-page; block:invoice-page',

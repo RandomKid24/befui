@@ -71,7 +71,7 @@ export function DashboardsIndex() {
   return (
     <div className={wrap}>
       <h1 className={h1}>Dashboards</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{dashboards.length} work screens for ERP, CRM, people and money. Each is laid out around one job, so no two look alike. Open one, use it, then add it to your app.</p>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{dashboards.length} work screens for ERP, CRM, people and money. Start with Daily work for a screen people open every morning. The others are each built around a single job. Open one, use it, then add it to your app.</p>
       <ScreenSections kind="dashboards" />
     </div>
   );

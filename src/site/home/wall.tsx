@@ -15,7 +15,7 @@ export function Wall() {
   return (
     <section className="wall relative" aria-labelledby="wall">
       <div className={`${wrap} flex flex-wrap items-end justify-between gap-6 pb-14 pt-16`}>
-        <h2 id="wall" className={`${title} sec-in text-white`}>No two<br />laid out alike</h2>
+        <h2 id="wall" className={`${title} sec-in text-white`}>A screen for<br />every job</h2>
         <div className="sec-in max-w-md">
           <p className={`${lede} text-white/70!`}>A radar for deals, a floor for stock, papers on a desk for an order. Each screen takes the shape of the job it does.</p>
           <Link to="/dashboards" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white underline underline-offset-4">All {dashboards.length} dashboards <ArrowRightIcon className="size-4" /></Link>

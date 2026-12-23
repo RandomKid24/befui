@@ -109,3 +109,11 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - llms.txt went from 90 KB to 57 KB and links to one page per component, usually 2 to 4 KB, with props read from the source. 319 of 326 components have props listed; the other seven take none of their own.
 
 **Gaps:** floating stage has no Flutter version. Scroll depth needs a browser with scroll timelines; others get the finished positions. Not tested on a real phone or with a screen reader. Installing the AI skill from GitHub is untested, only from a local folder.
+
+## Round of 24 December 2026, version 1.32.0
+- **Asked:** would people use these dashboards? Then: one people do use, with good design, not boxy.
+- **Answer:** not all day. Full-screen colour tires, one huge number takes the room of twenty rows, and filters, search, export and drill-down were missing. Bold drafts for sales, finance, people and CRM were stopped and kept in a git stash, together with the unfinished work that feeds warehouse floor, order trail and deal radar from real rows.
+- **Decision:** owner overview. One sheet without cards; groups are made by space, alignment and hairlines. A figure is a tab: it drives the sentence, the chart and the table, so every number leads to its rows. The side column holds only what needs a decision.
+- **Chart:** running total against the period before and the target, with single days as a strip under it. Day-against-day marks were tried and dropped: weekdays do not line up, so they were noise.
+- **Checked:** 8 tests for the rules and actions; empty books, 6,000 bills and 1 January opened in a browser; axe in light, dark and at 390.
+- **Next, if this one is liked:** sales and CRM, orders and stock, accounts, people, on the same layout.

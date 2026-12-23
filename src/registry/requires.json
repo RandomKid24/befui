@@ -399,6 +399,17 @@
     "icons",
     "otp-input"
   ],
+  "block:owner-overview": [
+    "button",
+    "drawer",
+    "format",
+    "icons",
+    "search-input",
+    "segmented",
+    "select",
+    "table",
+    "toast"
+  ],
   "block:people-wall": [
     "avatar",
     "button",

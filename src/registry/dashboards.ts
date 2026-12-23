@@ -2,6 +2,7 @@ import type { ScreenMeta } from './meta';
 
 /** Whole screens built around one job, in the order the site shows them. Files: src/dashboards/<slug>.tsx */
 export const dashboardMetas: ScreenMeta[] = [
+  { slug: 'owner-overview', name: 'Owner overview', module: 'Daily work', description: 'The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows.' },
   { slug: 'warehouse-floor', name: 'Warehouse floor', module: 'Operations', description: 'Stock as a 3D floor of racks that fills the screen, with panels floating over it. Colour the racks by days left, money tied up or what is not moving, and build an order that fits each rack.' },
   { slug: 'order-trail', name: 'Order trail', module: 'Operations', description: 'One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper.' },
   { slug: 'turbine-check', name: 'Turbine check', module: 'Operations', description: 'A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power.' },

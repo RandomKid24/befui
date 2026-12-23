@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.32.0 - 2026-12-24
+
+A dashboard for daily work
+
+- **Added:** Owner overview: the first screen of an ERP, without boxes. Pick a figure (sales, money received, unpaid bills, orders to send, low stock) and its chart, its rows and a plain sentence follow. A side column lists what needs a decision. It takes your own rows and calls you back for every action. (Owner overview)
+
+```bash
+npx github:RandomKid24/befui add block:owner-overview --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.31.0 - 2026-12-23
 
 Six floating dashboards, a new home page, and pages AI tools can read

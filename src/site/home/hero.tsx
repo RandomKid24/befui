@@ -10,7 +10,7 @@ import { ScreenShot } from '@/site/pages/parts';
 import { Link } from '@/site/shell/router';
 
 const Pieces = React.lazy(() => import('./hero-pieces'));
-const FEATURED = ['warehouse-floor', 'revenue-studio', 'deal-radar', 'people-wall', 'order-trail', 'invoice-deck', 'tower-section', 'box-office'];
+const FEATURED = ['owner-overview', 'warehouse-floor', 'revenue-studio', 'deal-radar', 'people-wall', 'order-trail', 'invoice-deck', 'tower-section'];
 const DESIGN = 1360;
 const TALL = 800;
 
