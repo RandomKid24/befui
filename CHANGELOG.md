@@ -13,7 +13,7 @@ Hierarchy, and HTML and Flutter brought up to date
 - **Added:** HTML: 45 more components have a ready HTML example, so every component except Motion hooks (hooks only) now has one.
 - **Changed:** HTML: the first download is 24 KB smaller, and a selected tree item is written back to the tag by itself, so trees need no script. (Tree view)
 - **Changed:** Flutter: widgets that animate without end (spinner, loaders, skeleton, shimmer, thinking, voice wave, marquee, status dot, streaming text) no longer make the rest of the screen redraw on every frame.
-- **Changed:** Home page: families are a list with their components running beside it, a new section shows one component as React, HTML and Flutter, and it is shorter to scroll.
+- **Changed:** Home page: families are a list with their components running beside it, and a new section shows one component as React, HTML and Flutter.
 - **Fixed:** Flutter: the skeleton stands still, and stops using power, when the phone asks for less motion.
 - **Fixed:** HTML: the media player example plays its sound again. (Media player)
 

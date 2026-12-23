@@ -30,7 +30,7 @@
       },
       {
         "kind": "changed",
-        "text": "Home page: families are a list with their components running beside it, a new section shows one component as React, HTML and Flutter, and it is shorter to scroll.",
+        "text": "Home page: families are a list with their components running beside it, and a new section shows one component as React, HTML and Flutter.",
         "slugs": []
       },
       {
