@@ -2,7 +2,7 @@
 
 > Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/leaderboard
+Group: Tables. See it work: https://befui.vercel.app/components/leaderboard
 
 ## When to use it
 

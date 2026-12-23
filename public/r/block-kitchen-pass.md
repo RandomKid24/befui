@@ -2,7 +2,7 @@
 
 > A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/kitchen-pass
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/kitchen-pass
 
 ## When to use it
 

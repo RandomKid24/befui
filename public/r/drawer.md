@@ -2,7 +2,7 @@
 
 > Panel that slides in from any edge and follows your finger: drag the grip to dismiss. Bottom drawers can rest half open (snap points) and be pulled to full height.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/drawer
+Group: Overlays. See it work: https://befui.vercel.app/components/drawer
 
 ## When to use it
 

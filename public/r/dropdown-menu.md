@@ -2,7 +2,7 @@
 
 > Action menu with checkbox items, shortcuts and destructive items.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/dropdown-menu
+Group: Overlays. See it work: https://befui.vercel.app/components/dropdown-menu
 
 ## When to use it
 

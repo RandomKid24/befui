@@ -2,7 +2,7 @@
 
 > Table whose columns resize by dragging the header edge or with the arrow keys. Scrolls sideways when wider than the card.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/resizable-table
+Group: Tables. See it work: https://befui.vercel.app/components/resizable-table
 
 ## When to use it
 

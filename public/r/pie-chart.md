@@ -2,7 +2,7 @@
 
 > Slices of one whole that sweep around on scroll. Hover a slice or legend row and it pulls out.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pie-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pie-chart
 
 ## When to use it
 

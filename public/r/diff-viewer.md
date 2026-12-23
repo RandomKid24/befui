@@ -2,7 +2,7 @@
 
 > Before and after text as a unified diff: red removed lines, green added lines, line numbers, and unchanged stretches folded.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/diff-viewer
+Group: Display. See it work: https://befui.vercel.app/components/diff-viewer
 
 ## When to use it
 

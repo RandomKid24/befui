@@ -2,7 +2,7 @@
 
 > Four steps: ask for email, check your inbox with a resend timer, choose a new password, done.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/reset-password
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/reset-password
 
 ## When to use it
 

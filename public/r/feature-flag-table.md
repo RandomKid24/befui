@@ -2,7 +2,7 @@
 
 > Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/feature-flag-table
+Group: Tables. See it work: https://befui.vercel.app/components/feature-flag-table
 
 ## When to use it
 

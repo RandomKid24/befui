@@ -2,7 +2,7 @@
 
 > Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/week-strip
+Group: Time. See it work: https://befui.vercel.app/components/week-strip
 
 ## When to use it
 

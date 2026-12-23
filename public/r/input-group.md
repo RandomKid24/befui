@@ -2,7 +2,7 @@
 
 > One field with text, icons or buttons attached at the start or end, like https:// or .com.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/input-group
+Group: Inputs. See it work: https://befui.vercel.app/components/input-group
 
 ## When to use it
 

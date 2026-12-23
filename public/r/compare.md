@@ -2,7 +2,7 @@
 
 > Before and after slider. Drag or use arrow keys.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/compare
+Group: Display. See it work: https://befui.vercel.app/components/compare
 
 ## When to use it
 

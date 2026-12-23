@@ -2,7 +2,7 @@
 
 > Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/attendance-report
+Group: Reports. See it work: https://befui.vercel.app/components/attendance-report
 
 ## When to use it
 

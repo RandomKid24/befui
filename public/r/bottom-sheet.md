@@ -2,7 +2,7 @@
 
 > Sheet that rises from the bottom, with a drag handle to dismiss. Radix Dialog underneath.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/bottom-sheet
+Group: Overlays. See it work: https://befui.vercel.app/components/bottom-sheet
 
 ## When to use it
 

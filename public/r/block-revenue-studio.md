@@ -2,7 +2,7 @@
 
 > The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/revenue-studio
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-studio
 
 ## When to use it
 

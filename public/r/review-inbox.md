@@ -2,7 +2,7 @@
 
 > Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/review-inbox
+Group: Planning. See it work: https://befui.vercel.app/components/review-inbox
 
 ## When to use it
 

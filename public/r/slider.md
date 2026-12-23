@@ -2,7 +2,7 @@
 
 > Native range input with a filled track and floating value bubble.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/slider
+Group: Inputs. See it work: https://befui.vercel.app/components/slider
 
 ## When to use it
 

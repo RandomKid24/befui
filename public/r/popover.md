@@ -2,7 +2,7 @@
 
 > Floating panel anchored to a trigger.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/popover
+Group: Overlays. See it work: https://befui.vercel.app/components/popover
 
 ## When to use it
 

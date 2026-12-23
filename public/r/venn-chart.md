@@ -2,7 +2,7 @@
 
 > Two or three overlapping circles with a count in every region: who is in one group, who is in several.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/venn-chart
+Group: Charts. See it work: https://befui.vercel.app/components/venn-chart
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Small editor with bold, italic, underline, heading, lists, quote and link. Value is HTML. Built on contentEditable, no dependency.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/rich-text-editor
+Group: Inputs. See it work: https://befui.vercel.app/components/rich-text-editor
 
 ## When to use it
 

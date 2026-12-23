@@ -2,7 +2,7 @@
 
 > Flow between every pair of items around a circle. Arcs sweep in, then ribbons fade in; hover an item to keep only its ribbons.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/chord-chart
+Group: Charts. See it work: https://befui.vercel.app/components/chord-chart
 
 ## When to use it
 

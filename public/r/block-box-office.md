@@ -2,7 +2,7 @@
 
 > One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/box-office
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/box-office
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Thumbs up or down for an AI answer, then reasons and an optional note. Sends once, only when the person presses Send.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/message-feedback
+Group: AI. See it work: https://befui.vercel.app/components/message-feedback
 
 ## When to use it
 

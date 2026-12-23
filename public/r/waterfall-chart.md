@@ -2,7 +2,7 @@
 
 > How a start number becomes an end number: green adds, red subtracts, blue totals. Bars drop in one after another with connector lines.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/waterfall-chart
+Group: Charts. See it work: https://befui.vercel.app/components/waterfall-chart
 
 ## When to use it
 

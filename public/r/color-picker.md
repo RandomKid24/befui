@@ -2,7 +2,7 @@
 
 > Swatches, hex field and the native picker. Always returns a six-digit hex.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/color-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/color-picker
 
 ## When to use it
 

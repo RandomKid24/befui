@@ -2,7 +2,7 @@
 
 > Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radar-chart
 
 ## When to use it
 

@@ -4,10 +4,10 @@ import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ArrowRightIcon } from '@/components/ui/icons';
 import { Skeleton } from '@/components/ui/skeleton';
-import { blocks, components, dashboards } from '@/registry';
+import { blocks, components, dashboards, item } from '@/registry';
 import { CodeBlock } from '@/site/docs/code';
 import { FlutterShot } from '@/site/docs/flutter-docs';
-import { demos as htmlDemos, HtmlLive } from '@/site/docs/html-docs';
+import { HtmlLive } from '@/site/docs/html-docs';
 import { Link } from '@/site/shell/router';
 import { flutterSlugs, htmlSlugs } from '@/site/docs/platform-lists';
 import { ScreenShot } from '@/site/pages/parts';
@@ -52,7 +52,7 @@ export function Platforms() {
   const entry = components.find((c) => c.slug === 'hierarchy')!;
   React.useEffect(() => {
     let live = true;
-    if (on === 'html' && !html) htmlDemos['/src/html/demos/hierarchy.html']?.().then((t) => live && setHtml(t));
+    if (on === 'html' && !html) item('hierarchy').then((i) => live && setHtml(i.htmlExample ?? ''));
     return () => { live = false; };
   }, [on, html]);
   const rows = [

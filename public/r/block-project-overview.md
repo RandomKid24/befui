@@ -2,7 +2,7 @@
 
 > Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/project-overview
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/project-overview
 
 ## When to use it
 

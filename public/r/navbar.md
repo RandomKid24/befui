@@ -2,7 +2,7 @@
 
 > Top bar with brand, links and actions that folds into a menu on small screens.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/navbar
+Group: Navigation. See it work: https://befui.vercel.app/components/navbar
 
 ## When to use it
 

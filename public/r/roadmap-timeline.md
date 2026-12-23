@@ -2,7 +2,7 @@
 
 > A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/roadmap-timeline
+Group: Planning. See it work: https://befui.vercel.app/components/roadmap-timeline
 
 ## When to use it
 

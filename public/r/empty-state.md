@@ -2,7 +2,7 @@
 
 > Dashed placeholder with icon, text and an action.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/empty-state
+Group: Display. See it work: https://befui.vercel.app/components/empty-state
 
 ## When to use it
 

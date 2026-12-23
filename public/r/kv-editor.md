@@ -2,7 +2,7 @@
 
 > Environment variables or headers as key and value rows: values hidden until shown, duplicate keys flagged, and paste a .env file to fill many rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/kv-editor
+Group: Inputs. See it work: https://befui.vercel.app/components/kv-editor
 
 ## When to use it
 

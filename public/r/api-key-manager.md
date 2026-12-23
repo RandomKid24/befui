@@ -2,7 +2,7 @@
 
 > List, create and revoke API keys. A new key shows once with Show and Copy; stored keys show only their start. Revoke asks first.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/api-key-manager
+Group: Inputs. See it work: https://befui.vercel.app/components/api-key-manager
 
 ## When to use it
 

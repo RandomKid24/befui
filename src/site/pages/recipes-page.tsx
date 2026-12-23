@@ -137,7 +137,7 @@ export function RecipePage({ slug }: { slug: string }) {
 
   return (
     <article className="max-w-6xl">
-      <Breadcrumb className="mb-4" items={[{ label: 'Recipes', href: '#/recipes' }, { label: r.title }]} />
+      <Breadcrumb className="mb-4" items={[{ label: 'Recipes', href: '/recipes' }, { label: r.title }]} />
       <h1 className={h1}>{r.title}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">{r.summary}</p>
       <div className="mt-5 flex flex-wrap items-center gap-3">

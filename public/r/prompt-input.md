@@ -2,7 +2,7 @@
 
 > The box you type a prompt into: grows with the text, Enter sends, Shift+Enter adds a line, and the send button turns into Stop while a reply streams.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/prompt-input
+Group: AI. See it work: https://befui.vercel.app/components/prompt-input
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > A file attached to a prompt: icon or thumbnail, name, size, an upload progress line, an error state and a remove button.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/attachment
+Group: AI. See it work: https://befui.vercel.app/components/attachment
 
 ## When to use it
 

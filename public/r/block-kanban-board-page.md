@@ -2,7 +2,7 @@
 
 > Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/kanban-board-page
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/kanban-board-page
 
 ## When to use it
 

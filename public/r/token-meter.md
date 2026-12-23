@@ -2,7 +2,7 @@
 
 > How much of a model context window is used: a bar that turns amber and red as it fills, token counts, an optional cost, and a split by prompt, files and reply.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/token-meter
+Group: AI. See it work: https://befui.vercel.app/components/token-meter
 
 ## When to use it
 

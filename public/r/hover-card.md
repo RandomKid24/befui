@@ -2,7 +2,7 @@
 
 > Rich preview that opens when you hover or focus a link, for profiles and references.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/hover-card
+Group: Overlays. See it work: https://befui.vercel.app/components/hover-card
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Windowed list that renders only the visible rows. 100,000 items stay smooth.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/virtual-list
+Group: Tables. See it work: https://befui.vercel.app/components/virtual-list
 
 ## When to use it
 

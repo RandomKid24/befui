@@ -2,7 +2,7 @@
 
 > A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/annotated-figure
+Group: Display. See it work: https://befui.vercel.app/components/annotated-figure
 
 ## When to use it
 

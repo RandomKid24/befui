@@ -2,7 +2,7 @@
 
 > Sectioned onboarding form with ten dropdowns: selects, searchable comboboxes and a multi-select, plus required-field validation.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/new-hire-form
+A whole screen, People. See it work: https://befui.vercel.app/blocks/new-hire-form
 
 ## When to use it
 

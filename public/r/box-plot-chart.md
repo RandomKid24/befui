@@ -2,7 +2,7 @@
 
 > Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/box-plot-chart
+Group: Charts. See it work: https://befui.vercel.app/components/box-plot-chart
 
 ## When to use it
 

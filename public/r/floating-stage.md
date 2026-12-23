@@ -2,7 +2,7 @@
 
 > A scene that fills the frame, such as a map or a floor plan, with panels that float over it. Drag a panel by its header or move it with the arrow keys; it stays inside and comes to the front. On a phone the panels stack under the scene.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/floating-stage
+Group: Layout. See it work: https://befui.vercel.app/components/floating-stage
 
 ## When to use it
 

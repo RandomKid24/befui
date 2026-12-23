@@ -2,7 +2,7 @@
 
 > Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/performance-review
+Group: Reports. See it work: https://befui.vercel.app/components/performance-review
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > An AI agent run as a tree of model calls, tool calls and lookups, each with a bar on a shared time scale. Click a step for its input and output.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/agent-trace
+Group: AI. See it work: https://befui.vercel.app/components/agent-trace
 
 ## When to use it
 

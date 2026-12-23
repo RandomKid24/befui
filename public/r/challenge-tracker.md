@@ -2,7 +2,7 @@
 
 > A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/challenge-tracker
+Group: Planning. See it work: https://befui.vercel.app/components/challenge-tracker
 
 ## When to use it
 

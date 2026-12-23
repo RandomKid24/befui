@@ -2,7 +2,7 @@
 
 > App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu.
 
-A whole screen, App frames. See it work: https://befui.vercel.app/#/blocks/top-nav-layout
+A whole screen, App frames. See it work: https://befui.vercel.app/blocks/top-nav-layout
 
 ## When to use it
 

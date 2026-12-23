@@ -2,7 +2,7 @@
 
 > Bordered surface with header, content and footer parts.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/card
+Group: Display. See it work: https://befui.vercel.app/components/card
 
 ## When to use it
 

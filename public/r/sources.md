@@ -2,7 +2,7 @@
 
 > Numbered citation chips (Cite) to drop inside an answer, and a SourceList of cards with title and site under it.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/sources
+Group: AI. See it work: https://befui.vercel.app/components/sources
 
 ## When to use it
 

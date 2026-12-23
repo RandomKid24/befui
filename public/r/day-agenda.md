@@ -2,7 +2,7 @@
 
 > One day as a time grid: events sit at their time, overlapping ones share the width, a red now-line marks the time.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/day-agenda
+Group: Time. See it work: https://befui.vercel.app/components/day-agenda
 
 ## When to use it
 

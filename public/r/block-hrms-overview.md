@@ -2,7 +2,7 @@
 
 > People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/hrms-overview
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/hrms-overview
 
 ## When to use it
 

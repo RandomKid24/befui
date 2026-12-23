@@ -2,7 +2,7 @@
 
 > A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/trading-desk
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-desk
 
 ## When to use it
 

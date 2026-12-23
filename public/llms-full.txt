@@ -17,7 +17,7 @@
 
 > Collapsible sections with a smooth height animation. Single or multiple open.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/accordion
+Group: Display. See it work: https://befui.vercel.app/components/accordion
 
 ### When to use it
 
@@ -88,7 +88,7 @@ Source: https://befui.vercel.app/r/accordion.json (`files[0].content`).
 
 > Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/activity-feed
+Group: Display. See it work: https://befui.vercel.app/components/activity-feed
 
 ### When to use it
 
@@ -166,7 +166,7 @@ Source: https://befui.vercel.app/r/activity-feed.json (`files[0].content`).
 
 > An AI agent run as a tree of model calls, tool calls and lookups, each with a bar on a shared time scale. Click a step for its input and output.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/agent-trace
+Group: AI. See it work: https://befui.vercel.app/components/agent-trace
 
 ### When to use it
 
@@ -249,7 +249,7 @@ Source: https://befui.vercel.app/r/agent-trace.json (`files[0].content`).
 
 > A whole AI chat in one piece: a conversation that follows the newest message with a Latest button, a greeting and starter prompts while empty, a thinking row and the prompt box pinned below.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/ai-chat
+Group: AI. See it work: https://befui.vercel.app/components/ai-chat
 
 ### When to use it
 
@@ -371,7 +371,7 @@ Source: https://befui.vercel.app/r/ai-chat.json (`files[0].content`).
 
 > One message in an AI chat: a right-aligned user bubble, or an assistant answer with copy, regenerate and thumbs actions and a blinking caret while it streams.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/ai-message
+Group: AI. See it work: https://befui.vercel.app/components/ai-message
 
 ### When to use it
 
@@ -439,7 +439,7 @@ Source: https://befui.vercel.app/r/ai-message.json (`files[0].content`).
 
 > Confirm before something destructive. Cancel and confirm, controlled by you.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/alert-dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/alert-dialog
 
 ### When to use it
 
@@ -512,7 +512,7 @@ Source: https://befui.vercel.app/r/alert-dialog.json (`files[0].content`).
 
 > Inline message in info, success, warning and danger.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/alert
+Group: Feedback. See it work: https://befui.vercel.app/components/alert
 
 ### When to use it
 
@@ -569,7 +569,7 @@ Source: https://befui.vercel.app/r/alert.json (`files[0].content`).
 
 > SVG clock for any time zone, with a second hand that ticks with a small bounce.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/analog-clock
+Group: Time. See it work: https://befui.vercel.app/components/analog-clock
 
 ### When to use it
 
@@ -629,7 +629,7 @@ Source: https://befui.vercel.app/r/analog-clock.json (`files[0].content`).
 
 > A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/annotated-figure
+Group: Display. See it work: https://befui.vercel.app/components/annotated-figure
 
 ### When to use it
 
@@ -735,7 +735,7 @@ Source: https://befui.vercel.app/r/annotated-figure.json (`files[0].content`).
 
 > List, create and revoke API keys. A new key shows once with Show and Copy; stored keys show only their start. Revoke asks first.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/api-key-manager
+Group: Inputs. See it work: https://befui.vercel.app/components/api-key-manager
 
 ### When to use it
 
@@ -814,7 +814,7 @@ Source: https://befui.vercel.app/r/api-key-manager.json (`files[0].content`).
 
 > Sidebar, topbar and scrolling content area, plus a page header.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/app-shell
+Group: Layout. See it work: https://befui.vercel.app/components/app-shell
 
 ### When to use it
 
@@ -910,7 +910,7 @@ Source: https://befui.vercel.app/r/app-shell.json (`files[0].content`).
 
 > Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/approval-flow
+Group: Planning. See it work: https://befui.vercel.app/components/approval-flow
 
 ### When to use it
 
@@ -992,7 +992,7 @@ Source: https://befui.vercel.app/r/approval-flow.json (`files[0].content`).
 
 > Smooth gradient areas, stacked or overlapping, that wipe in on scroll. Hover for a readout across series.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/area-chart
+Group: Charts. See it work: https://befui.vercel.app/components/area-chart
 
 ### When to use it
 
@@ -1079,7 +1079,7 @@ Source: https://befui.vercel.app/r/area-chart.json (`files[0].content`).
 
 > The side panel next to a chat for what the AI made: Preview and Code tabs, copy, download, expand and close.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/artifact-panel
+Group: AI. See it work: https://befui.vercel.app/components/artifact-panel
 
 ### When to use it
 
@@ -1141,7 +1141,7 @@ Source: https://befui.vercel.app/r/artifact-panel.json (`files[0].content`).
 
 > A file attached to a prompt: icon or thumbnail, name, size, an upload progress line, an error state and a remove button.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/attachment
+Group: AI. See it work: https://befui.vercel.app/components/attachment
 
 ### When to use it
 
@@ -1208,7 +1208,7 @@ Source: https://befui.vercel.app/r/attachment.json (`files[0].content`).
 
 > Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/attendance-report
+Group: Reports. See it work: https://befui.vercel.app/components/attendance-report
 
 ### When to use it
 
@@ -1292,7 +1292,7 @@ Source: https://befui.vercel.app/r/attendance-report.json (`files[0].content`).
 
 > List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-detail
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-detail
 
 ### When to use it
 
@@ -1369,7 +1369,7 @@ Source: https://befui.vercel.app/r/audit-log-detail.json (`files[0].content`).
 
 > The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-pro
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-pro
 
 ### When to use it
 
@@ -1452,7 +1452,7 @@ Source: https://befui.vercel.app/r/audit-log-pro.json (`files[0].content`).
 
 > Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-terminal
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-terminal
 
 ### When to use it
 
@@ -1529,7 +1529,7 @@ Source: https://befui.vercel.app/r/audit-log-terminal.json (`files[0].content`).
 
 > Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log
 
 ### When to use it
 
@@ -1610,7 +1610,7 @@ Source: https://befui.vercel.app/r/audit-log.json (`files[0].content`).
 
 > The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-record-history
+Group: Tables. See it work: https://befui.vercel.app/components/audit-record-history
 
 ### When to use it
 
@@ -1685,7 +1685,7 @@ Source: https://befui.vercel.app/r/audit-record-history.json (`files[0].content`
 
 > Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/audit-report
+Group: Reports. See it work: https://befui.vercel.app/components/audit-report
 
 ### When to use it
 
@@ -1766,7 +1766,7 @@ Source: https://befui.vercel.app/r/audit-report.json (`files[0].content`).
 
 > Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-timeline
+Group: Tables. See it work: https://befui.vercel.app/components/audit-timeline
 
 ### When to use it
 
@@ -1843,7 +1843,7 @@ Source: https://befui.vercel.app/r/audit-timeline.json (`files[0].content`).
 
 > Text input that suggests as you type, from a fixed list or an async search (address, place). Keyboard friendly.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/autocomplete
+Group: Inputs. See it work: https://befui.vercel.app/components/autocomplete
 
 ### When to use it
 
@@ -1901,7 +1901,7 @@ Source: https://befui.vercel.app/r/autocomplete.json (`files[0].content`).
 
 > A textarea that grows with the text up to a set number of lines, then scrolls, with an optional live character counter.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/autosize-textarea
+Group: Inputs. See it work: https://befui.vercel.app/components/autosize-textarea
 
 ### When to use it
 
@@ -1957,7 +1957,7 @@ Source: https://befui.vercel.app/r/autosize-textarea.json (`files[0].content`).
 
 > Click-to-change profile picture with instant preview, size and type checks, and a Remove link.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/avatar-upload
+Group: Inputs. See it work: https://befui.vercel.app/components/avatar-upload
 
 ### When to use it
 
@@ -2009,7 +2009,7 @@ Source: https://befui.vercel.app/r/avatar-upload.json (`files[0].content`).
 
 > Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/avatar
+Group: Display. See it work: https://befui.vercel.app/components/avatar
 
 ### When to use it
 
@@ -2106,7 +2106,7 @@ Source: https://befui.vercel.app/r/avatar.json (`files[0].content`).
 
 > Status pill with semantic colors and an optional dot.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/badge
+Group: Display. See it work: https://befui.vercel.app/components/badge
 
 ### When to use it
 
@@ -2169,7 +2169,7 @@ Source: https://befui.vercel.app/r/badge.json (`files[0].content`).
 
 > Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/balance-sheet
+Group: Reports. See it work: https://befui.vercel.app/components/balance-sheet
 
 ### When to use it
 
@@ -2253,7 +2253,7 @@ Source: https://befui.vercel.app/r/balance-sheet.json (`files[0].content`).
 
 > Announcement bar that collapses smoothly when dismissed.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/banner
+Group: Feedback. See it work: https://befui.vercel.app/components/banner
 
 ### When to use it
 
@@ -2290,7 +2290,7 @@ import { Banner } from '@/components/ui/banner';
 export default function BannerDemo() {
   return (
     <div className="w-full overflow-hidden rounded-lg border">
-      <Banner persistKey="payroll-2" action={<a href="#/" className="underline underline-offset-2">Read more</a>}>Payroll 2.0 is live for everyone.</Banner>
+      <Banner persistKey="payroll-2" action={<a href="/changelog" className="underline underline-offset-2">Read more</a>}>Payroll 2.0 is live for everyone.</Banner>
       <div className="p-6 text-sm text-muted-foreground">Dismiss the bar and the page slides up. With persistKey it stays gone on your next visit (clear site data to see it again).</div>
     </div>
   );
@@ -2310,7 +2310,7 @@ Source: https://befui.vercel.app/r/banner.json (`files[0].content`).
 
 > Ranked list with a bar behind each row: top pages, products, sources, countries.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bar-list
+Group: Charts. See it work: https://befui.vercel.app/components/bar-list
 
 ### When to use it
 
@@ -2384,7 +2384,7 @@ Source: https://befui.vercel.app/r/bar-list.json (`files[0].content`).
 
 > Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bar-race
+Group: Charts. See it work: https://befui.vercel.app/components/bar-race
 
 ### When to use it
 
@@ -2455,7 +2455,7 @@ Source: https://befui.vercel.app/r/bar-race.json (`files[0].content`).
 
 > A light beam that circles the border. For pricing cards and featured content.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/border-beam
+Group: Motion. See it work: https://befui.vercel.app/components/border-beam
 
 ### When to use it
 
@@ -2514,7 +2514,7 @@ Source: https://befui.vercel.app/r/border-beam.json (`files[0].content`).
 
 > Mobile tab bar with icons, labels, an active pill and count badges.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/bottom-nav
+Group: Navigation. See it work: https://befui.vercel.app/components/bottom-nav
 
 ### When to use it
 
@@ -2594,7 +2594,7 @@ Source: https://befui.vercel.app/r/bottom-nav.json (`files[0].content`).
 
 > Sheet that rises from the bottom, with a drag handle to dismiss. Radix Dialog underneath.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/bottom-sheet
+Group: Overlays. See it work: https://befui.vercel.app/components/bottom-sheet
 
 ### When to use it
 
@@ -2664,7 +2664,7 @@ Source: https://befui.vercel.app/r/bottom-sheet.json (`files[0].content`).
 
 > Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/box-plot-chart
+Group: Charts. See it work: https://befui.vercel.app/components/box-plot-chart
 
 ### When to use it
 
@@ -2743,7 +2743,7 @@ Source: https://befui.vercel.app/r/box-plot-chart.json (`files[0].content`).
 
 > Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/brand-icons
+Group: Display. See it work: https://befui.vercel.app/components/brand-icons
 
 ### When to use it
 
@@ -2800,7 +2800,7 @@ Source: https://befui.vercel.app/r/brand-icons.json (`files[0].content`).
 
 > Trail of parent pages.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/breadcrumb
+Group: Navigation. See it work: https://befui.vercel.app/components/breadcrumb
 
 ### When to use it
 
@@ -2847,7 +2847,7 @@ Source: https://befui.vercel.app/r/breadcrumb.json (`files[0].content`).
 
 > Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/budget-bars
+Group: Charts. See it work: https://befui.vercel.app/components/budget-bars
 
 ### When to use it
 
@@ -2921,7 +2921,7 @@ Source: https://befui.vercel.app/r/budget-bars.json (`files[0].content`).
 
 > A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bullet-chart
+Group: Charts. See it work: https://befui.vercel.app/components/bullet-chart
 
 ### When to use it
 
@@ -2995,7 +2995,7 @@ Source: https://befui.vercel.app/r/bullet-chart.json (`files[0].content`).
 
 > Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bump-chart
+Group: Charts. See it work: https://befui.vercel.app/components/bump-chart
 
 ### When to use it
 
@@ -3070,7 +3070,7 @@ Source: https://befui.vercel.app/r/bump-chart.json (`files[0].content`).
 
 > Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/butterfly-chart
+Group: Charts. See it work: https://befui.vercel.app/components/butterfly-chart
 
 ### When to use it
 
@@ -3144,7 +3144,7 @@ Source: https://befui.vercel.app/r/butterfly-chart.json (`files[0].content`).
 
 > Buttons joined into one row or column with shared borders and rounded outer corners.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/button-group
+Group: Inputs. See it work: https://befui.vercel.app/components/button-group
 
 ### When to use it
 
@@ -3208,7 +3208,7 @@ Source: https://befui.vercel.app/r/button-group.json (`files[0].content`).
 
 > Thirteen variants from plain to glow, shine and 3D press, pill shape, five sizes, loading state, and asChild for links.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/button
+Group: Inputs. See it work: https://befui.vercel.app/components/button
 
 ### When to use it
 
@@ -3266,7 +3266,7 @@ Source: https://befui.vercel.app/r/button.json (`files[0].content`).
 
 > Month grid for one day or a range. Arrow keys, Page Up/Down, Home and End work.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/calendar
+Group: Inputs. See it work: https://befui.vercel.app/components/calendar
 
 ### When to use it
 
@@ -3349,7 +3349,7 @@ Source: https://befui.vercel.app/r/calendar.json (`files[0].content`).
 
 > Open, high, low and close per period. Green closed up, red closed down. Candles grow from their midpoint in sequence; hover for the four numbers.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/candlestick-chart
+Group: Charts. See it work: https://befui.vercel.app/components/candlestick-chart
 
 ### When to use it
 
@@ -3425,7 +3425,7 @@ Source: https://befui.vercel.app/r/candlestick-chart.json (`files[0].content`).
 
 > Bordered surface with header, content and footer parts.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/card
+Group: Display. See it work: https://befui.vercel.app/components/card
 
 ### When to use it
 
@@ -3513,7 +3513,7 @@ Source: https://befui.vercel.app/r/card.json (`files[0].content`).
 
 > Scroll-snap slides with arrows and animated dots.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/carousel
+Group: Display. See it work: https://befui.vercel.app/components/carousel
 
 ### When to use it
 
@@ -3574,7 +3574,7 @@ Source: https://befui.vercel.app/r/carousel.json (`files[0].content`).
 
 > A select with a column per level for nested choices like country, state, city. Keyboard friendly; gives the full path.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/cascader
+Group: Inputs. See it work: https://befui.vercel.app/components/cascader
 
 ### When to use it
 
@@ -3652,7 +3652,7 @@ Source: https://befui.vercel.app/r/cascader.json (`files[0].content`).
 
 > A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/challenge-tracker
+Group: Planning. See it work: https://befui.vercel.app/components/challenge-tracker
 
 ### When to use it
 
@@ -3721,7 +3721,7 @@ Source: https://befui.vercel.app/r/challenge-tracker.json (`files[0].content`).
 
 > Release notes: version and date on the left, tagged New, Improved, Fixed or Removed changes on the right.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/changelog
+Group: Display. See it work: https://befui.vercel.app/components/changelog
 
 ### When to use it
 
@@ -3799,7 +3799,7 @@ Source: https://befui.vercel.app/r/changelog.json (`files[0].content`).
 
 > Loading placeholder shaped like a bar, line, pie chart or table so the page does not jump when data arrives.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/chart-skeleton
+Group: Feedback. See it work: https://befui.vercel.app/components/chart-skeleton
 
 ### When to use it
 
@@ -3854,7 +3854,7 @@ Source: https://befui.vercel.app/r/chart-skeleton.json (`files[0].content`).
 
 > Sparkline, bar chart and donut in plain SVG. No chart library.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/charts
+Group: Charts. See it work: https://befui.vercel.app/components/charts
 
 ### When to use it
 
@@ -3940,7 +3940,7 @@ Source: https://befui.vercel.app/r/charts.json (`files[0].content`).
 
 > Message bubbles with avatars, timestamps, a typing indicator and a composer. Enter sends.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/chat
+Group: Display. See it work: https://befui.vercel.app/components/chat
 
 ### When to use it
 
@@ -4022,7 +4022,7 @@ Source: https://befui.vercel.app/r/chat.json (`files[0].content`).
 
 > Checked, unchecked and indeterminate. Works for select-all rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/checkbox
+Group: Inputs. See it work: https://befui.vercel.app/components/checkbox
 
 ### When to use it
 
@@ -4096,7 +4096,7 @@ Source: https://befui.vercel.app/r/checkbox.json (`files[0].content`).
 
 > Toggleable filter chips, single or multi select.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/chip
+Group: Inputs. See it work: https://befui.vercel.app/components/chip
 
 ### When to use it
 
@@ -4156,7 +4156,7 @@ Source: https://befui.vercel.app/r/chip.json (`files[0].content`).
 
 > Flow between every pair of items around a circle. Arcs sweep in, then ribbons fade in; hover an item to keep only its ribbons.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/chord-chart
+Group: Charts. See it work: https://befui.vercel.app/components/chord-chart
 
 ### When to use it
 
@@ -4222,7 +4222,7 @@ Source: https://befui.vercel.app/r/chord-chart.json (`files[0].content`).
 
 > One bubble per item, area by value, packed into a cluster. Bubbles pop out from the center biggest first; hover for the share.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/circle-pack-chart
+Group: Charts. See it work: https://befui.vercel.app/components/circle-pack-chart
 
 ### When to use it
 
@@ -4295,7 +4295,7 @@ Source: https://befui.vercel.app/r/circle-pack-chart.json (`files[0].content`).
 
 > A numbered citation inside an answer that opens a card with the site, title and quote on hover or focus. The number is a real link.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/citation-popover
+Group: AI. See it work: https://befui.vercel.app/components/citation-popover
 
 ### When to use it
 
@@ -4364,7 +4364,7 @@ Source: https://befui.vercel.app/r/citation-popover.json (`files[0].content`).
 
 > A single new-feature hint pinned to one element with a Got it button. Lighter than a tour; can remember it was dismissed.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/coachmark
+Group: Overlays. See it work: https://befui.vercel.app/components/coachmark
 
 ### When to use it
 
@@ -4425,7 +4425,7 @@ Source: https://befui.vercel.app/r/coachmark.json (`files[0].content`).
 
 > Code with a title, optional line numbers and a copy button. No highlighter dependency.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/code-block
+Group: Display. See it work: https://befui.vercel.app/components/code-block
 
 ### When to use it
 
@@ -4477,7 +4477,7 @@ Source: https://befui.vercel.app/r/code-block.json (`files[0].content`).
 
 > Retention triangle: a row per signup group, a column per period, each cell the percent still active and tinted by it.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/cohort-table
+Group: Tables. See it work: https://befui.vercel.app/components/cohort-table
 
 ### When to use it
 
@@ -4554,7 +4554,7 @@ Source: https://befui.vercel.app/r/cohort-table.json (`files[0].content`).
 
 > One section that opens with a smooth height animation.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/collapsible
+Group: Display. See it work: https://befui.vercel.app/components/collapsible
 
 ### When to use it
 
@@ -4611,7 +4611,7 @@ Source: https://befui.vercel.app/r/collapsible.json (`files[0].content`).
 
 > Swatches, hex field and the native picker. Always returns a six-digit hex.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/color-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/color-picker
 
 ### When to use it
 
@@ -4669,7 +4669,7 @@ Source: https://befui.vercel.app/r/color-picker.json (`files[0].content`).
 
 > Bars, smooth lines and smooth areas on one chart, with an optional second scale on the right. Many values read together; hover a month for all of them.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/combo-chart
+Group: Charts. See it work: https://befui.vercel.app/components/combo-chart
 
 ### When to use it
 
@@ -4754,7 +4754,7 @@ Source: https://befui.vercel.app/r/combo-chart.json (`files[0].content`).
 
 > Searchable select, single or multiple, with descriptions under each option.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/combobox
+Group: Inputs. See it work: https://befui.vercel.app/components/combobox
 
 ### When to use it
 
@@ -4860,7 +4860,7 @@ Source: https://befui.vercel.app/r/combobox.json (`files[0].content`).
 
 > Searchable palette on cmdk. Bind it to Ctrl or Cmd K.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/command
+Group: Overlays. See it work: https://befui.vercel.app/components/command
 
 ### When to use it
 
@@ -4958,7 +4958,7 @@ Source: https://befui.vercel.app/r/command.json (`files[0].content`).
 
 > Nested comments with inline reply boxes, three levels deep.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/comment-thread
+Group: Display. See it work: https://befui.vercel.app/components/comment-thread
 
 ### When to use it
 
@@ -5031,7 +5031,7 @@ Source: https://befui.vercel.app/r/comment-thread.json (`files[0].content`).
 
 > Before and after slider. Drag or use arrow keys.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/compare
+Group: Display. See it work: https://befui.vercel.app/components/compare
 
 ### When to use it
 
@@ -5083,7 +5083,7 @@ Source: https://befui.vercel.app/r/compare.json (`files[0].content`).
 
 > Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/comparison-table
+Group: Tables. See it work: https://befui.vercel.app/components/comparison-table
 
 ### When to use it
 
@@ -5176,7 +5176,7 @@ Source: https://befui.vercel.app/r/comparison-table.json (`files[0].content`).
 
 > Burst of confetti from any button, or call fireConfetti(x, y) yourself.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/confetti
+Group: Motion. See it work: https://befui.vercel.app/components/confetti
 
 ### When to use it
 
@@ -5233,7 +5233,7 @@ Source: https://befui.vercel.app/r/confetti.json (`files[0].content`).
 
 > Right-click menu with items, shortcuts, checkbox items, labels and nested submenus.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/context-menu
+Group: Overlays. See it work: https://befui.vercel.app/components/context-menu
 
 ### When to use it
 
@@ -5397,7 +5397,7 @@ Source: https://befui.vercel.app/r/context-menu.json (`files[0].content`).
 
 > Bottom-left consent card that remembers Accept or Decline.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/cookie-consent
+Group: Feedback. See it work: https://befui.vercel.app/components/cookie-consent
 
 ### When to use it
 
@@ -5449,7 +5449,7 @@ Source: https://befui.vercel.app/r/cookie-consent.json (`files[0].content`).
 
 > Copies text and morphs to a check.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/copy-button
+Group: Inputs. See it work: https://befui.vercel.app/components/copy-button
 
 ### When to use it
 
@@ -5505,7 +5505,7 @@ Source: https://befui.vercel.app/r/copy-button.json (`files[0].content`).
 
 > Live countdown with flipping digits.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/countdown
+Group: Motion. See it work: https://befui.vercel.app/components/countdown
 
 ### When to use it
 
@@ -5557,7 +5557,7 @@ Source: https://befui.vercel.app/r/countdown.json (`files[0].content`).
 
 > Promo code field with async validation, an error message and a removable applied chip.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/coupon-input
+Group: Commerce. See it work: https://befui.vercel.app/components/coupon-input
 
 ### When to use it
 
@@ -5623,7 +5623,7 @@ Source: https://befui.vercel.app/r/coupon-input.json (`files[0].content`).
 
 > Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/credit-card
+Group: Commerce. See it work: https://befui.vercel.app/components/credit-card
 
 ### When to use it
 
@@ -5694,7 +5694,7 @@ Source: https://befui.vercel.app/r/credit-card.json (`files[0].content`).
 
 > Pick a schedule in words (every N minutes, daily, weekly, monthly) and get the cron expression, a plain sentence and the next three runs. Custom mode checks your own.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/cron-builder
+Group: Time. See it work: https://befui.vercel.app/components/cron-builder
 
 ### When to use it
 
@@ -5749,7 +5749,7 @@ Source: https://befui.vercel.app/r/cron-builder.json (`files[0].content`).
 
 > Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/csv-import
+Group: Inputs. See it work: https://befui.vercel.app/components/csv-import
 
 ### When to use it
 
@@ -5838,7 +5838,7 @@ Source: https://befui.vercel.app/r/csv-import.json (`files[0].content`).
 
 > Money field that groups digits as you type (1,25,000) and hands you a plain number.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/currency-input
+Group: Inputs. See it work: https://befui.vercel.app/components/currency-input
 
 ### When to use it
 
@@ -5898,7 +5898,7 @@ Source: https://befui.vercel.app/r/currency-input.json (`files[0].content`).
 
 > Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/data-table
+Group: Tables. See it work: https://befui.vercel.app/components/data-table
 
 ### When to use it
 
@@ -6026,7 +6026,7 @@ Source: https://befui.vercel.app/r/data-table.json (`files[0].content`).
 
 > Date and date range fields that open a calendar. The range picker has optional quick presets (Last 7 days, This month...) and a day count. Closes on pick.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/date-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/date-picker
 
 ### When to use it
 
@@ -6135,7 +6135,7 @@ Source: https://befui.vercel.app/r/date-picker.json (`files[0].content`).
 
 > A compact Last 7 days dropdown for dashboards: pick a preset and get a from and to range.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/date-preset-select
+Group: Time. See it work: https://befui.vercel.app/components/date-preset-select
 
 ### When to use it
 
@@ -6202,7 +6202,7 @@ Source: https://befui.vercel.app/r/date-preset-select.json (`files[0].content`).
 
 > One field for a day and a time: calendar on top, time picker below.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/datetime-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/datetime-picker
 
 ### When to use it
 
@@ -6267,7 +6267,7 @@ Source: https://befui.vercel.app/r/datetime-picker.json (`files[0].content`).
 
 > One day as a time grid: events sit at their time, overlapping ones share the width, a red now-line marks the time.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/day-agenda
+Group: Time. See it work: https://befui.vercel.app/components/day-agenda
 
 ### When to use it
 
@@ -6351,7 +6351,7 @@ Source: https://befui.vercel.app/r/day-agenda.json (`files[0].content`).
 
 > Label and value pairs for a details panel, in one to three columns, optionally with dividers.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/description-list
+Group: Display. See it work: https://befui.vercel.app/components/description-list
 
 ### When to use it
 
@@ -6429,7 +6429,7 @@ Source: https://befui.vercel.app/r/description-list.json (`files[0].content`).
 
 > Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/desk-kit
+Group: Charts. See it work: https://befui.vercel.app/components/desk-kit
 
 ### When to use it
 
@@ -6523,7 +6523,7 @@ Source: https://befui.vercel.app/r/desk-kit.json (`files[0].content`).
 
 > Centered modal and edge-docked sheet on Radix Dialog.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/dialog
 
 ### When to use it
 
@@ -6681,7 +6681,7 @@ Source: https://befui.vercel.app/r/dialog.json (`files[0].content`).
 
 > Before and after text as a unified diff: red removed lines, green added lines, line numbers, and unchanged stretches folded.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/diff-viewer
+Group: Display. See it work: https://befui.vercel.app/components/diff-viewer
 
 ### When to use it
 
@@ -6762,7 +6762,7 @@ Source: https://befui.vercel.app/r/diff-viewer.json (`files[0].content`).
 
 > Icons that grow toward the pointer, like the macOS dock.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/dock
+Group: Navigation. See it work: https://befui.vercel.app/components/dock
 
 ### When to use it
 
@@ -6833,7 +6833,7 @@ Source: https://befui.vercel.app/r/dock.json (`files[0].content`).
 
 > Panel that slides in from any edge and follows your finger: drag the grip to dismiss. Bottom drawers can rest half open (snap points) and be pulled to full height.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/drawer
+Group: Overlays. See it work: https://befui.vercel.app/components/drawer
 
 ### When to use it
 
@@ -6908,7 +6908,7 @@ Source: https://befui.vercel.app/r/drawer.json (`files[0].content`).
 
 > Action menu with checkbox items, shortcuts and destructive items.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/dropdown-menu
+Group: Overlays. See it work: https://befui.vercel.app/components/dropdown-menu
 
 ### When to use it
 
@@ -7035,7 +7035,7 @@ Source: https://befui.vercel.app/r/dropdown-menu.json (`files[0].content`).
 
 > Drag and drop file area with size check and removable file list.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/dropzone
+Group: Inputs. See it work: https://befui.vercel.app/components/dropzone
 
 ### When to use it
 
@@ -7090,7 +7090,7 @@ Source: https://befui.vercel.app/r/dropzone.json (`files[0].content`).
 
 > Change per item as two dots joined by a line: before and after, plan and actual. Green when good, red when bad.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/dumbbell-chart
+Group: Charts. See it work: https://befui.vercel.app/components/dumbbell-chart
 
 ### When to use it
 
@@ -7169,7 +7169,7 @@ Source: https://befui.vercel.app/r/dumbbell-chart.json (`files[0].content`).
 
 > Type lengths of time the way people say them (1h 30m, 90m, 2d) and get seconds back, with min and max messages. Tidies the text on blur.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/duration-input
+Group: Inputs. See it work: https://befui.vercel.app/components/duration-input
 
 ### When to use it
 
@@ -7233,7 +7233,7 @@ Source: https://befui.vercel.app/r/duration-input.json (`files[0].content`).
 
 > A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/editable-grid
+Group: Tables. See it work: https://befui.vercel.app/components/editable-grid
 
 ### When to use it
 
@@ -7334,7 +7334,7 @@ Source: https://befui.vercel.app/r/editable-grid.json (`files[0].content`).
 
 > Dashed placeholder with icon, text and an action.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/empty-state
+Group: Display. See it work: https://befui.vercel.app/components/empty-state
 
 ### When to use it
 
@@ -7395,7 +7395,7 @@ Source: https://befui.vercel.app/r/empty-state.json (`files[0].content`).
 
 > Full-section error or not found screen with a code or icon, explanation and retry actions.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/error-state
+Group: Feedback. See it work: https://befui.vercel.app/components/error-state
 
 ### When to use it
 
@@ -7461,7 +7461,7 @@ Source: https://befui.vercel.app/r/error-state.json (`files[0].content`).
 
 > Test questions run against several models or prompt versions side by side: pass rate per column, pass or fail per cell, open a row for every answer.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/eval-table
+Group: AI. See it work: https://befui.vercel.app/components/eval-table
 
 ### When to use it
 
@@ -7536,7 +7536,7 @@ Source: https://befui.vercel.app/r/eval-table.json (`files[0].content`).
 
 > Month view with events on their days, multi-day spans, +n more overflow, locale-aware names and RTL arrows.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/event-calendar
+Group: Time. See it work: https://befui.vercel.app/components/event-calendar
 
 ### When to use it
 
@@ -7620,7 +7620,7 @@ Source: https://befui.vercel.app/r/event-calendar.json (`files[0].content`).
 
 > Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/expense-report
+Group: Reports. See it work: https://befui.vercel.app/components/expense-report
 
 ### When to use it
 
@@ -7700,7 +7700,7 @@ Source: https://befui.vercel.app/r/expense-report.json (`files[0].content`).
 
 > Round primary action, extended with a label, or a speed dial that fans out actions.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/fab
+Group: Inputs. See it work: https://befui.vercel.app/components/fab
 
 ### When to use it
 
@@ -7777,7 +7777,7 @@ Source: https://befui.vercel.app/r/fab.json (`files[0].content`).
 
 > Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/feature-flag-table
+Group: Tables. See it work: https://befui.vercel.app/components/feature-flag-table
 
 ### When to use it
 
@@ -7849,7 +7849,7 @@ Source: https://befui.vercel.app/r/feature-flag-table.json (`files[0].content`).
 
 > Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/feedback-report
+Group: Reports. See it work: https://befui.vercel.app/components/feedback-report
 
 ### When to use it
 
@@ -7930,7 +7930,7 @@ Source: https://befui.vercel.app/r/feedback-report.json (`files[0].content`).
 
 > Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/file-manager
+Group: Tables. See it work: https://befui.vercel.app/components/file-manager
 
 ### When to use it
 
@@ -8028,7 +8028,7 @@ Source: https://befui.vercel.app/r/file-manager.json (`files[0].content`).
 
 > Folder and file tree like an editor sidebar: folders first, file-type icons, open and close, arrow-key navigation, full path on select.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/file-tree
+Group: Navigation. See it work: https://befui.vercel.app/components/file-tree
 
 ### When to use it
 
@@ -8108,7 +8108,7 @@ Source: https://befui.vercel.app/r/file-tree.json (`files[0].content`).
 
 > Multi-file drop area with a progress bar per file, cancel, retry and a concurrency limit. You supply the upload function.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/file-uploader
+Group: Inputs. See it work: https://befui.vercel.app/components/file-uploader
 
 ### When to use it
 
@@ -8175,7 +8175,7 @@ Source: https://befui.vercel.app/r/file-uploader.json (`files[0].content`).
 
 > Removable filter chips with an Add filter menu: pick a field, then a value.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/filter-bar
+Group: Tables. See it work: https://befui.vercel.app/components/filter-bar
 
 ### When to use it
 
@@ -8249,7 +8249,7 @@ Source: https://befui.vercel.app/r/filter-bar.json (`files[0].content`).
 
 > Field, operator and value rows that all must match, like the Notion or Linear filter, with a helper to filter an array.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/filter-builder
+Group: Inputs. See it work: https://befui.vercel.app/components/filter-builder
 
 ### When to use it
 
@@ -8338,7 +8338,7 @@ Source: https://befui.vercel.app/r/filter-builder.json (`files[0].content`).
 
 > Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/floating-shell
+Group: Layout. See it work: https://befui.vercel.app/components/floating-shell
 
 ### When to use it
 
@@ -8424,7 +8424,7 @@ Source: https://befui.vercel.app/r/floating-shell.json (`files[0].content`).
 
 > A scene that fills the frame, such as a map or a floor plan, with panels that float over it. Drag a panel by its header or move it with the arrow keys; it stays inside and comes to the front. On a phone the panels stack under the scene.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/floating-stage
+Group: Layout. See it work: https://befui.vercel.app/components/floating-stage
 
 ### When to use it
 
@@ -8528,7 +8528,7 @@ Source: https://befui.vercel.app/r/floating-stage.json (`files[0].content`).
 
 > Solid line for what happened, dashed line inside a shaded band for what is expected. The band is the likely range.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/forecast-chart
+Group: Charts. See it work: https://befui.vercel.app/components/forecast-chart
 
 ### When to use it
 
@@ -8594,7 +8594,7 @@ Source: https://befui.vercel.app/r/forecast-chart.json (`files[0].content`).
 
 > A form split into steps: stepper on top, one step at a time, Back and Next with per-step validation.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/form-wizard
+Group: Inputs. See it work: https://befui.vercel.app/components/form-wizard
 
 ### When to use it
 
@@ -8673,7 +8673,7 @@ Source: https://befui.vercel.app/r/form-wizard.json (`files[0].content`).
 
 > formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration and a signed Currency component. Indian rupees by default.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/format
+Group: Display. See it work: https://befui.vercel.app/components/format
 
 ### When to use it
 
@@ -8751,7 +8751,7 @@ Source: https://befui.vercel.app/r/format.json (`files[0].content`).
 
 > Conversion funnel with a bar per stage and the step-to-step rate.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/funnel-chart
+Group: Charts. See it work: https://befui.vercel.app/components/funnel-chart
 
 ### When to use it
 
@@ -8805,7 +8805,7 @@ Source: https://befui.vercel.app/r/funnel-chart.json (`files[0].content`).
 
 > Schedule view with a bar per task, progress fill, weekend shading and a today line.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/gantt
+Group: Planning. See it work: https://befui.vercel.app/components/gantt
 
 ### When to use it
 
@@ -8883,7 +8883,7 @@ Source: https://befui.vercel.app/r/gantt.json (`files[0].content`).
 
 > Half-circle meter with a needle that swings to the value.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/gauge
+Group: Charts. See it work: https://befui.vercel.app/components/gauge
 
 ### When to use it
 
@@ -8947,7 +8947,7 @@ Source: https://befui.vercel.app/r/gauge.json (`files[0].content`).
 
 > Edit a linear gradient: colours, positions, angle, two to five stops, live preview and CSS to copy.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/gradient-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/gradient-picker
 
 ### When to use it
 
@@ -9014,7 +9014,7 @@ Source: https://befui.vercel.app/r/gradient-picker.json (`files[0].content`).
 
 > A semicircle split into parts with a total under the arch. Half the height of a donut, so it fits dashboard cards.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/half-donut-chart
+Group: Charts. See it work: https://befui.vercel.app/components/half-donut-chart
 
 ### When to use it
 
@@ -9081,7 +9081,7 @@ Source: https://befui.vercel.app/r/half-donut-chart.json (`files[0].content`).
 
 > Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/health-vitals
+Group: Charts. See it work: https://befui.vercel.app/components/health-vitals
 
 ### When to use it
 
@@ -9151,7 +9151,7 @@ Source: https://befui.vercel.app/r/health-vitals.json (`files[0].content`).
 
 > One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/heat-calendar
+Group: Charts. See it work: https://befui.vercel.app/components/heat-calendar
 
 ### When to use it
 
@@ -9209,7 +9209,7 @@ Source: https://befui.vercel.app/r/heat-calendar.json (`files[0].content`).
 
 > Contribution-style grid for daily activity. Cells pop in column by column.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/heatmap
 
 ### When to use it
 
@@ -9270,7 +9270,7 @@ Source: https://befui.vercel.app/r/heatmap.json (`files[0].content`).
 
 > Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/hierarchy
+Group: Planning. See it work: https://befui.vercel.app/components/hierarchy
 
 ### When to use it
 
@@ -9405,7 +9405,7 @@ Source: https://befui.vercel.app/r/hierarchy.json (`files[0].content`).
 
 > Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/histogram-chart
+Group: Charts. See it work: https://befui.vercel.app/components/histogram-chart
 
 ### When to use it
 
@@ -9464,7 +9464,7 @@ Source: https://befui.vercel.app/r/histogram-chart.json (`files[0].content`).
 
 > A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/histogram-range
+Group: Inputs. See it work: https://befui.vercel.app/components/histogram-range
 
 ### When to use it
 
@@ -9534,7 +9534,7 @@ Source: https://befui.vercel.app/r/histogram-range.json (`files[0].content`).
 
 > Rich preview that opens when you hover or focus a link, for profiles and references.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/hover-card
+Group: Overlays. See it work: https://befui.vercel.app/components/hover-card
 
 ### When to use it
 
@@ -9619,7 +9619,7 @@ Source: https://befui.vercel.app/r/hover-card.json (`files[0].content`).
 
 > Every befui icon as a React component, drawn on one grid. They follow the text colour and size, and can redraw on hover.
 
-Group: Display. See it work: https://befui.vercel.app/#/icons
+Group: Display. See it work: https://befui.vercel.app/icons
 
 ### Add it
 
@@ -9654,7 +9654,7 @@ Source: https://befui.vercel.app/r/icons.json (`files[0].content`).
 
 > Masonry grid of images of different heights with a hover zoom and caption. onSelect gives the index.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/image-gallery
+Group: Display. See it work: https://befui.vercel.app/components/image-gallery
 
 ### When to use it
 
@@ -9723,7 +9723,7 @@ Source: https://befui.vercel.app/r/image-gallery.json (`files[0].content`).
 
 > Thumbnail grid with remove buttons, a cover label and a drop tile. Limits count, type and size.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/image-upload
+Group: Inputs. See it work: https://befui.vercel.app/components/image-upload
 
 ### When to use it
 
@@ -9776,7 +9776,7 @@ Source: https://befui.vercel.app/r/image-upload.json (`files[0].content`).
 
 > Lightbox with arrows, click to zoom and keyboard control.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/image-viewer
+Group: Overlays. See it work: https://befui.vercel.app/components/image-viewer
 
 ### When to use it
 
@@ -9858,7 +9858,7 @@ Source: https://befui.vercel.app/r/image-viewer.json (`files[0].content`).
 
 > Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/incident-report
+Group: Reports. See it work: https://befui.vercel.app/components/incident-report
 
 ### When to use it
 
@@ -9949,7 +9949,7 @@ Source: https://befui.vercel.app/r/incident-report.json (`files[0].content`).
 
 > Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/income-statement
+Group: Reports. See it work: https://befui.vercel.app/components/income-statement
 
 ### When to use it
 
@@ -10033,7 +10033,7 @@ Source: https://befui.vercel.app/r/income-statement.json (`files[0].content`).
 
 > India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/india-map
+Group: Charts. See it work: https://befui.vercel.app/components/india-map
 
 ### When to use it
 
@@ -10133,7 +10133,7 @@ Source: https://befui.vercel.app/r/india-map.json (`files[0].content`).
 
 > Text that becomes a field on click. Enter saves, Escape cancels.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/inline-edit
+Group: Inputs. See it work: https://befui.vercel.app/components/inline-edit
 
 ### When to use it
 
@@ -10186,7 +10186,7 @@ Source: https://befui.vercel.app/r/inline-edit.json (`files[0].content`).
 
 > One field with text, icons or buttons attached at the start or end, like https:// or .com.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/input-group
+Group: Inputs. See it work: https://befui.vercel.app/components/input-group
 
 ### When to use it
 
@@ -10266,7 +10266,7 @@ Source: https://befui.vercel.app/r/input-group.json (`files[0].content`).
 
 > Text input and textarea with icon, trailing slot, and invalid state.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/input
+Group: Inputs. See it work: https://befui.vercel.app/components/input
 
 ### When to use it
 
@@ -10341,7 +10341,7 @@ Source: https://befui.vercel.app/r/input.json (`files[0].content`).
 
 > Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/inspection-report
+Group: Reports. See it work: https://befui.vercel.app/components/inspection-report
 
 ### When to use it
 
@@ -10432,7 +10432,7 @@ Source: https://befui.vercel.app/r/inspection-report.json (`files[0].content`).
 
 > Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/invoice
+Group: Reports. See it work: https://befui.vercel.app/components/invoice
 
 ### When to use it
 
@@ -10525,7 +10525,7 @@ Source: https://befui.vercel.app/r/invoice.json (`files[0].content`).
 
 > Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/json-tree
+Group: Tables. See it work: https://befui.vercel.app/components/json-tree
 
 ### When to use it
 
@@ -10588,7 +10588,7 @@ Source: https://befui.vercel.app/r/json-tree.json (`files[0].content`).
 
 > Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/kanban
+Group: Planning. See it work: https://befui.vercel.app/components/kanban
 
 ### When to use it
 
@@ -10697,7 +10697,7 @@ Source: https://befui.vercel.app/r/kanban.json (`files[0].content`).
 
 > Keyboard key hint.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/kbd
+Group: Display. See it work: https://befui.vercel.app/components/kbd
 
 ### When to use it
 
@@ -10747,7 +10747,7 @@ Source: https://befui.vercel.app/r/kbd.json (`files[0].content`).
 
 > A row of headline numbers sharing one border with dividers between them, with change arrows. The strip at the top of a dashboard.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/kpi-strip
+Group: Charts. See it work: https://befui.vercel.app/components/kpi-strip
 
 ### When to use it
 
@@ -10819,7 +10819,7 @@ Source: https://befui.vercel.app/r/kpi-strip.json (`files[0].content`).
 
 > Environment variables or headers as key and value rows: values hidden until shown, duplicate keys flagged, and paste a .env file to fill many rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/kv-editor
+Group: Inputs. See it work: https://befui.vercel.app/components/kv-editor
 
 ### When to use it
 
@@ -10888,7 +10888,7 @@ Source: https://befui.vercel.app/r/kv-editor.json (`files[0].content`).
 
 > Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/lab-report
+Group: Reports. See it work: https://befui.vercel.app/components/lab-report
 
 ### When to use it
 
@@ -10970,7 +10970,7 @@ Source: https://befui.vercel.app/r/lab-report.json (`files[0].content`).
 
 > Label with required marker, plus Field for label, control and hint or error.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/label
+Group: Inputs. See it work: https://befui.vercel.app/components/label
 
 ### When to use it
 
@@ -11043,7 +11043,7 @@ Source: https://befui.vercel.app/r/label.json (`files[0].content`).
 
 > Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/landing-sections
+Group: Layout. See it work: https://befui.vercel.app/components/landing-sections
 
 ### When to use it
 
@@ -11179,7 +11179,7 @@ Source: https://befui.vercel.app/r/landing-sections.json (`files[0].content`).
 
 > Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/leaderboard
+Group: Tables. See it work: https://befui.vercel.app/components/leaderboard
 
 ### When to use it
 
@@ -11255,7 +11255,7 @@ Source: https://befui.vercel.app/r/leaderboard.json (`files[0].content`).
 
 > Multi-series line or area chart in plain SVG with grid, axis labels, legend and a hover readout.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/line-chart
+Group: Charts. See it work: https://befui.vercel.app/components/line-chart
 
 ### When to use it
 
@@ -11336,7 +11336,7 @@ Source: https://befui.vercel.app/r/line-chart.json (`files[0].content`).
 
 > Streaming line chart that slides left as new values arrive. You give it a function for the next value; pause it any time.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/live-chart
+Group: Charts. See it work: https://befui.vercel.app/components/live-chart
 
 ### When to use it
 
@@ -11400,7 +11400,7 @@ Source: https://befui.vercel.app/r/live-chart.json (`files[0].content`).
 
 > Six loading animations (ring, dots, bars, pulse, orbit, dual), an indeterminate or determinate bar loader, and a loading overlay.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/loader
+Group: Feedback. See it work: https://befui.vercel.app/components/loader
 
 ### When to use it
 
@@ -11501,7 +11501,7 @@ Source: https://befui.vercel.app/r/loader.json (`files[0].content`).
 
 > Terminal-style log pane: coloured levels with counts as filters, search with marked matches, and a Follow switch that tracks new lines.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/log-viewer
+Group: Tables. See it work: https://befui.vercel.app/components/log-viewer
 
 ### When to use it
 
@@ -11572,7 +11572,7 @@ Source: https://befui.vercel.app/r/log-viewer.json (`files[0].content`).
 
 > A full sign-in screen with an entry pass that fills in from the email and gets stamped. Domain typo hint, Caps Lock warning, loading, refused and signed-in states.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/login-pass
+Group: Inputs. See it work: https://befui.vercel.app/components/login-pass
 
 ### When to use it
 
@@ -11642,7 +11642,7 @@ Source: https://befui.vercel.app/r/login-pass.json (`files[0].content`).
 
 > A bar chart as a thin stick with a dot on the end, sorted largest first. Lighter than bars when there are many items.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/lollipop-chart
+Group: Charts. See it work: https://befui.vercel.app/components/lollipop-chart
 
 ### When to use it
 
@@ -11703,7 +11703,7 @@ Source: https://befui.vercel.app/r/lollipop-chart.json (`files[0].content`).
 
 > Stacked 100% bars whose widths also mean something: column width is group size, block height is mix. Columns grow up on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/marimekko-chart
+Group: Charts. See it work: https://befui.vercel.app/components/marimekko-chart
 
 ### When to use it
 
@@ -11779,7 +11779,7 @@ Source: https://befui.vercel.app/r/marimekko-chart.json (`files[0].content`).
 
 > Renders Markdown text as styled elements with no HTML injection: headings, bold, italic, code, code blocks, lists, quotes and safe links. For AI answers and notes.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/markdown
+Group: Display. See it work: https://befui.vercel.app/components/markdown
 
 ### When to use it
 
@@ -11848,7 +11848,7 @@ Source: https://befui.vercel.app/r/markdown.json (`files[0].content`).
 
 > Endless logo or tag scroll with edge fade. Pauses on hover.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/marquee
+Group: Motion. See it work: https://befui.vercel.app/components/marquee
 
 ### When to use it
 
@@ -11910,7 +11910,7 @@ Source: https://befui.vercel.app/r/marquee.json (`files[0].content`).
 
 > Rows by columns shaded by value: traffic by hour and weekday, cohort retention. Cells fade in as a wave; hover lights up the row and column.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/matrix-heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/matrix-heatmap
 
 ### When to use it
 
@@ -11971,7 +11971,7 @@ Source: https://befui.vercel.app/r/matrix-heatmap.json (`files[0].content`).
 
 > Video or audio player with themed controls: play, seek, time, mute and fullscreen.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/media-player
+Group: Display. See it work: https://befui.vercel.app/components/media-player
 
 ### When to use it
 
@@ -12034,7 +12034,7 @@ Source: https://befui.vercel.app/r/media-player.json (`files[0].content`).
 
 > Textarea that suggests people when you type @. Arrow keys and Enter pick.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/mention-input
+Group: Inputs. See it work: https://befui.vercel.app/components/mention-input
 
 ### When to use it
 
@@ -12111,7 +12111,7 @@ Source: https://befui.vercel.app/r/mention-input.json (`files[0].content`).
 
 > Desktop-app style bar of menus (File, Edit, View) with shortcuts and checkable items.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/menubar
+Group: Navigation. See it work: https://befui.vercel.app/components/menubar
 
 ### When to use it
 
@@ -12246,7 +12246,7 @@ Source: https://befui.vercel.app/r/menubar.json (`files[0].content`).
 
 > Thumbs up or down for an AI answer, then reasons and an optional note. Sends once, only when the person presses Send.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/message-feedback
+Group: AI. See it work: https://befui.vercel.app/components/message-feedback
 
 ### When to use it
 
@@ -12301,7 +12301,7 @@ Source: https://befui.vercel.app/r/message-feedback.json (`files[0].content`).
 
 > Compact button that opens a list of models with a description, context size and tags such as Fast or Vision.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/model-picker
+Group: AI. See it work: https://befui.vercel.app/components/model-picker
 
 ### When to use it
 
@@ -12380,7 +12380,7 @@ Source: https://befui.vercel.app/r/model-picker.json (`files[0].content`).
 
 > The shared motion behind boards, lists and menus: items slide to their new places, a dragged item lifts and follows a mouse or finger, and one highlight stretches to the chosen item.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/motion-hooks
+Group: Motion. See it work: https://befui.vercel.app/components/motion-hooks
 
 ### When to use it
 
@@ -12434,7 +12434,7 @@ Source: https://befui.vercel.app/r/motion-hooks.json (`files[0].content`).
 
 > Top bar with brand, links and actions that folds into a menu on small screens.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/navbar
+Group: Navigation. See it work: https://befui.vercel.app/components/navbar
 
 ### When to use it
 
@@ -12511,7 +12511,7 @@ Source: https://befui.vercel.app/r/navbar.json (`files[0].content`).
 
 > Desktop top-bar menu whose items open mega-menu panels, with keyboard and focus handled.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/navigation-menu
+Group: Navigation. See it work: https://befui.vercel.app/components/navigation-menu
 
 ### When to use it
 
@@ -12646,7 +12646,7 @@ Source: https://befui.vercel.app/r/navigation-menu.json (`files[0].content`).
 
 > Dots joined by lines for services, people or links. Settled layout (no jitter); hover lights up neighbours, click selects.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/network-graph
+Group: Charts. See it work: https://befui.vercel.app/components/network-graph
 
 ### When to use it
 
@@ -12725,7 +12725,7 @@ Source: https://befui.vercel.app/r/network-graph.json (`files[0].content`).
 
 > Bell with an unread count and a popover list. Click marks read, Mark all read clears it.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/notification-center
+Group: Feedback. See it work: https://befui.vercel.app/components/notification-center
 
 ### When to use it
 
@@ -12794,7 +12794,7 @@ Source: https://befui.vercel.app/r/notification-center.json (`files[0].content`)
 
 > Grid of events by channel (email, push, SMS, in-app) with a switch per cell and a switch per channel.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/notification-preferences
+Group: Inputs. See it work: https://befui.vercel.app/components/notification-preferences
 
 ### When to use it
 
@@ -12868,7 +12868,7 @@ Source: https://befui.vercel.app/r/notification-preferences.json (`files[0].cont
 
 > The 0 to 10 recommend question with a follow-up that changes for detractors, passives and promoters. Arrow keys move the score.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/nps-survey
+Group: Feedback. See it work: https://befui.vercel.app/components/nps-survey
 
 ### When to use it
 
@@ -12924,7 +12924,7 @@ Source: https://befui.vercel.app/r/nps-survey.json (`files[0].content`).
 
 > Number field with plus and minus buttons and arrow keys.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/number-stepper
+Group: Inputs. See it work: https://befui.vercel.app/components/number-stepper
 
 ### When to use it
 
@@ -12981,7 +12981,7 @@ Source: https://befui.vercel.app/r/number-stepper.json (`files[0].content`).
 
 > Counts up to a value with easing once it scrolls into view.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/number-ticker
+Group: Motion. See it work: https://befui.vercel.app/components/number-ticker
 
 ### When to use it
 
@@ -13058,7 +13058,7 @@ Source: https://befui.vercel.app/r/number-ticker.json (`files[0].content`).
 
 > Mobile first-run intro with swipeable slides, dots, Skip and a final Get started button.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/onboarding-carousel
+Group: Navigation. See it work: https://befui.vercel.app/components/onboarding-carousel
 
 ### When to use it
 
@@ -13132,7 +13132,7 @@ Source: https://befui.vercel.app/r/onboarding-carousel.json (`files[0].content`)
 
 > Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/onboarding-checklist
+Group: Planning. See it work: https://befui.vercel.app/components/onboarding-checklist
 
 ### When to use it
 
@@ -13204,7 +13204,7 @@ Source: https://befui.vercel.app/r/onboarding-checklist.json (`files[0].content`
 
 > Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/order-pipeline-table
+Group: Tables. See it work: https://befui.vercel.app/components/order-pipeline-table
 
 ### When to use it
 
@@ -13299,7 +13299,7 @@ Source: https://befui.vercel.app/r/order-pipeline-table.json (`files[0].content`
 
 > Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/order-summary
+Group: Commerce. See it work: https://befui.vercel.app/components/order-summary
 
 ### When to use it
 
@@ -13389,7 +13389,7 @@ Source: https://befui.vercel.app/r/order-summary.json (`files[0].content`).
 
 > Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/order-tracker
+Group: Commerce. See it work: https://befui.vercel.app/components/order-tracker
 
 ### When to use it
 
@@ -13465,7 +13465,7 @@ Source: https://befui.vercel.app/r/order-tracker.json (`files[0].content`).
 
 > Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/orderlane-kanban
+Group: Planning. See it work: https://befui.vercel.app/components/orderlane-kanban
 
 ### When to use it
 
@@ -13781,7 +13781,7 @@ Source: https://befui.vercel.app/r/orderlane-kanban.json (`files[0].content`).
 
 > Reporting tree with connector lines and collapsible teams.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/org-chart
+Group: Planning. See it work: https://befui.vercel.app/components/org-chart
 
 ### When to use it
 
@@ -13854,7 +13854,7 @@ Source: https://befui.vercel.app/r/org-chart.json (`files[0].content`).
 
 > The workspace dropdown at the top of a sidebar: current workspace and plan, a menu to switch, and a Create workspace row.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/org-switcher
+Group: Navigation. See it work: https://befui.vercel.app/components/org-switcher
 
 ### When to use it
 
@@ -13919,7 +13919,7 @@ Source: https://befui.vercel.app/r/org-switcher.json (`files[0].content`).
 
 > Code boxes with paste, backspace, arrow keys and autofill. Digits land as you type, ripple while the code is checked, turn green on success and shake on error.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/otp-input
+Group: Inputs. See it work: https://befui.vercel.app/components/otp-input
 
 ### When to use it
 
@@ -14003,7 +14003,7 @@ Source: https://befui.vercel.app/r/otp-input.json (`files[0].content`).
 
 > One thick rounded bar split green and red in proportion (won vs lost), a pale piece for what is still open, a big conversion number above and the counts under each part.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/outcome-bar
+Group: Charts. See it work: https://befui.vercel.app/components/outcome-bar
 
 ### When to use it
 
@@ -14076,7 +14076,7 @@ Source: https://befui.vercel.app/r/outcome-bar.json (`files[0].content`).
 
 > Burn-up for a monthly target: running total, the straight line you should be on, a dashed projection to month end, the target line and an ahead or behind pace chip.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pace-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pace-chart
 
 ### When to use it
 
@@ -14145,7 +14145,7 @@ Source: https://befui.vercel.app/r/pace-chart.json (`files[0].content`).
 
 > Page buttons with ellipsis for long ranges.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/pagination
+Group: Navigation. See it work: https://befui.vercel.app/components/pagination
 
 ### When to use it
 
@@ -14197,7 +14197,7 @@ Source: https://befui.vercel.app/r/pagination.json (`files[0].content`).
 
 > A weekly plan you paint by dragging: opening hours, heating or on-call cover. Pick a level, drag across the cells, or use arrows and Space.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/paint-grid
+Group: Inputs. See it work: https://befui.vercel.app/components/paint-grid
 
 ### When to use it
 
@@ -14272,7 +14272,7 @@ Source: https://befui.vercel.app/r/paint-grid.json (`files[0].content`).
 
 > One vertical axis per measure and one line per item crossing each at its value. Compare many measures at once; hover to isolate a line.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/parallel-coordinates
+Group: Charts. See it work: https://befui.vercel.app/components/parallel-coordinates
 
 ### When to use it
 
@@ -14363,7 +14363,7 @@ Source: https://befui.vercel.app/r/parallel-coordinates.json (`files[0].content`
 
 > Causes sorted by size as bars plus a running-total line with an 80% mark. Shows which few causes matter most.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pareto-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pareto-chart
 
 ### When to use it
 
@@ -14423,7 +14423,7 @@ Source: https://befui.vercel.app/r/pareto-chart.json (`files[0].content`).
 
 > Show and hide toggle with an optional strength meter.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/password-input
+Group: Inputs. See it work: https://befui.vercel.app/components/password-input
 
 ### When to use it
 
@@ -14479,7 +14479,7 @@ Source: https://befui.vercel.app/r/password-input.json (`files[0].content`).
 
 > Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/payroll-summary
+Group: Reports. See it work: https://befui.vercel.app/components/payroll-summary
 
 ### When to use it
 
@@ -14564,7 +14564,7 @@ Source: https://befui.vercel.app/r/payroll-summary.json (`files[0].content`).
 
 > Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/performance-review
+Group: Reports. See it work: https://befui.vercel.app/components/performance-review
 
 ### When to use it
 
@@ -14655,7 +14655,7 @@ Source: https://befui.vercel.app/r/performance-review.json (`files[0].content`).
 
 > Roles by permissions grid of checkboxes with per-column toggle and locked roles.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/permission-matrix
+Group: Tables. See it work: https://befui.vercel.app/components/permission-matrix
 
 ### When to use it
 
@@ -14741,7 +14741,7 @@ Source: https://befui.vercel.app/r/permission-matrix.json (`files[0].content`).
 
 > Phone field with a country picker. Groups digits as you type and hands back the E.164 number and whether it is complete.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/phone-input
+Group: Inputs. See it work: https://befui.vercel.app/components/phone-input
 
 ### When to use it
 
@@ -14822,7 +14822,7 @@ Source: https://befui.vercel.app/r/phone-input.json (`files[0].content`).
 
 > Slices of one whole that sweep around on scroll. Hover a slice or legend row and it pulls out.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pie-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pie-chart
 
 ### When to use it
 
@@ -14892,7 +14892,7 @@ Source: https://befui.vercel.app/r/pie-chart.json (`files[0].content`).
 
 > Cross-tab of your rows: one field down the side, another across the top, sum, count, average, min or max in each cell, with totals and heat shading.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/pivot-table
+Group: Tables. See it work: https://befui.vercel.app/components/pivot-table
 
 ### When to use it
 
@@ -14961,7 +14961,7 @@ Source: https://befui.vercel.app/r/pivot-table.json (`files[0].content`).
 
 > A small are-you-sure bubble anchored to the button that was pressed. Lighter than an alert dialog.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/popconfirm
+Group: Overlays. See it work: https://befui.vercel.app/components/popconfirm
 
 ### When to use it
 
@@ -15020,7 +15020,7 @@ Source: https://befui.vercel.app/r/popconfirm.json (`files[0].content`).
 
 > Floating panel anchored to a trigger.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/popover
+Group: Overlays. See it work: https://befui.vercel.app/components/popover
 
 ### When to use it
 
@@ -15102,7 +15102,7 @@ Source: https://befui.vercel.app/r/popover.json (`files[0].content`).
 
 > Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/pricing-card
+Group: Commerce. See it work: https://befui.vercel.app/components/pricing-card
 
 ### When to use it
 
@@ -15172,7 +15172,7 @@ Source: https://befui.vercel.app/r/pricing-card.json (`files[0].content`).
 
 > The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/pricing-comparison
+Group: Commerce. See it work: https://befui.vercel.app/components/pricing-comparison
 
 ### When to use it
 
@@ -15254,7 +15254,7 @@ Source: https://befui.vercel.app/r/pricing-comparison.json (`files[0].content`).
 
 > Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/product-card
+Group: Commerce. See it work: https://befui.vercel.app/components/product-card
 
 ### When to use it
 
@@ -15340,7 +15340,7 @@ Source: https://befui.vercel.app/r/product-card.json (`files[0].content`).
 
 > Person card with banner, avatar, role, stats and an actions slot.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/profile-card
+Group: Display. See it work: https://befui.vercel.app/components/profile-card
 
 ### When to use it
 
@@ -15401,7 +15401,7 @@ Source: https://befui.vercel.app/r/profile-card.json (`files[0].content`).
 
 > Circular progress with an eased stroke animation.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/progress-ring
+Group: Charts. See it work: https://befui.vercel.app/components/progress-ring
 
 ### When to use it
 
@@ -15466,7 +15466,7 @@ Source: https://befui.vercel.app/r/progress-ring.json (`files[0].content`).
 
 > Thin progress bar with four tones.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/progress
+Group: Charts. See it work: https://befui.vercel.app/components/progress
 
 ### When to use it
 
@@ -15524,7 +15524,7 @@ Source: https://befui.vercel.app/r/progress.json (`files[0].content`).
 
 > Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/project-status-report
+Group: Reports. See it work: https://befui.vercel.app/components/project-status-report
 
 ### When to use it
 
@@ -15617,7 +15617,7 @@ Source: https://befui.vercel.app/r/project-status-report.json (`files[0].content
 
 > The box you type a prompt into: grows with the text, Enter sends, Shift+Enter adds a line, and the send button turns into Stop while a reply streams.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/prompt-input
+Group: AI. See it work: https://befui.vercel.app/components/prompt-input
 
 ### When to use it
 
@@ -15701,7 +15701,7 @@ Source: https://befui.vercel.app/r/prompt-input.json (`files[0].content`).
 
 > Starter prompts for an empty chat, as two-line cards or compact chips. Selecting one fills the prompt box.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/prompt-suggestions
+Group: AI. See it work: https://befui.vercel.app/components/prompt-suggestions
 
 ### When to use it
 
@@ -15774,7 +15774,7 @@ Source: https://befui.vercel.app/r/prompt-suggestions.json (`files[0].content`).
 
 > Scroll area you pull down from the top to refresh, with a spinner until your promise settles.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/pull-to-refresh
+Group: Feedback. See it work: https://befui.vercel.app/components/pull-to-refresh
 
 ### When to use it
 
@@ -15838,7 +15838,7 @@ Source: https://befui.vercel.app/r/pull-to-refresh.json (`files[0].content`).
 
 > A grid of dots where dot size is the value, like commits by weekday and hour. Dots pop in on a diagonal wave.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/punch-card-chart
+Group: Charts. See it work: https://befui.vercel.app/components/punch-card-chart
 
 ### When to use it
 
@@ -15897,7 +15897,7 @@ Source: https://befui.vercel.app/r/punch-card-chart.json (`files[0].content`).
 
 > A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/qr-code
+Group: Display. See it work: https://befui.vercel.app/components/qr-code
 
 ### When to use it
 
@@ -15940,7 +15940,7 @@ import { Input } from '@/components/ui/input';
 import { QrCode } from '@/components/ui/qr-code';
 
 export default function QrCodeDemo() {
-  const [link, setLink] = React.useState('https://befui.vercel.app/#/components/qr-code');
+  const [link, setLink] = React.useState('https://befui.vercel.app/components/qr-code');
   return (
     <div className="grid w-full max-w-sm gap-4">
       <div className="flex flex-wrap items-end gap-6">
@@ -15969,7 +15969,7 @@ Source: https://befui.vercel.app/r/qr-code.json (`files[0].content`).
 
 > Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radar-chart
 
 ### When to use it
 
@@ -16044,7 +16044,7 @@ Source: https://befui.vercel.app/r/radar-chart.json (`files[0].content`).
 
 > Concentric rings, one per goal, that sweep in on scroll. Legend hover highlights a ring; the middle takes any content.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radial-bar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radial-bar-chart
 
 ### When to use it
 
@@ -16118,7 +16118,7 @@ Source: https://befui.vercel.app/r/radial-bar-chart.json (`files[0].content`).
 
 > A line chart bent into a circle for things that repeat: 24 hours, 12 months. A smooth closed shape grows from the middle.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radial-line-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radial-line-chart
 
 ### When to use it
 
@@ -16186,7 +16186,7 @@ Source: https://befui.vercel.app/r/radial-line-chart.json (`files[0].content`).
 
 > Native radios as selectable cards with descriptions.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/radio-group
+Group: Inputs. See it work: https://befui.vercel.app/components/radio-group
 
 ### When to use it
 
@@ -16263,7 +16263,7 @@ Source: https://befui.vercel.app/r/radio-group.json (`files[0].content`).
 
 > Speedometer in coloured bands (poor, fair, good) with a needle that swings to the value and a big number.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/range-gauge
+Group: Charts. See it work: https://befui.vercel.app/components/range-gauge
 
 ### When to use it
 
@@ -16344,7 +16344,7 @@ Source: https://befui.vercel.app/r/range-gauge.json (`files[0].content`).
 
 > Slider with two handles for a range such as a price from 20 to 80. Drag or use the arrow keys; handles never cross.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/range-slider
+Group: Inputs. See it work: https://befui.vercel.app/components/range-slider
 
 ### When to use it
 
@@ -16399,7 +16399,7 @@ Source: https://befui.vercel.app/r/range-slider.json (`files[0].content`).
 
 > Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/rating-breakdown
+Group: Commerce. See it work: https://befui.vercel.app/components/rating-breakdown
 
 ### When to use it
 
@@ -16457,7 +16457,7 @@ Source: https://befui.vercel.app/r/rating-breakdown.json (`files[0].content`).
 
 > Star rating with hover preview. Read-only when no handler is given.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/rating
+Group: Inputs. See it work: https://befui.vercel.app/components/rating
 
 ### When to use it
 
@@ -16515,7 +16515,7 @@ Source: https://befui.vercel.app/r/rating.json (`files[0].content`).
 
 > "3 minutes ago", kept live. Hover for the full date. Uses Intl, so it speaks your locale.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/relative-time
+Group: Time. See it work: https://befui.vercel.app/components/relative-time
 
 ### When to use it
 
@@ -16583,7 +16583,7 @@ Source: https://befui.vercel.app/r/relative-time.json (`files[0].content`).
 
 > School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/report-card
+Group: Reports. See it work: https://befui.vercel.app/components/report-card
 
 ### When to use it
 
@@ -16659,7 +16659,7 @@ Source: https://befui.vercel.app/r/report-card.json (`files[0].content`).
 
 > The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/report-view
+Group: Reports. See it work: https://befui.vercel.app/components/report-view
 
 ### When to use it
 
@@ -16762,7 +16762,7 @@ Source: https://befui.vercel.app/r/report-view.json (`files[0].content`).
 
 > Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/resizable-panels
+Group: Layout. See it work: https://befui.vercel.app/components/resizable-panels
 
 ### When to use it
 
@@ -16821,7 +16821,7 @@ Source: https://befui.vercel.app/r/resizable-panels.json (`files[0].content`).
 
 > Table whose columns resize by dragging the header edge or with the arrow keys. Scrolls sideways when wider than the card.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/resizable-table
+Group: Tables. See it work: https://befui.vercel.app/components/resizable-table
 
 ### When to use it
 
@@ -16893,7 +16893,7 @@ Source: https://befui.vercel.app/r/resizable-table.json (`files[0].content`).
 
 > Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/return-calculator
+Group: Charts. See it work: https://befui.vercel.app/components/return-calculator
 
 ### When to use it
 
@@ -16964,7 +16964,7 @@ Source: https://befui.vercel.app/r/return-calculator.json (`files[0].content`).
 
 > Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/reveal
+Group: Motion. See it work: https://befui.vercel.app/components/reveal
 
 ### When to use it
 
@@ -17045,7 +17045,7 @@ Source: https://befui.vercel.app/r/reveal.json (`files[0].content`).
 
 > Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/review-inbox
+Group: Planning. See it work: https://befui.vercel.app/components/review-inbox
 
 ### When to use it
 
@@ -17110,7 +17110,7 @@ Source: https://befui.vercel.app/r/review-inbox.json (`files[0].content`).
 
 > Small editor with bold, italic, underline, heading, lists, quote and link. Value is HTML. Built on contentEditable, no dependency.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/rich-text-editor
+Group: Inputs. See it work: https://befui.vercel.app/components/rich-text-editor
 
 ### When to use it
 
@@ -17168,7 +17168,7 @@ Source: https://befui.vercel.app/r/rich-text-editor.json (`files[0].content`).
 
 > One smooth curve per row, overlapping like mountain ridges on a shared scale. Ridges rise in turn; hover one to bring it forward.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/ridgeline-chart
+Group: Charts. See it work: https://befui.vercel.app/components/ridgeline-chart
 
 ### When to use it
 
@@ -17245,7 +17245,7 @@ Source: https://befui.vercel.app/r/ridgeline-chart.json (`files[0].content`).
 
 > Concentric progress rings, one per measure against its own goal (move, exercise, stand). Rings sweep in on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/ring-chart
+Group: Charts. See it work: https://befui.vercel.app/components/ring-chart
 
 ### When to use it
 
@@ -17319,7 +17319,7 @@ Source: https://befui.vercel.app/r/ring-chart.json (`files[0].content`).
 
 > A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/roadmap-timeline
+Group: Planning. See it work: https://befui.vercel.app/components/roadmap-timeline
 
 ### When to use it
 
@@ -17398,7 +17398,7 @@ Source: https://befui.vercel.app/r/roadmap-timeline.json (`files[0].content`).
 
 > Polar area chart: equal-angle petals whose length is the value. Petals bloom from the center in turn; hover one to read it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/rose-chart
+Group: Charts. See it work: https://befui.vercel.app/components/rose-chart
 
 ### When to use it
 
@@ -17464,7 +17464,7 @@ Source: https://befui.vercel.app/r/rose-chart.json (`files[0].content`).
 
 > Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/sales-report
+Group: Reports. See it work: https://befui.vercel.app/components/sales-report
 
 ### When to use it
 
@@ -17548,7 +17548,7 @@ Source: https://befui.vercel.app/r/sales-report.json (`files[0].content`).
 
 > Flow diagram where ribbon width is the amount: traffic to page to outcome, budget to team. Ribbons draw in; hover follows a flow.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/sankey-chart
+Group: Charts. See it work: https://befui.vercel.app/components/sankey-chart
 
 ### When to use it
 
@@ -17636,7 +17636,7 @@ Source: https://befui.vercel.app/r/sankey-chart.json (`files[0].content`).
 
 > Menu of saved table setups: pick one, save the current one under a name, delete.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/saved-views
+Group: Tables. See it work: https://befui.vercel.app/components/saved-views
 
 ### When to use it
 
@@ -17705,7 +17705,7 @@ Source: https://befui.vercel.app/r/saved-views.json (`files[0].content`).
 
 > Scatter and bubble chart with axis labels, groups by color and a nearest-point hover. Points pop in one by one on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/scatter-chart
+Group: Charts. See it work: https://befui.vercel.app/components/scatter-chart
 
 ### When to use it
 
@@ -17798,7 +17798,7 @@ Source: https://befui.vercel.app/r/scatter-chart.json (`files[0].content`).
 
 > Build a form from a description: text, email, number, date, select, textarea and checkbox fields, validation, and optional multi-step wizard with a stepper.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/schema-form
+Group: Inputs. See it work: https://befui.vercel.app/components/schema-form
 
 ### When to use it
 
@@ -17900,7 +17900,7 @@ Source: https://befui.vercel.app/r/schema-form.json (`files[0].content`).
 
 > Thin bar that fills as you scroll the page or a container.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/scroll-progress
+Group: Navigation. See it work: https://befui.vercel.app/components/scroll-progress
 
 ### When to use it
 
@@ -17957,7 +17957,7 @@ Source: https://befui.vercel.app/r/scroll-progress.json (`files[0].content`).
 
 > Search field with live results, highlighted matches, recent searches and full keyboard control.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/search-bar
+Group: Inputs. See it work: https://befui.vercel.app/components/search-bar
 
 ### When to use it
 
@@ -18024,7 +18024,7 @@ Source: https://befui.vercel.app/r/search-bar.json (`files[0].content`).
 
 > Search field with a clear button, Escape to clear and a slash shortcut to focus.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/search-input
+Group: Inputs. See it work: https://befui.vercel.app/components/search-input
 
 ### When to use it
 
@@ -18083,7 +18083,7 @@ Source: https://befui.vercel.app/r/search-input.json (`files[0].content`).
 
 > Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/seat-map
+Group: Inputs. See it work: https://befui.vercel.app/components/seat-map
 
 ### When to use it
 
@@ -18191,7 +18191,7 @@ Source: https://befui.vercel.app/r/seat-map.json (`files[0].content`).
 
 > Pick one of a few views or ranges. Smaller than tabs.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/segmented
+Group: Inputs. See it work: https://befui.vercel.app/components/segmented
 
 ### When to use it
 
@@ -18259,7 +18259,7 @@ Source: https://befui.vercel.app/r/segmented.json (`files[0].content`).
 
 > Styled dropdown with groups, built on Radix Select.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/select
+Group: Inputs. See it work: https://befui.vercel.app/components/select
 
 ### When to use it
 
@@ -18372,7 +18372,7 @@ Source: https://befui.vercel.app/r/select.json (`files[0].content`).
 
 > Horizontal or vertical divider.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/separator
+Group: Display. See it work: https://befui.vercel.app/components/separator
 
 ### When to use it
 
@@ -18435,7 +18435,7 @@ Source: https://befui.vercel.app/r/separator.json (`files[0].content`).
 
 > Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right).
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/settings-layout
+Group: Layout. See it work: https://befui.vercel.app/components/settings-layout
 
 ### When to use it
 
@@ -18539,7 +18539,7 @@ Source: https://befui.vercel.app/r/settings-layout.json (`files[0].content`).
 
 > A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/shift-roster
+Group: Planning. See it work: https://befui.vercel.app/components/shift-roster
 
 ### When to use it
 
@@ -18638,7 +18638,7 @@ Source: https://befui.vercel.app/r/shift-roster.json (`files[0].content`).
 
 > Text with a light sweep passing over it.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/shimmer-text
+Group: Motion. See it work: https://befui.vercel.app/components/shimmer-text
 
 ### When to use it
 
@@ -18686,7 +18686,7 @@ Source: https://befui.vercel.app/r/shimmer-text.json (`files[0].content`).
 
 > A field that records a keyboard shortcut as keycaps: press the keys, Esc cancels, Backspace clears. Saved as Mod+Shift+K so it works on Mac and Windows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/shortcut-recorder
+Group: Inputs. See it work: https://befui.vercel.app/components/shortcut-recorder
 
 ### When to use it
 
@@ -18739,7 +18739,7 @@ Source: https://befui.vercel.app/r/shortcut-recorder.json (`files[0].content`).
 
 > Keyboard cheat sheet that opens on ? and shows grouped shortcuts as keycaps.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/shortcuts-dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/shortcuts-dialog
 
 ### When to use it
 
@@ -18817,7 +18817,7 @@ Source: https://befui.vercel.app/r/shortcuts-dialog.json (`files[0].content`).
 
 > Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-docs
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-docs
 
 ### When to use it
 
@@ -18901,7 +18901,7 @@ Source: https://befui.vercel.app/r/sidebar-docs.json (`files[0].content`).
 
 > Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-rail
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-rail
 
 ### When to use it
 
@@ -18985,7 +18985,7 @@ Source: https://befui.vercel.app/r/sidebar-rail.json (`files[0].content`).
 
 > Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-settings
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-settings
 
 ### When to use it
 
@@ -19064,7 +19064,7 @@ Source: https://befui.vercel.app/r/sidebar-settings.json (`files[0].content`).
 
 > An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-split
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-split
 
 ### When to use it
 
@@ -19153,7 +19153,7 @@ Source: https://befui.vercel.app/r/sidebar-split.json (`files[0].content`).
 
 > The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-workspace
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-workspace
 
 ### When to use it
 
@@ -19241,7 +19241,7 @@ Source: https://befui.vercel.app/r/sidebar-workspace.json (`files[0].content`).
 
 > Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/sidebar
+Group: Layout. See it work: https://befui.vercel.app/components/sidebar
 
 ### When to use it
 
@@ -19387,7 +19387,7 @@ Source: https://befui.vercel.app/r/sidebar.json (`files[0].content`).
 
 > A signature box that lets people draw it or type their name in a script font. Both give one PNG data URL.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/signature-field
+Group: Inputs. See it work: https://befui.vercel.app/components/signature-field
 
 ### When to use it
 
@@ -19442,7 +19442,7 @@ Source: https://befui.vercel.app/r/signature-field.json (`files[0].content`).
 
 > Draw-your-signature canvas for mouse, touch and pen. Sharp on retina screens, exports a PNG.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/signature-pad
+Group: Inputs. See it work: https://befui.vercel.app/components/signature-pad
 
 ### When to use it
 
@@ -19500,7 +19500,7 @@ Source: https://befui.vercel.app/r/signature-pad.json (`files[0].content`).
 
 > Shimmering placeholder for content that is loading.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/skeleton
+Group: Feedback. See it work: https://befui.vercel.app/components/skeleton
 
 ### When to use it
 
@@ -19568,7 +19568,7 @@ Source: https://befui.vercel.app/r/skeleton.json (`files[0].content`).
 
 > Native range input with a filled track and floating value bubble.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/slider
+Group: Inputs. See it work: https://befui.vercel.app/components/slider
 
 ### When to use it
 
@@ -19631,7 +19631,7 @@ Source: https://befui.vercel.app/r/slider.json (`files[0].content`).
 
 > One line per item between two moments. Steep means big change, crossing means swapped places. Green rose, red fell.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/slope-chart
+Group: Charts. See it work: https://befui.vercel.app/components/slope-chart
 
 ### When to use it
 
@@ -19707,7 +19707,7 @@ Source: https://befui.vercel.app/r/slope-chart.json (`files[0].content`).
 
 > Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/smart-home-tiles
+Group: Display. See it work: https://befui.vercel.app/components/smart-home-tiles
 
 ### When to use it
 
@@ -19782,7 +19782,7 @@ Source: https://befui.vercel.app/r/smart-home-tiles.json (`files[0].content`).
 
 > Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/sortable-list
+Group: Tables. See it work: https://befui.vercel.app/components/sortable-list
 
 ### When to use it
 
@@ -19855,7 +19855,7 @@ Source: https://befui.vercel.app/r/sortable-list.json (`files[0].content`).
 
 > Numbered citation chips (Cite) to drop inside an answer, and a SourceList of cards with title and site under it.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/sources
+Group: AI. See it work: https://befui.vercel.app/components/sources
 
 ### When to use it
 
@@ -19923,7 +19923,7 @@ Source: https://befui.vercel.app/r/sources.json (`files[0].content`).
 
 > A table where every row has its own trend line and a green or red change chip. Metrics by team, product or region.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/sparkline-table
+Group: Tables. See it work: https://befui.vercel.app/components/sparkline-table
 
 ### When to use it
 
@@ -20003,7 +20003,7 @@ Source: https://befui.vercel.app/r/sparkline-table.json (`files[0].content`).
 
 > Tiny CSS spinner that inherits text color.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/spinner
+Group: Feedback. See it work: https://befui.vercel.app/components/spinner
 
 ### When to use it
 
@@ -20056,7 +20056,7 @@ Source: https://befui.vercel.app/r/spinner.json (`files[0].content`).
 
 > A button with a menu of related actions attached: the main part runs the usual action, the arrow opens the others.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/split-button
+Group: Inputs. See it work: https://befui.vercel.app/components/split-button
 
 ### When to use it
 
@@ -20129,7 +20129,7 @@ Source: https://befui.vercel.app/r/split-button.json (`files[0].content`).
 
 > Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/split-pane
+Group: Layout. See it work: https://befui.vercel.app/components/split-pane
 
 ### When to use it
 
@@ -20197,7 +20197,7 @@ Source: https://befui.vercel.app/r/split-pane.json (`files[0].content`).
 
 > Card with a glow and border highlight that follow the cursor.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/spotlight-card
+Group: Motion. See it work: https://befui.vercel.app/components/spotlight-card
 
 ### When to use it
 
@@ -20261,7 +20261,7 @@ Source: https://befui.vercel.app/r/spotlight-card.json (`files[0].content`).
 
 > Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/sprint-report
+Group: Reports. See it work: https://befui.vercel.app/components/sprint-report
 
 ### When to use it
 
@@ -20346,7 +20346,7 @@ Source: https://befui.vercel.app/r/sprint-report.json (`files[0].content`).
 
 > Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stacked-bar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/stacked-bar-chart
 
 ### When to use it
 
@@ -20426,7 +20426,7 @@ Source: https://befui.vercel.app/r/stacked-bar-chart.json (`files[0].content`).
 
 > KPI tile with value, trend delta and a sparkline slot.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stat-card
+Group: Charts. See it work: https://befui.vercel.app/components/stat-card
 
 ### When to use it
 
@@ -20487,7 +20487,7 @@ Source: https://befui.vercel.app/r/stat-card.json (`files[0].content`).
 
 > Small status light with an optional pulse and label.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/status-dot
+Group: Display. See it work: https://befui.vercel.app/components/status-dot
 
 ### When to use it
 
@@ -20545,7 +20545,7 @@ Source: https://befui.vercel.app/r/status-dot.json (`files[0].content`).
 
 > A public status page: an all-systems banner worked out from each service, 90-day uptime bars and incident history with updates.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/status-page
+Group: Display. See it work: https://befui.vercel.app/components/status-page
 
 ### When to use it
 
@@ -20640,7 +20640,7 @@ Source: https://befui.vercel.app/r/status-page.json (`files[0].content`).
 
 > Horizontal steps for multi-step forms and onboarding.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/stepper
+Group: Navigation. See it work: https://befui.vercel.app/components/stepper
 
 ### When to use it
 
@@ -20703,7 +20703,7 @@ Source: https://befui.vercel.app/r/stepper.json (`files[0].content`).
 
 > Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/stock-report
+Group: Reports. See it work: https://befui.vercel.app/components/stock-report
 
 ### When to use it
 
@@ -20778,7 +20778,7 @@ Source: https://befui.vercel.app/r/stock-report.json (`files[0].content`).
 
 > Start, pause, lap and reset, down to hundredths of a second.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/stopwatch
+Group: Time. See it work: https://befui.vercel.app/components/stopwatch
 
 ### When to use it
 
@@ -20826,7 +20826,7 @@ Source: https://befui.vercel.app/r/stopwatch.json (`files[0].content`).
 
 > Streamgraph: smooth stacked flows around a center line to show shifts in mix over time. Ripples in from the left; hover a flow to focus it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stream-chart
+Group: Charts. See it work: https://befui.vercel.app/components/stream-chart
 
 ### When to use it
 
@@ -20901,7 +20901,7 @@ Source: https://befui.vercel.app/r/stream-chart.json (`files[0].content`).
 
 > Text that arrives word by word, each word fading up out of a soft blur, with a caret that follows the last one. Screen readers get the full text at once.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/streaming-text
+Group: AI. See it work: https://befui.vercel.app/components/streaming-text
 
 ### When to use it
 
@@ -20963,7 +20963,7 @@ Source: https://befui.vercel.app/r/streaming-text.json (`files[0].content`).
 
 > A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/stretch-nav
+Group: Navigation. See it work: https://befui.vercel.app/components/stretch-nav
 
 ### When to use it
 
@@ -21022,7 +21022,7 @@ Source: https://befui.vercel.app/r/stretch-nav.json (`files[0].content`).
 
 > A hierarchy as concentric rings: each ring splits its parent. Rings sweep outward; hover a slice to light up its parents and children.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/sunburst-chart
+Group: Charts. See it work: https://befui.vercel.app/components/sunburst-chart
 
 ### When to use it
 
@@ -21096,7 +21096,7 @@ Source: https://befui.vercel.app/r/sunburst-chart.json (`files[0].content`).
 
 > Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/swimlane-timeline
+Group: Planning. See it work: https://befui.vercel.app/components/swimlane-timeline
 
 ### When to use it
 
@@ -21174,7 +21174,7 @@ Source: https://befui.vercel.app/r/swimlane-timeline.json (`files[0].content`).
 
 > List row you swipe left to reveal action buttons. Touch, mouse drag and keyboard.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/swipe-actions
+Group: Display. See it work: https://befui.vercel.app/components/swipe-actions
 
 ### When to use it
 
@@ -21263,7 +21263,7 @@ Source: https://befui.vercel.app/r/swipe-actions.json (`files[0].content`).
 
 > On/off toggle for settings that apply immediately.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/switch
+Group: Inputs. See it work: https://befui.vercel.app/components/switch
 
 ### When to use it
 
@@ -21331,7 +21331,7 @@ Source: https://befui.vercel.app/r/switch.json (`files[0].content`).
 
 > On this page list that highlights the section currently in view.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/table-of-contents
+Group: Navigation. See it work: https://befui.vercel.app/components/table-of-contents
 
 ### When to use it
 
@@ -21397,7 +21397,7 @@ Source: https://befui.vercel.app/r/table-of-contents.json (`files[0].content`).
 
 > Dense table parts with hover rows, a selected state, footer and caption.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/table
+Group: Tables. See it work: https://befui.vercel.app/components/table
 
 ### When to use it
 
@@ -21531,7 +21531,7 @@ Source: https://befui.vercel.app/r/table.json (`files[0].content`).
 
 > Underline or pill tabs on Radix Tabs.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/tabs
+Group: Navigation. See it work: https://befui.vercel.app/components/tabs
 
 ### When to use it
 
@@ -21628,7 +21628,7 @@ Source: https://befui.vercel.app/r/tabs.json (`files[0].content`).
 
 > Type and press Enter to add chips. Backspace removes the last.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/tag-input
+Group: Inputs. See it work: https://befui.vercel.app/components/tag-input
 
 ### When to use it
 
@@ -21683,7 +21683,7 @@ Source: https://befui.vercel.app/r/tag-input.json (`files[0].content`).
 
 > Create, rename, recolor and delete labels, with usage counts.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/tag-manager
+Group: Display. See it work: https://befui.vercel.app/components/tag-manager
 
 ### When to use it
 
@@ -21748,7 +21748,7 @@ Source: https://befui.vercel.app/r/tag-manager.json (`files[0].content`).
 
 > Invite people by email: type or paste a list, each address becomes a chip, bad ones are flagged, one role for all, then Send.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/team-invite
+Group: Inputs. See it work: https://befui.vercel.app/components/team-invite
 
 ### When to use it
 
@@ -21807,7 +21807,7 @@ Source: https://befui.vercel.app/r/team-invite.json (`files[0].content`).
 
 > Dark terminal window with prompt lines and output. Optional typing animation.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/terminal
+Group: Display. See it work: https://befui.vercel.app/components/terminal
 
 ### When to use it
 
@@ -21883,7 +21883,7 @@ Source: https://befui.vercel.app/r/terminal.json (`files[0].content`).
 
 > Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/test-report
+Group: Reports. See it work: https://befui.vercel.app/components/test-report
 
 ### When to use it
 
@@ -21970,7 +21970,7 @@ Source: https://befui.vercel.app/r/test-report.json (`files[0].content`).
 
 > Customer quote with avatar, role and optional star rating.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/testimonial-card
+Group: Commerce. See it work: https://befui.vercel.app/components/testimonial-card
 
 ### When to use it
 
@@ -22023,7 +22023,7 @@ Source: https://befui.vercel.app/r/testimonial-card.json (`files[0].content`).
 
 > Icon button that flips light and dark mode with a circular reveal and remembers the choice. Also exports a useTheme hook.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/theme-toggle
+Group: Inputs. See it work: https://befui.vercel.app/components/theme-toggle
 
 ### When to use it
 
@@ -22075,7 +22075,7 @@ Source: https://befui.vercel.app/r/theme-toggle.json (`files[0].content`).
 
 > A shimmering "Thinking" status with bouncing dots, or a collapsible list of the steps the model is working through that settles into "Thought for 4s".
 
-Group: AI. See it work: https://befui.vercel.app/#/components/thinking
+Group: AI. See it work: https://befui.vercel.app/components/thinking
 
 ### When to use it
 
@@ -22139,7 +22139,7 @@ Source: https://befui.vercel.app/r/thinking.json (`files[0].content`).
 
 > 3D card that tilts toward the cursor with a moving sheen.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/tilt-card
+Group: Motion. See it work: https://befui.vercel.app/components/tilt-card
 
 ### When to use it
 
@@ -22194,7 +22194,7 @@ Source: https://befui.vercel.app/r/tilt-card.json (`files[0].content`).
 
 > Hour, minute and AM/PM segments you type into or step with arrow keys. 12 or 24 hour.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/time-picker
+Group: Time. See it work: https://befui.vercel.app/components/time-picker
 
 ### When to use it
 
@@ -22255,7 +22255,7 @@ Source: https://befui.vercel.app/r/time-picker.json (`files[0].content`).
 
 > Vertical activity feed with tone-colored markers.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/timeline
+Group: Display. See it work: https://befui.vercel.app/components/timeline
 
 ### When to use it
 
@@ -22326,7 +22326,7 @@ Source: https://befui.vercel.app/r/timeline.json (`files[0].content`).
 
 > Countdown with a ring that drains smoothly, presets and an onDone callback.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/timer
+Group: Time. See it work: https://befui.vercel.app/components/timer
 
 ### When to use it
 
@@ -22378,7 +22378,7 @@ Source: https://befui.vercel.app/r/timer.json (`files[0].content`).
 
 > Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/timesheet-report
+Group: Reports. See it work: https://befui.vercel.app/components/timesheet-report
 
 ### When to use it
 
@@ -22457,7 +22457,7 @@ Source: https://befui.vercel.app/r/timesheet-report.json (`files[0].content`).
 
 > Search every time zone by city or region and see its offset and the time there now. Starts on your own zone.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/timezone-picker
+Group: Time. See it work: https://befui.vercel.app/components/timezone-picker
 
 ### When to use it
 
@@ -22508,7 +22508,7 @@ Source: https://befui.vercel.app/r/timezone-picker.json (`files[0].content`).
 
 > Call toast.success() from anywhere. No provider needed.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/toast
+Group: Feedback. See it work: https://befui.vercel.app/components/toast
 
 ### When to use it
 
@@ -22585,7 +22585,7 @@ Source: https://befui.vercel.app/r/toast.json (`files[0].content`).
 
 > A row of toggles where one or several can be pressed, for formatting toolbars.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/toggle-group
+Group: Inputs. See it work: https://befui.vercel.app/components/toggle-group
 
 ### When to use it
 
@@ -22668,7 +22668,7 @@ Source: https://befui.vercel.app/r/toggle-group.json (`files[0].content`).
 
 > Two-state button for favourite, bold or mute. Announces its state to screen readers.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/toggle
+Group: Inputs. See it work: https://befui.vercel.app/components/toggle
 
 ### When to use it
 
@@ -22732,7 +22732,7 @@ Source: https://befui.vercel.app/r/toggle.json (`files[0].content`).
 
 > How much of a model context window is used: a bar that turns amber and red as it fills, token counts, an optional cost, and a split by prompt, files and reply.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/token-meter
+Group: AI. See it work: https://befui.vercel.app/components/token-meter
 
 ### When to use it
 
@@ -22791,7 +22791,7 @@ Source: https://befui.vercel.app/r/token-meter.json (`files[0].content`).
 
 > AI spend at a glance: tokens per day split into input, output and cached, with totals and an estimated cost from your prices.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/token-usage-chart
+Group: Charts. See it work: https://befui.vercel.app/components/token-usage-chart
 
 ### When to use it
 
@@ -22869,7 +22869,7 @@ Source: https://befui.vercel.app/r/token-usage-chart.json (`files[0].content`).
 
 > A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/tool-call
+Group: AI. See it work: https://befui.vercel.app/components/tool-call
 
 ### When to use it
 
@@ -22929,7 +22929,7 @@ Source: https://befui.vercel.app/r/tool-call.json (`files[0].content`).
 
 > Hint on hover and focus. Optional title, keyboard shortcut, light style and arrow, plus an (i) InfoTip and a TruncatedText that only shows a tooltip when cut off.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/tooltip
+Group: Overlays. See it work: https://befui.vercel.app/components/tooltip
 
 ### When to use it
 
@@ -23027,7 +23027,7 @@ Source: https://befui.vercel.app/r/tooltip.json (`files[0].content`).
 
 > Spotlight a part of the page and step through it with a card, for product walkthroughs.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/tour
+Group: Overlays. See it work: https://befui.vercel.app/components/tour
 
 ### When to use it
 
@@ -23113,7 +23113,7 @@ Source: https://befui.vercel.app/r/tour.json (`files[0].content`).
 
 > Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/transfer-list
+Group: Inputs. See it work: https://befui.vercel.app/components/transfer-list
 
 ### When to use it
 
@@ -23179,7 +23179,7 @@ Source: https://befui.vercel.app/r/transfer-list.json (`files[0].content`).
 
 > Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/tree-select
+Group: Inputs. See it work: https://befui.vercel.app/components/tree-select
 
 ### When to use it
 
@@ -23284,7 +23284,7 @@ Source: https://befui.vercel.app/r/tree-select.json (`files[0].content`).
 
 > Table whose rows have child rows. Expand and collapse branches by click or arrow keys.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/tree-table
+Group: Tables. See it work: https://befui.vercel.app/components/tree-table
 
 ### When to use it
 
@@ -23387,7 +23387,7 @@ Source: https://befui.vercel.app/r/tree-table.json (`files[0].content`).
 
 > Nested expandable list with animated open and close.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/tree-view
+Group: Navigation. See it work: https://befui.vercel.app/components/tree-view
 
 ### When to use it
 
@@ -23458,7 +23458,7 @@ Source: https://befui.vercel.app/r/tree-view.json (`files[0].content`).
 
 > Tiles sized by value, packed to stay square. Budget by team, revenue by product. Spring in on scroll; hover lifts one tile and dims the rest.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/treemap
+Group: Charts. See it work: https://befui.vercel.app/components/treemap
 
 ### When to use it
 
@@ -23537,7 +23537,7 @@ Source: https://befui.vercel.app/r/treemap.json (`files[0].content`).
 
 > Types, holds and deletes phrases in a loop. Static for reduced motion.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/typewriter
+Group: Motion. See it work: https://befui.vercel.app/components/typewriter
 
 ### When to use it
 
@@ -23593,7 +23593,7 @@ Source: https://befui.vercel.app/r/typewriter.json (`files[0].content`).
 
 > App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/update-progress
+Group: Feedback. See it work: https://befui.vercel.app/components/update-progress
 
 ### When to use it
 
@@ -23662,7 +23662,7 @@ Source: https://befui.vercel.app/r/update-progress.json (`files[0].content`).
 
 > Status-page strip with one tick per day in green, amber or red, the uptime percentage and an incident note on hover.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/uptime-bar
+Group: Charts. See it work: https://befui.vercel.app/components/uptime-bar
 
 ### When to use it
 
@@ -23735,7 +23735,7 @@ Source: https://befui.vercel.app/r/uptime-bar.json (`files[0].content`).
 
 > Plan usage rows for a billing page: used of limit, percent, blue to amber to red as it fills, overage spelled out, unlimited rows.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/usage-meter
+Group: Charts. See it work: https://befui.vercel.app/components/usage-meter
 
 ### When to use it
 
@@ -23807,7 +23807,7 @@ Source: https://befui.vercel.app/r/usage-meter.json (`files[0].content`).
 
 > Avatar button for the topbar that opens a menu with name, email, your links and Sign out.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/user-menu
+Group: Navigation. See it work: https://befui.vercel.app/components/user-menu
 
 ### When to use it
 
@@ -23882,7 +23882,7 @@ Source: https://befui.vercel.app/r/user-menu.json (`files[0].content`).
 
 > Two or three overlapping circles with a count in every region: who is in one group, who is in several.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/venn-chart
+Group: Charts. See it work: https://befui.vercel.app/components/venn-chart
 
 ### When to use it
 
@@ -23940,7 +23940,7 @@ Source: https://befui.vercel.app/r/venn-chart.json (`files[0].content`).
 
 > Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/version-log
+Group: Display. See it work: https://befui.vercel.app/components/version-log
 
 ### When to use it
 
@@ -24039,7 +24039,7 @@ Source: https://befui.vercel.app/r/version-log.json (`files[0].content`).
 
 > Windowed list that renders only the visible rows. 100,000 items stay smooth.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/virtual-list
+Group: Tables. See it work: https://befui.vercel.app/components/virtual-list
 
 ### When to use it
 
@@ -24112,7 +24112,7 @@ Source: https://befui.vercel.app/r/virtual-list.json (`files[0].content`).
 
 > Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/voice-wave
+Group: AI. See it work: https://befui.vercel.app/components/voice-wave
 
 ### When to use it
 
@@ -24174,7 +24174,7 @@ Source: https://befui.vercel.app/r/voice-wave.json (`files[0].content`).
 
 > A grid of 100 squares, each one percent of the whole. Squares pop in as a wave; hover a legend row to light up its squares.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/waffle-chart
+Group: Charts. See it work: https://befui.vercel.app/components/waffle-chart
 
 ### When to use it
 
@@ -24243,7 +24243,7 @@ Source: https://befui.vercel.app/r/waffle-chart.json (`files[0].content`).
 
 > How a start number becomes an end number: green adds, red subtracts, blue totals. Bars drop in one after another with connector lines.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/waterfall-chart
+Group: Charts. See it work: https://befui.vercel.app/components/waterfall-chart
 
 ### When to use it
 
@@ -24323,7 +24323,7 @@ Source: https://befui.vercel.app/r/waterfall-chart.json (`files[0].content`).
 
 > Recent webhook deliveries with status, time and duration. Open one for request and response bodies; failed ones can be resent.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/webhook-log
+Group: Tables. See it work: https://befui.vercel.app/components/webhook-log
 
 ### When to use it
 
@@ -24403,7 +24403,7 @@ Source: https://befui.vercel.app/r/webhook-log.json (`files[0].content`).
 
 > Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/week-strip
+Group: Time. See it work: https://befui.vercel.app/components/week-strip
 
 ### When to use it
 
@@ -24468,7 +24468,7 @@ Source: https://befui.vercel.app/r/week-strip.json (`files[0].content`).
 
 > Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/word-cloud
+Group: Charts. See it work: https://befui.vercel.app/components/word-cloud
 
 ### When to use it
 
@@ -24527,7 +24527,7 @@ Source: https://befui.vercel.app/r/word-cloud.json (`files[0].content`).
 
 > Cities with live local time, a day or night icon and the hour difference from you.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/world-clock
+Group: Time. See it work: https://befui.vercel.app/components/world-clock
 
 ### When to use it
 
@@ -24592,7 +24592,7 @@ Source: https://befui.vercel.app/r/world-clock.json (`files[0].content`).
 
 > Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/world-map
+Group: Charts. See it work: https://befui.vercel.app/components/world-map
 
 ### When to use it
 
@@ -24693,7 +24693,7 @@ Source: https://befui.vercel.app/r/world-map.json (`files[0].content`).
 
 > A whole year as small squares, one per day, columns are weeks (the GitHub contributions graph), tinted in five steps by value.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/year-heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/year-heatmap
 
 ### When to use it
 
@@ -24758,7 +24758,7 @@ Source: https://befui.vercel.app/r/year-heatmap.json (`files[0].content`).
 
 > Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/analytics-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytics-dashboard
 
 ### When to use it
 
@@ -24786,7 +24786,7 @@ Source: https://befui.vercel.app/r/block-analytics-dashboard.json (`files[0].con
 
 > One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/box-office
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/box-office
 
 ### When to use it
 
@@ -24825,7 +24825,7 @@ Source: https://befui.vercel.app/r/block-box-office.json (`files[0].content`).
 
 > A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/bus-depot
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/bus-depot
 
 ### When to use it
 
@@ -24858,7 +24858,7 @@ Source: https://befui.vercel.app/r/block-bus-depot.json (`files[0].content`).
 
 > Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/campaign-performance
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/campaign-performance
 
 ### When to use it
 
@@ -24886,7 +24886,7 @@ Source: https://befui.vercel.app/r/block-campaign-performance.json (`files[0].co
 
 > A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/control-tower
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/control-tower
 
 ### When to use it
 
@@ -24914,7 +24914,7 @@ Source: https://befui.vercel.app/r/block-control-tower.json (`files[0].content`)
 
 > A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/crm-desk
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/crm-desk
 
 ### When to use it
 
@@ -24942,7 +24942,7 @@ Source: https://befui.vercel.app/r/block-crm-desk.json (`files[0].content`).
 
 > Open deals circle today: the closer to the middle, the sooner they close, the bigger, the more they are worth. Drag one in or out to change its date, and warm up the ones nobody has called.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/deal-radar
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/deal-radar
 
 ### When to use it
 
@@ -24981,7 +24981,7 @@ Source: https://befui.vercel.app/r/block-deal-radar.json (`files[0].content`).
 
 > Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/ecommerce-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/ecommerce-dashboard
 
 ### When to use it
 
@@ -25009,7 +25009,7 @@ Source: https://befui.vercel.app/r/block-ecommerce-dashboard.json (`files[0].con
 
 > A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/energy-day
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/energy-day
 
 ### When to use it
 
@@ -25037,7 +25037,7 @@ Source: https://befui.vercel.app/r/block-energy-day.json (`files[0].content`).
 
 > Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/finance-dashboard
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/finance-dashboard
 
 ### When to use it
 
@@ -25065,7 +25065,7 @@ Source: https://befui.vercel.app/r/block-finance-dashboard.json (`files[0].conte
 
 > A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/home-desk
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/home-desk
 
 ### When to use it
 
@@ -25093,7 +25093,7 @@ Source: https://befui.vercel.app/r/block-home-desk.json (`files[0].content`).
 
 > People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/hrms-overview
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/hrms-overview
 
 ### When to use it
 
@@ -25121,7 +25121,7 @@ Source: https://befui.vercel.app/r/block-hrms-overview.json (`files[0].content`)
 
 > An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/incident-room
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/incident-room
 
 ### When to use it
 
@@ -25149,7 +25149,7 @@ Source: https://befui.vercel.app/r/block-incident-room.json (`files[0].content`)
 
 > Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/invoice-deck
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/invoice-deck
 
 ### When to use it
 
@@ -25189,7 +25189,7 @@ Source: https://befui.vercel.app/r/block-invoice-deck.json (`files[0].content`).
 
 > A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/kitchen-pass
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/kitchen-pass
 
 ### When to use it
 
@@ -25217,7 +25217,7 @@ Source: https://befui.vercel.app/r/block-kitchen-pass.json (`files[0].content`).
 
 > CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/lead-pipeline
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/lead-pipeline
 
 ### When to use it
 
@@ -25245,7 +25245,7 @@ Source: https://befui.vercel.app/r/block-lead-pipeline.json (`files[0].content`)
 
 > A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/ledger-ops
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/ledger-ops
 
 ### When to use it
 
@@ -25273,7 +25273,7 @@ Source: https://befui.vercel.app/r/block-ledger-ops.json (`files[0].content`).
 
 > One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/order-trail
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/order-trail
 
 ### When to use it
 
@@ -25313,7 +25313,7 @@ Source: https://befui.vercel.app/r/block-order-trail.json (`files[0].content`).
 
 > The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows.
 
-A whole screen, Daily work. See it work: https://befui.vercel.app/#/dashboards/owner-overview
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/owner-overview
 
 ### When to use it
 
@@ -25375,7 +25375,7 @@ Source: https://befui.vercel.app/r/block-owner-overview.json (`files[0].content`
 
 > Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/people-wall
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/people-wall
 
 ### When to use it
 
@@ -25416,7 +25416,7 @@ Source: https://befui.vercel.app/r/block-people-wall.json (`files[0].content`).
 
 > Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/project-overview
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/project-overview
 
 ### When to use it
 
@@ -25444,7 +25444,7 @@ Source: https://befui.vercel.app/r/block-project-overview.json (`files[0].conten
 
 > A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/property-desk
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/property-desk
 
 ### When to use it
 
@@ -25472,7 +25472,7 @@ Source: https://befui.vercel.app/r/block-property-desk.json (`files[0].content`)
 
 > Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/reorg-planner
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/reorg-planner
 
 ### When to use it
 
@@ -25500,7 +25500,7 @@ Source: https://befui.vercel.app/r/block-reorg-planner.json (`files[0].content`)
 
 > The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/revenue-studio
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-studio
 
 ### When to use it
 
@@ -25533,7 +25533,7 @@ Source: https://befui.vercel.app/r/block-revenue-studio.json (`files[0].content`
 
 > Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/sales-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-dashboard
 
 ### When to use it
 
@@ -25561,7 +25561,7 @@ Source: https://befui.vercel.app/r/block-sales-dashboard.json (`files[0].content
 
 > A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/studio-planner
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/studio-planner
 
 ### When to use it
 
@@ -25589,7 +25589,7 @@ Source: https://befui.vercel.app/r/block-studio-planner.json (`files[0].content`
 
 > A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/task-desk
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/task-desk
 
 ### When to use it
 
@@ -25617,7 +25617,7 @@ Source: https://befui.vercel.app/r/block-task-desk.json (`files[0].content`).
 
 > Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/team-pulse
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pulse
 
 ### When to use it
 
@@ -25645,7 +25645,7 @@ Source: https://befui.vercel.app/r/block-team-pulse.json (`files[0].content`).
 
 > An office tower cut open. Move the hour to see people come and go, find floors that are lit for nobody, and set the light and cooling timers to match.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/tower-section
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/tower-section
 
 ### When to use it
 
@@ -25687,7 +25687,7 @@ Source: https://befui.vercel.app/r/block-tower-section.json (`files[0].content`)
 
 > A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/trading-desk
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-desk
 
 ### When to use it
 
@@ -25715,7 +25715,7 @@ Source: https://befui.vercel.app/r/block-trading-desk.json (`files[0].content`).
 
 > A freight train from the side, to scale. Pick a box and the wagons show where it may stand, or the rule that stops it: weight, sockets for cold boxes, distance between dangerous goods.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/train-loader
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/train-loader
 
 ### When to use it
 
@@ -25758,7 +25758,7 @@ Source: https://befui.vercel.app/r/block-train-loader.json (`files[0].content`).
 
 > A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/turbine-check
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/turbine-check
 
 ### When to use it
 
@@ -25792,7 +25792,7 @@ Source: https://befui.vercel.app/r/block-turbine-check.json (`files[0].content`)
 
 > A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/vitals-hub
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/vitals-hub
 
 ### When to use it
 
@@ -25820,7 +25820,7 @@ Source: https://befui.vercel.app/r/block-vitals-hub.json (`files[0].content`).
 
 > A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/ward-board
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/ward-board
 
 ### When to use it
 
@@ -25848,7 +25848,7 @@ Source: https://befui.vercel.app/r/block-ward-board.json (`files[0].content`).
 
 > Stock as a 3D floor of racks that fills the screen, with panels floating over it. Colour the racks by days left, money tied up or what is not moving, and build an order that fits each rack.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/warehouse-floor
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/warehouse-floor
 
 ### When to use it
 
@@ -25886,7 +25886,7 @@ Source: https://befui.vercel.app/r/block-warehouse-floor.json (`files[0].content
 
 > Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/wealth-review
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/wealth-review
 
 ### When to use it
 
@@ -25919,7 +25919,7 @@ Source: https://befui.vercel.app/r/block-wealth-review.json (`files[0].content`)
 
 > A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/wellbeing-desk
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/wellbeing-desk
 
 ### When to use it
 
@@ -25947,7 +25947,7 @@ Source: https://befui.vercel.app/r/block-wellbeing-desk.json (`files[0].content`
 
 > Full app frame: grouped sidebar with nested links, topbar with search, alerts and user menu, and a dashboard page.
 
-A whole screen, App frames. See it work: https://befui.vercel.app/#/blocks/admin-shell
+A whole screen, App frames. See it work: https://befui.vercel.app/blocks/admin-shell
 
 ### When to use it
 
@@ -25975,7 +25975,7 @@ Source: https://befui.vercel.app/r/block-admin-shell.json (`files[0].content`).
 
 > Create, reveal, copy and revoke keys, with a masked secret and an empty state.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/api-keys-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/api-keys-page
 
 ### When to use it
 
@@ -26003,7 +26003,7 @@ Source: https://befui.vercel.app/r/block-api-keys-page.json (`files[0].content`)
 
 > Current plan with seat and storage usage bars, payment method card and an invoice history table.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/billing-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/billing-page
 
 ### When to use it
 
@@ -26031,7 +26031,7 @@ Source: https://befui.vercel.app/r/block-billing-page.json (`files[0].content`).
 
 > Month and week calendar where you click a day or press New event to add an event in a dialog.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/calendar-app
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/calendar-app
 
 ### When to use it
 
@@ -26059,7 +26059,7 @@ Source: https://befui.vercel.app/r/block-calendar-app.json (`files[0].content`).
 
 > Conversation list with unread badges beside a thread with a composer and a typing indicator.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/chat-app
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/chat-app
 
 ### When to use it
 
@@ -26087,7 +26087,7 @@ Source: https://befui.vercel.app/r/block-chat-app.json (`files[0].content`).
 
 > Delivery address form with validation, shipping options, coupon code and a live order summary.
 
-A whole screen, Shop. See it work: https://befui.vercel.app/#/blocks/checkout-page
+A whole screen, Shop. See it work: https://befui.vercel.app/blocks/checkout-page
 
 ### When to use it
 
@@ -26115,7 +26115,7 @@ Source: https://befui.vercel.app/r/block-checkout-page.json (`files[0].content`)
 
 > Contact form with validation and a confirmation, beside an FAQ accordion.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/contact-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/contact-page
 
 ### When to use it
 
@@ -26143,7 +26143,7 @@ Source: https://befui.vercel.app/r/block-contact-page.json (`files[0].content`).
 
 > Searchable table with status filter, row selection, actions and pagination.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/employee-directory
+A whole screen, People. See it work: https://befui.vercel.app/blocks/employee-directory
 
 ### When to use it
 
@@ -26171,7 +26171,7 @@ Source: https://befui.vercel.app/r/block-employee-directory.json (`files[0].cont
 
 > Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/inbox
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/inbox
 
 ### When to use it
 
@@ -26199,7 +26199,7 @@ Source: https://befui.vercel.app/r/block-inbox.json (`files[0].content`).
 
 > A full invoice with print, download and send actions.
 
-A whole screen, Shop. See it work: https://befui.vercel.app/#/blocks/invoice-page
+A whole screen, Shop. See it work: https://befui.vercel.app/blocks/invoice-page
 
 ### When to use it
 
@@ -26227,7 +26227,7 @@ Source: https://befui.vercel.app/r/block-invoice-page.json (`files[0].content`).
 
 > Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/kanban-board-page
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/kanban-board-page
 
 ### When to use it
 
@@ -26255,7 +26255,7 @@ Source: https://befui.vercel.app/r/block-kanban-board-page.json (`files[0].conte
 
 > Whole marketing page: navbar, hero, logos, feature grid, stats, FAQ, call to action and footer.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/landing-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/landing-page
 
 ### When to use it
 
@@ -26283,7 +26283,7 @@ Source: https://befui.vercel.app/r/block-landing-page.json (`files[0].content`).
 
 > Manager inbox with tabs, balance bars and approve or reject toasts.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/leave-approvals
+A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-approvals
 
 ### When to use it
 
@@ -26311,7 +26311,7 @@ Source: https://befui.vercel.app/r/block-leave-approvals.json (`files[0].content
 
 > Date range, approver combobox, multi-select notify list, working-day count and field validation.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/leave-request-form
+A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-request-form
 
 ### When to use it
 
@@ -26339,7 +26339,7 @@ Source: https://befui.vercel.app/r/block-leave-request-form.json (`files[0].cont
 
 > Sectioned onboarding form with ten dropdowns: selects, searchable comboboxes and a multi-select, plus required-field validation.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/new-hire-form
+A whole screen, People. See it work: https://befui.vercel.app/blocks/new-hire-form
 
 ### When to use it
 
@@ -26367,7 +26367,7 @@ Source: https://befui.vercel.app/r/block-new-hire-form.json (`files[0].content`)
 
 > A terminal-style 404: block-letter ASCII art with a flickering zero, and a working prompt that searches your routes and suggests close matches. Swap the route list and reuse it for 403 and 500.
 
-A whole screen, Errors. See it work: https://befui.vercel.app/#/blocks/not-found-page
+A whole screen, Errors. See it work: https://befui.vercel.app/blocks/not-found-page
 
 ### When to use it
 
@@ -26395,7 +26395,7 @@ Source: https://befui.vercel.app/r/block-not-found-page.json (`files[0].content`
 
 > Full-page inbox with All and Unread tabs, mark as read and mark all read.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/notifications-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/notifications-page
 
 ### When to use it
 
@@ -26423,7 +26423,7 @@ Source: https://befui.vercel.app/r/block-notifications-page.json (`files[0].cont
 
 > Four-step setup (profile, team, preferences, done) with a stepper, validation and values kept when you go back.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/onboarding-wizard
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/onboarding-wizard
 
 ### When to use it
 
@@ -26451,7 +26451,7 @@ Source: https://befui.vercel.app/r/block-onboarding-wizard.json (`files[0].conte
 
 > Six-digit code entry with a resend countdown, an error state and a success screen.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/otp-verify
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/otp-verify
 
 ### When to use it
 
@@ -26479,7 +26479,7 @@ Source: https://befui.vercel.app/r/block-otp-verify.json (`files[0].content`).
 
 > Headline, monthly or yearly switch, three plan cards with a highlighted one, and an FAQ.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/pricing-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/pricing-page
 
 ### When to use it
 
@@ -26507,7 +26507,7 @@ Source: https://befui.vercel.app/r/block-pricing-page.json (`files[0].content`).
 
 > Cover and avatar header with actions, then About (details list) and Activity (timeline) tabs.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/profile-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/profile-page
 
 ### When to use it
 
@@ -26535,7 +26535,7 @@ Source: https://befui.vercel.app/r/block-profile-page.json (`files[0].content`).
 
 > Searchable, filterable, sortable reports table with row action menus and a details drawer.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/reports-table
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/reports-table
 
 ### When to use it
 
@@ -26563,7 +26563,7 @@ Source: https://befui.vercel.app/r/block-reports-table.json (`files[0].content`)
 
 > Four steps: ask for email, check your inbox with a resend timer, choose a new password, done.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/reset-password
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/reset-password
 
 ### When to use it
 
@@ -26591,7 +26591,7 @@ Source: https://befui.vercel.app/r/block-reset-password.json (`files[0].content`
 
 > A 500 page with a retry that loads, a status link and a short incident timeline.
 
-A whole screen, Errors. See it work: https://befui.vercel.app/#/blocks/server-error-page
+A whole screen, Errors. See it work: https://befui.vercel.app/blocks/server-error-page
 
 ### When to use it
 
@@ -26619,7 +26619,7 @@ Source: https://befui.vercel.app/r/block-server-error-page.json (`files[0].conte
 
 > Profile form with photo and phone number, notification switches and language and time zone, in tabs.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/settings-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/settings-page
 
 ### When to use it
 
@@ -26647,7 +26647,7 @@ Source: https://befui.vercel.app/r/block-settings-page.json (`files[0].content`)
 
 > Login card with validation, loading button and an error alert.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/sign-in
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/sign-in
 
 ### When to use it
 
@@ -26675,7 +26675,7 @@ Source: https://befui.vercel.app/r/block-sign-in.json (`files[0].content`).
 
 > Registration card with name, email, password strength meter, terms checkbox, validation and a check-your-inbox confirmation.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/sign-up
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/sign-up
 
 ### When to use it
 
@@ -26703,7 +26703,7 @@ Source: https://befui.vercel.app/r/block-sign-up.json (`files[0].content`).
 
 > Heading, a grid of team members with roles and short bios, and a hiring call to action.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/team-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/team-page
 
 ### When to use it
 
@@ -26731,7 +26731,7 @@ Source: https://befui.vercel.app/r/block-team-page.json (`files[0].content`).
 
 > App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu.
 
-A whole screen, App frames. See it work: https://befui.vercel.app/#/blocks/top-nav-layout
+A whole screen, App frames. See it work: https://befui.vercel.app/blocks/top-nav-layout
 
 ### When to use it
 
@@ -26759,7 +26759,7 @@ Source: https://befui.vercel.app/r/block-top-nav-layout.json (`files[0].content`
 
 > Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/user-management
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/user-management
 
 ### When to use it
 

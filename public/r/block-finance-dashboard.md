@@ -2,7 +2,7 @@
 
 > Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/finance-dashboard
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/finance-dashboard
 
 ## When to use it
 

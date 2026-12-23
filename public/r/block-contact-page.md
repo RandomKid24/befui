@@ -2,7 +2,7 @@
 
 > Contact form with validation and a confirmation, beside an FAQ accordion.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/contact-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/contact-page
 
 ## When to use it
 

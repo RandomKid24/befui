@@ -2,7 +2,7 @@
 
 > Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/wealth-review
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/wealth-review
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Conversation list with unread badges beside a thread with a composer and a typing indicator.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/chat-app
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/chat-app
 
 ## When to use it
 

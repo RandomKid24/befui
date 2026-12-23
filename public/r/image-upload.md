@@ -2,7 +2,7 @@
 
 > Thumbnail grid with remove buttons, a cover label and a drop tile. Limits count, type and size.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/image-upload
+Group: Inputs. See it work: https://befui.vercel.app/components/image-upload
 
 ## When to use it
 

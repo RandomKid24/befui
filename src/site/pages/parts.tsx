@@ -9,6 +9,7 @@ import { CodeBlock } from '@/site/docs/code';
 import { Preview } from '@/site/docs/preview';
 import { hasFlutter, hasHtml } from '@/site/docs/platform-lists';
 import { Link } from '@/site/shell/router';
+import { useMounted } from '@/site/shell/client';
 import { cn } from '@/lib/utils';
 
 // Pieces the docs pages share.
@@ -22,7 +23,7 @@ export const thumb = (slug: string, mode: string) => `${import.meta.env.BASE_URL
 export function ScreenShot({ slug, className, eager }: { slug: string; className?: string; eager?: boolean }) {
   return (
     <>
-      <img src={thumb(`block-${slug}`, 'light')} alt="" loading={eager ? 'eager' : 'lazy'} width={1020} height={645} className={cn(className, 'dark:hidden')} />
+      <img src={thumb(`block-${slug}`, 'light')} alt="" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} width={1020} height={645} className={cn(className, 'dark:hidden')} />
       <img src={thumb(`block-${slug}`, 'dark')} alt="" loading="lazy" width={1020} height={645} className={cn(className, 'hidden dark:block')} />
     </>
   );
@@ -66,9 +67,10 @@ export const ComponentRow = React.memo(function ComponentRow({ c }: { c: Entry }
 
 export const demoFallback = <div className="h-24 w-full animate-pulse rounded-lg bg-muted/60" aria-label="Loading example" />;
 
-/** Preview whose code text loads on demand. */
-export function LazyPreview({ load, ...rest }: Omit<React.ComponentProps<typeof Preview>, 'code'> & { load: () => Promise<string> }) {
-  return <Preview {...rest} code={useSource(load)} />;
+/** Preview whose demo and code text load on demand. `wait` is what shows until the demo runs. */
+export function LazyPreview({ load, children, wait = demoFallback, ...rest }: Omit<React.ComponentProps<typeof Preview>, 'code'> & { load: () => Promise<string>; wait?: React.ReactNode }) {
+  const live = useMounted(); // a demo may show today's date or a random number, so it is never part of the ready-made HTML
+  return <Preview {...rest} code={useSource(load)}>{live ? <React.Suspense fallback={wait}>{children}</React.Suspense> : wait}</Preview>;
 }
 export function LazyCode({ load, title, maxHeight }: { load: () => Promise<string>; title: string; maxHeight?: number }) {
   return <CodeBlock code={useSource(load)} title={title} maxHeight={maxHeight} />;

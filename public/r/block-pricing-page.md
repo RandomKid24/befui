@@ -2,7 +2,7 @@
 
 > Headline, monthly or yearly switch, three plan cards with a highlighted one, and an FAQ.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/pricing-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/pricing-page
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Bell with an unread count and a popover list. Click marks read, Mark all read clears it.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/notification-center
+Group: Feedback. See it work: https://befui.vercel.app/components/notification-center
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > A grid of dots where dot size is the value, like commits by weekday and hour. Dots pop in on a diagonal wave.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/punch-card-chart
+Group: Charts. See it work: https://befui.vercel.app/components/punch-card-chart
 
 ## When to use it
 

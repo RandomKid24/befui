@@ -2,7 +2,7 @@
 
 > One line per item between two moments. Steep means big change, crossing means swapped places. Green rose, red fell.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/slope-chart
+Group: Charts. See it work: https://befui.vercel.app/components/slope-chart
 
 ## When to use it
 

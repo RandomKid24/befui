@@ -2,7 +2,7 @@
 
 > A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/shift-roster
+Group: Planning. See it work: https://befui.vercel.app/components/shift-roster
 
 ## When to use it
 

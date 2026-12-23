@@ -2,7 +2,7 @@
 
 > Masonry grid of images of different heights with a hover zoom and caption. onSelect gives the index.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/image-gallery
+Group: Display. See it work: https://befui.vercel.app/components/image-gallery
 
 ## When to use it
 

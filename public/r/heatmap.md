@@ -2,7 +2,7 @@
 
 > Contribution-style grid for daily activity. Cells pop in column by column.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/heatmap
 
 ## When to use it
 

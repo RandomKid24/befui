@@ -2,7 +2,7 @@
 
 > Horizontal or vertical divider.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/separator
+Group: Display. See it work: https://befui.vercel.app/components/separator
 
 ## When to use it
 

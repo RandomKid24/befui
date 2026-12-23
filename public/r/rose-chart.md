@@ -2,7 +2,7 @@
 
 > Polar area chart: equal-angle petals whose length is the value. Petals bloom from the center in turn; hover one to read it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/rose-chart
+Group: Charts. See it work: https://befui.vercel.app/components/rose-chart
 
 ## When to use it
 

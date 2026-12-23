@@ -2,7 +2,7 @@
 
 > Confirm before something destructive. Cancel and confirm, controlled by you.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/alert-dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/alert-dialog
 
 ## When to use it
 

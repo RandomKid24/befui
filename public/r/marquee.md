@@ -2,7 +2,7 @@
 
 > Endless logo or tag scroll with edge fade. Pauses on hover.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/marquee
+Group: Motion. See it work: https://befui.vercel.app/components/marquee
 
 ## When to use it
 

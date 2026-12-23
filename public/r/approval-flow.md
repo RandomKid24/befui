@@ -2,7 +2,7 @@
 
 > Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/approval-flow
+Group: Planning. See it work: https://befui.vercel.app/components/approval-flow
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Heading, a grid of team members with roles and short bios, and a hiring call to action.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/team-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/team-page
 
 ## When to use it
 

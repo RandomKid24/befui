@@ -2,7 +2,7 @@
 
 > Login card with validation, loading button and an error alert.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/sign-in
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/sign-in
 
 ## When to use it
 

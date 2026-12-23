@@ -2,7 +2,7 @@
 
 > Grid of events by channel (email, push, SMS, in-app) with a switch per cell and a switch per channel.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/notification-preferences
+Group: Inputs. See it work: https://befui.vercel.app/components/notification-preferences
 
 ## When to use it
 

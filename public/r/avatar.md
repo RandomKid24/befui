@@ -2,7 +2,7 @@
 
 > Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/avatar
+Group: Display. See it work: https://befui.vercel.app/components/avatar
 
 ## When to use it
 

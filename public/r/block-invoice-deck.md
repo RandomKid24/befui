@@ -2,7 +2,7 @@
 
 > Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/invoice-deck
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/invoice-deck
 
 ## When to use it
 

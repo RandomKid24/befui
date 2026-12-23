@@ -2,7 +2,7 @@
 
 > One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/heat-calendar
+Group: Charts. See it work: https://befui.vercel.app/components/heat-calendar
 
 ## When to use it
 

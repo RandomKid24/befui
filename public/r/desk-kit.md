@@ -2,7 +2,7 @@
 
 > Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/desk-kit
+Group: Charts. See it work: https://befui.vercel.app/components/desk-kit
 
 ## When to use it
 

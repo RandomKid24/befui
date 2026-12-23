@@ -2,7 +2,7 @@
 
 > Text input that suggests as you type, from a fixed list or an async search (address, place). Keyboard friendly.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/autocomplete
+Group: Inputs. See it work: https://befui.vercel.app/components/autocomplete
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration and a signed Currency component. Indian rupees by default.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/format
+Group: Display. See it work: https://befui.vercel.app/components/format
 
 ## When to use it
 

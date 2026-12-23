@@ -2,7 +2,7 @@
 
 > Edit a linear gradient: colours, positions, angle, two to five stops, live preview and CSS to copy.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/gradient-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/gradient-picker
 
 ## When to use it
 

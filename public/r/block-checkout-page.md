@@ -2,7 +2,7 @@
 
 > Delivery address form with validation, shipping options, coupon code and a live order summary.
 
-A whole screen, Shop. See it work: https://befui.vercel.app/#/blocks/checkout-page
+A whole screen, Shop. See it work: https://befui.vercel.app/blocks/checkout-page
 
 ## When to use it
 

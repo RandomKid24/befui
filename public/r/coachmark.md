@@ -2,7 +2,7 @@
 
 > A single new-feature hint pinned to one element with a Got it button. Lighter than a tour; can remember it was dismissed.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/coachmark
+Group: Overlays. See it work: https://befui.vercel.app/components/coachmark
 
 ## When to use it
 

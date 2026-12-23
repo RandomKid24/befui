@@ -2,7 +2,7 @@
 
 > A numbered citation inside an answer that opens a card with the site, title and quote on hover or focus. The number is a real link.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/citation-popover
+Group: AI. See it work: https://befui.vercel.app/components/citation-popover
 
 ## When to use it
 

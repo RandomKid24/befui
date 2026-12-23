@@ -2,7 +2,7 @@
 
 > Code boxes with paste, backspace, arrow keys and autofill. Digits land as you type, ripple while the code is checked, turn green on success and shake on error.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/otp-input
+Group: Inputs. See it work: https://befui.vercel.app/components/otp-input
 
 ## When to use it
 

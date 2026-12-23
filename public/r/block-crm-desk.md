@@ -2,7 +2,7 @@
 
 > A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/crm-desk
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/crm-desk
 
 ## When to use it
 

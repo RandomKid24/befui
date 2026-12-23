@@ -2,7 +2,7 @@
 
 > Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stacked-bar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/stacked-bar-chart
 
 ## When to use it
 

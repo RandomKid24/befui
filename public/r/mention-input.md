@@ -2,7 +2,7 @@
 
 > Textarea that suggests people when you type @. Arrow keys and Enter pick.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/mention-input
+Group: Inputs. See it work: https://befui.vercel.app/components/mention-input
 
 ## When to use it
 

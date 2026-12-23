@@ -2,7 +2,7 @@
 
 > On this page list that highlights the section currently in view.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/table-of-contents
+Group: Navigation. See it work: https://befui.vercel.app/components/table-of-contents
 
 ## When to use it
 

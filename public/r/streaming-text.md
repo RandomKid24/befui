@@ -2,7 +2,7 @@
 
 > Text that arrives word by word, each word fading up out of a soft blur, with a caret that follows the last one. Screen readers get the full text at once.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/streaming-text
+Group: AI. See it work: https://befui.vercel.app/components/streaming-text
 
 ## When to use it
 

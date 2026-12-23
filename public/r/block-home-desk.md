@@ -2,7 +2,7 @@
 
 > A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/home-desk
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/home-desk
 
 ## When to use it
 

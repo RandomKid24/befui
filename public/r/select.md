@@ -2,7 +2,7 @@
 
 > Styled dropdown with groups, built on Radix Select.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/select
+Group: Inputs. See it work: https://befui.vercel.app/components/select
 
 ## When to use it
 

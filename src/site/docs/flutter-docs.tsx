@@ -3,21 +3,7 @@ import { cn } from '@/lib/utils';
 
 // The Flutter (Android and iOS) version of every component: one Dart file per widget in flutter/lib/befui, with an example in flutter/lib/examples.
 // Delete this file and its uses in pages.tsx, App.tsx and layout.tsx to remove the Flutter section.
-export const widgets = import.meta.glob<string>('/flutter/lib/befui/*.dart', { query: '?raw', import: 'default' });
-export const examples = import.meta.glob<string>('/flutter/lib/examples/*.dart', { query: '?raw', import: 'default' });
-
 export const snake = (slug: string) => slug.replace(/-/g, '_');
-
-export function useText(files: Record<string, () => Promise<string>>, path: string) {
-  const [text, setText] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    let live = true;
-    setText(null);
-    (files[path]?.() ?? Promise.resolve('')).then((t) => live && setText(t));
-    return () => { live = false; };
-  }, [files, path]);
-  return text;
-}
 
 /** The widget as rendered by Flutter (flutter test renders every example to a PNG, light and dark), shown inside an iPhone frame. */
 export function FlutterShot({ slug, width = 300, className, body, title, description }: { slug: string; width?: number; className?: string; body?: React.ReactNode; title?: string; description?: string }) {

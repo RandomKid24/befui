@@ -2,7 +2,7 @@
 
 > Icon button that flips light and dark mode with a circular reveal and remembers the choice. Also exports a useTheme hook.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/theme-toggle
+Group: Inputs. See it work: https://befui.vercel.app/components/theme-toggle
 
 ## When to use it
 

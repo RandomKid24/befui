@@ -2,7 +2,7 @@
 
 > Tiles sized by value, packed to stay square. Budget by team, revenue by product. Spring in on scroll; hover lifts one tile and dims the rest.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/treemap
+Group: Charts. See it work: https://befui.vercel.app/components/treemap
 
 ## When to use it
 

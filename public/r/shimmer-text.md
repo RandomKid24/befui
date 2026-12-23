@@ -2,7 +2,7 @@
 
 > Text with a light sweep passing over it.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/shimmer-text
+Group: Motion. See it work: https://befui.vercel.app/components/shimmer-text
 
 ## When to use it
 

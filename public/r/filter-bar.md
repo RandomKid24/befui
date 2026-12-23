@@ -2,7 +2,7 @@
 
 > Removable filter chips with an Add filter menu: pick a field, then a value.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/filter-bar
+Group: Tables. See it work: https://befui.vercel.app/components/filter-bar
 
 ## When to use it
 

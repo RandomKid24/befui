@@ -2,7 +2,7 @@
 
 > Thin progress bar with four tones.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/progress
+Group: Charts. See it work: https://befui.vercel.app/components/progress
 
 ## When to use it
 

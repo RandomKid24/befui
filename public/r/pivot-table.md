@@ -2,7 +2,7 @@
 
 > Cross-tab of your rows: one field down the side, another across the top, sum, count, average, min or max in each cell, with totals and heat shading.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/pivot-table
+Group: Tables. See it work: https://befui.vercel.app/components/pivot-table
 
 ## When to use it
 

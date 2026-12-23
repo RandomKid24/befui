@@ -2,7 +2,7 @@
 
 > App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/update-progress
+Group: Feedback. See it work: https://befui.vercel.app/components/update-progress
 
 ## When to use it
 

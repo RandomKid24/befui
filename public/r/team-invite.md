@@ -2,7 +2,7 @@
 
 > Invite people by email: type or paste a list, each address becomes a chip, bad ones are flagged, one role for all, then Send.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/team-invite
+Group: Inputs. See it work: https://befui.vercel.app/components/team-invite
 
 ## When to use it
 

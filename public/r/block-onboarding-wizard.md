@@ -2,7 +2,7 @@
 
 > Four-step setup (profile, team, preferences, done) with a stepper, validation and values kept when you go back.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/onboarding-wizard
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/onboarding-wizard
 
 ## When to use it
 

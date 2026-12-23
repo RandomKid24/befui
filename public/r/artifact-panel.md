@@ -2,7 +2,7 @@
 
 > The side panel next to a chat for what the AI made: Preview and Code tabs, copy, download, expand and close.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/artifact-panel
+Group: AI. See it work: https://befui.vercel.app/components/artifact-panel
 
 ## When to use it
 

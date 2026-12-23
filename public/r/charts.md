@@ -2,7 +2,7 @@
 
 > Sparkline, bar chart and donut in plain SVG. No chart library.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/charts
+Group: Charts. See it work: https://befui.vercel.app/components/charts
 
 ## When to use it
 

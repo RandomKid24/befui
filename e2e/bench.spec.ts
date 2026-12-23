@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // The home page's theme bench: a keyboard-only pass over palette, radius and density, and the CSS it prints.
 test('the bench re-skins the page from the keyboard and prints matching CSS', async ({ page }) => {
-  await page.goto('/#/');
+  await page.goto('/');
   const primary = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
   expect(await primary()).toBe('#2563eb');
 
@@ -33,9 +33,9 @@ test('the bench re-skins the page from the keyboard and prints matching CSS', as
 });
 
 test('leaving the home page restores the site theme', async ({ page }) => {
-  await page.goto('/#/');
+  await page.goto('/');
   await page.getByRole('radio', { name: 'Rose' }).check({ force: true });
-  await page.goto('/#/docs');
+  await page.getByRole('link', { name: 'Docs' }).first().click();
   // the home page stays on screen until the docs page has loaded, so wait for the swap
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim())).toBe('#2563eb');
 });

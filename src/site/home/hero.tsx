@@ -2,28 +2,17 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ArrowRightIcon } from '@/components/ui/icons';
-import { Skeleton } from '@/components/ui/skeleton';
 import { blocks, components, dashboards } from '@/registry';
 import { flutterSlugs, htmlSlugs } from '@/site/docs/platform-lists';
 import type { Bench } from '@/site/pages/bench';
 import { ScreenShot } from '@/site/pages/parts';
+import { useMedia } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 
 const Pieces = React.lazy(() => import('./hero-pieces'));
 const FEATURED = ['owner-overview', 'warehouse-floor', 'revenue-studio', 'deal-radar', 'people-wall', 'order-trail', 'invoice-deck', 'tower-section'];
 const DESIGN = 1360;
 const TALL = 800;
-
-function useWide() {
-  const [wide, set] = React.useState(() => matchMedia('(min-width: 1024px)').matches);
-  React.useEffect(() => {
-    const m = matchMedia('(min-width: 1024px)');
-    const on = () => set(m.matches);
-    m.addEventListener('change', on);
-    return () => m.removeEventListener('change', on);
-  }, []);
-  return wide;
-}
 
 /** Runs a screen at a laptop's width and scales it down to the space there is. */
 function Live({ children }: { children: React.ReactNode }) {
@@ -52,6 +41,7 @@ function Stage({ wide }: { wide: boolean }) {
   const shown = React.useDeferredValue(slug); // the screen on show stays (dimmed) until the next one has loaded
   const b = list.find((x) => x.slug === shown)!;
   const cmd = `npx github:RandomKid24/befui add block:${slug}`;
+  const photo = <ScreenShot slug={b.slug} eager className="aspect-[1360/800] h-auto w-full object-cover object-top" />;
   return (
     <div className="hero-floor relative z-10 mx-auto max-w-[90rem] px-4 sm:px-6">
       <div className="hero-plane overflow-hidden rounded-xl border bg-background text-foreground shadow-2xl shadow-black/60">
@@ -66,11 +56,8 @@ function Stage({ wide }: { wide: boolean }) {
           ))}
         </div>
         <div className={`bg-muted/40 transition-opacity duration-(--dur-base) ${shown === slug ? '' : 'opacity-50'}`} aria-busy={shown !== slug}>
-          {wide ? (
-            <Live><React.Suspense fallback={<Skeleton className="h-[40rem] w-full" aria-label={`Loading ${b.name}`} />}><b.Demo key={b.slug} /></React.Suspense></Live>
-          ) : (
-            <Link to={`/dashboards/${b.slug}`} aria-label={`Open ${b.name}`} className="block"><ScreenShot slug={b.slug} eager className="h-auto w-full" /></Link>
-          )}
+          {/* its photo first, the same size as the live screen, so there is something to see before any script has loaded */}
+          {wide ? <React.Suspense fallback={photo}><Live><b.Demo key={b.slug} /></Live></React.Suspense> : <Link to={`/dashboards/${b.slug}`} aria-label={`Open ${b.name}`} className="block">{photo}</Link>}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t px-4 py-3">
           <p className="min-w-0 max-w-2xl text-[13px] text-muted-foreground"><span className="font-medium text-foreground">{b.name}.</span> {b.description}</p>
@@ -86,7 +73,7 @@ function Stage({ wide }: { wide: boolean }) {
 
 export function Hero({ bench }: { bench: Bench }) {
   const ref = React.useRef<HTMLElement>(null);
-  const wide = useWide();
+  const wide = useMedia('(min-width: 1024px)');
 
   // the pointer moves the camera a little; it holds still while you are using one of the pieces
   React.useEffect(() => {

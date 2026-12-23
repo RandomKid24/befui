@@ -2,7 +2,7 @@
 
 > Current plan with seat and storage usage bars, payment method card and an invoice history table.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/billing-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/billing-page
 
 ## When to use it
 

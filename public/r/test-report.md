@@ -2,7 +2,7 @@
 
 > Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/test-report
+Group: Reports. See it work: https://befui.vercel.app/components/test-report
 
 ## When to use it
 

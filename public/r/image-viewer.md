@@ -2,7 +2,7 @@
 
 > Lightbox with arrows, click to zoom and keyboard control.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/image-viewer
+Group: Overlays. See it work: https://befui.vercel.app/components/image-viewer
 
 ## When to use it
 

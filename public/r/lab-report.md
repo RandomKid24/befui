@@ -2,7 +2,7 @@
 
 > Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/lab-report
+Group: Reports. See it work: https://befui.vercel.app/components/lab-report
 
 ## When to use it
 

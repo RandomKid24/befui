@@ -2,7 +2,7 @@
 
 > Plan usage rows for a billing page: used of limit, percent, blue to amber to red as it fills, overage spelled out, unlimited rows.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/usage-meter
+Group: Charts. See it work: https://befui.vercel.app/components/usage-meter
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Full-section error or not found screen with a code or icon, explanation and retry actions.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/error-state
+Group: Feedback. See it work: https://befui.vercel.app/components/error-state
 
 ## When to use it
 

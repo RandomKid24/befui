@@ -2,7 +2,7 @@
 
 > India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/india-map
+Group: Charts. See it work: https://befui.vercel.app/components/india-map
 
 ## When to use it
 

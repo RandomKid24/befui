@@ -2,7 +2,7 @@
 
 > Loading placeholder shaped like a bar, line, pie chart or table so the page does not jump when data arrives.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/chart-skeleton
+Group: Feedback. See it work: https://befui.vercel.app/components/chart-skeleton
 
 ## When to use it
 

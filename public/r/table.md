@@ -2,7 +2,7 @@
 
 > Dense table parts with hover rows, a selected state, footer and caption.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/table
+Group: Tables. See it work: https://befui.vercel.app/components/table
 
 ## When to use it
 

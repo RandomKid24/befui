@@ -2,7 +2,7 @@
 
 > Date and date range fields that open a calendar. The range picker has optional quick presets (Last 7 days, This month...) and a day count. Closes on pick.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/date-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/date-picker
 
 ## When to use it
 

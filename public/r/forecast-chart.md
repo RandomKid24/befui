@@ -2,7 +2,7 @@
 
 > Solid line for what happened, dashed line inside a shaded band for what is expected. The band is the likely range.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/forecast-chart
+Group: Charts. See it work: https://befui.vercel.app/components/forecast-chart
 
 ## When to use it
 

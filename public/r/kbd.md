@@ -2,7 +2,7 @@
 
 > Keyboard key hint.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/kbd
+Group: Display. See it work: https://befui.vercel.app/components/kbd
 
 ## When to use it
 

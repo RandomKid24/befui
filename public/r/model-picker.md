@@ -2,7 +2,7 @@
 
 > Compact button that opens a list of models with a description, context size and tags such as Fast or Vision.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/model-picker
+Group: AI. See it work: https://befui.vercel.app/components/model-picker
 
 ## When to use it
 

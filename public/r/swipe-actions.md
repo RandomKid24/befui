@@ -2,7 +2,7 @@
 
 > List row you swipe left to reveal action buttons. Touch, mouse drag and keyboard.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/swipe-actions
+Group: Display. See it work: https://befui.vercel.app/components/swipe-actions
 
 ## When to use it
 

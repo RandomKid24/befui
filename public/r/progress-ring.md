@@ -2,7 +2,7 @@
 
 > Circular progress with an eased stroke animation.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/progress-ring
+Group: Charts. See it work: https://befui.vercel.app/components/progress-ring
 
 ## When to use it
 

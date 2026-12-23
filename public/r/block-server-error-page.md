@@ -2,7 +2,7 @@
 
 > A 500 page with a retry that loads, a status link and a short incident timeline.
 
-A whole screen, Errors. See it work: https://befui.vercel.app/#/blocks/server-error-page
+A whole screen, Errors. See it work: https://befui.vercel.app/blocks/server-error-page
 
 ## When to use it
 

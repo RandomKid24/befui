@@ -2,7 +2,7 @@
 
 > Whole marketing page: navbar, hero, logos, feature grid, stats, FAQ, call to action and footer.
 
-A whole screen, Marketing. See it work: https://befui.vercel.app/#/blocks/landing-page
+A whole screen, Marketing. See it work: https://befui.vercel.app/blocks/landing-page
 
 ## When to use it
 

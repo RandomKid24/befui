@@ -2,7 +2,7 @@
 
 > Icons that grow toward the pointer, like the macOS dock.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/dock
+Group: Navigation. See it work: https://befui.vercel.app/components/dock
 
 ## When to use it
 

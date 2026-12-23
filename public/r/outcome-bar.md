@@ -2,7 +2,7 @@
 
 > One thick rounded bar split green and red in proportion (won vs lost), a pale piece for what is still open, a big conversion number above and the counts under each part.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/outcome-bar
+Group: Charts. See it work: https://befui.vercel.app/components/outcome-bar
 
 ## When to use it
 

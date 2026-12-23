@@ -2,7 +2,7 @@
 
 > A field that records a keyboard shortcut as keycaps: press the keys, Esc cancels, Backspace clears. Saved as Mod+Shift+K so it works on Mac and Windows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/shortcut-recorder
+Group: Inputs. See it work: https://befui.vercel.app/components/shortcut-recorder
 
 ## When to use it
 

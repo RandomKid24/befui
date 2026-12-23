@@ -2,7 +2,7 @@
 
 > Cities with live local time, a day or night icon and the hour difference from you.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/world-clock
+Group: Time. See it work: https://befui.vercel.app/components/world-clock
 
 ## When to use it
 

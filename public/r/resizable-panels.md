@@ -2,7 +2,7 @@
 
 > Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/resizable-panels
+Group: Layout. See it work: https://befui.vercel.app/components/resizable-panels
 
 ## When to use it
 

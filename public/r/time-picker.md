@@ -2,7 +2,7 @@
 
 > Hour, minute and AM/PM segments you type into or step with arrow keys. 12 or 24 hour.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/time-picker
+Group: Time. See it work: https://befui.vercel.app/components/time-picker
 
 ## When to use it
 

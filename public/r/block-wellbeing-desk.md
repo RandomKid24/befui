@@ -2,7 +2,7 @@
 
 > A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/wellbeing-desk
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/wellbeing-desk
 
 ## When to use it
 

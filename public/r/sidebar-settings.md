@@ -2,7 +2,7 @@
 
 > Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-settings
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-settings
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Thirteen variants from plain to glow, shine and 3D press, pill shape, five sizes, loading state, and asChild for links.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/button
+Group: Inputs. See it work: https://befui.vercel.app/components/button
 
 ## When to use it
 

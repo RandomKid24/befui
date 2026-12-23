@@ -2,7 +2,7 @@
 
 > Create, reveal, copy and revoke keys, with a masked secret and an empty state.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/api-keys-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/api-keys-page
 
 ## When to use it
 

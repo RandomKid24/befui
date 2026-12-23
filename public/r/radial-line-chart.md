@@ -2,7 +2,7 @@
 
 > A line chart bent into a circle for things that repeat: 24 hours, 12 months. A smooth closed shape grows from the middle.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radial-line-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radial-line-chart
 
 ## When to use it
 

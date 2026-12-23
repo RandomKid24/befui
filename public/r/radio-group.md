@@ -2,7 +2,7 @@
 
 > Native radios as selectable cards with descriptions.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/radio-group
+Group: Inputs. See it work: https://befui.vercel.app/components/radio-group
 
 ## When to use it
 

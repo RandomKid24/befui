@@ -2,7 +2,7 @@
 
 > Registration card with name, email, password strength meter, terms checkbox, validation and a check-your-inbox confirmation.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/sign-up
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/sign-up
 
 ## When to use it
 

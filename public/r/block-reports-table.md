@@ -2,7 +2,7 @@
 
 > Searchable, filterable, sortable reports table with row action menus and a details drawer.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/reports-table
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/reports-table
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Build a form from a description: text, email, number, date, select, textarea and checkbox fields, validation, and optional multi-step wizard with a stepper.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/schema-form
+Group: Inputs. See it work: https://befui.vercel.app/components/schema-form
 
 ## When to use it
 

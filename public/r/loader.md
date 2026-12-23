@@ -2,7 +2,7 @@
 
 > Six loading animations (ring, dots, bars, pulse, orbit, dual), an indeterminate or determinate bar loader, and a loading overlay.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/loader
+Group: Feedback. See it work: https://befui.vercel.app/components/loader
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Change per item as two dots joined by a line: before and after, plan and actual. Green when good, red when bad.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/dumbbell-chart
+Group: Charts. See it work: https://befui.vercel.app/components/dumbbell-chart
 
 ## When to use it
 

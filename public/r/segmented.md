@@ -2,7 +2,7 @@
 
 > Pick one of a few views or ranges. Smaller than tabs.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/segmented
+Group: Inputs. See it work: https://befui.vercel.app/components/segmented
 
 ## When to use it
 

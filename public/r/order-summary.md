@@ -2,7 +2,7 @@
 
 > Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/order-summary
+Group: Commerce. See it work: https://befui.vercel.app/components/order-summary
 
 ## When to use it
 

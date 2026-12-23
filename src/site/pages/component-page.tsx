@@ -4,14 +4,15 @@ import { CheckIcon, EyeIcon, LightbulbIcon, SparkleIcon, TargetIcon, XCircleIcon
 import { Kbd } from '@/components/ui/kbd';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip } from '@/components/ui/tooltip';
-import { components, type ChartGuide } from '@/registry';
+import { components, useItem } from '@/registry';
+import guides from '@/registry/chart-guides.json';
 import { cn } from '@/lib/utils';
 import { CodeBlock, Command } from '@/site/docs/code';
 import { Gallery, hasGallery } from '@/site/docs/gallery';
 import { ComponentHead } from '@/site/docs/platform';
 import { Playground, hasPlayground } from '@/site/docs/playground';
 import { Link, go } from '@/site/shell/router';
-import { ComponentCard, LazyCode, LazyPreview, NotFound, PrevNext, demoFallback, h2 } from './parts';
+import { ComponentCard, LazyCode, LazyPreview, NotFound, PrevNext, h2 } from './parts';
 
 /** Previous and next, with the [ and ] keys, so you can flip through components without going back to the list. */
 function Flip({ slug }: { slug: string }) {
@@ -82,17 +83,12 @@ function CopyForAI({ slug }: { slug: string }) {
   );
 }
 
-interface PropRow { name: string; type: string; optional?: boolean; default?: string; doc?: string }
-interface PropGroup { name: string; doc?: string; extends?: string[]; props: PropRow[]; types?: { name: string; text: string }[] }
-
 /** A doc comment as text, with its `names` set as code. */
 const Doc = ({ text }: { text: string }) => <>{text.split('`').map((t, i) => (i % 2 ? <code key={i} className="rounded bg-secondary px-1 py-px font-mono text-xs">{t}</code> : t))}</>;
 
-/** Every prop, read from the component's own types by scripts/component-props.mjs. */
+/** Every prop, read from the component's own types by scripts/component-props.mjs. Waits for the component's file. */
 function Props({ slug }: { slug: string }) {
-  const [all, setAll] = React.useState<Record<string, PropGroup[]>>();
-  React.useEffect(() => { let live = true; import('@/registry/props.json').then((m) => live && setAll(m.default as unknown as Record<string, PropGroup[]>)).catch(() => {}); return () => { live = false; }; }, []);
-  const groups = (all?.[slug] ?? []).filter((g) => g.props.length);
+  const groups = (useItem(slug).props ?? []).filter((g) => g.props.length);
   if (!groups.length) return null;
   const types = groups.flatMap((g) => g.types ?? []).filter((t, i, a) => a.findIndex((x) => x.name === t.name) === i);
   return (
@@ -125,6 +121,7 @@ function Props({ slug }: { slug: string }) {
   );
 }
 
+interface ChartGuide { what: string; read: string; use: string; avoid: string }
 /** Plain-language help under a chart: what it shows, how to read it, when to use it and when not to. */
 function GuidePanel({ guide }: { guide: ChartGuide }) {
   const rows = [
@@ -154,6 +151,7 @@ function GuidePanel({ guide }: { guide: ChartGuide }) {
 export function ComponentPage({ slug }: { slug: string }) {
   const c = components.find((x) => x.slug === slug);
   if (!c) return <NotFound />;
+  const guide = (guides as Record<string, ChartGuide>)[slug];
   const packages = [...new Set(['clsx', 'tailwind-merge', 'class-variance-authority', ...c.deps])];
   const needs = c.requires.map((r) => (r === 'icons' ? { slug: 'icons', name: 'Icons', to: '/icons' } : { slug: r, name: components.find((x) => x.slug === r)!.name, to: `/components/${r}` }));
   // one page, top to bottom, the same order for every component: see it, install it, its looks, its props, its source
@@ -163,11 +161,11 @@ export function ComponentPage({ slug }: { slug: string }) {
 
       <div className="mt-6">
         <LazyPreview bleed={c.wide} title={`examples/${c.slug}.tsx`} load={c.loadDemoSource}>
-          <React.Suspense fallback={demoFallback}><c.Demo /></React.Suspense>
+          <c.Demo />
         </LazyPreview>
       </div>
 
-      {c.guide && <GuidePanel guide={c.guide} />}
+      {guide && <GuidePanel guide={guide} />}
 
       <h2 className={h2}>Install</h2>
       <Tabs defaultValue="cli">
@@ -198,7 +196,7 @@ export function ComponentPage({ slug }: { slug: string }) {
 
       {hasGallery(slug) && <><h2 className={h2}>Variants</h2><Gallery slug={slug} /></>}
       {hasPlayground(slug) && <><h2 className={h2}>Try the props</h2><Playground slug={slug} /></>}
-      <Props slug={slug} />
+      <React.Suspense fallback={null}><Props slug={slug} /></React.Suspense>
 
       <h2 className={h2}>Source</h2>
       <LazyCode load={c.loadSource} title={c.path} maxHeight={420} />

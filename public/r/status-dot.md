@@ -2,7 +2,7 @@
 
 > Small status light with an optional pulse and label.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/status-dot
+Group: Display. See it work: https://befui.vercel.app/components/status-dot
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Number field with plus and minus buttons and arrow keys.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/number-stepper
+Group: Inputs. See it work: https://befui.vercel.app/components/number-stepper
 
 ## When to use it
 

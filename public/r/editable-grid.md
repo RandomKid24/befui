@@ -2,7 +2,7 @@
 
 > A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/editable-grid
+Group: Tables. See it work: https://befui.vercel.app/components/editable-grid
 
 ## When to use it
 

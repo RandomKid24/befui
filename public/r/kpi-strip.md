@@ -2,7 +2,7 @@
 
 > A row of headline numbers sharing one border with dividers between them, with change arrows. The strip at the top of a dashboard.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/kpi-strip
+Group: Charts. See it work: https://befui.vercel.app/components/kpi-strip
 
 ## When to use it
 

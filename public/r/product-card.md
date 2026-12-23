@@ -2,7 +2,7 @@
 
 > Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/product-card
+Group: Commerce. See it work: https://befui.vercel.app/components/product-card
 
 ## When to use it
 

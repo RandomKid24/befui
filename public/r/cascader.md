@@ -2,7 +2,7 @@
 
 > A select with a column per level for nested choices like country, state, city. Keyboard friendly; gives the full path.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/cascader
+Group: Inputs. See it work: https://befui.vercel.app/components/cascader
 
 ## When to use it
 

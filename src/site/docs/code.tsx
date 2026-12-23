@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Segmented } from '@/components/ui/segmented';
+import { useStored } from '@/site/shell/client';
 import { cn } from '@/lib/utils';
 
 const KEYWORDS =
@@ -98,14 +99,7 @@ const managers = [
 
 /** Shell command with a package-manager switch when it is an `npm i` line. The choice sticks across the page. */
 export function Command({ children }: { children: string }) {
-  const [pm, setPm] = React.useState(() => {
-    try { return localStorage.getItem('befui-pm') ?? 'npm'; } catch { return 'npm'; }
-  });
-  React.useEffect(() => {
-    const sync = () => { try { setPm(localStorage.getItem('befui-pm') ?? 'npm'); } catch { /* storage can be blocked */ } };
-    window.addEventListener('befui-pm', sync);
-    return () => window.removeEventListener('befui-pm', sync);
-  }, []);
+  const [pm, setPm] = useStored<string>('befui-pm', () => 'npm', 'npm');
   const swappable = children.startsWith('npm i ');
   const text = swappable ? managers.find(([n]) => n === pm)![1](children) : children;
   return (
@@ -113,7 +107,7 @@ export function Command({ children }: { children: string }) {
       {swappable && (
         <Segmented
           className="m-1.5 mb-0" aria-label="Package manager" value={pm} options={managers.map(([n]) => ({ value: n, label: n }))}
-          onValueChange={(v) => { setPm(v); try { localStorage.setItem('befui-pm', v); } catch { /* storage can be blocked */ } window.dispatchEvent(new Event('befui-pm')); }}
+          onValueChange={setPm}
         />
       )}
       <div className="flex items-center justify-between gap-3 py-1.5 pl-4 pr-1.5">

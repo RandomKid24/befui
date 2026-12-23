@@ -2,7 +2,7 @@
 
 > Promo code field with async validation, an error message and a removable applied chip.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/coupon-input
+Group: Commerce. See it work: https://befui.vercel.app/components/coupon-input
 
 ## When to use it
 

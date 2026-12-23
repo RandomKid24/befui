@@ -1,25 +1,26 @@
 import * as React from 'react';
-import { flushSync } from 'react-dom';
 import { GithubIcon } from '@/components/ui/brand-icons';
-import { BarChartIcon, BefMark, BellIcon, BlocksIcon, CalendarIcon, CreditCardIcon, FileTextIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, TableIcon, ListIcon, BookIcon, CommandKeyIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
+import { BarChartIcon, BefMark, BellIcon, BlocksIcon, CalendarIcon, CreditCardIcon, FileTextIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, TableIcon, ListIcon, BookIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Kbd } from '@/components/ui/kbd';
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/dialog';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { Toaster } from '@/components/ui/toast';
 import './site.css';
-import { Tooltip, TooltipProvider } from '@/components/ui/tooltip';
-import { blocks, categories, components, dashboards } from '@/registry';
+import { categories, components } from '@/registry';
 import { cn } from '@/lib/utils';
-import { Link, go } from './router';
+import { useDark, useMounted } from './client';
+import { Link } from './router';
 import { platformList } from '@/site/docs/platform-lists';
+
+const overlays = () => import('./overlays');
+const SearchPalette = React.lazy(() => overlays().then((m) => ({ default: m.SearchPalette })));
+const PhoneMenu = React.lazy(() => overlays().then((m) => ({ default: m.PhoneMenu })));
 
 export const REPO = 'https://github.com/RandomKid24/befui';
 
 export function Logo() {
   return (
-    <Link to="/home" className="font-display flex items-center gap-2 text-[17px] font-bold tracking-tight">
+    <Link to="/" className="font-display flex items-center gap-2 text-[17px] font-bold tracking-tight">
       <span className="grid size-6 place-items-center rounded-md bg-primary text-primary-foreground">
 <BefMark weight={3} className="size-3.5" />
       </span>
@@ -29,14 +30,11 @@ export function Logo() {
 }
 
 function useTheme() {
-  const [dark, setDark] = React.useState(() => document.documentElement.classList.contains('dark'));
+  const dark = useDark();
   /** Circular reveal that grows from the clicked button. Falls back to an instant switch. */
   const toggle = (e?: React.MouseEvent) => {
     const next = !dark;
-    const apply = () => {
-      flushSync(() => setDark(next));
-      document.documentElement.classList.toggle('dark', next);
-    };
+    const apply = () => { document.documentElement.classList.toggle('dark', next); };
     try {
       localStorage.setItem('befui-theme', next ? 'dark' : 'light');
     } catch {
@@ -62,7 +60,7 @@ function useTheme() {
 
 type Icon = typeof BookIcon;
 /** The seven places in the header. Everything else is one step in, under Docs, so no page is listed twice. */
-const NAV: [to: string, label: string, icon: Icon][] = [
+export const NAV: [to: string, label: string, icon: Icon][] = [
   ['/docs', 'Docs', BookIcon],
   ['/components', 'Components', ComponentsIcon],
   ['/blocks', 'Blocks', BlocksIcon],
@@ -71,57 +69,14 @@ const NAV: [to: string, label: string, icon: Icon][] = [
   ['/icons', 'Icons', SparkleIcon],
   ['/ai', 'For AI', ZapIcon],
 ];
-const DOCS: { title: string; links: [to: string, label: string, icon: Icon][] }[] = [
+export const DOCS: { title: string; links: [to: string, label: string, icon: Icon][] }[] = [
   { title: 'Start', links: [['/docs', 'Getting started', BookIcon], ['/recipes', 'Step by step', LayersIcon], ['/fonts', 'Fonts', TypeIcon], ['/changelog', 'Changelog', ClockIcon]] },
   { title: 'Other platforms', links: [['/html', 'HTML and htmx', CodeIcon], ['/flutter', 'Flutter', PhoneIcon]] },
   { title: 'AI tools', links: [['/ai', 'Set up your AI tool', ZapIcon]] },
 ];
 const isDocs = (path: string) => DOCS.some((g) => g.links.some(([to]) => path === to));
 /** Which header link is lit for an address. A component's HTML and Flutter pages belong to Components. */
-const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' ? '/ai' : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
-
-function SearchPalette({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {
-  const pick = (to: string) => {
-    setOpen(false);
-    go(to);
-  };
-  const pages = [...NAV.slice(1, 6), ...DOCS.flatMap((g) => g.links)];
-  return (
-    <CommandDialog open={open} onOpenChange={setOpen} label="Search components, blocks and dashboards">
-      <CommandInput placeholder="Search components, blocks and dashboards" />
-      <CommandList>
-        <CommandEmpty>Nothing matches that.</CommandEmpty>
-        <CommandGroup heading="Pages">
-          {pages.map(([to, label, Icon]) => <CommandItem key={to} onSelect={() => pick(to)}><Icon /> {label}</CommandItem>)}
-        </CommandGroup>
-        <CommandGroup heading="Components">
-          {components.map((c) => (
-            <CommandItem key={c.slug} value={`${c.name} ${c.category} ${c.keywords.join(' ')}`} onSelect={() => pick(`/components/${c.slug}`)}>
-              <CommandKeyIcon /> {c.name}
-              <span className="ml-auto text-xs text-muted-foreground">{c.category}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandGroup heading="Blocks">
-          {blocks.map((b) => (
-            <CommandItem key={b.slug} value={`${b.name} ${b.module} block`} onSelect={() => pick(`/blocks/${b.slug}`)}>
-              <BlocksIcon /> {b.name}
-              <span className="ml-auto text-xs text-muted-foreground">{b.module}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandGroup heading="Dashboards">
-          {dashboards.map((b) => (
-            <CommandItem key={b.slug} value={`${b.name} ${b.module} dashboard`} onSelect={() => pick(`/dashboards/${b.slug}`)}>
-              <BarChartIcon /> {b.name}
-              <span className="ml-auto text-xs text-muted-foreground">{b.module}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-      </CommandList>
-    </CommandDialog>
-  );
-}
+export const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' ? '/ai' : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
 
 const GROUP_ICONS = {
   Layout: BlocksIcon,
@@ -140,7 +95,7 @@ const GROUP_ICONS = {
   Motion: ZapIcon,
 } as const;
 
-const sideLink = (on: boolean) => cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground');
+export const sideLink = (on: boolean) => cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground');
 
 function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   return (
@@ -221,7 +176,7 @@ export function ComponentsNav({ path, onNavigate }: { path: string; onNavigate?:
   );
 }
 
-const SidebarNav = (p: { path: string; onNavigate?: () => void }) => (isDocs(p.path) ? <DocsNav {...p} /> : <ComponentsNav {...p} />);
+export const SidebarNav = (p: { path: string; onNavigate?: () => void }) => (isDocs(p.path) ? <DocsNav {...p} /> : <ComponentsNav {...p} />);
 
 /** "On this page": lists the h2s in <main> and highlights the one being read. */
 function Toc({ path }: { path: string }) {
@@ -305,6 +260,10 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
   const { dark, toggle } = useTheme();
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [seen, setSeen] = React.useState({ search: false, menu: false }); // once opened they stay, so closing can animate
+  if (searchOpen && !seen.search) setSeen({ ...seen, search: true });
+  if (menuOpen && !seen.menu) setSeen({ ...seen, menu: true });
+  const mac = useMounted() && /Mac|iPhone|iPad/.test(navigator.platform);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -320,11 +279,11 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
   const here = section(path);
 
   return (
-    <TooltipProvider>
+    <>
       <ScrollProgress />
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-4 px-4 sm:px-6">
-          <Button variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open navigation">
+          <Button variant="ghost" size="icon-sm" className="lg:hidden" onPointerEnter={overlays} onTouchStart={overlays} onClick={() => setMenuOpen(true)} aria-label="Open navigation">
             <MenuIcon />
           </Button>
           <Logo />
@@ -341,42 +300,28 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <button
-              onClick={() => setSearchOpen(true)}
+              onPointerEnter={overlays} onFocus={overlays} onClick={() => setSearchOpen(true)}
               className="hidden h-8 w-56 items-center gap-2 rounded-md border bg-muted/60 px-2.5 text-[13px] text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 sm:flex lg:hidden xl:flex"
             >
               <SearchIcon className="size-3.5" /> Search
-              <span className="ml-auto flex gap-0.5"><Kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl'}</Kbd><Kbd>K</Kbd></span>
+              <span className="ml-auto flex gap-0.5"><Kbd>{mac ? '⌘' : 'Ctrl'}</Kbd><Kbd>K</Kbd></span>
             </button>
             <Button variant="ghost" size="icon-sm" className="sm:hidden lg:inline-flex xl:hidden" onClick={() => setSearchOpen(true)} aria-label="Search">
               <SearchIcon />
             </Button>
-            <Tooltip content="GitHub">
-              <Button asChild variant="ghost" size="icon-sm">
-                <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a>
-              </Button>
-            </Tooltip>
-            <Tooltip content={dark ? 'Light mode' : 'Dark mode'}>
-              <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label="Toggle theme">
-                {dark ? <SunIcon key="sun" className="size-4 animate-spin-in" /> : <MoonIcon key="moon" className="size-4 animate-spin-in" />}
-              </Button>
-            </Tooltip>
+            <Button asChild variant="ghost" size="icon-sm">
+              <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><GithubIcon /></a>
+            </Button>
+            <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label="Toggle theme" title={dark ? 'Light mode' : 'Dark mode'}>
+              {dark ? <SunIcon key="sun" className="size-4 animate-spin-in" /> : <MoonIcon key="moon" className="size-4 animate-spin-in" />}
+            </Button>
           </div>
         </div>
       </header>
 
-      <SearchPalette open={searchOpen} setOpen={setSearchOpen} />
-      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent side="left" className="max-w-xs overflow-y-auto" aria-describedby={undefined}>
-          <SheetTitle className="sr-only">Navigation</SheetTitle>
-          <Logo />
-          <nav className={cn('mt-4 grid gap-1 lg:hidden', sidebar && 'border-b pb-4')}>
-            {NAV.map(([to, label, Icon]) => (
-              <Link key={to} to={to} onClick={() => setMenuOpen(false)} aria-current={here === to ? 'page' : undefined} className={cn(sideLink(here === to), 'py-2 font-medium')}><Icon /> {label}</Link>
-            ))}
-          </nav>
-          {sidebar && <div className="mt-4"><SidebarNav path={path} onNavigate={() => setMenuOpen(false)} /></div>}
-        </SheetContent>
-      </Sheet>
+      {/* search and the phone menu load the first time they open */}
+      {(searchOpen || seen.search) && <React.Suspense fallback={null}><SearchPalette open={searchOpen} setOpen={setSearchOpen} /></React.Suspense>}
+      {(menuOpen || seen.menu) && <React.Suspense fallback={null}><PhoneMenu open={menuOpen} setOpen={setMenuOpen} path={path} sidebar={sidebar} /></React.Suspense>}
 
       {sidebar ? (
         <div className="mx-auto flex max-w-[90rem] gap-10 px-4 sm:px-6">
@@ -395,6 +340,6 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
       )}
       <Footer />
       <Toaster />
-    </TooltipProvider>
+    </>
   );
 }

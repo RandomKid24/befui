@@ -2,7 +2,7 @@
 
 > Month view with events on their days, multi-day spans, +n more overflow, locale-aware names and RTL arrows.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/event-calendar
+Group: Time. See it work: https://befui.vercel.app/components/event-calendar
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Message bubbles with avatars, timestamps, a typing indicator and a composer. Enter sends.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/chat
+Group: Display. See it work: https://befui.vercel.app/components/chat
 
 ## When to use it
 

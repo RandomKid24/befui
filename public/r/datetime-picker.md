@@ -2,7 +2,7 @@
 
 > One field for a day and a time: calendar on top, time picker below.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/datetime-picker
+Group: Inputs. See it work: https://befui.vercel.app/components/datetime-picker
 
 ## When to use it
 

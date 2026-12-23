@@ -2,7 +2,7 @@
 
 > A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/control-tower
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/control-tower
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/sortable-list
+Group: Tables. See it work: https://befui.vercel.app/components/sortable-list
 
 ## When to use it
 

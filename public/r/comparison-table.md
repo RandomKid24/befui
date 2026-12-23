@@ -2,7 +2,7 @@
 
 > Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/comparison-table
+Group: Tables. See it work: https://befui.vercel.app/components/comparison-table
 
 ## When to use it
 

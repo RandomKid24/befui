@@ -2,7 +2,7 @@
 
 > Flow diagram where ribbon width is the amount: traffic to page to outcome, budget to team. Ribbons draw in; hover follows a flow.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/sankey-chart
+Group: Charts. See it work: https://befui.vercel.app/components/sankey-chart
 
 ## When to use it
 

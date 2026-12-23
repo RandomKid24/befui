@@ -2,7 +2,7 @@
 
 > Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/campaign-performance
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/campaign-performance
 
 ## When to use it
 

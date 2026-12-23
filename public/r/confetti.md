@@ -2,7 +2,7 @@
 
 > Burst of confetti from any button, or call fireConfetti(x, y) yourself.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/confetti
+Group: Motion. See it work: https://befui.vercel.app/components/confetti
 
 ## When to use it
 

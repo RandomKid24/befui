@@ -2,7 +2,7 @@
 
 > Start, pause, lap and reset, down to hundredths of a second.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/stopwatch
+Group: Time. See it work: https://befui.vercel.app/components/stopwatch
 
 ## When to use it
 

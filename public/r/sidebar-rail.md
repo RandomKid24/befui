@@ -2,7 +2,7 @@
 
 > Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-rail
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-rail
 
 ## When to use it
 

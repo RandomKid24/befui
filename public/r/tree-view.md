@@ -2,7 +2,7 @@
 
 > Nested expandable list with animated open and close.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/tree-view
+Group: Navigation. See it work: https://befui.vercel.app/components/tree-view
 
 ## When to use it
 

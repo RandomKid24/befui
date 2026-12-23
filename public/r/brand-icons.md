@@ -2,7 +2,7 @@
 
 > Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/brand-icons
+Group: Display. See it work: https://befui.vercel.app/components/brand-icons
 
 ## When to use it
 

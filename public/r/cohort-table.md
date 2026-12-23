@@ -2,7 +2,7 @@
 
 > Retention triangle: a row per signup group, a column per period, each cell the percent still active and tinted by it.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/cohort-table
+Group: Tables. See it work: https://befui.vercel.app/components/cohort-table
 
 ## When to use it
 

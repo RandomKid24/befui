@@ -2,7 +2,7 @@
 
 > Scatter and bubble chart with axis labels, groups by color and a nearest-point hover. Points pop in one by one on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/scatter-chart
+Group: Charts. See it work: https://befui.vercel.app/components/scatter-chart
 
 ## When to use it
 

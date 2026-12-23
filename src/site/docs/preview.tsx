@@ -4,6 +4,7 @@ import { ExternalLinkIcon, MonitorIcon, MoonIcon, PhoneIcon, SunIcon, TabletIcon
 import { Segmented } from '@/components/ui/segmented';
 import { Tooltip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { useDark } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 import { CodeBlock } from './code';
 
@@ -20,7 +21,7 @@ export function Preview({ children, code, title, bleed, view, className }: { chi
   const [width, setWidth] = React.useState<Width>('full');
   const [flip, setFlip] = React.useState(false);
   const [rtl, setRtl] = React.useState(false);
-  const dark = document.documentElement.classList.contains('dark') !== flip;
+  const dark = useDark() !== flip;
   return (
     <div className="min-w-0 overflow-hidden rounded-xl border">
       <div className="flex items-center justify-between gap-2 border-b bg-muted/40 py-1.5 pe-1.5 ps-4">

@@ -2,7 +2,7 @@
 
 > Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/csv-import
+Group: Inputs. See it work: https://befui.vercel.app/components/csv-import
 
 ## When to use it
 

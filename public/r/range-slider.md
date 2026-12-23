@@ -2,7 +2,7 @@
 
 > Slider with two handles for a range such as a price from 20 to 80. Drag or use the arrow keys; handles never cross.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/range-slider
+Group: Inputs. See it work: https://befui.vercel.app/components/range-slider
 
 ## When to use it
 

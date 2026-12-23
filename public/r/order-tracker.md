@@ -2,7 +2,7 @@
 
 > Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/order-tracker
+Group: Commerce. See it work: https://befui.vercel.app/components/order-tracker
 
 ## When to use it
 

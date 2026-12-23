@@ -2,7 +2,7 @@
 
 > Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/timesheet-report
+Group: Reports. See it work: https://befui.vercel.app/components/timesheet-report
 
 ## When to use it
 

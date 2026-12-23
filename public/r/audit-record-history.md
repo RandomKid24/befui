@@ -2,7 +2,7 @@
 
 > The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-record-history
+Group: Tables. See it work: https://befui.vercel.app/components/audit-record-history
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-pro
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-pro
 
 ## When to use it
 

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useDark } from '@/site/shell/client';
 import { STYLE_ID, applyTheme, themeCss, themes } from '@/site/shell/theme-apply';
 
 export type Density = 'compact' | 'default' | 'comfortable';
@@ -19,22 +20,12 @@ const readRadius = () => {
   return v ? Math.round(parseFloat(v) * 16) : DEFAULT_RADIUS;
 };
 
-function useDark() {
-  const [dark, setDark] = React.useState(() => root().classList.contains('dark'));
-  React.useEffect(() => {
-    const mo = new MutationObserver(() => setDark(root().classList.contains('dark')));
-    mo.observe(root(), { attributes: true, attributeFilter: ['class'] });
-    return () => mo.disconnect();
-  }, []);
-  return dark;
-}
-
 /**
  * The three things a project edits to rebrand befui: a palette, `--radius`, and `data-density`. They are applied to <html>,
  * so the whole page (nav, popovers and all) reads them, and put back when the home page unmounts.
  */
 export function useBench() {
-  const initial = React.useRef({
+  const initial = React.useRef<{ theme: string; radius: number; density: Density }>(typeof document === 'undefined' ? { theme: DEFAULT_THEME, radius: DEFAULT_RADIUS, density: 'default' } : {
     theme: document.getElementById(STYLE_ID)?.dataset.theme ?? DEFAULT_THEME,
     radius: readRadius(),
     density: (root().dataset.density as Density | undefined) ?? 'default',

@@ -2,7 +2,7 @@
 
 > Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/return-calculator
+Group: Charts. See it work: https://befui.vercel.app/components/return-calculator
 
 ## When to use it
 

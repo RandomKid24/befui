@@ -2,7 +2,7 @@
 
 > Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/sidebar
+Group: Layout. See it work: https://befui.vercel.app/components/sidebar
 
 ## When to use it
 

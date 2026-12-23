@@ -2,7 +2,7 @@
 
 > Right-click menu with items, shortcuts, checkbox items, labels and nested submenus.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/context-menu
+Group: Overlays. See it work: https://befui.vercel.app/components/context-menu
 
 ## When to use it
 

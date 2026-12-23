@@ -2,7 +2,7 @@
 
 > Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/pricing-card
+Group: Commerce. See it work: https://befui.vercel.app/components/pricing-card
 
 ## When to use it
 

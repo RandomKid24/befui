@@ -2,7 +2,7 @@
 
 > The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows.
 
-A whole screen, Daily work. See it work: https://befui.vercel.app/#/dashboards/owner-overview
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/owner-overview
 
 ## When to use it
 

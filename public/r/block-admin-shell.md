@@ -2,7 +2,7 @@
 
 > Full app frame: grouped sidebar with nested links, topbar with search, alerts and user menu, and a dashboard page.
 
-A whole screen, App frames. See it work: https://befui.vercel.app/#/blocks/admin-shell
+A whole screen, App frames. See it work: https://befui.vercel.app/blocks/admin-shell
 
 ## When to use it
 

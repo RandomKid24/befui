@@ -2,7 +2,7 @@
 
 > AI spend at a glance: tokens per day split into input, output and cached, with totals and an estimated cost from your prices.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/token-usage-chart
+Group: Charts. See it work: https://befui.vercel.app/components/token-usage-chart
 
 ## When to use it
 

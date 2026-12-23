@@ -2,7 +2,7 @@
 
 > Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/split-pane
+Group: Layout. See it work: https://befui.vercel.app/components/split-pane
 
 ## When to use it
 

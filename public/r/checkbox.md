@@ -2,7 +2,7 @@
 
 > Checked, unchecked and indeterminate. Works for select-all rows.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/checkbox
+Group: Inputs. See it work: https://befui.vercel.app/components/checkbox
 
 ## When to use it
 

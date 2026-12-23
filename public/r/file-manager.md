@@ -2,7 +2,7 @@
 
 > Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/file-manager
+Group: Tables. See it work: https://befui.vercel.app/components/file-manager
 
 ## When to use it
 

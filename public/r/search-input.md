@@ -2,7 +2,7 @@
 
 > Search field with a clear button, Escape to clear and a slash shortcut to focus.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/search-input
+Group: Inputs. See it work: https://befui.vercel.app/components/search-input
 
 ## When to use it
 

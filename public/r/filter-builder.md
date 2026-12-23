@@ -2,7 +2,7 @@
 
 > Field, operator and value rows that all must match, like the Notion or Linear filter, with a helper to filter an array.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/filter-builder
+Group: Inputs. See it work: https://befui.vercel.app/components/filter-builder
 
 ## When to use it
 

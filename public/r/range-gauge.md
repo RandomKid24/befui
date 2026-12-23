@@ -2,7 +2,7 @@
 
 > Speedometer in coloured bands (poor, fair, good) with a needle that swings to the value and a big number.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/range-gauge
+Group: Charts. See it work: https://befui.vercel.app/components/range-gauge
 
 ## When to use it
 

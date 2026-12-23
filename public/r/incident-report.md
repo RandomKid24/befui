@@ -2,7 +2,7 @@
 
 > Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/incident-report
+Group: Reports. See it work: https://befui.vercel.app/components/incident-report
 
 ## When to use it
 

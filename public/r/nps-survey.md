@@ -2,7 +2,7 @@
 
 > The 0 to 10 recommend question with a follow-up that changes for detractors, passives and promoters. Arrow keys move the score.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/nps-survey
+Group: Feedback. See it work: https://befui.vercel.app/components/nps-survey
 
 ## When to use it
 

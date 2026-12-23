@@ -2,7 +2,7 @@
 
 > Type lengths of time the way people say them (1h 30m, 90m, 2d) and get seconds back, with min and max messages. Tidies the text on blur.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/duration-input
+Group: Inputs. See it work: https://befui.vercel.app/components/duration-input
 
 ## When to use it
 

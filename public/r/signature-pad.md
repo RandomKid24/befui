@@ -2,7 +2,7 @@
 
 > Draw-your-signature canvas for mouse, touch and pen. Sharp on retina screens, exports a PNG.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/signature-pad
+Group: Inputs. See it work: https://befui.vercel.app/components/signature-pad
 
 ## When to use it
 

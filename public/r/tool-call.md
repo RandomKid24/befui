@@ -2,7 +2,7 @@
 
 > A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/tool-call
+Group: AI. See it work: https://befui.vercel.app/components/tool-call
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/voice-wave
+Group: AI. See it work: https://befui.vercel.app/components/voice-wave
 
 ## When to use it
 

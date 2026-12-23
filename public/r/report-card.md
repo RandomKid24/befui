@@ -2,7 +2,7 @@
 
 > School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/report-card
+Group: Reports. See it work: https://befui.vercel.app/components/report-card
 
 ## When to use it
 

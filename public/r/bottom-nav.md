@@ -2,7 +2,7 @@
 
 > Mobile tab bar with icons, labels, an active pill and count badges.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/bottom-nav
+Group: Navigation. See it work: https://befui.vercel.app/components/bottom-nav
 
 ## When to use it
 

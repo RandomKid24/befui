@@ -2,7 +2,7 @@
 
 > Mobile first-run intro with swipeable slides, dots, Skip and a final Get started button.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/onboarding-carousel
+Group: Navigation. See it work: https://befui.vercel.app/components/onboarding-carousel
 
 ## When to use it
 

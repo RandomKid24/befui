@@ -2,7 +2,7 @@
 
 > Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/butterfly-chart
+Group: Charts. See it work: https://befui.vercel.app/components/butterfly-chart
 
 ## When to use it
 

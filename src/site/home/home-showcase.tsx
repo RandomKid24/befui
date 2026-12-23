@@ -3,6 +3,7 @@ import { CopyButton } from '@/components/ui/copy-button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { components } from '@/registry';
 import { cn } from '@/lib/utils';
+import { useMounted } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 import { highlight } from '@/site/docs/code';
 import { lede, title, wrap } from './type';
@@ -17,9 +18,10 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
  * that one runs instead. The command always names whatever is on stage, and the file it copies is drawn beside it.
  */
 export function Showcase() {
-  const still = React.useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver, []);
   const [slug, setSlug] = React.useState(TOUR[0]!);
-  const [auto, setAuto] = React.useState(!still);
+  const [auto, setAuto] = React.useState(false);
+  React.useEffect(() => setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.webdriver), []);
+  const live = useMounted();
   const [held, setHeld] = React.useState(false);
   const shown = React.useDeferredValue(slug); // the one on stage stays (dimmed) until the next one's code has arrived
   const entry = components.find((c) => c.slug === shown)!;
@@ -89,7 +91,7 @@ export function Showcase() {
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
             <div className={cn('grid max-h-[26rem] min-h-[20rem] place-items-center overflow-auto p-5 sm:p-8', shown === slug ? 'transition-opacity duration-(--dur-base)' : 'opacity-50 transition-opacity delay-150 duration-(--dur-base)')} aria-busy={shown !== slug}>
               <React.Suspense fallback={<Skeleton className="h-40 w-full max-w-md" aria-label={`Loading ${entry.name}`} />}>
-                <div key={entry.slug} className="try-in w-full max-w-xl"><entry.Demo /></div>
+                <div key={entry.slug} className="try-in w-full max-w-xl">{live && <entry.Demo />}</div>
               </React.Suspense>
             </div>
             <div className="flex min-w-0 flex-col border-t bg-muted/30 max-lg:h-52 lg:h-[26rem] lg:border-s lg:border-t-0" aria-label={`Source of ${entry.name}`} role="group">

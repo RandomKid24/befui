@@ -2,7 +2,7 @@
 
 > One message in an AI chat: a right-aligned user bubble, or an assistant answer with copy, regenerate and thumbs actions and a blinking caret while it streams.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/ai-message
+Group: AI. See it work: https://befui.vercel.app/components/ai-message
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/sales-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-dashboard
 
 ## When to use it
 

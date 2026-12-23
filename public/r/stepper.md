@@ -2,7 +2,7 @@
 
 > Horizontal steps for multi-step forms and onboarding.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/stepper
+Group: Navigation. See it work: https://befui.vercel.app/components/stepper
 
 ## When to use it
 

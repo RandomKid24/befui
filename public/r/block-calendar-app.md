@@ -2,7 +2,7 @@
 
 > Month and week calendar where you click a day or press New event to add an event in a dialog.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/calendar-app
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/calendar-app
 
 ## When to use it
 

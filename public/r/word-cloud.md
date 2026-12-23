@@ -2,7 +2,7 @@
 
 > Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/word-cloud
+Group: Charts. See it work: https://befui.vercel.app/components/word-cloud
 
 ## When to use it
 

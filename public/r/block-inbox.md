@@ -2,7 +2,7 @@
 
 > Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile.
 
-A whole screen, App pages. See it work: https://befui.vercel.app/#/blocks/inbox
+A whole screen, App pages. See it work: https://befui.vercel.app/blocks/inbox
 
 ## When to use it
 

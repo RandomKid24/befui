@@ -2,7 +2,7 @@
 
 > Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/transfer-list
+Group: Inputs. See it work: https://befui.vercel.app/components/transfer-list
 
 ## When to use it
 

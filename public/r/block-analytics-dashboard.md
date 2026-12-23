@@ -2,7 +2,7 @@
 
 > Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/analytics-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytics-dashboard
 
 ## When to use it
 

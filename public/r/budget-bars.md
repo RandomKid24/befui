@@ -2,7 +2,7 @@
 
 > Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/budget-bars
+Group: Charts. See it work: https://befui.vercel.app/components/budget-bars
 
 ## When to use it
 

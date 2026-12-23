@@ -2,7 +2,7 @@
 
 > Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/swimlane-timeline
+Group: Planning. See it work: https://befui.vercel.app/components/swimlane-timeline
 
 ## When to use it
 

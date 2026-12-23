@@ -2,7 +2,7 @@
 
 > Label with required marker, plus Field for label, control and hint or error.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/label
+Group: Inputs. See it work: https://befui.vercel.app/components/label
 
 ## When to use it
 

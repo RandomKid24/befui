@@ -2,7 +2,7 @@
 
 > Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/team-pulse
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pulse
 
 ## When to use it
 

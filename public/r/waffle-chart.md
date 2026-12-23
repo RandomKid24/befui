@@ -2,7 +2,7 @@
 
 > A grid of 100 squares, each one percent of the whole. Squares pop in as a wave; hover a legend row to light up its squares.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/waffle-chart
+Group: Charts. See it work: https://befui.vercel.app/components/waffle-chart
 
 ## When to use it
 

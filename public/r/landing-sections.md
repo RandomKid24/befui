@@ -2,7 +2,7 @@
 
 > Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/landing-sections
+Group: Layout. See it work: https://befui.vercel.app/components/landing-sections
 
 ## When to use it
 

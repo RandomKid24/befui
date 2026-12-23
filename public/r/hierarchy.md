@@ -2,7 +2,7 @@
 
 > Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/hierarchy
+Group: Planning. See it work: https://befui.vercel.app/components/hierarchy
 
 ## When to use it
 

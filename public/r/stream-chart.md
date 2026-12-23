@@ -2,7 +2,7 @@
 
 > Streamgraph: smooth stacked flows around a center line to show shifts in mix over time. Ripples in from the left; hover a flow to focus it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stream-chart
+Group: Charts. See it work: https://befui.vercel.app/components/stream-chart
 
 ## When to use it
 

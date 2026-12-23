@@ -2,7 +2,7 @@
 
 > Keyboard cheat sheet that opens on ? and shows grouped shortcuts as keycaps.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/shortcuts-dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/shortcuts-dialog
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Renders Markdown text as styled elements with no HTML injection: headings, bold, italic, code, code blocks, lists, quotes and safe links. For AI answers and notes.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/markdown
+Group: Display. See it work: https://befui.vercel.app/components/markdown
 
 ## When to use it
 

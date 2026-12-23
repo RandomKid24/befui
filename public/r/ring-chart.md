@@ -2,7 +2,7 @@
 
 > Concentric progress rings, one per measure against its own goal (move, exercise, stand). Rings sweep in on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/ring-chart
+Group: Charts. See it work: https://befui.vercel.app/components/ring-chart
 
 ## When to use it
 

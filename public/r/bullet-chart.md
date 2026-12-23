@@ -2,7 +2,7 @@
 
 > A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bullet-chart
+Group: Charts. See it work: https://befui.vercel.app/components/bullet-chart
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Status-page strip with one tick per day in green, amber or red, the uptime percentage and an incident note on hover.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/uptime-bar
+Group: Charts. See it work: https://befui.vercel.app/components/uptime-bar
 
 ## When to use it
 

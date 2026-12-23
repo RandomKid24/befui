@@ -2,7 +2,7 @@
 
 > A row of toggles where one or several can be pressed, for formatting toolbars.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/toggle-group
+Group: Inputs. See it work: https://befui.vercel.app/components/toggle-group
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/energy-day
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/energy-day
 
 ## When to use it
 

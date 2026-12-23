@@ -2,7 +2,7 @@
 
 > A compact Last 7 days dropdown for dashboards: pick a preset and get a from and to range.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/date-preset-select
+Group: Time. See it work: https://befui.vercel.app/components/date-preset-select
 
 ## When to use it
 

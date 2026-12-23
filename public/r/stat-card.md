@@ -2,7 +2,7 @@
 
 > KPI tile with value, trend delta and a sparkline slot.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/stat-card
+Group: Charts. See it work: https://befui.vercel.app/components/stat-card
 
 ## When to use it
 

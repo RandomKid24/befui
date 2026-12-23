@@ -2,7 +2,7 @@
 
 > A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/stretch-nav
+Group: Navigation. See it work: https://befui.vercel.app/components/stretch-nav
 
 ## When to use it
 

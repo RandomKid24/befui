@@ -2,7 +2,7 @@
 
 > A textarea that grows with the text up to a set number of lines, then scrolls, with an optional live character counter.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/autosize-textarea
+Group: Inputs. See it work: https://befui.vercel.app/components/autosize-textarea
 
 ## When to use it
 

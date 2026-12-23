@@ -2,7 +2,7 @@
 
 > Card with a glow and border highlight that follow the cursor.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/spotlight-card
+Group: Motion. See it work: https://befui.vercel.app/components/spotlight-card
 
 ## When to use it
 

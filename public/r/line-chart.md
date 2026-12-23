@@ -2,7 +2,7 @@
 
 > Multi-series line or area chart in plain SVG with grid, axis labels, legend and a hover readout.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/line-chart
+Group: Charts. See it work: https://befui.vercel.app/components/line-chart
 
 ## When to use it
 

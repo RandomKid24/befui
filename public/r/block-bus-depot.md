@@ -2,7 +2,7 @@
 
 > A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/bus-depot
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/bus-depot
 
 ## When to use it
 

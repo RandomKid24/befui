@@ -2,7 +2,7 @@
 
 > Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-docs
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-docs
 
 ## When to use it
 

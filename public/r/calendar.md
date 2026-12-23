@@ -2,7 +2,7 @@
 
 > Month grid for one day or a range. Arrow keys, Page Up/Down, Home and End work.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/calendar
+Group: Inputs. See it work: https://befui.vercel.app/components/calendar
 
 ## When to use it
 

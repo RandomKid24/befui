@@ -2,7 +2,7 @@
 
 > Schedule view with a bar per task, progress fill, weekend shading and a today line.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/gantt
+Group: Planning. See it work: https://befui.vercel.app/components/gantt
 
 ## When to use it
 

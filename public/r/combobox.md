@@ -2,7 +2,7 @@
 
 > Searchable select, single or multiple, with descriptions under each option.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/combobox
+Group: Inputs. See it work: https://befui.vercel.app/components/combobox
 
 ## When to use it
 

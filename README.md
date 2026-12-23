@@ -59,7 +59,7 @@ That is it. `init` also reminds you of the two config lines to add: the `@` impo
 
 ### A dashboard for daily work
 
-<a href="https://befui.vercel.app/#/dashboards/owner-overview"><img src="public/thumbs/block-owner-overview-light.webp" alt="Owner overview dashboard: five figures, a chart, a table and a list of decisions" width="900"/></a>
+<a href="https://befui.vercel.app/dashboards/owner-overview"><img src="public/thumbs/block-owner-overview-light.webp" alt="Owner overview dashboard: five figures, a chart, a table and a list of decisions" width="900"/></a>
 
 The first screen of an ERP, fed by your own rows: `npx github:RandomKid24/befui add block:owner-overview`.
 
@@ -67,20 +67,20 @@ The first screen of an ERP, fed by your own rows: `npx github:RandomKid24/befui 
 
 <table>
 <tr>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/warehouse-floor"><img src="public/thumbs/block-warehouse-floor-light.webp" alt="Warehouse floor dashboard"/></a><br/><b>Warehouse floor</b>: stock as a 3D floor of racks</td>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/revenue-studio"><img src="public/thumbs/block-revenue-studio-light.webp" alt="Revenue studio dashboard"/></a><br/><b>Revenue studio</b>: a sales funnel you can ask what if</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/warehouse-floor"><img src="public/thumbs/block-warehouse-floor-light.webp" alt="Warehouse floor dashboard"/></a><br/><b>Warehouse floor</b>: stock as a 3D floor of racks</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/revenue-studio"><img src="public/thumbs/block-revenue-studio-light.webp" alt="Revenue studio dashboard"/></a><br/><b>Revenue studio</b>: a sales funnel you can ask what if</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/people-wall"><img src="public/thumbs/block-people-wall-light.webp" alt="People wall dashboard"/></a><br/><b>People wall</b>: leave requests and who would be missing</td>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/invoice-deck"><img src="public/thumbs/block-invoice-deck-light.webp" alt="Invoice deck dashboard"/></a><br/><b>Invoice deck</b>: unpaid invoices in line by age</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/people-wall"><img src="public/thumbs/block-people-wall-light.webp" alt="People wall dashboard"/></a><br/><b>People wall</b>: leave requests and who would be missing</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/invoice-deck"><img src="public/thumbs/block-invoice-deck-light.webp" alt="Invoice deck dashboard"/></a><br/><b>Invoice deck</b>: unpaid invoices in line by age</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/deal-radar"><img src="public/thumbs/block-deal-radar-light.webp" alt="Deal radar dashboard"/></a><br/><b>Deal radar</b>: deals around today, near means soon</td>
-<td width="50%"><a href="https://befui.vercel.app/#/dashboards/order-trail"><img src="public/thumbs/block-order-trail-light.webp" alt="Order trail dashboard"/></a><br/><b>Order trail</b>: one order, its deliveries, bills and payments</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/deal-radar"><img src="public/thumbs/block-deal-radar-light.webp" alt="Deal radar dashboard"/></a><br/><b>Deal radar</b>: deals around today, near means soon</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/order-trail"><img src="public/thumbs/block-order-trail-light.webp" alt="Order trail dashboard"/></a><br/><b>Order trail</b>: one order, its deliveries, bills and payments</td>
 </tr>
 </table>
 
-Add one with `npx github:RandomKid24/befui add block:warehouse-floor`. [See them all](https://befui.vercel.app/#/dashboards).
+Add one with `npx github:RandomKid24/befui add block:warehouse-floor`. [See them all](https://befui.vercel.app/dashboards).
 
 ### Components, each on one page: preview, code, install, props, source
 

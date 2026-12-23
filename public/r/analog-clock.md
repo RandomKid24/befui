@@ -2,7 +2,7 @@
 
 > SVG clock for any time zone, with a second hand that ticks with a small bounce.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/analog-clock
+Group: Time. See it work: https://befui.vercel.app/components/analog-clock
 
 ## When to use it
 

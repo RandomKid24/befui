@@ -2,7 +2,7 @@
 
 > Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/data-table
+Group: Tables. See it work: https://befui.vercel.app/components/data-table
 
 ## When to use it
 

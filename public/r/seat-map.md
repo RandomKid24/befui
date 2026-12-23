@@ -2,7 +2,7 @@
 
 > Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/seat-map
+Group: Inputs. See it work: https://befui.vercel.app/components/seat-map
 
 ## When to use it
 

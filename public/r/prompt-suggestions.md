@@ -2,7 +2,7 @@
 
 > Starter prompts for an empty chat, as two-line cards or compact chips. Selecting one fills the prompt box.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/prompt-suggestions
+Group: AI. See it work: https://befui.vercel.app/components/prompt-suggestions
 
 ## When to use it
 

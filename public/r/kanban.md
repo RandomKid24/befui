@@ -2,7 +2,7 @@
 
 > Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/kanban
+Group: Planning. See it work: https://befui.vercel.app/components/kanban
 
 ## When to use it
 

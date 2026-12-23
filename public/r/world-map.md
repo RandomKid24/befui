@@ -2,7 +2,7 @@
 
 > Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/world-map
+Group: Charts. See it work: https://befui.vercel.app/components/world-map
 
 ## When to use it
 

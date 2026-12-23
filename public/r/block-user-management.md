@@ -2,7 +2,7 @@
 
 > Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/user-management
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/user-management
 
 ## When to use it
 

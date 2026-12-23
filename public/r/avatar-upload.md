@@ -2,7 +2,7 @@
 
 > Click-to-change profile picture with instant preview, size and type checks, and a Remove link.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/avatar-upload
+Group: Inputs. See it work: https://befui.vercel.app/components/avatar-upload
 
 ## When to use it
 

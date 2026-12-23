@@ -2,7 +2,7 @@
 
 > Roles by permissions grid of checkboxes with per-column toggle and locked roles.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/permission-matrix
+Group: Tables. See it work: https://befui.vercel.app/components/permission-matrix
 
 ## When to use it
 

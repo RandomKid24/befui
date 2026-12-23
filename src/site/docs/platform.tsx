@@ -3,27 +3,26 @@ import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { components } from '@/registry';
+import { components, item, useItem } from '@/registry';
+import { useMounted } from '@/site/shell/client';
 import { cn } from '@/lib/utils';
 import { CodeBlock, Command } from './code';
 import { PrevNext, h1, h2 } from '@/site/pages/parts';
 import { Link } from '@/site/shell/router';
-import { FlutterShot, examples, snake, useText, widgets } from './flutter-docs';
+import { FlutterShot, snake } from './flutter-docs';
 import { hasFlutter, hasHtml, platformList } from './platform-lists';
-import { HtmlLive, demos, styles } from './html-docs';
+import { HtmlLive, styles, useText } from './html-docs';
 
 
 export type Platform = 'react' | 'html' | 'flutter';
 
 /** Start downloading what the other tab needs as soon as the pointer is near it, so the switch feels instant. */
 function warm(id: Platform, slug: string) {
+  void item(slug);
   if (id === 'html') {
     void import('@/html/entry');
-    demos[`/src/html/demos/${slug}.html`]?.();
   } else if (id === 'flutter') {
     for (const m of ['light', 'dark']) new Image().src = `${import.meta.env.BASE_URL}flutter/${slug}-${m}.webp`;
-    widgets[`/flutter/lib/befui/${snake(slug)}.dart`]?.();
-    examples[`/flutter/lib/examples/${snake(slug)}.dart`]?.();
   }
 }
 
@@ -35,7 +34,7 @@ export function ComponentHead({ slug, active, about, children }: { slug: string;
   const has = { react: true, html: hasHtml(slug), flutter: hasFlutter(slug) };
   return (
     <header>
-      <Breadcrumb className="mb-3" items={[{ label: 'Components', href: '#/components' }, { label: c.category, href: `#/groups/${c.category.toLowerCase()}` }]} />
+      <Breadcrumb className="mb-3" items={[{ label: 'Components', href: '/components' }, { label: c.category, href: `/groups/${c.category.toLowerCase()}` }]} />
       <h1 className={h1}>{c.name}{c.isNew && <Badge variant="primary" className="ml-3 align-middle">New</Badge>}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">{about || c.description}</p>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b">
@@ -98,8 +97,10 @@ function FlutterPreview({ slug }: { slug: string }) {
       {label}
     </button>
   );
-  const demo = (
-    <React.Suspense fallback={<div className="h-24 animate-pulse rounded-lg bg-muted" />}>
+  const live = useMounted();
+  const blank = <div className="h-24 animate-pulse rounded-lg bg-muted" />;
+  const demo = !live ? blank : (
+    <React.Suspense fallback={blank}>
       <c.Demo />
     </React.Suspense>
   );
@@ -124,12 +125,10 @@ function FlutterPreview({ slug }: { slug: string }) {
 export function FlutterComponentPage({ slug }: { slug: string }) {
   const c = components.find((x) => x.slug === slug);
   const file = snake(slug);
-  const example = useText(examples, `/flutter/lib/examples/${file}.dart`);
-  const source = useText(widgets, `/flutter/lib/befui/${file}.dart`);
+  const { flutter } = useItem(slug);
   const [tab, setTab] = React.useState('example');
   if (!c || !hasFlutter(slug)) return <NotFoundPlatform name="Flutter" />;
-  // in an app the example sits next to befui/, not in a sibling folder
-  const code = example?.replace(/'\.\.\/befui\//g, "'befui/");
+  const code = flutter?.example, source = flutter?.files[0]?.content ?? '';
   const info = source ? parseProps(source) : null;
   const list = platformList('flutter');
   return (
@@ -157,7 +156,7 @@ export function FlutterComponentPage({ slug }: { slug: string }) {
           </TabsContent>
         )}
         <TabsContent value="source" className="mt-3">
-          {source !== null && <CodeBlock dart code={source} title={`lib/befui/${file}.dart`} maxHeight={460} />}
+          {source && <CodeBlock dart code={source} title={`lib/befui/${file}.dart`} maxHeight={460} />}
         </TabsContent>
       </Tabs>
 
@@ -191,7 +190,7 @@ export function FlutterComponentPage({ slug }: { slug: string }) {
 
 export function HtmlComponentPage({ slug }: { slug: string }) {
   const c = components.find((x) => x.slug === slug);
-  const html = useText(demos, `/src/html/demos/${slug}.html`);
+  const html = useItem(slug).htmlExample ?? '';
   const css = useText(styles, `/src/html/css/${slug}.css`);
   if (!c || !hasHtml(slug)) return <NotFoundPlatform name="HTML" />;
   const tag = `bef-${slug}`;
@@ -201,7 +200,7 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
       <ComponentHead slug={slug} active="html" />
 
       <div className="mt-8">
-        {html !== null && <HtmlLive html={html} wide={c.wide} />}
+        <HtmlLive html={html} wide={c.wide} />
       </div>
 
       <h2 className={h2}>Install</h2>
@@ -222,7 +221,7 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
           {css !== '' && <TabsTrigger value="css">CSS</TabsTrigger>}
         </TabsList>
         <TabsContent value="html" className="mt-3">
-          {html !== null && <CodeBlock html code={html} title={`${slug}.html`} maxHeight={460} />}
+          {html && <CodeBlock html code={html} title={`${slug}.html`} maxHeight={460} />}
         </TabsContent>
         <TabsContent value="css" className="mt-3">
           {css && <CodeBlock code={css} title={`${slug}.css`} maxHeight={460} />}

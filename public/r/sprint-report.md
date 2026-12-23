@@ -2,7 +2,7 @@
 
 > Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/sprint-report
+Group: Reports. See it work: https://befui.vercel.app/components/sprint-report
 
 ## When to use it
 

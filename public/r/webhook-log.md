@@ -2,7 +2,7 @@
 
 > Recent webhook deliveries with status, time and duration. Open one for request and response bodies; failed ones can be resent.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/webhook-log
+Group: Tables. See it work: https://befui.vercel.app/components/webhook-log
 
 ## When to use it
 

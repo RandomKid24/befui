@@ -2,7 +2,7 @@
 
 > A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/property-desk
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/property-desk
 
 ## When to use it
 

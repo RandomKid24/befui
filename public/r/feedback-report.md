@@ -2,7 +2,7 @@
 
 > Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/feedback-report
+Group: Reports. See it work: https://befui.vercel.app/components/feedback-report
 
 ## When to use it
 

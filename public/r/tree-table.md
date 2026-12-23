@@ -2,7 +2,7 @@
 
 > Table whose rows have child rows. Expand and collapse branches by click or arrow keys.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/tree-table
+Group: Tables. See it work: https://befui.vercel.app/components/tree-table
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/qr-code
+Group: Display. See it work: https://befui.vercel.app/components/qr-code
 
 ## When to use it
 
@@ -45,7 +45,7 @@ import { Input } from '@/components/ui/input';
 import { QrCode } from '@/components/ui/qr-code';
 
 export default function QrCodeDemo() {
-  const [link, setLink] = React.useState('https://befui.vercel.app/#/components/qr-code');
+  const [link, setLink] = React.useState('https://befui.vercel.app/components/qr-code');
   return (
     <div className="grid w-full max-w-sm gap-4">
       <div className="flex flex-wrap items-end gap-6">

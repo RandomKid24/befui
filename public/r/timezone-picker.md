@@ -2,7 +2,7 @@
 
 > Search every time zone by city or region and see its offset and the time there now. Starts on your own zone.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/timezone-picker
+Group: Time. See it work: https://befui.vercel.app/components/timezone-picker
 
 ## When to use it
 

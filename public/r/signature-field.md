@@ -2,7 +2,7 @@
 
 > A signature box that lets people draw it or type their name in a script font. Both give one PNG data URL.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/signature-field
+Group: Inputs. See it work: https://befui.vercel.app/components/signature-field
 
 ## When to use it
 

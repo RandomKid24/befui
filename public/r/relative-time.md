@@ -2,7 +2,7 @@
 
 > "3 minutes ago", kept live. Hover for the full date. Uses Intl, so it speaks your locale.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/relative-time
+Group: Time. See it work: https://befui.vercel.app/components/relative-time
 
 ## When to use it
 

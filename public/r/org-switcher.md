@@ -2,7 +2,7 @@
 
 > The workspace dropdown at the top of a sidebar: current workspace and plan, a menu to switch, and a Create workspace row.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/org-switcher
+Group: Navigation. See it work: https://befui.vercel.app/components/org-switcher
 
 ## When to use it
 

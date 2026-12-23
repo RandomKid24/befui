@@ -2,7 +2,7 @@
 
 > A light beam that circles the border. For pricing cards and featured content.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/border-beam
+Group: Motion. See it work: https://befui.vercel.app/components/border-beam
 
 ## When to use it
 

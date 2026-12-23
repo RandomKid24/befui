@@ -2,7 +2,7 @@
 
 > Burn-up for a monthly target: running total, the straight line you should be on, a dashed projection to month end, the target line and an ahead or behind pace chip.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pace-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pace-chart
 
 ## When to use it
 

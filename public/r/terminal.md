@@ -2,7 +2,7 @@
 
 > Dark terminal window with prompt lines and output. Optional typing animation.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/terminal
+Group: Display. See it work: https://befui.vercel.app/components/terminal
 
 ## When to use it
 

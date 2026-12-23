@@ -2,7 +2,7 @@
 
 > Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-timeline
+Group: Tables. See it work: https://befui.vercel.app/components/audit-timeline
 
 ## When to use it
 

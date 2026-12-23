@@ -2,7 +2,7 @@
 
 > Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log
 
 ## When to use it
 

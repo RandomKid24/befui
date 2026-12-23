@@ -2,7 +2,7 @@
 
 > Search field with live results, highlighted matches, recent searches and full keyboard control.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/search-bar
+Group: Inputs. See it work: https://befui.vercel.app/components/search-bar
 
 ## When to use it
 

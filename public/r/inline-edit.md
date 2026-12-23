@@ -2,7 +2,7 @@
 
 > Text that becomes a field on click. Enter saves, Escape cancels.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/inline-edit
+Group: Inputs. See it work: https://befui.vercel.app/components/inline-edit
 
 ## When to use it
 

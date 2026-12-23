@@ -2,7 +2,7 @@
 
 > Code with a title, optional line numbers and a copy button. No highlighter dependency.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/code-block
+Group: Display. See it work: https://befui.vercel.app/components/code-block
 
 ## When to use it
 

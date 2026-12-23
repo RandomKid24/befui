@@ -2,7 +2,7 @@
 
 > List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-detail
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-detail
 
 ## When to use it
 

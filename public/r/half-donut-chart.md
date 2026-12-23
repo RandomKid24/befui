@@ -2,7 +2,7 @@
 
 > A semicircle split into parts with a total under the arch. Half the height of a donut, so it fits dashboard cards.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/half-donut-chart
+Group: Charts. See it work: https://befui.vercel.app/components/half-donut-chart
 
 ## When to use it
 

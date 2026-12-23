@@ -2,7 +2,7 @@
 
 > The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/pricing-comparison
+Group: Commerce. See it work: https://befui.vercel.app/components/pricing-comparison
 
 ## When to use it
 

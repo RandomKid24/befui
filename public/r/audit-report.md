@@ -2,7 +2,7 @@
 
 > Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/audit-report
+Group: Reports. See it work: https://befui.vercel.app/components/audit-report
 
 ## When to use it
 

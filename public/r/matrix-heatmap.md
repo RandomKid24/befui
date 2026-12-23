@@ -2,7 +2,7 @@
 
 > Rows by columns shaded by value: traffic by hour and weekday, cohort retention. Cells fade in as a wave; hover lights up the row and column.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/matrix-heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/matrix-heatmap
 
 ## When to use it
 

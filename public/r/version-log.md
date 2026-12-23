@@ -2,7 +2,7 @@
 
 > Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/version-log
+Group: Display. See it work: https://befui.vercel.app/components/version-log
 
 ## When to use it
 

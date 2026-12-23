@@ -2,7 +2,7 @@
 
 > Menu of saved table setups: pick one, save the current one under a name, delete.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/saved-views
+Group: Tables. See it work: https://befui.vercel.app/components/saved-views
 
 ## When to use it
 

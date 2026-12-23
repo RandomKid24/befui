@@ -2,7 +2,7 @@
 
 > Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right).
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/settings-layout
+Group: Layout. See it work: https://befui.vercel.app/components/settings-layout
 
 ## When to use it
 

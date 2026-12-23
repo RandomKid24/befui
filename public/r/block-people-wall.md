@@ -2,7 +2,7 @@
 
 > Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/people-wall
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/people-wall
 
 ## When to use it
 

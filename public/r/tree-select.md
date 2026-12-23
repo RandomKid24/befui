@@ -2,7 +2,7 @@
 
 > Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/tree-select
+Group: Inputs. See it work: https://befui.vercel.app/components/tree-select
 
 ## When to use it
 

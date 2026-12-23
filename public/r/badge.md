@@ -2,7 +2,7 @@
 
 > Status pill with semantic colors and an optional dot.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/badge
+Group: Display. See it work: https://befui.vercel.app/components/badge
 
 ## When to use it
 

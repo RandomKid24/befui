@@ -2,7 +2,7 @@
 
 > Searchable palette on cmdk. Bind it to Ctrl or Cmd K.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/command
+Group: Overlays. See it work: https://befui.vercel.app/components/command
 
 ## When to use it
 

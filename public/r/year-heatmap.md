@@ -2,7 +2,7 @@
 
 > A whole year as small squares, one per day, columns are weeks (the GitHub contributions graph), tinted in five steps by value.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/year-heatmap
+Group: Charts. See it work: https://befui.vercel.app/components/year-heatmap
 
 ## When to use it
 

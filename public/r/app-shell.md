@@ -2,7 +2,7 @@
 
 > Sidebar, topbar and scrolling content area, plus a page header.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/app-shell
+Group: Layout. See it work: https://befui.vercel.app/components/app-shell
 
 ## When to use it
 

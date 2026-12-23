@@ -2,7 +2,7 @@
 
 > Ranked list with a bar behind each row: top pages, products, sources, countries.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bar-list
+Group: Charts. See it work: https://befui.vercel.app/components/bar-list
 
 ## When to use it
 

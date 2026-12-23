@@ -2,7 +2,7 @@
 
 > Label and value pairs for a details panel, in one to three columns, optionally with dividers.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/description-list
+Group: Display. See it work: https://befui.vercel.app/components/description-list
 
 ## When to use it
 

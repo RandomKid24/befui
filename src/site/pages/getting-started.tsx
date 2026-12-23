@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
 import { Progress } from '@/components/ui/progress';
 import { Segmented } from '@/components/ui/segmented';
-import { globalCss } from '@/registry';
+import globalCss from '@/index.css?raw';
 import { cn } from '@/lib/utils';
 import { Command, CodeBlock } from '@/site/docs/code';
 import { Preview } from '@/site/docs/preview';
@@ -85,7 +85,7 @@ export function GettingStarted() {
   const [app, setApp] = React.useState<App>('vite');
   return (
     <article className="max-w-3xl">
-      <Breadcrumb className="mb-4" items={[{ label: 'Docs', href: '#/docs' }, { label: 'Getting started' }]} />
+      <Breadcrumb className="mb-4" items={[{ label: 'Docs', href: '/docs' }, { label: 'Getting started' }]} />
       <h1 className={h1}>Getting started</h1>
       <p className="mt-3 text-muted-foreground">One command copies a component into your project as a normal file. There is no package to install or keep up to date.</p>
       <Segmented<App> className="mt-6" value={app} onValueChange={setApp} options={[{ value: 'vite', label: 'New Vite app' }, { value: 'next', label: 'New Next.js app' }, { value: 'mine', label: 'My app' }]} />

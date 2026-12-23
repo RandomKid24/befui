@@ -2,7 +2,7 @@
 
 > Underline or pill tabs on Radix Tabs.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/tabs
+Group: Navigation. See it work: https://befui.vercel.app/components/tabs
 
 ## When to use it
 

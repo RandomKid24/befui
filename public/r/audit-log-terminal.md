@@ -2,7 +2,7 @@
 
 > Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/audit-log-terminal
+Group: Tables. See it work: https://befui.vercel.app/components/audit-log-terminal
 
 ## When to use it
 

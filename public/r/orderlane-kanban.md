@@ -2,7 +2,7 @@
 
 > Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/orderlane-kanban
+Group: Planning. See it work: https://befui.vercel.app/components/orderlane-kanban
 
 ## When to use it
 

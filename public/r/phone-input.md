@@ -2,7 +2,7 @@
 
 > Phone field with a country picker. Groups digits as you type and hands back the E.164 number and whether it is complete.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/phone-input
+Group: Inputs. See it work: https://befui.vercel.app/components/phone-input
 
 ## When to use it
 

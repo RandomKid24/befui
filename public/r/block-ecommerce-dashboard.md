@@ -2,7 +2,7 @@
 
 > Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/ecommerce-dashboard
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/ecommerce-dashboard
 
 ## When to use it
 

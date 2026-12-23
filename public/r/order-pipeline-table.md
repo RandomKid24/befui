@@ -2,7 +2,7 @@
 
 > Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/order-pipeline-table
+Group: Tables. See it work: https://befui.vercel.app/components/order-pipeline-table
 
 ## When to use it
 

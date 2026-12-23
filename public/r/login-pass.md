@@ -2,7 +2,7 @@
 
 > A full sign-in screen with an entry pass that fills in from the email and gets stamped. Domain typo hint, Caps Lock warning, loading, refused and signed-in states.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/login-pass
+Group: Inputs. See it work: https://befui.vercel.app/components/login-pass
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Six-digit code entry with a resend countdown, an error state and a success screen.
 
-A whole screen, Sign in. See it work: https://befui.vercel.app/#/blocks/otp-verify
+A whole screen, Sign in. See it work: https://befui.vercel.app/blocks/otp-verify
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > A button with a menu of related actions attached: the main part runs the usual action, the arrow opens the others.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/split-button
+Group: Inputs. See it work: https://befui.vercel.app/components/split-button
 
 ## When to use it
 

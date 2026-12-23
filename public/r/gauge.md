@@ -2,7 +2,7 @@
 
 > Half-circle meter with a needle that swings to the value.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/gauge
+Group: Charts. See it work: https://befui.vercel.app/components/gauge
 
 ## When to use it
 

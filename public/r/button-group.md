@@ -2,7 +2,7 @@
 
 > Buttons joined into one row or column with shared borders and rounded outer corners.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/button-group
+Group: Inputs. See it work: https://befui.vercel.app/components/button-group
 
 ## When to use it
 

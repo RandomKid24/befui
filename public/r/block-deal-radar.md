@@ -2,7 +2,7 @@
 
 > Open deals circle today: the closer to the middle, the sooner they close, the bigger, the more they are worth. Drag one in or out to change its date, and warm up the ones nobody has called.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/deal-radar
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/deal-radar
 
 ## When to use it
 

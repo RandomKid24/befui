@@ -2,7 +2,7 @@
 
 > Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/onboarding-checklist
+Group: Planning. See it work: https://befui.vercel.app/components/onboarding-checklist
 
 ## When to use it
 

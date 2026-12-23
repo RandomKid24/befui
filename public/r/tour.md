@@ -2,7 +2,7 @@
 
 > Spotlight a part of the page and step through it with a card, for product walkthroughs.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/tour
+Group: Overlays. See it work: https://befui.vercel.app/components/tour
 
 ## When to use it
 

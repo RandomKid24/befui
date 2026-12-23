@@ -2,7 +2,7 @@
 
 > A terminal-style 404: block-letter ASCII art with a flickering zero, and a working prompt that searches your routes and suggests close matches. Swap the route list and reuse it for 403 and 500.
 
-A whole screen, Errors. See it work: https://befui.vercel.app/#/blocks/not-found-page
+A whole screen, Errors. See it work: https://befui.vercel.app/blocks/not-found-page
 
 ## When to use it
 

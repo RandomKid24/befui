@@ -2,7 +2,7 @@
 
 > On/off toggle for settings that apply immediately.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/switch
+Group: Inputs. See it work: https://befui.vercel.app/components/switch
 
 ## When to use it
 

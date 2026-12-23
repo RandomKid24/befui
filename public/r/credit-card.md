@@ -2,7 +2,7 @@
 
 > Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/credit-card
+Group: Commerce. See it work: https://befui.vercel.app/components/credit-card
 
 ## When to use it
 

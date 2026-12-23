@@ -2,7 +2,7 @@
 
 > One bubble per item, area by value, packed into a cluster. Bubbles pop out from the center biggest first; hover for the share.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/circle-pack-chart
+Group: Charts. See it work: https://befui.vercel.app/components/circle-pack-chart
 
 ## When to use it
 

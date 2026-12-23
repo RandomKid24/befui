@@ -2,7 +2,7 @@
 
 > An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/incident-room
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/incident-room
 
 ## When to use it
 

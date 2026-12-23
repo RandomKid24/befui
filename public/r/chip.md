@@ -2,7 +2,7 @@
 
 > Toggleable filter chips, single or multi select.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/chip
+Group: Inputs. See it work: https://befui.vercel.app/components/chip
 
 ## When to use it
 

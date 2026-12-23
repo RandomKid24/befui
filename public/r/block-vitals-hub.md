@@ -2,7 +2,7 @@
 
 > A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month.
 
-A whole screen, Home and health. See it work: https://befui.vercel.app/#/dashboards/vitals-hub
+A whole screen, Home and health. See it work: https://befui.vercel.app/dashboards/vitals-hub
 
 ## When to use it
 

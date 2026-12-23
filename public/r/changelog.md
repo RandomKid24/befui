@@ -2,7 +2,7 @@
 
 > Release notes: version and date on the left, tagged New, Improved, Fixed or Removed changes on the right.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/changelog
+Group: Display. See it work: https://befui.vercel.app/components/changelog
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Stacked 100% bars whose widths also mean something: column width is group size, block height is mix. Columns grow up on scroll.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/marimekko-chart
+Group: Charts. See it work: https://befui.vercel.app/components/marimekko-chart
 
 ## When to use it
 

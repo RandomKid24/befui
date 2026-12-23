@@ -2,7 +2,7 @@
 
 > Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/project-status-report
+Group: Reports. See it work: https://befui.vercel.app/components/project-status-report
 
 ## When to use it
 

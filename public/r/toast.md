@@ -2,7 +2,7 @@
 
 > Call toast.success() from anywhere. No provider needed.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/toast
+Group: Feedback. See it work: https://befui.vercel.app/components/toast
 
 ## When to use it
 

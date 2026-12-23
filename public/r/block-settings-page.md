@@ -2,7 +2,7 @@
 
 > Profile form with photo and phone number, notification switches and language and time zone, in tabs.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/settings-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/settings-page
 
 ## When to use it
 

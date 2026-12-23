@@ -2,7 +2,7 @@
 
 > Money field that groups digits as you type (1,25,000) and hands you a plain number.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/currency-input
+Group: Inputs. See it work: https://befui.vercel.app/components/currency-input
 
 ## When to use it
 

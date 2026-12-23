@@ -2,7 +2,7 @@
 
 > Create, rename, recolor and delete labels, with usage counts.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/tag-manager
+Group: Display. See it work: https://befui.vercel.app/components/tag-manager
 
 ## When to use it
 

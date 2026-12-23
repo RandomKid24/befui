@@ -2,7 +2,7 @@
 
 > A public status page: an all-systems banner worked out from each service, 90-day uptime bars and incident history with updates.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/status-page
+Group: Display. See it work: https://befui.vercel.app/components/status-page
 
 ## When to use it
 

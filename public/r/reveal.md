@@ -2,7 +2,7 @@
 
 > Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/reveal
+Group: Motion. See it work: https://befui.vercel.app/components/reveal
 
 ## When to use it
 

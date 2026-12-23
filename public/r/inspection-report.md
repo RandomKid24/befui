@@ -2,7 +2,7 @@
 
 > Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/inspection-report
+Group: Reports. See it work: https://befui.vercel.app/components/inspection-report
 
 ## When to use it
 

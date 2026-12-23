@@ -2,7 +2,7 @@
 
 > Inline message in info, success, warning and danger.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/alert
+Group: Feedback. See it work: https://befui.vercel.app/components/alert
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Bottom-left consent card that remembers Accept or Decline.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/cookie-consent
+Group: Feedback. See it work: https://befui.vercel.app/components/cookie-consent
 
 ## When to use it
 

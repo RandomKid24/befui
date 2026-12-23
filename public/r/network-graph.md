@@ -2,7 +2,7 @@
 
 > Dots joined by lines for services, people or links. Settled layout (no jitter); hover lights up neighbours, click selects.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/network-graph
+Group: Charts. See it work: https://befui.vercel.app/components/network-graph
 
 ## When to use it
 

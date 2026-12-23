@@ -2,7 +2,7 @@
 
 > A full invoice with print, download and send actions.
 
-A whole screen, Shop. See it work: https://befui.vercel.app/#/blocks/invoice-page
+A whole screen, Shop. See it work: https://befui.vercel.app/blocks/invoice-page
 
 ## When to use it
 

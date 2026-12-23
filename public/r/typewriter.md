@@ -2,7 +2,7 @@
 
 > Types, holds and deletes phrases in a loop. Static for reduced motion.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/typewriter
+Group: Motion. See it work: https://befui.vercel.app/components/typewriter
 
 ## When to use it
 

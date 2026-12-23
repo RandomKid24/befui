@@ -2,7 +2,7 @@
 
 > A whole AI chat in one piece: a conversation that follows the newest message with a Latest button, a greeting and starter prompts while empty, a thinking row and the prompt box pinned below.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/ai-chat
+Group: AI. See it work: https://befui.vercel.app/components/ai-chat
 
 ## When to use it
 

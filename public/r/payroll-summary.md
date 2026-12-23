@@ -2,7 +2,7 @@
 
 > Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/payroll-summary
+Group: Reports. See it work: https://befui.vercel.app/components/payroll-summary
 
 ## When to use it
 

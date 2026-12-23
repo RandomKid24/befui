@@ -2,7 +2,7 @@
 
 > A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/histogram-range
+Group: Inputs. See it work: https://befui.vercel.app/components/histogram-range
 
 ## When to use it
 

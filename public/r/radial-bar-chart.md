@@ -2,7 +2,7 @@
 
 > Concentric rings, one per goal, that sweep in on scroll. Legend hover highlights a ring; the middle takes any content.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/radial-bar-chart
+Group: Charts. See it work: https://befui.vercel.app/components/radial-bar-chart
 
 ## When to use it
 

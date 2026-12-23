@@ -2,7 +2,7 @@
 
 > Desktop top-bar menu whose items open mega-menu panels, with keyboard and focus handled.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/navigation-menu
+Group: Navigation. See it work: https://befui.vercel.app/components/navigation-menu
 
 ## When to use it
 

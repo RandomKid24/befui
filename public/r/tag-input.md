@@ -2,7 +2,7 @@
 
 > Type and press Enter to add chips. Backspace removes the last.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/tag-input
+Group: Inputs. See it work: https://befui.vercel.app/components/tag-input
 
 ## When to use it
 

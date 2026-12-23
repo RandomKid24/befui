@@ -2,7 +2,7 @@
 
 > Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/health-vitals
+Group: Charts. See it work: https://befui.vercel.app/components/health-vitals
 
 ## When to use it
 

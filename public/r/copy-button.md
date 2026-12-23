@@ -2,7 +2,7 @@
 
 > Copies text and morphs to a check.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/copy-button
+Group: Inputs. See it work: https://befui.vercel.app/components/copy-button
 
 ## When to use it
 

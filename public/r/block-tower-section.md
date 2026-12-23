@@ -2,7 +2,7 @@
 
 > An office tower cut open. Move the hour to see people come and go, find floors that are lit for nobody, and set the light and cooling timers to match.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/tower-section
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/tower-section
 
 ## When to use it
 

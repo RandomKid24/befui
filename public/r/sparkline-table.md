@@ -2,7 +2,7 @@
 
 > A table where every row has its own trend line and a green or red change chip. Metrics by team, product or region.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/sparkline-table
+Group: Tables. See it work: https://befui.vercel.app/components/sparkline-table
 
 ## When to use it
 

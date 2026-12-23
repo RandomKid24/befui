@@ -2,7 +2,7 @@
 
 > Scroll-snap slides with arrows and animated dots.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/carousel
+Group: Display. See it work: https://befui.vercel.app/components/carousel
 
 ## When to use it
 

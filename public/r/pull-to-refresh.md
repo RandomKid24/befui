@@ -2,7 +2,7 @@
 
 > Scroll area you pull down from the top to refresh, with a spinner until your promise settles.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/pull-to-refresh
+Group: Feedback. See it work: https://befui.vercel.app/components/pull-to-refresh
 
 ## When to use it
 

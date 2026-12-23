@@ -2,7 +2,7 @@
 
 > A form split into steps: stepper on top, one step at a time, Back and Next with per-step validation.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/form-wizard
+Group: Inputs. See it work: https://befui.vercel.app/components/form-wizard
 
 ## When to use it
 

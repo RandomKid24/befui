@@ -2,7 +2,7 @@
 
 > Centered modal and edge-docked sheet on Radix Dialog.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/dialog
+Group: Overlays. See it work: https://befui.vercel.app/components/dialog
 
 ## When to use it
 

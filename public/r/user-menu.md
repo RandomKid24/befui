@@ -2,7 +2,7 @@
 
 > Avatar button for the topbar that opens a menu with name, email, your links and Sign out.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/user-menu
+Group: Navigation. See it work: https://befui.vercel.app/components/user-menu
 
 ## When to use it
 

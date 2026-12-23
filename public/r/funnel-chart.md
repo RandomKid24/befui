@@ -2,7 +2,7 @@
 
 > Conversion funnel with a bar per stage and the step-to-step rate.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/funnel-chart
+Group: Charts. See it work: https://befui.vercel.app/components/funnel-chart
 
 ## When to use it
 

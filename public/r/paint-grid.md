@@ -2,7 +2,7 @@
 
 > A weekly plan you paint by dragging: opening hours, heating or on-call cover. Pick a level, drag across the cells, or use arrows and Space.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/paint-grid
+Group: Inputs. See it work: https://befui.vercel.app/components/paint-grid
 
 ## When to use it
 

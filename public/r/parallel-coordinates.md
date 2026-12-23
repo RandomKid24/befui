@@ -2,7 +2,7 @@
 
 > One vertical axis per measure and one line per item crossing each at its value. Compare many measures at once; hover to isolate a line.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/parallel-coordinates
+Group: Charts. See it work: https://befui.vercel.app/components/parallel-coordinates
 
 ## When to use it
 

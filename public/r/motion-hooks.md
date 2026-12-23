@@ -2,7 +2,7 @@
 
 > The shared motion behind boards, lists and menus: items slide to their new places, a dragged item lifts and follows a mouse or finger, and one highlight stretches to the chosen item.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/motion-hooks
+Group: Motion. See it work: https://befui.vercel.app/components/motion-hooks
 
 ## When to use it
 

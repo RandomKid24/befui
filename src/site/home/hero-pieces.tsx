@@ -1,3 +1,4 @@
+import { useDark } from '@/site/shell/client';
 import * as React from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { CreditCard } from '@/components/ui/credit-card';
@@ -26,7 +27,7 @@ export default function HeroPieces({ bench }: { bench: Bench }) {
   const [day, setDay] = React.useState<Date | undefined>(() => new Date());
   const [price, setPrice] = React.useState<[number, number]>([2000, 6500]);
   const [back, setBack] = React.useState(false);
-  const dark = document.documentElement.classList.contains('dark');
+  const dark = useDark();
   return (
     <>
       <Piece i={0} depth={1} at="right-[17.5rem] -top-2 xl:right-[20.5rem]"><Calendar selected={day} onSelect={setDay} /></Piece>

@@ -2,7 +2,7 @@
 
 > A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/ward-board
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/ward-board
 
 ## When to use it
 

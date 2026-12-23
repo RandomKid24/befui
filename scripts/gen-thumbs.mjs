@@ -9,11 +9,11 @@ const slugs = only.length ? only : JSON.parse(readFileSync('public/r/index.json'
 mkdirSync('public/thumbs', { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 448, height: 280 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-await page.goto(`${url}/#/thumb/${slugs[0]}`);
+await page.goto(`${url}/thumb/${slugs[0]}`);
 for (const slug of slugs) {
   const screen = slug.startsWith('block:');
   await page.setViewportSize(screen ? { width: 1360, height: 860 } : { width: 448, height: 280 });
-  await page.evaluate((s) => { location.hash = `/thumb/${s}`; }, slug);
+  await page.evaluate((s) => { history.pushState(null, '', `/thumb/${s}`); dispatchEvent(new PopStateEvent('popstate')); }, slug);
   const el = await page.waitForSelector(`[data-thumb="${slug}"][data-missing], [data-thumb="${slug}"] [data-ready]`, { state: 'attached', timeout: 15000 });
   if (await el.getAttribute('data-missing') !== null) continue;
   // a sign-in form is lost in a wide picture: step closer until the page fills most of the frame

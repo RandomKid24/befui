@@ -2,7 +2,7 @@
 
 > A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table.
 
-A whole screen, Money. See it work: https://befui.vercel.app/#/dashboards/ledger-ops
+A whole screen, Money. See it work: https://befui.vercel.app/dashboards/ledger-ops
 
 ## When to use it
 

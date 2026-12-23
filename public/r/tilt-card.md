@@ -2,7 +2,7 @@
 
 > 3D card that tilts toward the cursor with a moving sheen.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/tilt-card
+Group: Motion. See it work: https://befui.vercel.app/components/tilt-card
 
 ## When to use it
 

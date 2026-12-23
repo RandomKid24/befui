@@ -2,7 +2,7 @@
 
 > Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/smart-home-tiles
+Group: Display. See it work: https://befui.vercel.app/components/smart-home-tiles
 
 ## When to use it
 

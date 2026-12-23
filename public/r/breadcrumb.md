@@ -2,7 +2,7 @@
 
 > Trail of parent pages.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/breadcrumb
+Group: Navigation. See it work: https://befui.vercel.app/components/breadcrumb
 
 ## When to use it
 

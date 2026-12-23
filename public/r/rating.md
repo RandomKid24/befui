@@ -2,7 +2,7 @@
 
 > Star rating with hover preview. Read-only when no handler is given.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/rating
+Group: Inputs. See it work: https://befui.vercel.app/components/rating
 
 ## When to use it
 

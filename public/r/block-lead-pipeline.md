@@ -2,7 +2,7 @@
 
 > CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won.
 
-A whole screen, Sales. See it work: https://befui.vercel.app/#/dashboards/lead-pipeline
+A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/lead-pipeline
 
 ## When to use it
 

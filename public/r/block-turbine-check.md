@@ -2,7 +2,7 @@
 
 > A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/turbine-check
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/turbine-check
 
 ## When to use it
 

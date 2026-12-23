@@ -2,7 +2,7 @@
 
 > Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/stock-report
+Group: Reports. See it work: https://befui.vercel.app/components/stock-report
 
 ## When to use it
 

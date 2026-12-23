@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { blocks, components, dashboards, type Screen } from '@/registry';
 import { Command } from '@/site/docs/code';
+import { useMounted } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 import { LazyPreview, NotFound, PrevNext, ScreenShot, demoFallback, h1, h2 } from './parts';
 
@@ -85,7 +86,7 @@ export function ScreenPage({ kind, slug }: { kind: Kind; slug: string }) {
   const uses = s.uses.map((u) => components.find((x) => x.slug === u)).filter((c) => !!c);
   return (
     <article className="mx-auto max-w-[110rem] px-4 py-8 pb-24 sm:px-6">
-      <Breadcrumb className="mb-4" items={[{ label: kind === 'blocks' ? 'Blocks' : 'Dashboards', href: `#/${kind}` }, { label: s.module }]} />
+      <Breadcrumb className="mb-4" items={[{ label: kind === 'blocks' ? 'Blocks' : 'Dashboards', href: `/${kind}` }, { label: s.module }]} />
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
         <div className="min-w-0 max-w-2xl">
           <h1 className={h1}>{s.name}</h1>
@@ -96,7 +97,7 @@ export function ScreenPage({ kind, slug }: { kind: Kind; slug: string }) {
           <p className="mt-2 text-[13px] text-muted-foreground">Copies the screen and its {uses.length} components into your project.</p>
         </div>
       </div>
-      <div className="mt-8"><LazyPreview bleed view={`/view/${s.slug}`} title={s.path} load={s.loadSource}><React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense></LazyPreview></div>
+      <div className="mt-8"><LazyPreview bleed view={`/view/${s.slug}`} title={s.path} load={s.loadSource} wait={<ScreenShot slug={s.slug} eager className="h-auto w-full" />}><s.Demo /></LazyPreview></div>
       {uses.length > 0 && (
         <>
           <h2 className={h2}>Built with</h2>
@@ -114,11 +115,12 @@ export function ScreenPage({ kind, slug }: { kind: Kind; slug: string }) {
 
 /** One screen edge to edge, with no site around it: how it looks inside an app. */
 export function ScreenView({ slug }: { slug: string }) {
+  const live = useMounted();
   const s = [...dashboards, ...blocks].find((x) => x.slug === slug);
   if (!s) return <NotFound />;
   return (
     <TooltipProvider>
-      <main className="min-h-screen bg-muted/40 p-3 sm:p-5"><React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense></main>
+      <main className="min-h-screen bg-muted/40 p-3 sm:p-5">{live ? <React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense> : demoFallback}</main>
       <Toaster />
     </TooltipProvider>
   );

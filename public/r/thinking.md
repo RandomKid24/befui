@@ -2,7 +2,7 @@
 
 > A shimmering "Thinking" status with bouncing dots, or a collapsible list of the steps the model is working through that settles into "Thought for 4s".
 
-Group: AI. See it work: https://befui.vercel.app/#/components/thinking
+Group: AI. See it work: https://befui.vercel.app/components/thinking
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Counts up to a value with easing once it scrolls into view.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/number-ticker
+Group: Motion. See it work: https://befui.vercel.app/components/number-ticker
 
 ## When to use it
 

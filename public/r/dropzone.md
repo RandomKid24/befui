@@ -2,7 +2,7 @@
 
 > Drag and drop file area with size check and removable file list.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/dropzone
+Group: Inputs. See it work: https://befui.vercel.app/components/dropzone
 
 ## When to use it
 

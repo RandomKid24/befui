@@ -2,7 +2,7 @@
 
 > Tiny CSS spinner that inherits text color.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/spinner
+Group: Feedback. See it work: https://befui.vercel.app/components/spinner
 
 ## When to use it
 

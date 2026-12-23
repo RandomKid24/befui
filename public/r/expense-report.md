@@ -2,7 +2,7 @@
 
 > Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/expense-report
+Group: Reports. See it work: https://befui.vercel.app/components/expense-report
 
 ## When to use it
 

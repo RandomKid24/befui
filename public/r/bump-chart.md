@@ -2,7 +2,7 @@
 
 > Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bump-chart
+Group: Charts. See it work: https://befui.vercel.app/components/bump-chart
 
 ## When to use it
 

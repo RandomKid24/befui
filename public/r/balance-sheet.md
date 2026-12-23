@@ -2,7 +2,7 @@
 
 > Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/balance-sheet
+Group: Reports. See it work: https://befui.vercel.app/components/balance-sheet
 
 ## When to use it
 

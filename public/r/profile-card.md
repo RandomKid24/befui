@@ -2,7 +2,7 @@
 
 > Person card with banner, avatar, role, stats and an actions slot.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/profile-card
+Group: Display. See it work: https://befui.vercel.app/components/profile-card
 
 ## When to use it
 

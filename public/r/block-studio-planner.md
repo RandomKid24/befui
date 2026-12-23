@@ -2,7 +2,7 @@
 
 > A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/studio-planner
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/studio-planner
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Nested comments with inline reply boxes, three levels deep.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/comment-thread
+Group: Display. See it work: https://befui.vercel.app/components/comment-thread
 
 ## When to use it
 

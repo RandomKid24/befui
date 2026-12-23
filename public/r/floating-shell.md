@@ -2,7 +2,7 @@
 
 > Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer.
 
-Group: Layout. See it work: https://befui.vercel.app/#/components/floating-shell
+Group: Layout. See it work: https://befui.vercel.app/components/floating-shell
 
 ## When to use it
 

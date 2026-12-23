@@ -2,7 +2,7 @@
 
 > Shimmering placeholder for content that is loading.
 
-Group: Feedback. See it work: https://befui.vercel.app/#/components/skeleton
+Group: Feedback. See it work: https://befui.vercel.app/components/skeleton
 
 ## When to use it
 

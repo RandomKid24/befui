@@ -2,7 +2,7 @@
 
 > Hint on hover and focus. Optional title, keyboard shortcut, light style and arrow, plus an (i) InfoTip and a TruncatedText that only shows a tooltip when cut off.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/tooltip
+Group: Overlays. See it work: https://befui.vercel.app/components/tooltip
 
 ## When to use it
 

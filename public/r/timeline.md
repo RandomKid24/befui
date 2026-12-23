@@ -2,7 +2,7 @@
 
 > Vertical activity feed with tone-colored markers.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/timeline
+Group: Display. See it work: https://befui.vercel.app/components/timeline
 
 ## When to use it
 

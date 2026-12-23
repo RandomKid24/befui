@@ -2,7 +2,7 @@
 
 > Test questions run against several models or prompt versions side by side: pass rate per column, pass or fail per cell, open a row for every answer.
 
-Group: AI. See it work: https://befui.vercel.app/#/components/eval-table
+Group: AI. See it work: https://befui.vercel.app/components/eval-table
 
 ## When to use it
 

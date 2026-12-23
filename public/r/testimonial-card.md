@@ -2,7 +2,7 @@
 
 > Customer quote with avatar, role and optional star rating.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/testimonial-card
+Group: Commerce. See it work: https://befui.vercel.app/components/testimonial-card
 
 ## When to use it
 

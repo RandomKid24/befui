@@ -2,7 +2,7 @@
 
 > Streaming line chart that slides left as new values arrive. You give it a function for the next value; pause it any time.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/live-chart
+Group: Charts. See it work: https://befui.vercel.app/components/live-chart
 
 ## When to use it
 

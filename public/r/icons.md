@@ -2,7 +2,7 @@
 
 > Every befui icon as a React component, drawn on one grid. They follow the text colour and size, and can redraw on hover.
 
-Group: Display. See it work: https://befui.vercel.app/#/icons
+Group: Display. See it work: https://befui.vercel.app/icons
 
 ## Add it
 

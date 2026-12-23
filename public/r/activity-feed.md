@@ -2,7 +2,7 @@
 
 > Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/activity-feed
+Group: Display. See it work: https://befui.vercel.app/components/activity-feed
 
 ## When to use it
 

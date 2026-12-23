@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Segmented } from '@/components/ui/segmented';
 import { Tooltip } from '@/components/ui/tooltip';
 import { GROUPS, NEW_SLUGS, categories, components, type Category, type Entry } from '@/registry';
+import { useStored } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 import { ComponentCard, ComponentRow, NotFound, PrevNext, h1, thumb } from './parts';
 
@@ -15,10 +16,8 @@ const groupPath = (k: Category) => `/groups/${k.toLowerCase()}`;
 const inGroup = (k: Category) => components.filter((c) => c.category === k);
 
 type View = 'grid' | 'list';
-function useView() {
-  const [view, set] = React.useState<View>(() => { try { return (localStorage.getItem('befui-view') as View) ?? (matchMedia('(max-width: 639px)').matches ? 'list' : 'grid'); } catch { return 'grid'; } });
-  return [view, (v: View) => { set(v); try { localStorage.setItem('befui-view', v); } catch { /* storage can be blocked */ } }] as const;
-}
+/** Pictures on a wide screen, rows on a phone, until you choose. */
+const useView = () => useStored<View>('befui-view', () => (matchMedia('(max-width: 639px)').matches ? 'list' : 'grid'), 'grid');
 
 const Items = ({ list, view }: { list: Entry[]; view: View }) =>
   view === 'list'
@@ -125,7 +124,7 @@ function Group({ k }: { k: Category }) {
   const [view, setView] = useView();
   return (
     <div>
-      <Breadcrumb className="mb-4" items={[{ label: 'Components', href: '#/components' }, { label: k }]} />
+      <Breadcrumb className="mb-4" items={[{ label: 'Components', href: '/components' }, { label: k }]} />
       <h1 className={h1}>{k} <Badge variant="outline" className="ms-2 align-middle">{all.length}</Badge></h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">{GROUPS[k].about}</p>
       <FilterBar q={q} setQ={setQ} view={view} setView={setView} placeholder={`Find in ${k}`} />

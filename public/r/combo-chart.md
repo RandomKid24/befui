@@ -2,7 +2,7 @@
 
 > Bars, smooth lines and smooth areas on one chart, with an optional second scale on the right. Many values read together; hover a month for all of them.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/combo-chart
+Group: Charts. See it work: https://befui.vercel.app/components/combo-chart
 
 ## When to use it
 

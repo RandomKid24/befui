@@ -2,7 +2,7 @@
 
 > Reporting tree with connector lines and collapsible teams.
 
-Group: Planning. See it work: https://befui.vercel.app/#/components/org-chart
+Group: Planning. See it work: https://befui.vercel.app/components/org-chart
 
 ## When to use it
 

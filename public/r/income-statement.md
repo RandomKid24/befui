@@ -2,7 +2,7 @@
 
 > Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/income-statement
+Group: Reports. See it work: https://befui.vercel.app/components/income-statement
 
 ## When to use it
 

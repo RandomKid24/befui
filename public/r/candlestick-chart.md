@@ -2,7 +2,7 @@
 
 > Open, high, low and close per period. Green closed up, red closed down. Candles grow from their midpoint in sequence; hover for the four numbers.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/candlestick-chart
+Group: Charts. See it work: https://befui.vercel.app/components/candlestick-chart
 
 ## When to use it
 

@@ -4,23 +4,14 @@ import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Progress } from '@/components/ui/progress';
 import { Reveal } from '@/components/ui/reveal';
+import { useDark } from '@/site/shell/client';
 import { STYLE_ID, applyTheme, themeCss, themes } from '@/site/shell/theme-apply';
 
 export { themeCss };
 
-function useDark() {
-  const [dark, setDark] = React.useState(() => document.documentElement.classList.contains('dark'));
-  React.useEffect(() => {
-    const observer = new MutationObserver(() => setDark(document.documentElement.classList.contains('dark')));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
-  return dark;
-}
-
 export function ThemesPage() {
   const dark = useDark();
-  const [active, setActive] = React.useState<string | null>(() => document.getElementById(STYLE_ID)?.dataset.theme ?? null);
+  const [active, setActive] = React.useState<string | null>(() => (typeof document === 'undefined' ? null : document.getElementById(STYLE_ID)?.dataset.theme ?? null));
   const pick = (name: string | null) => { applyTheme(name); setActive(name); };
 
   return (

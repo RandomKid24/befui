@@ -2,7 +2,7 @@
 
 > Show and hide toggle with an optional strength meter.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/password-input
+Group: Inputs. See it work: https://befui.vercel.app/components/password-input
 
 ## When to use it
 

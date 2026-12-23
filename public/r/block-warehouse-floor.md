@@ -2,7 +2,7 @@
 
 > Stock as a 3D floor of racks that fills the screen, with panels floating over it. Colour the racks by days left, money tied up or what is not moving, and build an order that fits each rack.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/warehouse-floor
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/warehouse-floor
 
 ## When to use it
 

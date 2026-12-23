@@ -2,7 +2,7 @@
 
 > Text input and textarea with icon, trailing slot, and invalid state.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/input
+Group: Inputs. See it work: https://befui.vercel.app/components/input
 
 ## When to use it
 

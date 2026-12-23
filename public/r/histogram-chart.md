@@ -2,7 +2,7 @@
 
 > Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/histogram-chart
+Group: Charts. See it work: https://befui.vercel.app/components/histogram-chart
 
 ## When to use it
 

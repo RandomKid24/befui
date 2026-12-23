@@ -2,7 +2,7 @@
 
 > A hierarchy as concentric rings: each ring splits its parent. Rings sweep outward; hover a slice to light up its parents and children.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/sunburst-chart
+Group: Charts. See it work: https://befui.vercel.app/components/sunburst-chart
 
 ## When to use it
 

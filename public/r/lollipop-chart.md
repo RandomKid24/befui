@@ -2,7 +2,7 @@
 
 > A bar chart as a thin stick with a dot on the end, sorted largest first. Lighter than bars when there are many items.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/lollipop-chart
+Group: Charts. See it work: https://befui.vercel.app/components/lollipop-chart
 
 ## When to use it
 

@@ -1,11 +1,17 @@
 import * as React from 'react';
 import { Shell } from '@/site/shell/layout';
-import { Home } from '@/site/home/landing';
 import { useRoute } from '@/site/shell/router';
-import { blocks, categories, components, dashboards } from '@/registry';
+import { titleOf } from '@/site/routes';
 
-// Every page except the home page loads when it is first visited, so the first paint only needs the shell and the hero.
-const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType<any>>>, key: K) => React.lazy(() => load().then((m) => ({ default: m[key] })));
+// Every page loads when it is first visited, so the first paint only needs the shell. The tooltips' parent comes along with the page.
+const tips = () => import('@/components/ui/tooltip');
+const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType<any>>>, key: K) => React.lazy(async () => {
+  const [m, { TooltipProvider }] = await Promise.all([load(), tips()]);
+  const Page = m[key] as React.ComponentType<any>;
+  return { default: (p: any) => <TooltipProvider><Page {...p} /></TooltipProvider> };
+});
+const landing = () => import('@/site/home/landing');
+const Home = named(landing, 'Home');
 const list = () => import('@/site/pages/components-index');
 const one = () => import('@/site/pages/component-page');
 const screens = () => import('@/site/pages/screens');
@@ -33,6 +39,7 @@ const FlutterComponentPage = named(() => import('@/site/docs/platform'), 'Flutte
 const HtmlComponentPage = named(() => import('@/site/docs/platform'), 'HtmlComponentPage');
 
 const chunks: Record<string, () => Promise<unknown>> = {
+  '': landing,
   icons: () => import('@/site/pages/icons-page'), themes: () => import('@/site/pages/themes-page'), fonts: () => import('@/site/pages/fonts-page'), ai: () => import('@/site/pages/ai-page'),
   changelog: () => import('@/site/pages/changelog-page'), html: () => import('@/site/pages/html-page'), recipes: () => import('@/site/pages/recipes-page'),
   flutter: () => import('@/site/pages/flutter-page'), docs: start, components: () => Promise.all([list(), one()]), groups: list, blocks: screens, dashboards: screens,
@@ -40,18 +47,17 @@ const chunks: Record<string, () => Promise<unknown>> = {
 
 const fallback = <div className="h-64 animate-pulse rounded-xl bg-muted/50" aria-hidden />;
 
-const PAGES: Record<string, string> = { docs: 'Getting started', components: 'Components', groups: 'Components', blocks: 'Blocks', dashboards: 'Dashboards', recipes: 'Step by step', html: 'HTML and htmx', flutter: 'Flutter', ai: 'Use with AI', changelog: 'Changelog', icons: 'Icons', fonts: 'Fonts', themes: 'Themes' };
-
-export default function App() {
-  const path = useRoute();
+/** `path`: the address to draw on a server. In a browser it comes from the location. */
+export default function App({ path: start }: { path?: string }) {
+  const path = useRoute(start);
   // fetch the docs pages while the browser is idle on the home page
   React.useEffect(() => {
     const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
     idle(() => { void list(); void one(); });
     // and fetch a section's code as soon as the pointer or focus reaches a link to it
     const warm = (e: Event) => {
-      const to = (e.target as Element).closest?.('a[href^="#/"]')?.getAttribute('href')?.split('/')[1];
-      if (to) void chunks[to]?.();
+      const to = (e.target as Element).closest?.('a[href^="/"]')?.getAttribute('href')?.split('/')[1];
+      if (to !== undefined) void chunks[to]?.();
     };
     document.addEventListener('pointerover', warm, { passive: true });
     document.addEventListener('focusin', warm);
@@ -62,10 +68,8 @@ export default function App() {
 
   // each address names itself in the tab and in shared links
   React.useEffect(() => {
-    const all = section === 'components' || section === 'html' || section === 'flutter' ? components : section === 'blocks' || section === 'dashboards' ? [...blocks, ...dashboards] : [];
-    const name = home ? '' : (all.find((x) => x.slug === slug)?.name ?? (section === 'groups' ? categories.find((c) => c.toLowerCase() === slug) : undefined) ?? PAGES[section!] ?? 'Page not found');
-    document.title = name ? `${name} · befui` : 'befui · React components and work screens';
-  }, [home, section, slug]);
+    document.title = titleOf(path);
+  }, [path]);
 
   // bare demo for scripts/gen-thumbs.mjs to photograph, no site chrome
   if (section === 'thumb') return <React.Suspense fallback={null}><Thumb slug={slug} /></React.Suspense>;
@@ -98,17 +102,17 @@ export default function App() {
       <style>{`
         @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.995) } to { opacity: 1; transform: none } }
         /* a page's sections rise in one after the other, and a demo fades up when it has loaded */
-        [data-page] article > * { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both }
-        [data-page] article > :nth-child(2) { animation-delay: 40ms } [data-page] article > :nth-child(3) { animation-delay: 80ms }
-        [data-page] article > :nth-child(4) { animation-delay: 120ms } [data-page] article > :nth-child(5) { animation-delay: 160ms }
-        [data-page] article > :nth-child(n+6) { animation-delay: 200ms }
+        [data-moved] [data-page] article > * { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both }
+        [data-moved] [data-page] article > :nth-child(2) { animation-delay: 40ms } [data-moved] [data-page] article > :nth-child(3) { animation-delay: 80ms }
+        [data-moved] [data-page] article > :nth-child(4) { animation-delay: 120ms } [data-moved] [data-page] article > :nth-child(5) { animation-delay: 160ms }
+        [data-moved] [data-page] article > :nth-child(n+6) { animation-delay: 200ms }
         [data-stage] > * { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both }
         @keyframes page-in { from { opacity: 0 } to { opacity: 1 } }
-        [data-page] { animation: page-in 0.28s ease-out both }
+        [data-moved] [data-page] { animation: page-in 0.28s ease-out both }
         /* a slow page shows a thin bar under the header after a short wait, and nothing at all when it is quick */
         @keyframes routing { 0% { transform: scaleX(0); opacity: 1 } 60% { transform: scaleX(0.7) } 100% { transform: scaleX(0.92); opacity: 1 } }
         html[data-routing]::before { content: ''; position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; background: var(--primary); transform-origin: left; opacity: 0; animation: routing 2.4s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards }
-        @media (prefers-reduced-motion: reduce) { [data-page], [data-page] article > *, [data-stage] > * { animation: none !important } }
+        @media (prefers-reduced-motion: reduce) { [data-moved] [data-page], [data-moved] [data-page] article > *, [data-stage] > * { animation: none !important } }
       `}</style>
       <React.Suspense fallback={fallback}><div data-page key={path}>{page}</div></React.Suspense>
     </Shell>

@@ -2,7 +2,7 @@
 
 > Multi-file drop area with a progress bar per file, cancel, retry and a concurrency limit. You supply the upload function.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/file-uploader
+Group: Inputs. See it work: https://befui.vercel.app/components/file-uploader
 
 ## When to use it
 

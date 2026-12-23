@@ -2,7 +2,7 @@
 
 > Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/reorg-planner
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/reorg-planner
 
 ## When to use it
 

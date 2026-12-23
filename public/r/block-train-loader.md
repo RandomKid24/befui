@@ -2,7 +2,7 @@
 
 > A freight train from the side, to scale. Pick a box and the wagons show where it may stand, or the rule that stops it: weight, sockets for cold boxes, distance between dangerous goods.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/train-loader
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/train-loader
 
 ## When to use it
 

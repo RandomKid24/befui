@@ -2,7 +2,7 @@
 
 > The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-workspace
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-workspace
 
 ## When to use it
 

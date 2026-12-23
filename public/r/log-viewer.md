@@ -2,7 +2,7 @@
 
 > Terminal-style log pane: coloured levels with counts as filters, search with marked matches, and a Follow switch that tracks new lines.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/log-viewer
+Group: Tables. See it work: https://befui.vercel.app/components/log-viewer
 
 ## When to use it
 

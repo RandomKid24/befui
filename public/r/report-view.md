@@ -2,7 +2,7 @@
 
 > The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/report-view
+Group: Reports. See it work: https://befui.vercel.app/components/report-view
 
 ## When to use it
 

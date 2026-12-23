@@ -2,7 +2,7 @@
 
 > A small are-you-sure bubble anchored to the button that was pressed. Lighter than an alert dialog.
 
-Group: Overlays. See it work: https://befui.vercel.app/#/components/popconfirm
+Group: Overlays. See it work: https://befui.vercel.app/components/popconfirm
 
 ## When to use it
 

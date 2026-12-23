@@ -2,7 +2,7 @@
 
 > Collapsible sections with a smooth height animation. Single or multiple open.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/accordion
+Group: Display. See it work: https://befui.vercel.app/components/accordion
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Round primary action, extended with a label, or a speed dial that fans out actions.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/fab
+Group: Inputs. See it work: https://befui.vercel.app/components/fab
 
 ## When to use it
 

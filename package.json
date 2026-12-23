@@ -26,7 +26,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:html && npm run registry:build && tsc --noEmit && vite build",
+    "build": "npm run build:html && npm run registry:build && tsc --noEmit && vite build --manifest && npm run prerender",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir node_modules/.befui-server --emptyOutDir --logLevel warn && node scripts/prerender.mjs",
     "html:demos": "vite-node -c vite.gen.config.ts scripts/gen-html-demos.tsx",
     "build:html": "node scripts/html-manifest.mjs && vite build -c vite.html.config.ts && node scripts/html-minify.mjs && node scripts/html-flatten.mjs && node scripts/html-css-build.mjs && rm -rf cdn && mkdir -p cdn && cp -R dist/html/befui.js dist/html/befui.css dist/html/chunks cdn/",
     "preview": "vite preview",

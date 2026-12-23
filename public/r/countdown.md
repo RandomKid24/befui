@@ -2,7 +2,7 @@
 
 > Live countdown with flipping digits.
 
-Group: Motion. See it work: https://befui.vercel.app/#/components/countdown
+Group: Motion. See it work: https://befui.vercel.app/components/countdown
 
 ## When to use it
 

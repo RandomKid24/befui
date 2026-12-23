@@ -2,7 +2,7 @@
 
 > Folder and file tree like an editor sidebar: folders first, file-type icons, open and close, arrow-key navigation, full path on select.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/file-tree
+Group: Navigation. See it work: https://befui.vercel.app/components/file-tree
 
 ## When to use it
 

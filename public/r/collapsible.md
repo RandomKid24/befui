@@ -2,7 +2,7 @@
 
 > One section that opens with a smooth height animation.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/collapsible
+Group: Display. See it work: https://befui.vercel.app/components/collapsible
 
 ## When to use it
 

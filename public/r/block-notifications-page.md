@@ -2,7 +2,7 @@
 
 > Full-page inbox with All and Unread tabs, mark as read and mark all read.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/notifications-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/notifications-page
 
 ## When to use it
 

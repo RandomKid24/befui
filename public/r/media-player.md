@@ -2,7 +2,7 @@
 
 > Video or audio player with themed controls: play, seek, time, mute and fullscreen.
 
-Group: Display. See it work: https://befui.vercel.app/#/components/media-player
+Group: Display. See it work: https://befui.vercel.app/components/media-player
 
 ## When to use it
 

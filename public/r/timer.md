@@ -2,7 +2,7 @@
 
 > Countdown with a ring that drains smoothly, presets and an onDone callback.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/timer
+Group: Time. See it work: https://befui.vercel.app/components/timer
 
 ## When to use it
 

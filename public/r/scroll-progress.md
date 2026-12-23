@@ -2,7 +2,7 @@
 
 > Thin bar that fills as you scroll the page or a container.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/scroll-progress
+Group: Navigation. See it work: https://befui.vercel.app/components/scroll-progress
 
 ## When to use it
 

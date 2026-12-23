@@ -2,7 +2,7 @@
 
 > Page buttons with ellipsis for long ranges.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/pagination
+Group: Navigation. See it work: https://befui.vercel.app/components/pagination
 
 ## When to use it
 

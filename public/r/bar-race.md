@@ -2,7 +2,7 @@
 
 > Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/bar-race
+Group: Charts. See it work: https://befui.vercel.app/components/bar-race
 
 ## When to use it
 

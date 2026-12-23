@@ -2,7 +2,7 @@
 
 > Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/sales-report
+Group: Reports. See it work: https://befui.vercel.app/components/sales-report
 
 ## When to use it
 

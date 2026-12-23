@@ -2,7 +2,7 @@
 
 > A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off.
 
-A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/task-desk
+A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/task-desk
 
 ## When to use it
 

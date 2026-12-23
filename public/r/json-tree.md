@@ -2,7 +2,7 @@
 
 > Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON.
 
-Group: Tables. See it work: https://befui.vercel.app/#/components/json-tree
+Group: Tables. See it work: https://befui.vercel.app/components/json-tree
 
 ## When to use it
 

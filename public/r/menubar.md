@@ -2,7 +2,7 @@
 
 > Desktop-app style bar of menus (File, Edit, View) with shortcuts and checkable items.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/menubar
+Group: Navigation. See it work: https://befui.vercel.app/components/menubar
 
 ## When to use it
 

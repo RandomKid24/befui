@@ -2,7 +2,7 @@
 
 > Manager inbox with tabs, balance bars and approve or reject toasts.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/leave-approvals
+A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-approvals
 
 ## When to use it
 

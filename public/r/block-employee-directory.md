@@ -2,7 +2,7 @@
 
 > Searchable table with status filter, row selection, actions and pagination.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/employee-directory
+A whole screen, People. See it work: https://befui.vercel.app/blocks/employee-directory
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas.
 
-Group: Navigation. See it work: https://befui.vercel.app/#/components/sidebar-split
+Group: Navigation. See it work: https://befui.vercel.app/components/sidebar-split
 
 ## When to use it
 

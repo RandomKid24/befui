@@ -2,7 +2,7 @@
 
 > Causes sorted by size as bars plus a running-total line with an 80% mark. Shows which few causes matter most.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/pareto-chart
+Group: Charts. See it work: https://befui.vercel.app/components/pareto-chart
 
 ## When to use it
 

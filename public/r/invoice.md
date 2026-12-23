@@ -2,7 +2,7 @@
 
 > Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines.
 
-Group: Reports. See it work: https://befui.vercel.app/#/components/invoice
+Group: Reports. See it work: https://befui.vercel.app/components/invoice
 
 ## When to use it
 

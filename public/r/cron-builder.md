@@ -2,7 +2,7 @@
 
 > Pick a schedule in words (every N minutes, daily, weekly, monthly) and get the cron expression, a plain sentence and the next three runs. Custom mode checks your own.
 
-Group: Time. See it work: https://befui.vercel.app/#/components/cron-builder
+Group: Time. See it work: https://befui.vercel.app/components/cron-builder
 
 ## When to use it
 

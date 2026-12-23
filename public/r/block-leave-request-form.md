@@ -2,7 +2,7 @@
 
 > Date range, approver combobox, multi-select notify list, working-day count and field validation.
 
-A whole screen, People. See it work: https://befui.vercel.app/#/blocks/leave-request-form
+A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-request-form
 
 ## When to use it
 

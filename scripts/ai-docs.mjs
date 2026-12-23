@@ -117,7 +117,7 @@ function whenText(name, guide) {
 function page(d, { guides, flutter }) {
   const screen = d.kind === 'blocks';
   const slug = d.name.replace('block:', '');
-  const live = slug === 'icons' ? `${SITE}/#/icons` : `${SITE}/#/${screen ? (d.dashboard ? 'dashboards' : 'blocks') : 'components'}/${slug}`;
+  const live = slug === 'icons' ? `${SITE}/icons` : `${SITE}/${screen ? (d.dashboard ? 'dashboards' : 'blocks') : 'components'}/${slug}`;
   const when = whenText(d.name, guides[d.name]);
   const main = screen ? (/export default function (\w+)/.exec(d.files[0].content)?.[1] ?? 'Screen') : '';
   const names = d.exports.filter((e) => !/Variants$/.test(e)).sort((a, b) => /^[a-z]/.test(a) - /^[a-z]/.test(b)); // components before functions

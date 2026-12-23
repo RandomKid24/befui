@@ -2,7 +2,7 @@
 
 > Two-state button for favourite, bold or mute. Announces its state to screen readers.
 
-Group: Inputs. See it work: https://befui.vercel.app/#/components/toggle
+Group: Inputs. See it work: https://befui.vercel.app/components/toggle
 
 ## When to use it
 

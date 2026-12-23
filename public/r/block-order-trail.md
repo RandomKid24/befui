@@ -2,7 +2,7 @@
 
 > One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper.
 
-A whole screen, Operations. See it work: https://befui.vercel.app/#/dashboards/order-trail
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/order-trail
 
 ## When to use it
 

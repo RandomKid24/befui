@@ -2,7 +2,7 @@
 
 > Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll.
 
-Group: Commerce. See it work: https://befui.vercel.app/#/components/rating-breakdown
+Group: Commerce. See it work: https://befui.vercel.app/components/rating-breakdown
 
 ## When to use it
 

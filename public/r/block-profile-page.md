@@ -2,7 +2,7 @@
 
 > Cover and avatar header with actions, then About (details list) and Activity (timeline) tabs.
 
-A whole screen, Account. See it work: https://befui.vercel.app/#/blocks/profile-page
+A whole screen, Account. See it work: https://befui.vercel.app/blocks/profile-page
 
 ## When to use it
 

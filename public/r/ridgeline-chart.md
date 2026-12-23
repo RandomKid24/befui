@@ -2,7 +2,7 @@
 
 > One smooth curve per row, overlapping like mountain ridges on a shared scale. Ridges rise in turn; hover one to bring it forward.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/ridgeline-chart
+Group: Charts. See it work: https://befui.vercel.app/components/ridgeline-chart
 
 ## When to use it
 

@@ -2,7 +2,7 @@
 
 > Smooth gradient areas, stacked or overlapping, that wipe in on scroll. Hover for a readout across series.
 
-Group: Charts. See it work: https://befui.vercel.app/#/components/area-chart
+Group: Charts. See it work: https://befui.vercel.app/components/area-chart
 
 ## When to use it
 
