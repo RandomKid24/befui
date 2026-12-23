@@ -17,6 +17,7 @@ const ComponentPage = named(one, 'ComponentPage');
 const BlocksIndex = named(screens, 'BlocksIndex');
 const DashboardsIndex = named(screens, 'DashboardsIndex');
 const ScreenPage = named(screens, 'ScreenPage');
+const ScreenView = named(screens, 'ScreenView');
 const NotFound = named(() => import('@/site/pages/parts'), 'NotFound');
 const Thumb = named(() => import('@/site/pages/thumb'), 'Thumb');
 const IconsPage = named(() => import('@/site/pages/icons-page'), 'IconsPage');
@@ -61,19 +62,25 @@ export default function App() {
   React.useEffect(() => {
     const name = home ? '' : section === 'components' || section === 'html' || section === 'flutter'
       ? (components.find((c) => c.slug === slug)?.name ?? section[0]!.toUpperCase() + section.slice(1)) : section === 'groups' ? (categories.find((c) => c.toLowerCase() === slug) ?? 'Components') : section === 'blocks' || section === 'dashboards' ? ([...blocks, ...dashboards].find((b) => b.slug === slug)?.name ?? section[0]!.toUpperCase() + section.slice(1)) : section ? section[0]!.toUpperCase() + section.slice(1) : '';
-    document.title = name ? `${name} · befui` : 'befui · React components you own, with live demos';
+    document.title = name ? `${name} · befui` : 'befui · React components and work screens';
   }, [home, section, slug]);
 
   // bare demo for scripts/gen-thumbs.mjs to photograph, no site chrome
   if (section === 'thumb') return <React.Suspense fallback={null}><Thumb slug={slug} /></React.Suspense>;
 
+  // one screen on its own, edge to edge: the "Full page" link on every block and dashboard
+  if (section === 'view') return <React.Suspense fallback={null}><ScreenView slug={slug ?? ''} /></React.Suspense>;
+
+  // pages you read get the sidebar; whole screens, icons, themes and the home page get the full width
+  const sidebar = !home && !['icons', 'themes', 'dashboards', 'blocks'].includes(section!) && !(section === 'recipes' && slug);
+  const index = !slug && ['components', 'recipes'].includes(section!);
   let page;
   if (home) page = <Home />;
   else if (section === 'docs') page = <GettingStarted />;
   else if (section === 'components') page = slug ? <ComponentPage slug={slug} /> : <ComponentsIndex />;
   else if (section === 'groups') page = <GroupPage slug={slug ?? ''} />;
   else if (section === 'ai') page = <AiPage />;
-  else if (section === 'recipes') page = <div className="mx-auto max-w-[88rem] px-4 py-10 pb-24 sm:px-6">{slug ? <RecipePage slug={slug} /> : <RecipesIndex />}</div>;
+  else if (section === 'recipes') page = slug ? <div className="mx-auto max-w-[88rem] px-4 py-10 pb-24 sm:px-6"><RecipePage slug={slug} /></div> : <RecipesIndex />;
   else if (section === 'html') page = slug ? <HtmlComponentPage slug={slug} /> : <HtmlPage />;
   else if (section === 'flutter') page = slug ? <FlutterComponentPage slug={slug} /> : <FlutterPage />;
   else if (section === 'changelog') page = <ChangelogPage />;
@@ -85,7 +92,7 @@ export default function App() {
   else page = <NotFound />;
 
   return (
-    <Shell path={path} wide={section === 'blocks' && !!slug} toc={section !== 'groups' && !(section === 'components' && !slug) && section !== 'blocks'} docs={!home && section !== 'icons' && section !== 'themes' && section !== 'recipes' && section !== 'dashboards'}>
+    <Shell path={path} sidebar={sidebar} toc={!index && section !== 'groups'}>
       <style>{`
         @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.995) } to { opacity: 1; transform: none } }
         /* a page's sections rise in one after the other, and a demo fades up when it has loaded */

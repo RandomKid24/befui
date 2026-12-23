@@ -1,0 +1,373 @@
+/* The rules this component uses, taken from befui.css. Load befui.css to get all of it; this is for reading, porting or restyling. */
+
+/* Theme variables it reads (set them on :root, or .dark for dark mode) */
+:root {
+  --background: #fff;
+  --blur-md: 12px;
+  --card: #fff;
+  --card-foreground: #0f172a;
+  --elev-3: 0 2px 4px #0f172a0d, 0 12px 24px -6px #0f172a1f, 0 4px 8px -4px #0f172a0f;
+  --font-weight-semibold: 600;
+  --foreground: #0f172a;
+  --muted-foreground: #5b6b80;
+  --radius: .5rem;
+  --ring: #3b82f6;
+  --secondary: #f1f5f9;
+  --spacing: .25rem;
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25 / .875);
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1 / .75);
+}
+
+.dark {
+  --background: #0a0c10;
+  --card: #0f1218;
+  --card-foreground: #e6e9ef;
+  --elev-3: 0 2px 4px #0006, 0 14px 28px -6px #0009, 0 4px 8px -4px #0006, inset 0 1px 0 #ffffff0f;
+  --foreground: #e6e9ef;
+  --muted-foreground: #8b94a5;
+  --secondary: #171b23;
+}
+
+/* Utility rules */
+.\@container\/stage {
+  container: stage/inline-size;
+}
+.relative {
+  position: relative;
+}
+.isolate {
+  isolation: isolate;
+}
+.mx-3 {
+  margin-inline: calc(var(--spacing) * 3);
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.size-4 {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+.size-7 {
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
+}
+.h-96 {
+  height: calc(var(--spacing) * 96);
+}
+.min-h-0 {
+  min-height: 0;
+}
+.min-w-0 {
+  min-width: 0;
+}
+.flex-1 {
+  flex: 1;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.flex-col {
+  flex-direction: column;
+}
+.place-items-center {
+  place-items: center;
+}
+.items-center {
+  align-items: center;
+}
+.gap-1 {
+  gap: var(--spacing);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.truncate {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.rounded-md {
+  border-radius: var(--radius);
+}
+.rounded-xl {
+  border-radius: calc(var(--radius) + 6px);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.bg-background,
+.bg-background\/15 {
+  background-color: var(--background);
+}
+.bg-card\/95 {
+  background-color: var(--card);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .bg-card\/95 {
+    background-color: color-mix(in oklab,var(--card) 95%,transparent);
+  }
+}
+
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.py-1 {
+  padding-block: var(--spacing);
+}
+.py-2 {
+  padding-block: calc(var(--spacing) * 2);
+}
+.ps-4 {
+  padding-inline-start: calc(var(--spacing) * 4);
+}
+.pe-2 {
+  padding-inline-end: calc(var(--spacing) * 2);
+}
+.pt-4 {
+  padding-top: calc(var(--spacing) * 4);
+}
+.pb-3 {
+  padding-bottom: calc(var(--spacing) * 3);
+}
+.pb-4 {
+  padding-bottom: calc(var(--spacing) * 4);
+}
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading,var(--text-sm--line-height));
+}
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading,var(--text-xs--line-height));
+}
+.leading-5 {
+  --tw-leading: calc(var(--spacing) * 5);
+  line-height: calc(var(--spacing) * 5);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.text-card-foreground {
+  color: var(--card-foreground);
+}
+.text-foreground,
+.text-foreground\/10 {
+  color: var(--foreground);
+}
+.text-muted-foreground,
+.text-muted-foreground\/30 {
+  color: var(--muted-foreground);
+}
+.shadow-lg {
+  --tw-shadow: var(--elev-3);
+  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(var(--blur-md));
+  -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+}
+.outline-none {
+  --tw-outline-style: none;
+  outline-style: none;
+}
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (hover:hover) {
+  .hover\:bg-secondary:hover,
+  .hover\:bg-secondary\/40:hover {
+    background-color: var(--secondary);
+  }
+  .hover\:text-foreground:hover {
+    color: var(--foreground);
+  }
+}
+
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);
+  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
+}
+.focus-visible\:ring-ring:focus-visible,
+.focus-visible\:ring-ring\/15:focus-visible {
+  --tw-ring-color: var(--ring);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:absolute {
+  position: absolute;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:inset-x-0 {
+  inset-inline: 0;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:inset-y-0 {
+  inset-block: 0;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:start-\(--panel-start\) {
+  inset-inline-start: var(--panel-start);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:start-4 {
+  inset-inline-start: calc(var(--spacing) * 4);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:end-4 {
+  inset-inline-end: calc(var(--spacing) * 4);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:top-\(--panel-top\) {
+  top: var(--panel-top);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:top-4 {
+  top: calc(var(--spacing) * 4);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:bottom-4 {
+  bottom: calc(var(--spacing) * 4);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:mx-0 {
+  margin-inline: 0;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:mx-auto {
+  margin-inline: auto;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:my-auto {
+  margin-block: auto;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:block {
+  display: block;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:grid {
+  display: grid;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:h-\(--stage-h\) {
+  height: var(--stage-h);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:h-auto {
+  height: auto;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:max-h-\[calc\(100\%-2rem\)\] {
+  max-height: calc(100% - 2rem);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:w-\(--panel-w\) {
+  width: var(--panel-w);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:\[translate\:var\(--panel-x\)_var\(--panel-y\)\] {
+  translate: var(--panel-x) var(--panel-y);
+}
+:where([data-stage-floats]) .in-data-stage-floats\:cursor-grab {
+  cursor: grab;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:touch-none {
+  touch-action: none;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:pb-0 {
+  padding-bottom: 0;
+}
+:where([data-stage-floats]) .in-data-stage-floats\:active\:cursor-grabbing:active {
+  cursor: grabbing;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}

@@ -1,11 +1,27 @@
 import * as React from 'react';
-import { components } from '@/registry';
+import { blocks, components, dashboards } from '@/registry';
 
 /**
  * One demo on a bare page, photographed by scripts/gen-thumbs.mjs for the index cards. Every demo is laid out on the same
  * 480px canvas and scaled by the same rule (down to fit the frame, never up), so no card crops differently from another.
  */
 export function Thumb({ slug }: { slug: string }) {
+  return slug.startsWith('block:') ? <ScreenThumb slug={slug} /> : <PartThumb slug={slug} />;
+}
+
+/** A whole screen as it sits in a 1360px window; the picture is what is above the fold. */
+function ScreenThumb({ slug }: { slug: string }) {
+  const s = [...dashboards, ...blocks].find((x) => `block:${x.slug}` === slug);
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => { setReady(false); const id = setTimeout(() => setReady(true), 1400); return () => clearTimeout(id); }, [slug]); // the code loads, then charts draw
+  return (
+    <div className="h-screen overflow-hidden bg-background" data-thumb={slug} data-missing={s ? undefined : ''}>
+      <div data-ready={ready ? '' : undefined} className="p-5">{s && <React.Suspense fallback={null}><s.Demo /></React.Suspense>}</div>
+    </div>
+  );
+}
+
+function PartThumb({ slug }: { slug: string }) {
   const c = components.find((x) => x.slug === slug);
   const box = React.useRef<HTMLDivElement>(null);
   const [fit, setFit] = React.useState<{ s: number } | null>(null);

@@ -1,0 +1,38 @@
+# People wall (`block:people-wall`)
+
+> Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead.
+
+A whole screen, Teams. See it work: https://befui.vercel.app/#/dashboards/people-wall
+
+## When to use it
+
+- People and HR (the whole team as tiles). Others for this job: `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`.
+
+## Add it
+
+```bash
+npx github:RandomKid24/befui add block:people-wall
+```
+
+```tsx
+import PeopleWall from '@/blocks/people-wall';
+
+<PeopleWall />
+```
+
+The file lands in `src/blocks/people-wall.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [icons](https://befui.vercel.app/r/icons.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+## Types
+
+```ts
+type Leave = { who: string; team: string; from: number; days: number; why: string };
+
+type Team = { id: string; size: number; need: number };
+```
+
+## Functions
+
+- `lacking(leaves: Leave[], team: Team, day: number)`: How many people a team lacks on a day. 0 means it can run.
+- `nextFit(leaves: Leave[], ask: Leave, team: Team)`: The first day, from the one asked for, on which this leave can start with the team covered all the way.
+
+Source: https://befui.vercel.app/r/block-people-wall.json (`files[0].content`).

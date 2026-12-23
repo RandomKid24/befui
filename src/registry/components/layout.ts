@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('floating-stage', 'Floating stage', 'Layout', 'A scene that fills the frame, such as a map or a floor plan, with panels that float over it. Drag a panel by its header or move it with the arrow keys; it stays inside and comes to the front. On a phone the panels stack under the scene.', { requires: ['icons'], wide: true, keywords: ['floating', 'panels', 'windows', 'drag', 'canvas', 'map', 'overlay', 'dashboard', 'erp', 'crm'] }),
   m('resizable-panels', 'Resizable panels', 'Layout', 'Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts.', { requires: ['icons'], keywords: ['panels', 'split', 'resize', 'sidebar', 'inbox', 'ide', 'layout'] }),
   m('settings-layout', 'Settings layout', 'Layout', 'Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right).', { keywords: ['preferences', 'account', 'profile', 'sections', 'form'] }),
   m('landing-sections', 'Landing sections', 'Layout', 'Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar.', { requires: ['accordion'], wide: true, keywords: ['marketing', 'homepage', 'hero', 'footer', 'features', 'faq', 'cta', 'website'] }),

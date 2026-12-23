@@ -18,6 +18,16 @@ export const h2 = 'mt-12 mb-4 scroll-mt-20 text-xl font-semibold tracking-tight'
 
 export const thumb = (slug: string, mode: string) => `${import.meta.env.BASE_URL}thumbs/${slug}-${mode}.webp`;
 
+/** The photograph of a whole screen, made by scripts/gen-thumbs.mjs at 1360px wide. One picture per theme; the other one never loads. */
+export function ScreenShot({ slug, className, eager }: { slug: string; className?: string; eager?: boolean }) {
+  return (
+    <>
+      <img src={thumb(`block-${slug}`, 'light')} alt="" loading={eager ? 'eager' : 'lazy'} width={1020} height={645} className={cn(className, 'dark:hidden')} />
+      <img src={thumb(`block-${slug}`, 'dark')} alt="" loading="lazy" width={1020} height={645} className={cn(className, 'hidden dark:block')} />
+    </>
+  );
+}
+
 export const ComponentCard = React.memo(function ComponentCard({ c }: { c: Entry }) {
   // A static picture of the demo, made by scripts/gen-thumbs.mjs. Live demos in 270 cards made this page slow; lazy images cost nothing off screen.
   return (

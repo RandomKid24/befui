@@ -7,11 +7,10 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { Kbd } from '@/components/ui/kbd';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/dialog';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
-import { SearchInput } from '@/components/ui/search-input';
 import { Toaster } from '@/components/ui/toast';
 import './site.css';
 import { Tooltip, TooltipProvider } from '@/components/ui/tooltip';
-import { blocks, categories, components, dashboards, NEW_SLUGS } from '@/registry';
+import { blocks, categories, components, dashboards } from '@/registry';
 import { cn } from '@/lib/utils';
 import { Link, go } from './router';
 import { platformList } from '@/site/docs/platform-lists';
@@ -61,29 +60,39 @@ function useTheme() {
   return { dark, toggle };
 }
 
+type Icon = typeof BookIcon;
+/** The seven places in the header. Everything else is one step in, under Docs, so no page is listed twice. */
+const NAV: [to: string, label: string, icon: Icon][] = [
+  ['/docs', 'Docs', BookIcon],
+  ['/components', 'Components', ComponentsIcon],
+  ['/blocks', 'Blocks', BlocksIcon],
+  ['/dashboards', 'Dashboards', BarChartIcon],
+  ['/themes', 'Themes', PaletteIcon],
+  ['/icons', 'Icons', SparkleIcon],
+  ['/ai', 'For AI', ZapIcon],
+];
+const DOCS: { title: string; links: [to: string, label: string, icon: Icon][] }[] = [
+  { title: 'Start', links: [['/docs', 'Getting started', BookIcon], ['/recipes', 'Step by step', LayersIcon], ['/fonts', 'Fonts', TypeIcon], ['/changelog', 'Changelog', ClockIcon]] },
+  { title: 'Other platforms', links: [['/html', 'HTML and htmx', CodeIcon], ['/flutter', 'Flutter', PhoneIcon]] },
+  { title: 'AI tools', links: [['/ai', 'Set up your AI tool', ZapIcon]] },
+];
+const isDocs = (path: string) => DOCS.some((g) => g.links.some(([to]) => path === to));
+/** Which header link is lit for an address. A component's HTML and Flutter pages belong to Components. */
+const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' ? '/ai' : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
+
 function SearchPalette({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {
   const pick = (to: string) => {
     setOpen(false);
     go(to);
   };
+  const pages = [...NAV.slice(1, 6), ...DOCS.flatMap((g) => g.links)];
   return (
     <CommandDialog open={open} onOpenChange={setOpen} label="Search components, blocks and dashboards">
       <CommandInput placeholder="Search components, blocks and dashboards" />
       <CommandList>
         <CommandEmpty>Nothing matches that.</CommandEmpty>
         <CommandGroup heading="Pages">
-          <CommandItem onSelect={() => pick('/docs')}><BookIcon /> Getting started</CommandItem>
-          <CommandItem onSelect={() => pick('/components')}><ComponentsIcon /> All components</CommandItem>
-          <CommandItem onSelect={() => pick('/blocks')}><BlocksIcon /> All blocks</CommandItem>
-          <CommandItem onSelect={() => pick('/dashboards')}><BarChartIcon /> All dashboards</CommandItem>
-          <CommandItem onSelect={() => pick('/icons')}><SparkleIcon /> Icons</CommandItem>
-          <CommandItem onSelect={() => pick('/themes')}><PaletteIcon /> Themes</CommandItem>
-          <CommandItem onSelect={() => pick('/fonts')}><TypeIcon /> Fonts</CommandItem>
-          <CommandItem onSelect={() => pick('/ai')}><ZapIcon /> Use with AI</CommandItem>
-          <CommandItem onSelect={() => pick('/recipes')}><LayersIcon /> Recipes</CommandItem>
-          <CommandItem onSelect={() => pick('/html')}><CodeIcon /> Use from HTML and htmx</CommandItem>
-          <CommandItem onSelect={() => pick('/flutter')}><PhoneIcon /> Use in Flutter</CommandItem>
-          <CommandItem onSelect={() => pick('/changelog')}><ClockIcon /> Changelog</CommandItem>
+          {pages.map(([to, label, Icon]) => <CommandItem key={to} onSelect={() => pick(to)}><Icon /> {label}</CommandItem>)}
         </CommandGroup>
         <CommandGroup heading="Components">
           {components.map((c) => (
@@ -129,63 +138,41 @@ const GROUP_ICONS = {
   Time: ClockIcon,
   AI: SparkleIcon,
   Motion: ZapIcon,
-  Blocks: ComponentsIcon,
-  Dashboards: BarChartIcon,
 } as const;
 
-function NavGroup({ title, count, open, onToggle, current, children }: { title: keyof typeof GROUP_ICONS; count: number; open: boolean; onToggle: () => void; current: boolean; children: React.ReactNode }) {
-  const Icon = GROUP_ICONS[title];
-  // a group's links are only built once it has been opened (the sidebar has about 200 of them)
-  const [built, setBuilt] = React.useState(open);
-  React.useEffect(() => { if (open) setBuilt(true); }, [open]);
+const sideLink = (on: boolean) => cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground');
+
+function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={onToggle}
-        className={cn(
-          'group flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm font-semibold outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/40',
-          current ? 'text-foreground' : 'text-foreground/80',
-        )}
-      >
-        <Icon className={cn('transition-colors', current ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground')} />
-        <span className="flex-1">{title}</span>
-        <span className="rounded-full bg-secondary px-1.5 py-px text-[11px] font-medium tabular-nums text-muted-foreground">{count}</span>
-        <ChevronRightIcon className={cn('size-3.5 text-muted-foreground transition-transform duration-200', open && 'rotate-90')} />
-      </button>
-      <div className={cn('grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
-        <div className="overflow-hidden">
-          <div className="ml-[1.1rem] mt-0.5 grid gap-px border-l pl-2.5 pb-1">{built || open ? children : null}</div>
+    <nav aria-label="Docs" className="grid gap-6">
+      {DOCS.map((g) => (
+        <div key={g.title}>
+          <p className="mb-1.5 px-2.5 text-xs font-medium text-muted-foreground">{g.title}</p>
+          <div className="grid gap-px">
+            {g.links.map(([to, label, Icon]) => {
+              const on = path === to;
+              return <Link key={to} to={to} onClick={onNavigate} aria-current={on ? 'page' : undefined} className={sideLink(on)}><Icon className={on ? 'text-primary' : 'text-muted-foreground'} /> {label}</Link>;
+            })}
+          </div>
         </div>
-      </div>
-    </div>
+      ))}
+    </nav>
   );
 }
 
-export function SidebarNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
-  const platform = /^\/(html|flutter)(\/|$)/.exec(path)?.[1] as 'html' | 'flutter' | undefined;
+/** The components by group. Only the group you are in starts open; search is Ctrl K, so there is no second search box here. */
+export function ComponentsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
+  const platform = /^\/(html|flutter)\//.exec(path)?.[1] as 'html' | 'flutter' | undefined;
   const groups = React.useMemo(() => {
-    if (platform) {
-      const have = new Set(platformList(platform).map((c) => c.slug));
-      return categories
-        .map((cat) => ({ title: cat as keyof typeof GROUP_ICONS, items: components.filter((c) => c.category === cat && have.has(c.slug)).map((c) => ({ to: `/${platform}/${c.slug}`, label: c.name, extra: c.keywords.join(' ') })) }))
-        .filter((g) => g.items.length);
-    }
-    return [
-      ...categories.map((cat) => ({ title: cat as keyof typeof GROUP_ICONS, items: [{ to: `/groups/${cat.toLowerCase()}`, label: `All ${cat}`, extra: '' }, ...components.filter((c) => c.category === cat).map((c) => ({ to: `/components/${c.slug}`, label: c.name, extra: c.keywords.join(' ') }))] })),
-      { title: 'Blocks' as const, items: blocks.map((b) => ({ to: `/blocks/${b.slug}`, label: b.name, extra: b.module })) },
-      { title: 'Dashboards' as const, items: dashboards.map((b) => ({ to: `/dashboards/${b.slug}`, label: b.name, extra: b.module })) },
-    ];
+    const have = platform && new Set(platformList(platform).map((c) => c.slug));
+    return categories.map((title) => ({ title, items: components.filter((c) => c.category === title && (!have || have.has(c.slug))) })).filter((g) => g.items.length);
   }, [platform]);
-  const currentGroup = groups.find((g) => g.items.some((i) => i.to === path))?.title;
-  const [open, setOpen] = React.useState<Record<string, boolean>>(() => ({ [currentGroup ?? '']: true }));
-  const [q, setQ] = React.useState('');
+  const base = platform ? `/${platform}` : '/components';
+  const [, part, slug] = path.split('/');
+  const current = part === 'groups' ? categories.find((c) => c.toLowerCase() === slug) : components.find((c) => c.slug === slug)?.category;
+  const [open, setOpen] = React.useState<Record<string, boolean>>(() => ({ [current ?? '']: true }));
   const root = React.useRef<HTMLElement>(null);
-
-  React.useEffect(() => {
-    if (currentGroup) setOpen((o) => (o[currentGroup] ? o : { ...o, [currentGroup]: true }));
-  }, [currentGroup]);
+  React.useEffect(() => { if (current) setOpen((o) => (o[current] ? o : { ...o, [current]: true })); }, [current]);
   // Keep the current link visible by scrolling only the sidebar. scrollIntoView would also move the page.
   React.useEffect(() => {
     const t = setTimeout(() => {
@@ -199,67 +186,42 @@ export function SidebarNav({ path, onNavigate }: { path: string; onNavigate?: ()
     return () => clearTimeout(t);
   }, [path]);
 
-  const term = React.useDeferredValue(q.trim().toLowerCase());
-  const item = (to: string, label: string) => (
-    <Link
-      key={to}
-      to={to}
-      onClick={onNavigate}
-      aria-current={path === to ? 'page' : undefined}
-      className={cn(
-        'relative block rounded-md py-1.5 pl-3 pr-2 text-sm transition-colors',
-        path === to
-          ? 'bg-accent font-medium text-accent-foreground before:absolute before:-left-[11px] before:top-1 before:bottom-1 before:w-0.5 before:rounded-full before:bg-primary'
-          : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-      )}
-    >
-      {label}
-      {to.startsWith('/components/') && NEW_SLUGS.has(to.slice(12)) && <span className="ml-2 rounded-full bg-primary/10 px-1.5 py-px align-middle text-[10px] font-semibold text-primary">New</span>}
-    </Link>
-  );
-  const top = [['/docs', 'Getting started', BookIcon], ['/components', 'All components', ComponentsIcon], ['/blocks', 'All blocks', BlocksIcon], ['/dashboards', 'All dashboards', BarChartIcon], ['/icons', 'Icons', SparkleIcon], ['/themes', 'Themes', PaletteIcon], ['/fonts', 'Fonts', TypeIcon], ['/ai', 'Use with AI', ZapIcon], ['/html', 'HTML and htmx', CodeIcon], ['/flutter', 'Flutter', PhoneIcon], ['/changelog', 'Changelog', ClockIcon]] as const;
-  const platformTop = platform
-    ? ([[`/${platform}`, platform === 'html' ? 'HTML overview' : 'Flutter overview', platform === 'html' ? CodeIcon : PhoneIcon], ['/components', 'React components', ComponentsIcon], ['/themes', 'Themes', PaletteIcon], ['/ai', 'Use with AI', ZapIcon]] as const)
-    : null;
-  const allOpen = groups.every((g) => open[g.title]);
-  const visible = groups
-    .map((g) => ({ ...g, shown: term ? g.items.filter((i) => `${i.label} ${i.extra}`.toLowerCase().includes(term)) : g.items }))
-    .filter((g) => g.shown.length);
-
   return (
-    <nav ref={root} className="grid gap-4">
-      <SearchInput value={q} onValueChange={setQ} shortcut="" placeholder={platform ? `Filter ${platform === 'html' ? 'HTML' : 'Flutter'} components` : 'Filter components'} />
-      {!term && (
-        <div className="grid gap-px">
-          {(platformTop ?? top).map(([to, label, Icon]) => (
-            <Link
-              key={to}
-              to={to}
-              onClick={onNavigate}
-              aria-current={path === to ? 'page' : undefined}
-              className={cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors', path === to ? 'bg-accent text-accent-foreground' : 'text-foreground/80 hover:bg-secondary hover:text-foreground')}
-            >
-              <Icon className={path === to ? 'text-primary' : 'text-muted-foreground'} /> {label}
-            </Link>
-          ))}
-        </div>
-      )}
-      <div className="grid gap-1">
-        {!term && (
-          <button type="button" onClick={() => setOpen(Object.fromEntries(groups.map((g) => [g.title, !allOpen])))} className="mb-1 ml-2.5 w-fit text-xs font-medium text-primary hover:underline">
-            {allOpen ? 'Collapse all' : 'Expand all'}
-          </button>
-        )}
-        {visible.map((g) => (
-          <NavGroup key={g.title} title={g.title} count={g.shown.filter((i) => !i.to.startsWith('/groups/')).length} open={term ? true : !!open[g.title]} onToggle={() => setOpen((o) => ({ ...o, [g.title]: !o[g.title] }))} current={g.title === currentGroup}>
-            {g.shown.map((i) => item(i.to, i.label))}
-          </NavGroup>
-        ))}
-        {visible.length === 0 && <p className="px-2.5 py-4 text-sm text-muted-foreground">Nothing matches "{q}".</p>}
-      </div>
+    <nav ref={root} aria-label="Components" className="grid gap-px">
+      <Link to="/components" onClick={onNavigate} aria-current={path === '/components' ? 'page' : undefined} className={cn(sideLink(path === '/components'), 'mb-3')}>
+        <ComponentsIcon className={path === '/components' ? 'text-primary' : 'text-muted-foreground'} /> All components
+      </Link>
+      <p className="mb-1.5 px-2.5 text-xs font-medium text-muted-foreground">{platform ? `Groups, ${platform === 'html' ? 'HTML' : 'Flutter'}` : 'Groups'}</p>
+      {groups.map(({ title, items }) => {
+        const Icon = GROUP_ICONS[title];
+        const on = !!open[title];
+        return (
+          <div key={title}>
+            <button type="button" aria-expanded={on} onClick={() => setOpen((o) => ({ ...o, [title]: !on }))} className={cn('group w-full text-left', sideLink(false), title === current && 'font-medium text-foreground')}>
+              <Icon className={title === current ? 'text-primary' : 'text-muted-foreground'} />
+              <span className="flex-1">{title}</span>
+              <span className="text-xs tabular-nums text-muted-foreground">{items.length}</span>
+              <ChevronRightIcon className={cn('size-3.5 text-muted-foreground transition-transform duration-(--dur-base)', on && 'rotate-90')} />
+            </button>
+            {on && (
+              <div className="mb-2 ml-[1.1rem] mt-0.5 grid gap-px border-l pl-2.5">
+                {!platform && <Link to={`/groups/${title.toLowerCase()}`} onClick={onNavigate} aria-current={part === 'groups' && title === current ? 'page' : undefined} className={sideLink(part === 'groups' && title === current)}>Overview</Link>}
+                {items.map((c) => (
+                  <Link key={c.slug} to={`${base}/${c.slug}`} onClick={onNavigate} aria-current={c.slug === slug ? 'page' : undefined} className={sideLink(c.slug === slug)}>
+                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                    {c.isNew && !platform && <span className="size-1.5 shrink-0 rounded-full bg-primary"><span className="sr-only">New</span></span>}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }
+
+const SidebarNav = (p: { path: string; onNavigate?: () => void }) => (isDocs(p.path) ? <DocsNav {...p} /> : <ComponentsNav {...p} />);
 
 /** "On this page": lists the h2s in <main> and highlights the one being read. */
 function Toc({ path }: { path: string }) {
@@ -291,7 +253,7 @@ function Toc({ path }: { path: string }) {
   if (items.length < 3) return null;
   return (
     <nav aria-label="On this page" className="grid gap-1 border-l pl-3 text-[13px]">
-      <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">On this page</p>
+      <p className="mb-1 text-xs font-medium text-muted-foreground">On this page</p>
       {items.map((i) => (
         <a
           key={i.id}
@@ -309,18 +271,36 @@ function Toc({ path }: { path: string }) {
   );
 }
 
+const FOOT: [string, [string, string][]][] = [
+  ['Library', [['/components', 'Components'], ['/blocks', 'Blocks'], ['/dashboards', 'Dashboards'], ['/icons', 'Icons'], ['/themes', 'Themes']]],
+  ['Use it', [['/docs', 'Getting started'], ['/recipes', 'Step by step'], ['/html', 'HTML and htmx'], ['/flutter', 'Flutter'], ['/fonts', 'Fonts']]],
+  ['AI tools', [['/ai', 'Set up your AI tool'], ['llms.txt', 'llms.txt'], ['llms-full.txt', 'llms-full.txt'], ['llms-html.txt', 'llms-html.txt'], ['llms-flutter.txt', 'llms-flutter.txt']]],
+];
+
 export function Footer() {
+  const a = 'w-fit rounded text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50';
   return (
     <footer className="border-t">
-      <div className="mx-auto flex max-w-[88rem] flex-wrap items-center justify-between gap-3 px-4 py-6 text-[13px] text-muted-foreground sm:px-6">
-        <span>befui. MIT licensed.</span>
-        <a href={REPO} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Github className="size-4" /> Source on GitHub</a>
+      <div className="mx-auto grid max-w-[90rem] grid-cols-2 gap-x-8 gap-y-10 px-4 py-12 text-[13px] sm:px-6 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div className="col-span-2 grid content-start gap-3 md:col-span-1">
+          <Logo />
+          <p className="max-w-xs text-muted-foreground">React components and whole work screens, copied into your project with one command. MIT licensed.</p>
+          <a href={REPO} target="_blank" rel="noreferrer" className={cn(a, 'inline-flex items-center gap-1.5')}><Github className="size-4" /> Source on GitHub</a>
+        </div>
+        {FOOT.map(([title, links]) => (
+          <nav key={title} aria-label={title} className="grid content-start gap-2">
+            <p className="mb-1 font-medium">{title}</p>
+            {links.map(([to, label]) => (to.startsWith('/') ? <Link key={to} to={to} className={a}>{label}</Link> : <a key={to} href={`${import.meta.env.BASE_URL}${to}`} className={a}>{label}</a>))}
+            {title === 'Use it' && <Link to="/changelog" className={a}>Changelog</Link>}
+          </nav>
+        ))}
       </div>
     </footer>
   );
 }
 
-export function Shell({ path, docs, wide, toc = true, children }: { path: string; docs: boolean; wide?: boolean; /** Off on index pages: the sidebar already lists the same things. */ toc?: boolean; children: React.ReactNode }) {
+/** `sidebar`: pages you read (docs, components). Whole screens, icons, themes and the home page get the full width. `toc`: off on index pages, where the sidebar already lists the same things. */
+export function Shell({ path, sidebar, toc = true, children }: { path: string; sidebar: boolean; toc?: boolean; children: React.ReactNode }) {
   const { dark, toggle } = useTheme();
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -336,46 +316,35 @@ export function Shell({ path, docs, wide, toc = true, children }: { path: string
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // the section you are in gets a filled tab and a bar in the brand colour on the header's bottom edge
-  const navLink = (to: string, label: string, match: string) => (
-    <Link
-      to={to}
-      aria-current={path.startsWith(match) || (match === '/components' && path.startsWith('/groups')) ? 'page' : undefined}
-      className="font-display relative rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:-bottom-[0.6875rem] after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 hover:bg-secondary/60 hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
-    >
-      {label}
-    </Link>
-  );
+  const here = section(path);
 
   return (
     <TooltipProvider>
       <ScrollProgress />
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[88rem] items-center gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-4 px-4 sm:px-6">
           <Button variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open navigation">
             <MenuIcon />
           </Button>
           <Logo />
-          <nav className="ml-4 hidden items-center gap-1 lg:flex">
-            {navLink('/docs', 'Docs', '/docs')}
-            {navLink('/components', 'Components', '/components')}
-            {navLink('/blocks', 'Blocks', '/blocks')}
-            {navLink('/dashboards', 'Dashboards', '/dashboards')}
-            {navLink('/recipes', 'Recipes', '/recipes')}
-            {navLink('/icons', 'Icons', '/icons')}
-            {navLink('/fonts', 'Fonts', '/fonts')}
-            {navLink('/ai', 'AI', '/ai')}
-            {navLink('/html', 'HTML', '/html')}
-            {navLink('/flutter', 'Flutter', '/flutter')}
-            {navLink('/changelog', 'Changelog', '/changelog')}
+          <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">
+            {NAV.map(([to, label]) => (
+              // the section you are in gets a filled tab and a bar in the brand colour on the header's bottom edge
+              <Link
+                key={to} to={to} aria-current={here === to ? 'page' : undefined}
+                className="font-display relative rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground outline-none transition-colors after:absolute after:inset-x-2.5 after:-bottom-[0.6875rem] after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-(--dur-base) hover:bg-secondary/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:bg-secondary aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden h-8 w-56 items-center gap-2 rounded-md border bg-muted/60 px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-secondary sm:flex lg:hidden xl:flex"
+              className="hidden h-8 w-56 items-center gap-2 rounded-md border bg-muted/60 px-2.5 text-[13px] text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 sm:flex lg:hidden xl:flex"
             >
               <SearchIcon className="size-3.5" /> Search
-              <span className="ml-auto flex gap-0.5"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></span>
+              <span className="ml-auto flex gap-0.5"><Kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl'}</Kbd><Kbd>K</Kbd></span>
             </button>
             <Button variant="ghost" size="icon-sm" className="sm:hidden lg:inline-flex xl:hidden" onClick={() => setSearchOpen(true)} aria-label="Search">
               <SearchIcon />
@@ -399,23 +368,23 @@ export function Shell({ path, docs, wide, toc = true, children }: { path: string
         <SheetContent side="left" className="max-w-xs overflow-y-auto" aria-describedby={undefined}>
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <Logo />
-          <nav className={cn('mt-4 grid gap-1 lg:hidden', docs && 'border-b pb-4')}>
-            {[['/docs', 'Docs'], ['/components', 'Components'], ['/blocks', 'Blocks'], ['/dashboards', 'Dashboards'], ['/recipes', 'Recipes'], ['/icons', 'Icons'], ['/fonts', 'Fonts'], ['/ai', 'Use with AI'], ['/html', 'HTML and htmx'], ['/flutter', 'Flutter'], ['/changelog', 'Changelog']].map(([to, label]) => (
-              <Link key={to} to={to} onClick={() => setMenuOpen(false)} aria-current={path.startsWith(to!) ? 'page' : undefined} className="rounded-md px-2.5 py-2 text-sm font-medium hover:bg-secondary aria-[current=page]:bg-primary-soft aria-[current=page]:text-accent-foreground">{label}</Link>
+          <nav className={cn('mt-4 grid gap-1 lg:hidden', sidebar && 'border-b pb-4')}>
+            {NAV.map(([to, label, Icon]) => (
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} aria-current={here === to ? 'page' : undefined} className={cn(sideLink(here === to), 'py-2 font-medium')}><Icon /> {label}</Link>
             ))}
           </nav>
-          {docs && <div className="mt-4"><SidebarNav path={path} onNavigate={() => setMenuOpen(false)} /></div>}
+          {sidebar && <div className="mt-4"><SidebarNav path={path} onNavigate={() => setMenuOpen(false)} /></div>}
         </SheetContent>
       </Sheet>
 
-      {docs ? (
-        <div className={cn('mx-auto flex gap-10 px-4 sm:px-6', wide ? 'max-w-none gap-8 2xl:px-10' : 'max-w-[90rem]')}>
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto py-6 pr-3 lg:block">
+      {sidebar ? (
+        <div className="mx-auto flex max-w-[90rem] gap-10 px-4 sm:px-6">
+          <aside aria-label="Section" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto py-6 pr-3 lg:block">
             <SidebarNav path={path} />
           </aside>
           <main className="min-w-0 flex-1 py-8 pb-24">{children}</main>
-          {toc && !wide && (
-            <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-48 shrink-0 overflow-y-auto py-10 xl:block">
+          {toc && (
+            <aside aria-label="Page outline" className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-48 shrink-0 overflow-y-auto py-10 xl:block">
               <Toc path={path} />
             </aside>
           )}

@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.31.0",
+    "date": "2026-12-23",
+    "title": "Six floating dashboards, a new home page, and pages AI tools can read",
+    "entries": [
+      { "kind": "added", "text": "Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today.", "slugs": ["block:warehouse-floor", "block:order-trail", "block:deal-radar"] },
+      { "kind": "added", "text": "Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age.", "slugs": ["block:revenue-studio", "block:people-wall", "block:invoice-deck"] },
+      { "kind": "added", "text": "Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it.", "slugs": ["floating-stage"] },
+      { "kind": "added", "text": "Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too.", "slugs": [] },
+      { "kind": "added", "text": "Props tables on every React component page, read from the component's own types.", "slugs": [] },
+      { "kind": "changed", "text": "New home page: screens first, with depth that follows the pointer and the scroll. It holds still if you ask your system for less motion.", "slugs": [] },
+      { "kind": "changed", "text": "Simpler docs: seven links in the header instead of eleven, one search, and component pages in one scroll with no tabs inside tabs. Blocks and dashboards use the full width and open on their own page.", "slugs": [] },
+      { "kind": "changed", "text": "Number stepper takes a label, so screen readers say what the number is.", "slugs": ["number-stepper"] }
+    ]
+  },
+  {
     "version": "1.30.0",
     "date": "2026-12-23",
     "title": "Seven components, six dashboards, and everything in its place",

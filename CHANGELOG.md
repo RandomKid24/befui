@@ -5,6 +5,24 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.31.0 - 2026-12-23
+
+Six floating dashboards, a new home page, and pages AI tools can read
+
+- **Added:** Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today. (Warehouse floor, Order trail, Deal radar)
+- **Added:** Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age. (Revenue studio, People wall, Invoice deck)
+- **Added:** Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it. (Floating stage)
+- **Added:** Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too.
+- **Added:** Props tables on every React component page, read from the component's own types.
+- **Changed:** New home page: screens first, with depth that follows the pointer and the scroll. It holds still if you ask your system for less motion.
+- **Changed:** Simpler docs: seven links in the header instead of eleven, one search, and component pages in one scroll with no tabs inside tabs. Blocks and dashboards use the full width and open on their own page.
+- **Changed:** Number stepper takes a label, so screen readers say what the number is. (Number stepper)
+
+```bash
+npx github:RandomKid24/befui add block:warehouse-floor block:order-trail block:deal-radar block:revenue-studio block:people-wall block:invoice-deck floating-stage number-stepper --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.30.0 - 2026-12-23
 
 Seven components, six dashboards, and everything in its place

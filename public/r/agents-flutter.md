@@ -7,4 +7,4 @@ Rules:
 - Add a widget with the CLI, never by retyping it: `npx github:RandomKid24/befui add <name> --flutter` (run in the folder with pubspec.yaml). It also copies the shared `theme.dart`, `core.dart` and `icons.dart` when needed.
 - Theme once in MaterialApp: `theme: BefTheme.data()`, `darkTheme: BefTheme.data(brightness: Brightness.dark)`. Read colours with `context.bef.primary` (never hard-code colours), text with `BefText.style(context, size: 14)`, icons with `BefIcon(BefIcons.search)`.
 - If a befui MCP server is connected, use `get_component` with `format: "flutter"` and `get_flutter_rules` instead of guessing.
-- Edit the copied files freely; they belong to this app. `add <name> --flutter --force` overwrites local edits.
+- Edit the copied files freely. `add <name> --flutter --force` overwrites local edits.

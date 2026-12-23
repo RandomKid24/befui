@@ -55,6 +55,12 @@
   "dropped onNavigate (uses setTrail, trail)",
   "dropped onOpen (uses setTrail, trail)"
  ],
+ "floating-stage": [
+  "dropped onClick (uses setShop, s, setOpen)",
+  "dropped onClick (uses setShop, s, setOpen)",
+  "dropped onClick (uses setShop, s, setOpen)",
+  "dropped onClose (uses setOpen)"
+ ],
  "hierarchy": [
   "dropped onMove (uses setNodes)",
   "MANUAL actions uses add"

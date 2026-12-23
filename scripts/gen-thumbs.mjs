@@ -1,4 +1,4 @@
-// Photographs every component demo for the index cards: public/thumbs/<slug>-light.webp and -dark.webp.
+// Photographs every component demo for the index cards, and every block and dashboard (block-<slug>), once per theme: public/thumbs/<slug>-light.webp and -dark.webp.
 // Needs the dev server and cwebp. Run: node scripts/gen-thumbs.mjs [url] [slug ...]
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
@@ -11,16 +11,17 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 448, height: 280 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
 await page.goto(`${url}/#/thumb/${slugs[0]}`);
 for (const slug of slugs) {
+  const screen = slug.startsWith('block:');
+  await page.setViewportSize(screen ? { width: 1360, height: 860 } : { width: 448, height: 280 });
   await page.evaluate((s) => { location.hash = `/thumb/${s}`; }, slug);
-  // the registry index also lists blocks; the page marks those as missing and they are skipped
   const el = await page.waitForSelector(`[data-thumb="${slug}"][data-missing], [data-thumb="${slug}"] [data-ready]`, { state: 'attached', timeout: 15000 });
   if (await el.getAttribute('data-missing') !== null) continue;
   for (const mode of ['light', 'dark']) {
     await page.evaluate((d) => document.documentElement.classList.toggle('dark', d), mode === 'dark');
     await page.waitForTimeout(350); // charts and counters settle
-    const png = `public/thumbs/${slug}-${mode}.png`;
+    const png = `public/thumbs/${slug.replace(':', '-')}-${mode}.png`;
     await page.screenshot({ path: png });
-    execFileSync('cwebp', ['-quiet', '-q', '55', png, '-o', png.replace('.png', '.webp')]);
+    execFileSync('cwebp', ['-quiet', '-q', '55', ...(screen ? ['-resize', '1020', '0'] : []), png, '-o', png.replace('.png', '.webp')]);
     rmSync(png);
   }
 }

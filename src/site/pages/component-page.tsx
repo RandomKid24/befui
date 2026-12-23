@@ -1,6 +1,4 @@
 import * as React from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { CheckIcon, EyeIcon, LightbulbIcon, SparkleIcon, TargetIcon, XCircleIcon } from '@/components/ui/icons';
 import { Kbd } from '@/components/ui/kbd';
@@ -8,20 +6,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip } from '@/components/ui/tooltip';
 import { components, type ChartGuide } from '@/registry';
 import { cn } from '@/lib/utils';
-import { Command } from '@/site/docs/code';
+import { CodeBlock, Command } from '@/site/docs/code';
 import { Gallery, hasGallery } from '@/site/docs/gallery';
-import { PlatformTabs } from '@/site/docs/platform';
+import { ComponentHead } from '@/site/docs/platform';
 import { Playground, hasPlayground } from '@/site/docs/playground';
 import { Link, go } from '@/site/shell/router';
-import { ComponentCard, LazyCode, LazyPreview, NotFound, PrevNext, demoFallback, h1, h2 } from './parts';
+import { ComponentCard, LazyCode, LazyPreview, NotFound, PrevNext, demoFallback, h2 } from './parts';
 
-/** Position in the category with arrows and the [ and ] keys, so you can flip through components without going back to the list. */
+/** Previous and next, with the [ and ] keys, so you can flip through components without going back to the list. */
 function Flip({ slug }: { slug: string }) {
-  const c = components.find((x) => x.slug === slug)!;
-  const group = components.filter((x) => x.category === c.category);
-  const at = group.findIndex((x) => x.slug === slug);
-  const around = components[components.findIndex((x) => x.slug === slug) - 1];
-  const after = components[components.findIndex((x) => x.slug === slug) + 1];
+  const at = components.findIndex((x) => x.slug === slug);
+  const around = components[at - 1];
+  const after = components[at + 1];
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -39,9 +35,8 @@ function Flip({ slug }: { slug: string }) {
       </Tooltip>
     ) : <span className="size-8" aria-hidden />;
   return (
-    <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+    <div className="ms-1 flex items-center gap-1">
       {arrow(around, 'Previous', '[')}
-      <span className="min-w-24 text-center tabular-nums">{c.category} {at + 1} of {group.length}</span>
       {arrow(after, 'Next', ']')}
     </div>
   );
@@ -62,20 +57,71 @@ function MoreInCategory({ slug }: { slug: string }) {
   );
 }
 
-/** Copies a ready-to-paste prompt (install command, usage example and full source) for an AI coding tool. */
-function CopyForAI({ c }: { c: (typeof components)[number] }) {
-  const [state, setState] = React.useState<'idle' | 'busy' | 'done'>('idle');
-  React.useEffect(() => setState('idle'), [c.slug]);
+/** Copies the component's own markdown page: what it is, props, install and an example. The same page AI tools read. */
+function CopyForAI({ slug }: { slug: string }) {
+  const [state, setState] = React.useState<'idle' | 'busy' | 'done' | 'failed'>('idle');
+  const url = `${import.meta.env.BASE_URL}r/${slug}.md`;
+  React.useEffect(() => setState('idle'), [slug]);
   const copy = async () => {
     setState('busy');
-    const [src, demo] = await Promise.all([c.loadSource(), c.loadDemoSource()]);
-    const text = `Use the befui "${c.name}" component (${c.description})\n\nInstall: npx github:RandomKid24/befui add ${c.slug}\nIt lives at src/${c.path}; import it from '@/components/ui/${c.slug}'.\n\nExample:\n\`\`\`tsx\n${demo}\`\`\`\n\nSource:\n\`\`\`tsx\n${src}\`\`\`\n`;
-    try { await navigator.clipboard.writeText(text); setState('done'); setTimeout(() => setState('idle'), 2000); } catch { setState('idle'); }
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(String(r.status));
+      await navigator.clipboard.writeText(await r.text());
+      setState('done');
+    } catch { setState('failed'); }
+    setTimeout(() => setState('idle'), 2000);
   };
   return (
-    <Button variant="outline" size="sm" onClick={copy} loading={state === 'busy'} className="h-10">
-      {state === 'done' ? <CheckIcon /> : <SparkleIcon />} {state === 'done' ? 'Copied for AI' : 'Copy for AI'}
-    </Button>
+    <>
+      <Button variant="outline" size="sm" onClick={copy} loading={state === 'busy'}>
+        {state === 'done' ? <CheckIcon /> : <SparkleIcon />} {state === 'done' ? 'Copied' : state === 'failed' ? 'Could not copy' : 'Copy for AI'}
+      </Button>
+      <Tooltip content="This page as plain text, for AI tools"><Button asChild variant="ghost" size="sm"><a href={url} target="_blank" rel="noreferrer">.md</a></Button></Tooltip>
+    </>
+  );
+}
+
+interface PropRow { name: string; type: string; optional?: boolean; default?: string; doc?: string }
+interface PropGroup { name: string; doc?: string; extends?: string[]; props: PropRow[]; types?: { name: string; text: string }[] }
+
+/** A doc comment as text, with its `names` set as code. */
+const Doc = ({ text }: { text: string }) => <>{text.split('`').map((t, i) => (i % 2 ? <code key={i} className="rounded bg-secondary px-1 py-px font-mono text-xs">{t}</code> : t))}</>;
+
+/** Every prop, read from the component's own types by scripts/component-props.mjs. */
+function Props({ slug }: { slug: string }) {
+  const [all, setAll] = React.useState<Record<string, PropGroup[]>>();
+  React.useEffect(() => { let live = true; import('@/registry/props.json').then((m) => live && setAll(m.default as unknown as Record<string, PropGroup[]>)).catch(() => {}); return () => { live = false; }; }, []);
+  const groups = (all?.[slug] ?? []).filter((g) => g.props.length);
+  if (!groups.length) return null;
+  const types = groups.flatMap((g) => g.types ?? []).filter((t, i, a) => a.findIndex((x) => x.name === t.name) === i);
+  return (
+    <>
+      <h2 className={h2}>Props</h2>
+      {groups.map((g) => (
+        <section key={g.name} className="mb-8" aria-label={`${g.name} props`}>
+          <h3 className="font-mono text-sm font-medium">{g.name}</h3>
+          {!!g.extends?.length && <p className="mt-1 text-[13px] text-muted-foreground">Also takes everything {g.extends.map((e, i) => <React.Fragment key={e}>{i > 0 && ' and '}<code className="font-mono text-xs">{e}</code></React.Fragment>)} takes.</p>}
+          <div tabIndex={0} role="group" aria-label={`${g.name} props table`} className="mt-3 overflow-x-auto rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+            <table className="w-full min-w-[36rem] text-left text-[13px]">
+              <thead className="border-b bg-muted/50 text-xs text-muted-foreground">
+                <tr><th className="w-40 px-4 py-2 font-medium">Prop</th><th className="px-4 py-2 font-medium">Type</th><th className="w-24 px-4 py-2 font-medium">Default</th></tr>
+              </thead>
+              <tbody>
+                {g.props.map((p) => (
+                  <tr key={p.name} className="border-b align-top last:border-b-0">
+                    <td className="px-4 py-2.5 font-mono text-xs font-medium">{p.name}{!p.optional && <span className="text-destructive" title="Required"> *<span className="sr-only">required</span></span>}</td>
+                    <td className="px-4 py-2.5"><code className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">{p.type}</code>{p.doc && <p className="mt-1 max-w-[65ch] leading-relaxed"><Doc text={p.doc} /></p>}</td>
+                    <td className="px-4 py-2.5 font-mono text-xs text-muted-foreground">{p.default ?? '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+      {types.length > 0 && <CodeBlock code={types.map((t) => t.text).join('\n\n')} title="Types" maxHeight={320} />}
+    </>
   );
 }
 
@@ -110,25 +156,13 @@ export function ComponentPage({ slug }: { slug: string }) {
   if (!c) return <NotFound />;
   const packages = [...new Set(['clsx', 'tailwind-merge', 'class-variance-authority', ...c.deps])];
   const needs = c.requires.map((r) => (r === 'icons' ? { slug: 'icons', name: 'Icons', to: '/icons' } : { slug: r, name: components.find((x) => x.slug === r)!.name, to: `/components/${r}` }));
-  // every page gets the same frame: one Preview with the same tabs, whatever the component has to show
+  // one page, top to bottom, the same order for every component: see it, install it, its looks, its props, its source
   return (
     <article className="max-w-4xl">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Breadcrumb items={[{ label: 'Components', href: '#/components' }, { label: c.category, href: `#/groups/${c.category.toLowerCase()}` }, { label: c.name }]} />
-        <Flip slug={slug} />
-      </div>
-      <h1 className={h1}>{c.name}{c.isNew && <Badge variant="primary" className="ml-3 align-middle">New</Badge>}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{c.description}</p>
-      <PlatformTabs slug={slug} active="react"><CopyForAI c={c} /></PlatformTabs>
+      <ComponentHead slug={slug} active="react"><CopyForAI slug={slug} /><Flip slug={slug} /></ComponentHead>
 
-      <div className="mt-8">
-        <LazyPreview
-          bleed={c.wide}
-          title={`examples/${c.slug}.tsx`}
-          load={c.loadDemoSource}
-          variants={hasGallery(slug) ? <Gallery slug={slug} /> : undefined}
-          playground={hasPlayground(slug) ? <Playground slug={slug} /> : undefined}
-        >
+      <div className="mt-6">
+        <LazyPreview bleed={c.wide} title={`examples/${c.slug}.tsx`} load={c.loadDemoSource}>
           <React.Suspense fallback={demoFallback}><c.Demo /></React.Suspense>
         </LazyPreview>
       </div>
@@ -161,6 +195,11 @@ export function ComponentPage({ slug }: { slug: string }) {
           </p>
         </TabsContent>
       </Tabs>
+
+      {hasGallery(slug) && <><h2 className={h2}>Variants</h2><Gallery slug={slug} /></>}
+      {hasPlayground(slug) && <><h2 className={h2}>Try the props</h2><Playground slug={slug} /></>}
+      <Props slug={slug} />
+
       <h2 className={h2}>Source</h2>
       <LazyCode load={c.loadSource} title={c.path} maxHeight={420} />
 

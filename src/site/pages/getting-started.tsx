@@ -105,7 +105,7 @@ export function GettingStarted() {
           <div className="flex flex-wrap gap-2">
             <Button>Primary</Button><Button variant="outline">Outline</Button><Badge variant="primary">Badge</Badge>
           </div>
-          <Progress value={66} />
+          <Progress value={66} aria-label="Example progress" />
         </div>
       </Preview>
 

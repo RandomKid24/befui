@@ -42,7 +42,7 @@ export function IconsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[88rem] px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[90rem] px-4 py-12 sm:px-6">
       <Reveal>
         <Badge variant="outline" className="mb-4">{names.length} icons</Badge>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Icons</h1>

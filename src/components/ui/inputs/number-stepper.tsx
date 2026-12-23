@@ -13,6 +13,7 @@ export function NumberStepper({
   step = 1,
   className,
   invalid,
+  label = 'Value',
 }: {
   value: number;
   onValueChange: (v: number) => void;
@@ -21,6 +22,8 @@ export function NumberStepper({
   step?: number;
   className?: string;
   invalid?: boolean;
+  /** Says what is counted, for screen readers. Needed when a page has more than one. */
+  label?: string;
 }) {
   const set = (n: number) => onValueChange(Math.min(max, Math.max(min, n)));
   const btn = 'grid size-9 place-items-center text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-90 disabled:pointer-events-none disabled:opacity-40';
@@ -30,7 +33,7 @@ export function NumberStepper({
       <input
         value={value}
         inputMode="numeric"
-        aria-label="Value"
+        aria-label={label}
         onChange={(e) => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); set(Number.isNaN(n) ? min : n); }}
         onKeyDown={(e) => { if (e.key === 'ArrowUp') { e.preventDefault(); set(value + step); } if (e.key === 'ArrowDown') { e.preventDefault(); set(value - step); } }}
         className="h-9 w-12 border-x bg-transparent text-center text-sm font-medium tabular-nums outline-none focus:bg-muted"

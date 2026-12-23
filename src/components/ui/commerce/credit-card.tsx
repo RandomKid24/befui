@@ -61,14 +61,14 @@ export function CreditCard({
           </div>
           <div className="self-center font-mono text-[17px] tracking-[0.12em] tabular-nums">{shown.join(' ')}</div>
           <div className="flex items-end justify-between gap-3 text-xs">
-            <span className="grid min-w-0"><span className="text-[10px] uppercase opacity-60">Card holder</span><span className="truncate font-medium uppercase tracking-wide">{name || 'Your name'}</span></span>
-            <span className="grid text-right"><span className="text-[10px] uppercase opacity-60">Expires</span><span className="font-medium tabular-nums">{expiry || 'MM/YY'}</span></span>
+            <span className="grid min-w-0"><span className="text-[10px] uppercase">Card holder</span><span className="truncate font-medium uppercase tracking-wide">{name || 'Your name'}</span></span>
+            <span className="grid text-right"><span className="text-[10px] uppercase">Expires</span><span className="font-medium tabular-nums">{expiry || 'MM/YY'}</span></span>
           </div>
         </div>
         <div className={cn('absolute inset-0 overflow-hidden rounded-2xl shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]', look[theme])}>
           <div className="mt-6 h-10 bg-black/70" />
           <div className="mx-5 mt-5 grid gap-1 text-right">
-            <span className="text-[10px] uppercase opacity-60">CVV</span>
+            <span className="text-[10px] uppercase">CVV</span>
             <span className="rounded-md bg-background/90 px-3 py-1.5 font-mono text-sm tracking-widest text-foreground">{cvv ? (mask ? '•'.repeat(cvv.length) : cvv) : '•••'}</span>
           </div>
         </div>

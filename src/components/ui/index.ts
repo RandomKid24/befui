@@ -158,6 +158,7 @@ export * from './charts/health-vitals';
 export * from './display/smart-home-tiles';
 export * from './charts/return-calculator';
 export * from './layout/floating-shell';
+export * from './layout/floating-stage';
 export * from './charts/desk-kit';
 export * from './motion/motion-hooks';
 export * from './inputs/paint-grid';

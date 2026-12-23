@@ -1,76 +1,32 @@
 import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
-import { Card } from '@/components/ui/card';
+import { Toaster } from '@/components/ui/toast';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { blocks, components, dashboards, type Screen } from '@/registry';
-import { cn } from '@/lib/utils';
 import { Command } from '@/site/docs/code';
 import { Link } from '@/site/shell/router';
-import { LazyPreview, NotFound, PrevNext, demoFallback, h1, h2 } from './parts';
+import { LazyPreview, NotFound, PrevNext, ScreenShot, demoFallback, h1, h2 } from './parts';
 
 // Whole screens. Blocks are pages you drop into an app (sign in, settings, checkout); dashboards are screens built around one job.
 type Kind = 'blocks' | 'dashboards';
 const lists = { blocks, dashboards };
 
-/** Renders its children once it is within 1200px of the screen, and keeps them after that. Block previews are whole pages, so they should not all mount at once. */
-function WhenNear({ children, fallback, className }: { children: React.ReactNode; fallback?: React.ReactNode; className?: string }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [near, setNear] = React.useState(false);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '1200px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={className}>{near ? children : fallback}</div>;
-}
-
-const SHOT_W = 1280;
-const SHOT_H = 810;
-
-/** Renders a whole screen at a real desktop size and scales it down to the card, so the thumbnail is the design itself and not a cropped slice of it. */
-function Shot({ children }: { children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const [scale, setScale] = React.useState(0.3);
-  React.useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => setScale(el.clientWidth / SHOT_W);
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className="relative w-full overflow-hidden" style={{ height: SHOT_H * scale }}>
-      <div className="absolute left-0 top-0 origin-top-left overflow-hidden" style={{ width: SHOT_W, height: SHOT_H, transform: `scale(${scale})` }}>{children}</div>
-    </div>
-  );
-}
-
 function ScreenGrid({ items, base }: { items: Screen[]; base: Kind }) {
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 2xl:grid-cols-3">
       {items.map((b) => (
-        // the previews contain links of their own, so the card is not one big <a>: the title link stretches over the card instead
-        <div key={b.slug} className="group relative rounded-xl focus-within:ring-2 focus-within:ring-ring/50">
-          <Card hoverable className="overflow-hidden">
-            <div className="pointer-events-none relative border-b bg-muted/50" aria-hidden>
-              <WhenNear fallback={<div className="grid aspect-[8/5] place-items-center text-lg font-semibold text-muted-foreground/60">{b.name}</div>}>
-                <Shot><div className="p-6"><React.Suspense fallback={<span className="text-3xl font-semibold text-muted-foreground/60">{b.name}</span>}><b.Demo /></React.Suspense></div></Shot>
-              </WhenNear>
-            </div>
-            <div className="flex items-start justify-between gap-3 p-4">
-              <div className="min-w-0">
-                <Link to={`/${base}/${b.slug}`} className="text-sm font-semibold outline-none after:absolute after:inset-0 after:z-10 after:rounded-xl">{b.name}</Link>
-                <p className="mt-0.5 line-clamp-2 text-[13px] text-muted-foreground">{b.description}</p>
-              </div>
-            </div>
-          </Card>
-        </div>
+        <li key={b.slug}>
+          <Link to={`/${base}/${b.slug}`} className="group block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+            <span className="block overflow-hidden rounded-xl border bg-muted/40 transition-colors group-hover:border-primary/50">
+              <ScreenShot slug={b.slug} className="aspect-[1360/860] size-full object-cover object-top transition-transform duration-(--dur-medium) ease-(--ease-out) group-hover:scale-[1.015]" />
+            </span>
+            <span className="mt-3 block text-[15px] font-semibold">{b.name}</span>
+            <span className="mt-0.5 line-clamp-2 block max-w-[60ch] text-[13px] text-muted-foreground">{b.description}</span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -82,7 +38,7 @@ function ScreenSections({ kind }: { kind: Kind }) {
   const jump = (m: string) => document.getElementById(id(m))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <>
-      <nav aria-label="Kinds of screen" className="sticky top-14 z-20 -mx-1 mt-6 flex gap-x-6 overflow-x-auto border-b bg-background px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav aria-label="Kinds of screen" className="sticky top-14 z-20 -mx-1 mt-8 flex gap-x-6 overflow-x-auto border-b bg-background px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {modules.map((m) => (
           <button key={m} type="button" onClick={() => jump(m)} className="shrink-0 whitespace-nowrap rounded py-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50">
             {m} <span className="ms-1 text-xs font-normal tabular-nums">{items.filter((x) => x.module === m).length}</span>
@@ -99,11 +55,13 @@ function ScreenSections({ kind }: { kind: Kind }) {
   );
 }
 
+const wrap = 'mx-auto max-w-[90rem] px-4 py-10 pb-24 sm:px-6';
+
 export function BlocksIndex() {
   return (
-    <div>
+    <div className={wrap}>
       <h1 className={h1}>Blocks</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">Pages you drop into an app. They run on mock data, so swap in your own API calls. For whole work screens, see <Link to="/dashboards" className="font-medium text-primary hover:underline">Dashboards</Link>.</p>
+      <p className="mt-3 max-w-2xl text-muted-foreground">Pages every app needs: sign in, settings, checkout, invoices. They run on mock data, so swap in your own API calls. For the screens people work in all day, see <Link to="/dashboards" className="font-medium text-primary hover:underline">Dashboards</Link>.</p>
       <ScreenSections kind="blocks" />
     </div>
   );
@@ -111,9 +69,9 @@ export function BlocksIndex() {
 
 export function DashboardsIndex() {
   return (
-    <div className="mx-auto max-w-[88rem] px-4 py-10 pb-24 sm:px-6">
+    <div className={wrap}>
       <h1 className={h1}>Dashboards</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{dashboards.length} whole screens, each built around one job with its own way of reading the data. Open one to use it, then add it to your app.</p>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{dashboards.length} work screens for ERP, CRM, people and money. Each is laid out around one job, so no two look alike. Open one, use it, then add it to your app.</p>
       <ScreenSections kind="dashboards" />
     </div>
   );
@@ -125,28 +83,42 @@ export function ScreenPage({ kind, slug }: { kind: Kind; slug: string }) {
   if (!s) return kind === 'blocks' && dashboards.some((x) => x.slug === slug) ? <ScreenPage kind="dashboards" slug={slug} /> : <NotFound />;
   const uses = s.uses.map((u) => components.find((x) => x.slug === u)).filter((c) => !!c);
   return (
-    <article className={cn(kind === 'dashboards' && 'mx-auto max-w-[120rem] px-4 py-8 pb-24 sm:px-6')}>
-      <Breadcrumb className="mb-4" items={[{ label: kind === 'blocks' ? 'Blocks' : 'Dashboards', href: `#/${kind}` }, { label: s.module }, { label: s.name }]} />
-      <h1 className={h1}>{s.name}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{s.description}</p>
-      <div className="mt-8"><LazyPreview bleed title={s.path} load={s.loadSource}><React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense></LazyPreview></div>
-
-      <div className="max-w-4xl">
-        <h2 className={h2}>Install</h2>
-        <p className="mb-3 text-[13px] text-muted-foreground">Copies the screen to <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">src/{s.path}</code>, with every component it uses.</p>
-        <Command>{`npx github:RandomKid24/befui add block:${s.slug}`}</Command>
-        {uses.length > 0 && (
-          <>
-            <h2 className={h2}>Built with</h2>
-            <div className="flex flex-wrap gap-2">
-              {uses.map((c) => (
-                <Link key={c.slug} to={`/components/${c.slug}`} className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"><Badge variant="outline" className="rounded-md px-2.5 py-1 text-xs transition-colors hover:bg-secondary">{c.name}</Badge></Link>
-              ))}
-            </div>
-          </>
-        )}
-        <PrevNext list={lists[kind]} slug={slug} base={`/${kind}`} />
+    <article className="mx-auto max-w-[110rem] px-4 py-8 pb-24 sm:px-6">
+      <Breadcrumb className="mb-4" items={[{ label: kind === 'blocks' ? 'Blocks' : 'Dashboards', href: `#/${kind}` }, { label: s.module }]} />
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <div className="min-w-0 max-w-2xl">
+          <h1 className={h1}>{s.name}</h1>
+          <p className="mt-3 text-muted-foreground">{s.description}</p>
+        </div>
+        <div className="min-w-0 max-w-full">
+          <Command>{`npx github:RandomKid24/befui add block:${s.slug}`}</Command>
+          <p className="mt-2 text-[13px] text-muted-foreground">Copies the screen and its {uses.length} components into your project.</p>
+        </div>
       </div>
+      <div className="mt-8"><LazyPreview bleed view={`/view/${s.slug}`} title={s.path} load={s.loadSource}><React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense></LazyPreview></div>
+      {uses.length > 0 && (
+        <>
+          <h2 className={h2}>Built with</h2>
+          <div className="flex flex-wrap gap-2">
+            {uses.map((c) => (
+              <Link key={c.slug} to={`/components/${c.slug}`} className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"><Badge variant="outline" className="rounded-md px-2.5 py-1 text-xs transition-colors hover:bg-secondary">{c.name}</Badge></Link>
+            ))}
+          </div>
+        </>
+      )}
+      <PrevNext list={lists[kind]} slug={slug} base={`/${kind}`} />
     </article>
+  );
+}
+
+/** One screen edge to edge, with no site around it: how it looks inside an app. */
+export function ScreenView({ slug }: { slug: string }) {
+  const s = [...dashboards, ...blocks].find((x) => x.slug === slug);
+  if (!s) return <NotFound />;
+  return (
+    <TooltipProvider>
+      <main className="min-h-screen bg-muted/40 p-3 sm:p-5"><React.Suspense fallback={demoFallback}><s.Demo /></React.Suspense></main>
+      <Toaster />
+    </TooltipProvider>
   );
 }

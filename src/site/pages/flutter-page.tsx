@@ -25,7 +25,7 @@ BefButton(
 )`;
 
 const RULES: [string, string][] = [
-  ['You own the files', 'The CLI copies one Dart file per widget into lib/befui. Edit them freely, there is no package to upgrade.'],
+  ['Files, not a package', 'The CLI copies one Dart file per widget into lib/befui. Edit them like any other file; there is nothing to upgrade.'],
   ['Same design as the web', 'The colour tokens, radii, sizes and the ten palettes come from the same source as the React components. Light and dark both follow.'],
   ['Props match the React ones', 'variant, size and shape are enums (BefButtonVariant.soft), plus loading, onPressed and so on.'],
   ['Our own icons', 'BefIcon(BefIcons.search) paints the same hand-drawn set. No icon package.'],
@@ -39,7 +39,7 @@ export function FlutterPage() {
     <article>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Use in Flutter</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        The befui components as Flutter widgets, for your Android and iOS apps. Copy-paste, like the React ones: one Dart file per widget, the same design, and from then on the file is yours.
+        The befui components as Flutter widgets, for your Android and iOS apps. Copy-paste, like the React ones: one Dart file per widget, with the same design, in your project.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button type="button" onClick={() => document.getElementById('get-started')?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90">How to add one</button>

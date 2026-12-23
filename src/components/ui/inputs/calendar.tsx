@@ -141,7 +141,7 @@ export function Calendar(props: CalendarProps) {
                     className={cn(
                       'grid size-9 place-items-center rounded-md text-[13px] tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50',
                       !selected && 'hover:bg-secondary',
-                      outside && !selected && !inRange && 'text-muted-foreground/40',
+                      outside && !selected && !inRange && 'text-muted-foreground',
                       inRange && 'text-accent-foreground hover:bg-primary/10',
                       isSameDay(d, today) && !selected && 'font-semibold text-primary',
                       selected && 'bg-primary font-medium text-primary-foreground shadow-sm hover:bg-primary',

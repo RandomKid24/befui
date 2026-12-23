@@ -2,6 +2,7 @@
 // The CLI (bin/befui.mjs) reads these. Dependencies come from each file's real imports.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { exampleFiles, published, registryText, screenFiles, uiFiles } from './source.mjs';
+import { RAW, jobsOf, readApi, writeAiDocs } from './ai-docs.mjs';
 import { hasDirective, needsClient } from './use-client.mjs';
 
 // Next.js App Router: a component with state, context, Radix, handlers or browser globals must say 'use client'.
@@ -14,7 +15,8 @@ mkdirSync(out, { recursive: true });
 
 const reg = registryText();
 const info = {};
-for (const [, slug, name, cat, desc] of reg.matchAll(/^\s*m\('([^']+)', '([^']+)', '([^']+)', '((?:[^'\\]|\\.)*)'/gm)) info[`ui/${slug}`] = { name, group: cat, description: desc.replace(/\\'/g, "'") };
+for (const [, slug, name, cat, desc, rest] of reg.matchAll(/^\s*m\('([^']+)', '([^']+)', '([^']+)', '((?:[^'\\]|\\.)*)'(.*)$/gm)) info[`ui/${slug}`] = { name, group: cat, description: desc.replace(/\\'/g, "'"), keywords: [...(/keywords: \[([^\]]*)\]/.exec(rest)?.[1] ?? '').matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((x) => x[1]) };
+info['ui/icons'] = { name: 'Icons', group: 'Display', description: 'Every befui icon as a React component, drawn on one grid. They follow the text colour and size, and can redraw on hover.', keywords: ['icon', 'svg', 'symbol'] };
 for (const [, slug, name, module, desc] of reg.matchAll(/slug: '([^']+)', name: '([^']+)', module: '([^']+)', description: '((?:[^'\\]|\\.)*)'/g)) info[`blocks/${slug}`] = { name, group: module, description: desc.replace(/\\'/g, "'") };
 
 // Changelog: src/registry/changelog.json is the source for the docs page and CHANGELOG.md. Every slug must exist.
@@ -72,10 +74,13 @@ for (const [kind, sources, prefix] of [['ui', uiFiles(), ''], ['blocks', screenF
     let htmlExample = '';
     try { htmlExample = readFileSync(`src/html/demos/${slug}.html`, 'utf8').trim(); } catch { /* blocks and the odd component have none */ }
     const tag = (n) => `bef-${n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase()}`;
+    const api = readApi(content, slug);
     const tags = htmlExample ? exportsList.filter((e) => /^[A-Z]/.test(e)).map(tag) : [];
-    writeFileSync(`${out}/${prefix.replace(':', '-')}${slug}.json`, JSON.stringify({ ...entry, exports: exportsList, example: example.trim(), ...(htmlExample && { htmlExample, tags }) }));
-    docs.push({ ...entry, kind, exports: exportsList, example });
-    items.push({ name: entry.name, title: entry.title, group: entry.group, description: entry.description });
+    writeFileSync(`${out}/${prefix.replace(':', '-')}${slug}.json`, JSON.stringify({ ...entry, exports: exportsList, example: example.trim(), props: api.props, ...(htmlExample && { htmlExample, tags }) }));
+    docs.push({ ...entry, kind, exports: exportsList, example, tags, ...api });
+    // a screen has no keywords of its own: it is found by what it is and by the jobs it is listed under
+    const keywords = kind === 'ui' ? meta.keywords ?? [] : [file.includes('/dashboards/') ? 'dashboard' : 'page', 'screen', ...jobsOf(entry.name)];
+    items.push({ name: entry.name, title: entry.title, group: entry.group, description: entry.description, ...(keywords.length && { keywords }) });
   }
 }
 
@@ -109,6 +114,8 @@ if (existsSync(FL)) {
 
 // The docs site lists "copy these files" and what a screen is built with from real imports, not hand-kept metadata (they drifted: 29 components were missing icons).
 writeFileSync('src/registry/requires.json', JSON.stringify(Object.fromEntries(docs.map((d) => [d.name, d.requires]).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
+// The props tables of the docs site, loaded when a component page opens. Screens are not in it.
+writeFileSync('src/registry/props.json', JSON.stringify(Object.fromEntries(docs.filter((d) => d.kind === 'ui').map((d) => [d.name, d.props]))));
 writeFileSync(`${out}/index.json`, JSON.stringify(items));
 // Theme presets: read by `befui init --theme` and the docs Themes page.
 writeFileSync(`${out}/themes.json`, JSON.stringify(JSON.parse(readFileSync('src/registry/themes.json', 'utf8'))));
@@ -121,83 +128,11 @@ writeFileSync(`${out}/init.json`, JSON.stringify({
   ],
 }));
 
-// Agent-facing docs: a short index and a full catalog with a working example per component.
-const RAW = 'https://raw.githubusercontent.com/RandomKid24/befui/main/public';
+// Agent-facing docs: see ai-docs.mjs.
 const ui = docs.filter((d) => d.kind === 'ui');
 const bl = docs.filter((d) => d.kind === 'blocks');
-const DESIGN = readFileSync('scripts/design-rules.md', 'utf8').trim();
-const head = `# befui
-
-> Copy-paste React components (Radix + Tailwind 4 + CSS variables) with real motion, plus HRMS and marketing blocks. You own the files: add them with the CLI, then import from \`@/components/ui/<name>\`.
-
-## Setup
-- One time: \`npx github:RandomKid24/befui init\` (theme CSS, cn helper, AGENTS.md rules, .mcp.json)
-- Add: \`npx github:RandomKid24/befui add <name> [name...]\` or \`add all\`; blocks are \`block:<name>\`. It also installs npm packages and any befui files a component imports. (There is no \`befui\` package on npm: \`npx befui\` will fail, always use the \`github:\` form.)
-- CLI blocked or GitHub unreachable? Do not retype components and never swap in another icon package. Fetch the JSON for the component (${RAW}/r/<name>.json, or the same \`/r/<name>.json\` path on the docs site), write every \`files[].content\` to \`src/<path>\`, do the same for every name in its \`requires\` (\`icons\` is the common one: r/icons.json, it holds every icon), \`npm i\` its \`deps\`, and merge \`r/init.json\` (cn helper, theme CSS) once.
-- Exact source of any component as JSON (files, npm deps, requires, example): ${RAW}/r/<name>.json (blocks: block-<name>.json). Every name below works in that URL.
-- MCP: \`npx github:RandomKid24/befui mcp\` gives tools list_components, get_component (format "html" for plain HTML/htmx), get_html_rules, get_design_rules (read before composing a page), add_components
-- Icons: our own set in \`@/components/ui/icons\`, e.g. \`import { SearchIcon } from '@/components/ui/icons'\`; no icon package needed
-- Theme: CSS variables in index.css (--primary, --ring, --accent...). Dark mode = \`dark\` class on <html>. Use tokens (\`bg-primary\`, \`text-muted-foreground\`, \`border\`), never hard-coded colors.
-- Full catalog with a working example per component: ${RAW}/llms-full.txt
-- Building a mobile app in Flutter (Android and iOS)? The same components exist as Flutter widgets, copy-paste with \`npx github:RandomKid24/befui add <name> --flutter\`. Rules and an example for every widget: ${RAW}/llms-flutter.txt
-- Not using React (plain HTML, htmx, Django, Rails, PHP)? Every component is also a custom element, \`<bef-button>\`, \`<bef-dialog>\`... Rules and an HTML example for every component: ${RAW}/llms-html.txt
-
-${DESIGN}
-
-## Rules that save a debugging round
-- Wrap the app once in \`<TooltipProvider>\` (tooltip) and render \`<Toaster />\` once, then call \`toast.success('Saved')\` anywhere (toast).
-- Sidebar, AppShell: put \`SidebarProvider\` above them. Dialog and Sheet are the same primitive; use \`SheetContent\` for a side drawer.
-- Stateful inputs are controlled: pass \`value\` and \`onChange\` (or \`checked\` / \`onCheckedChange\` for checkbox and switch).
-- Tables: \`table\` is bare parts for static layouts. \`data-table\` adds sort, filter, pagination, row selection (\`selectable\`, \`bulkActions\`), a column menu (\`columnMenu\`) and a sticky header (\`maxHeight\`); you pass rows and \`Column[]\`.
-- Animated components need keyframes from index.css: run \`npx github:RandomKid24/befui update\` after adding (\`--check\` to only report).
-- Fixed colors on purpose: terminal (always dark), avatar and tag-manager (per-name tints). Everything else follows theme tokens.
-- Merge classes with \`cn\` from \`@/lib/utils\`. Edit copied files freely; \`add <name> --force\` overwrites local edits.
-
-## Which component for what
-${[
-  ['Dates, delivery and changes', 'week-strip (pick a day), day-agenda (one day as a time grid), order-tracker (delivery steps), diff-viewer (before and after text), event-calendar (month and week), countdown'],
-  ['Status, ranking and reviews', 'uptime-bar (status page), leaderboard (ranked people), rating-breakdown (review summary), credit-card (card preview that flips, for checkout and add-card forms)'],
-  ['Draw a chart', 'trend over time: line-chart or area-chart (stacked); compare categories: charts BarChart or stacked-bar-chart; share of whole: DonutChart or radial-bar-chart; correlation or outliers: scatter-chart; day-by-hour or cohort grid: matrix-heatmap; yearly activity: heatmap; tiny trend in a card: Sparkline; live feed: live-chart; stages: funnel-chart; scores on axes: radar-chart; parts of a budget: treemap; start-to-end bridge (profit): waterfall-chart; flow between stages: sankey-chart; mix shifting over time: stream-chart; price range per period: candlestick-chart; rank changes: bump-chart; seasonal cycle: rose-chart; KPI vs target: bullet-chart; before vs after per item: dumbbell-chart; percent of 100 as squares: waffle-chart; nested breakdown: sunburst-chart; per-row curves: ridgeline-chart; spread and outliers: box-plot-chart; flow between every pair: chord-chart; parts of a whole: pie-chart (3 to 5 slices) or half-donut-chart (short card); cyclic data like 24 hours: radial-line-chart; distribution of raw values: histogram-chart; few causes behind most of a problem: pareto-chart; two moments per item: slope-chart or dumbbell-chart; two groups back to back: butterfly-chart; many ranked items: lollipop-chart; bubbles by size: circle-pack-chart; share by size and group: marimekko-chart; dots sized by value in a grid: punch-card-chart; projection with a likely range: forecast-chart; overlap of two or three groups: venn-chart; frequent words: word-cloud. Five to eight scores as a pentagon or hexagon: radar-chart. The explanation of each chart (what it shows, how to read it, when to use or skip it) is in llms-full.txt; give it to the user when they ask what a chart means. All animate in on scroll.'],
-  ['Show tabular data', 'table (static), data-table (sort/filter/select/paginate), permission-matrix (roles by permissions), kanban (cards in columns), heatmap, charts, line-chart, radar-chart, funnel-chart, gantt (schedule), org-chart, saved-views (table presets), audit-log (who changed what), file-manager'],
-  ['Hint or explain on hover', 'tooltip (title, shortcut, arrow), InfoTip and TruncatedText (both exported by tooltip), popover for richer content, hover-card (rich preview that opens on hover or focus, e.g. a profile)'],
-  ['Pick a value', 'select, combobox, radio-group, segmented, chip, switch, checkbox, slider, calendar, date-picker, time-picker, color-picker, toggle-group (several buttons can stay pressed, formatting toolbars), button-group (joined buttons)'],
-  ['Type text or numbers', 'input, search-input, search-bar, password-input, otp-input, currency-input, number-stepper, tag-input, inline-edit, datetime-picker, image-upload, rich-text-editor (HTML), schema-form (form from a JSON-like description, wizard with steps), notification-preferences, mention-input (@ people), coupon-input, input-group (a field with prefix or suffix addons like https:// or .com)'],
-  ['Confirm, ask, or show a form on top', 'dialog, alert-dialog (destructive), dialog\'s Sheet (side drawer), popover, context-menu (right click), image-viewer (lightbox), bottom-sheet (mobile)'],
-  ['Loading and failure states', 'loader (ring/dots/bars/pulse/orbit/dual, BarLoader, LoadingOverlay), skeleton, spinner, empty-state, error-state (404/500), pull-to-refresh'],
-  ['Workflows and settings', 'approval-flow (approver chain), onboarding-checklist, tag-manager, notification-preferences, shortcuts-dialog (press ?), permission-matrix'],
-  ['Guide a new user', 'tour (spotlight walkthrough of the real page), onboarding-checklist, onboarding-carousel (mobile intro)'],
-  ['Format numbers', 'format (formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration, Currency); defaults to INR and en-IN'],
-  ['Online shop and checkout', 'product-card (and Price), order-summary, coupon-input, number-stepper (quantity), rating'],
-  ['Reorder or resize', 'sortable-list (rows), kanban (cards across columns), split-pane (resizable panels)'],
-  ['Tell the user something', 'toast (transient), alert (inline), banner (page-wide), notification-center (inbox), cookie-consent'],
-  ['Navigate', 'sidebar, app-shell, navbar (top bar), user-menu (avatar menu), theme-toggle (dark mode), settings-layout (side nav for settings), bottom-nav (mobile), swipe-actions (row gestures), tabs, breadcrumb, pagination, stepper, command (Ctrl K), table-of-contents, fab, navigation-menu (desktop mega menu in a top bar), menubar (File, Edit, View bar)'],
-  ['Show KPIs and status', 'stat-card, bar-list (ranked bars), description-list (details), invoice, gauge, progress, progress-ring, number-ticker, badge, status-dot, charts (Sparkline, BarChart, DonutChart)'],
-  ['Show people and activity', 'avatar, profile-card, activity-feed, timeline, chat, comment-thread, changelog, testimonial-card, rating, terminal (CLI output)'],
-  ['Time', 'time-picker, analog-clock, world-clock, stopwatch, timer, countdown, relative-time'],
-  ['Whole pages', 'see Page recipes below; all blocks are listed under Blocks'],
-].map(([task, use]) => `- ${task}: ${use}`).join('\n')}
-
-## Page recipes (start from a block, then edit it)
-Add the block with \`add block:<name>\`; it pulls in everything it uses. Layout frames: wrap pages in \`app-shell\` (sidebar), or use \`block:top-nav-layout\` (navbar, no sidebar).
-${[
-  ['Admin app frame (sidebar + topbar)', 'block:admin-shell. Topbar extras: theme-toggle, user-menu, notification-center, command (Ctrl K)'],
-  ['Analytics / traffic dashboard', 'block:analytics-dashboard (stat-card, line-chart, donut, bar-list)'],
-  ['Sales or CRM dashboard', 'block:sales-dashboard, block:lead-pipeline, block:campaign-performance'],
-  ['Online store admin', 'block:ecommerce-dashboard, block:checkout-page, block:invoice-page'],
-  ['Project or team dashboard', 'block:project-overview, kanban, gantt, org-chart'],
-  ['HR / people', 'block:hrms-overview, block:employee-directory, block:leave-approvals, block:leave-request-form'],
-  ['Users, roles, API keys', 'block:user-management (invite dialog + table), permission-matrix, block:api-keys-page'],
-  ['Account area', 'block:settings-page (tabs) or settings-layout (side nav), block:profile-page, block:billing-page'],
-  ['Sign in / sign up / reset', 'block:sign-in, block:sign-up, block:reset-password'],
-  ['Marketing site', 'block:landing-page (landing-sections: Hero, FeatureGrid, StatsStrip, Faq, CtaBanner, SiteFooter + navbar), block:pricing-page, comparison-table'],
-  ['Mail or messages', 'block:inbox, chat, comment-thread'],
-  ['Error pages', 'block:not-found-page or error-state (code 403, 404, 500)'],
-  ['Details panel for one record', 'description-list inside a card, plus timeline or audit-log for history'],
-].map(([task, use]) => `- ${task}: ${use}`).join('\n')}
-`;
 const iconNames = [...readFileSync('src/components/ui/icons.tsx', 'utf8').matchAll(/^export const (\w+Icon) = make/gm)].map((m) => m[1]);
-const iconSection = `## Icons (${iconNames.length})\nImport from \`@/components/ui/icons\`. Use only these names; do not guess or add an icon package. Props: className (size-4 default, e.g. size-5), weight, draw.\n${iconNames.join(', ')}\n`;
-const ORDER = ['Layout', 'Navigation', 'Inputs', 'Display', 'AI', 'Data', 'Feedback', 'Overlays', 'Time'];
+const ORDER = [...readFileSync('src/registry/meta.ts', 'utf8').matchAll(/^  (\w+): \{ about/gm)].map((m) => m[1]); // the groups, in the order the site shows them
 const rank = (g) => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
 const byGroup = [...ui].sort((x, y) => rank(x.group) - rank(y.group) || x.name.localeCompare(y.name));
 // README: the component catalog and the headline counts come from the registry so they cannot drift (CI fails if they do).
@@ -262,18 +197,12 @@ if (readmeNew !== readmeOld) writeFileSync('README.md', readmeNew);
   ].join('\n');
   writeFileSync('COMPONENTS.md', md);
 }
-const importOf = (d) => d.exports.filter((e) => !/Variants$/.test(e));
-const line = (d) => `- \`${d.name}\`: ${d.description} Exports: ${importOf(d).slice(0, 8).join(', ')}${importOf(d).length > 8 ? ', ...' : ''}.${d.requires.length ? ` Needs: ${d.requires.join(', ')}.` : ''}`;
-const sections = ORDER.concat([...new Set(ui.map((d) => d.group))].filter((g) => !ORDER.includes(g)))
-  .map((g) => ({ g, list: byGroup.filter((d) => d.group === g) }))
-  .filter((x) => x.list.length)
-  .map((x) => `### ${x.g} (${x.list.length})\n${x.list.map(line).join('\n')}`)
-  .join('\n\n');
-writeFileSync('public/llms.txt', `${head}\n${iconSection}\n## Components (${ui.length})\n\n${sections}\n\n## Blocks\n${bl.map((d) => `- \`${d.name}\`: ${d.description} Uses: ${d.requires.join(', ')}.`).join('\n')}\n`);
-const guides = JSON.parse(readFileSync('src/registry/chart-guides.json', 'utf8'));
-const guideText = (name) => (guides[name] ? `- What it shows: ${guides[name].what}\n- How to read it: ${guides[name].read}\n- Use it for: ${guides[name].use}\n- Skip it when: ${guides[name].avoid}\n` : '');
-const full = byGroup.map((d) => `## ${d.title} (\`${d.name}\`)\n${d.description}\n- Group: ${d.group}\n${guideText(d.name)}- Add: \`npx github:RandomKid24/befui add ${d.name}\`\n- Import: \`import { ${importOf(d).join(', ')} } from '@/components/ui/${d.name}'\`\n${d.requires.length ? `- Also needs: ${d.requires.join(', ')}\n` : ''}${d.deps.length ? `- npm packages: ${d.deps.join(', ')}\n` : ''}\nExample:\n\n\`\`\`tsx\n${d.example.trim()}\n\`\`\`\n`).join('\n');
-writeFileSync('public/llms-full.txt', `${head}\n${iconSection}\n# Components\n\n${full}`);
+const ai = writeAiDocs({
+  docs, flutterItems, order: ORDER, out,
+  dashboards: new Set(Object.keys(info).filter((k) => existsSync(`src/dashboards/${k.replace('blocks/', '')}.tsx`)).map((k) => k.replace('blocks/', ''))),
+  design: readFileSync('scripts/design-rules.md', 'utf8').trim(),
+  guides: JSON.parse(readFileSync('src/registry/chart-guides.json', 'utf8')),
+});
 // HTML/htmx build: tags, prop rules and the example from src/html/demos for every component
 const htmlRules = `# befui for HTML and htmx
 
@@ -309,7 +238,7 @@ writeFileSync(`${out}/html.md`, htmlRules.replace(/\n# Examples\n$/, ''));
 // Flutter (Android and iOS): rules plus every widget's example, for AI tools and for people.
 const flutterRules = `# befui for Flutter
 
-> The befui components as Flutter widgets for Android and iOS: the same design as the React ones (same colour tokens, radii, sizes, dark mode and ten palettes). Copy-paste: the CLI puts one Dart file per widget in your app and from then on it is yours. No package to depend on, no Tailwind, no React.
+> The befui components as Flutter widgets for Android and iOS: the same design as the React ones (same colour tokens, radii, sizes, dark mode and ten palettes). Copy-paste: the CLI puts one Dart file per widget in your app, where you edit it like any other file. No package to depend on, no Tailwind, no React.
 
 ## Setup
 - \`npx github:RandomKid24/befui add button --flutter\` copies \`lib/befui/button.dart\` plus the shared files it needs (\`theme.dart\`, \`core.dart\`, \`icons.dart\`). Several names are allowed. Run it in the folder with your \`pubspec.yaml\`.
@@ -321,7 +250,7 @@ const flutterRules = `# befui for Flutter
 - Colours come from the theme, never hard-coded: \`context.bef.primary\`, \`context.bef.mutedForeground\`, \`context.bef.border\` (same names as the CSS variables, camelCased). Text: \`BefText.style(context, size: 14, weight: FontWeight.w500)\`. Radii: \`BefRadius.md\`.
 - Icons are our own set, painted without any package: \`BefIcon(BefIcons.search, size: 16)\`. Do not add an icon package.
 - The font is Inter. Add it with google_fonts or as an asset and pass \`fontFamily\` to \`BefTheme.data\`; without it the platform font is used and everything still works.
-- Edit the copied files freely, they belong to your app. To get the latest version of one: \`add <name> --flutter --force\` (overwrites your edits).
+- Edit the copied files freely. To get the latest version of one: \`add <name> --flutter --force\` (overwrites your edits).
 - Need a widget that has no Flutter version yet? Say so rather than rebuilding it from Material defaults: the design would drift from the React and web versions.
 
 ## Widgets
@@ -337,8 +266,8 @@ Rules:
 - Add a widget with the CLI, never by retyping it: \`npx github:RandomKid24/befui add <name> --flutter\` (run in the folder with pubspec.yaml). It also copies the shared \`theme.dart\`, \`core.dart\` and \`icons.dart\` when needed.
 - Theme once in MaterialApp: \`theme: BefTheme.data()\`, \`darkTheme: BefTheme.data(brightness: Brightness.dark)\`. Read colours with \`context.bef.primary\` (never hard-code colours), text with \`BefText.style(context, size: 14)\`, icons with \`BefIcon(BefIcons.search)\`.
 - If a befui MCP server is connected, use \`get_component\` with \`format: "flutter"\` and \`get_flutter_rules\` instead of guessing.
-- Edit the copied files freely; they belong to this app. \`add <name> --flutter --force\` overwrites local edits.
+- Edit the copied files freely. \`add <name> --flutter --force\` overwrites local edits.
 `);
-writeFileSync(`${out}/agents.md`, `${readFileSync('scripts/agents-snippet.md', 'utf8').trim()}\n\n#${DESIGN}\n`);
-writeFileSync(`${out}/design.md`, `${DESIGN}\n`);
-console.log(`registry: ${items.length} items, llms.txt for ${ui.length} components`);
+// The sizes shown on the Use with AI page. In KB, so a small edit elsewhere does not change this file.
+writeFileSync('src/registry/ai-files.json', JSON.stringify(Object.fromEntries(['llms.txt', 'llms-full.txt', 'llms-html.txt', 'llms-flutter.txt', 'r/button.md', 'r/design.md'].map((f) => [f, Math.max(1, Math.round(readFileSync(`public/${f}`).length / 1024))])), null, 2) + '\n');
+console.log(`registry: ${items.length} items, llms.txt ${Math.round(ai.index.length / 1024)} KB, llms-full.txt ${Math.round(ai.full.length / 1024)} KB`);

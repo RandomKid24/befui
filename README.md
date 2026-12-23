@@ -4,9 +4,9 @@
 
 **Interfaces people actually enjoy using.**
 
-325 copy-paste React components, 389 hand-drawn icons and 60 full-page blocks.<br/>
+326 copy-paste React components, 389 hand-drawn icons and 66 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
-Built on Radix, Tailwind 4 and CSS variables. You own every file.
+Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![Tailwind 4](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -22,13 +22,13 @@ Built on Radix, Tailwind 4 and CSS variables. You own every file.
 
 ## Why befui
 
-- **You own the code.** Every component is one file. The CLI copies it into your project, and from then on it is yours to edit. No package to upgrade or fight with.
+- **Source files, not a package.** Every component is one file. The CLI copies it into `src/components/ui`, where you change it like any other file. There is no version to upgrade.
 - **Real motion, tastefully.** Smooth height animations, a cursor spotlight, a 3D tilt card, a magnifying dock, confetti, a circular theme reveal. All plain CSS and pointer events, all switched off for people who ask for reduced motion.
 - **Accessible by default.** Radix handles focus, keyboard and ARIA for dialogs, menus, selects and tabs. The rest follow the same rules.
 - **One variable rebrands everything.** Change `--primary` once. Light and dark both follow.
 - **Global-ready.** Calendar and date pickers take a `locale`, and components use logical start/end spacing so they flip in right-to-left pages. Every docs preview has an RTL switch.
 - **Our own icon set.** 389 icons on one grid with an opt-in draw animation. No icon package.
-- **Built for AI coding tools.** `befui init` writes rules into your `AGENTS.md`, and the whole library is described in an `llms.txt` catalog, so an agent reuses components instead of retyping them.
+- **Built for AI coding tools.** `befui init` writes rules into your `AGENTS.md`, and the whole library is described in an `llms.txt` catalog, with one short page per component (props, types, example), so an agent reuses components instead of retyping them.
 
 ## Quick start
 
@@ -57,15 +57,30 @@ That is it. `init` also reminds you of the two config lines to add: the `@` impo
 
 ## A look around
 
-### Components, each with its own live preview and code
+### Dashboards that take the shape of the job
 
-<img src="docs/images/components.png" alt="Components index with category filters" width="900"/>
+<table>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/warehouse-floor"><img src="public/thumbs/block-warehouse-floor-light.webp" alt="Warehouse floor dashboard"/></a><br/><b>Warehouse floor</b>: stock as a 3D floor of racks</td>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/revenue-studio"><img src="public/thumbs/block-revenue-studio-light.webp" alt="Revenue studio dashboard"/></a><br/><b>Revenue studio</b>: a sales funnel you can ask what if</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/people-wall"><img src="public/thumbs/block-people-wall-light.webp" alt="People wall dashboard"/></a><br/><b>People wall</b>: leave requests and who would be missing</td>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/invoice-deck"><img src="public/thumbs/block-invoice-deck-light.webp" alt="Invoice deck dashboard"/></a><br/><b>Invoice deck</b>: unpaid invoices in line by age</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/deal-radar"><img src="public/thumbs/block-deal-radar-light.webp" alt="Deal radar dashboard"/></a><br/><b>Deal radar</b>: deals around today, near means soon</td>
+<td width="50%"><a href="https://befui.vercel.app/#/dashboards/order-trail"><img src="public/thumbs/block-order-trail-light.webp" alt="Order trail dashboard"/></a><br/><b>Order trail</b>: one order, its deliveries, bills and payments</td>
+</tr>
+</table>
 
-Every component page has a live preview, a Code tab, width and light/dark switches, copy-ready install commands and, for the key ones, a props **Playground**.
+Add one with `npx github:RandomKid24/befui add block:warehouse-floor`. [See them all](https://befui.vercel.app/#/dashboards).
 
-### Buttons: 13 variants, each with its own snippet
+### Components, each on one page: preview, code, install, props, source
 
-<img src="docs/images/buttons.png" alt="Button page with playground and per-variant cards" width="720"/>
+<img src="docs/images/components.png" alt="The list of components, by group" width="900"/>
+
+<img src="docs/images/buttons.png" alt="The button page, with its preview and the code under it" width="900"/>
 
 ### Real components you can poke at
 
@@ -82,10 +97,6 @@ Every component page has a live preview, a Code tab, width and light/dark switch
 ### A reports table with search, filters, sorting, row actions and a details drawer
 
 <img src="docs/images/reports-table.png" alt="Reports table block" width="900"/>
-
-### A sales dashboard from stat cards, line chart, funnel and table
-
-<img src="docs/images/sales-dashboard.png" alt="Sales dashboard block" width="900"/>
 
 ### 389 icons, drawn by us
 
@@ -202,12 +213,12 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (325)
+### Components (326)
 
 <details>
-<summary><b>Layout</b> (7)</summary>
+<summary><b>Layout</b> (8)</summary>
 
-`app-shell` · `floating-shell` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane`
+`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane`
 
 </details>
 
@@ -226,16 +237,9 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Display</b> (33)</summary>
+<summary><b>Overlays</b> (15)</summary>
 
-`accordion` · `activity-feed` · `annotated-figure` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `qr-code` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
-
-</details>
-
-<details>
-<summary><b>AI</b> (17)</summary>
-
-`agent-trace` · `ai-chat` · `ai-message` · `artifact-panel` · `attachment` · `citation-popover` · `eval-table` · `message-feedback` · `model-picker` · `prompt-input` · `prompt-suggestions` · `sources` · `streaming-text` · `thinking` · `token-meter` · `tool-call` · `voice-wave`
+`alert-dialog` · `bottom-sheet` · `coachmark` · `command` · `context-menu` · `dialog` · `drawer` · `dropdown-menu` · `hover-card` · `image-viewer` · `popconfirm` · `popover` · `shortcuts-dialog` · `tooltip` · `tour`
 
 </details>
 
@@ -247,9 +251,44 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Overlays</b> (15)</summary>
+<summary><b>Display</b> (34)</summary>
 
-`alert-dialog` · `bottom-sheet` · `coachmark` · `command` · `context-menu` · `dialog` · `drawer` · `dropdown-menu` · `hover-card` · `image-viewer` · `popconfirm` · `popover` · `shortcuts-dialog` · `tooltip` · `tour`
+`accordion` · `activity-feed` · `annotated-figure` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `icons` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `qr-code` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
+
+</details>
+
+<details>
+<summary><b>Tables</b> (27)</summary>
+
+`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `editable-grid` · `feature-flag-table` · `file-manager` · `filter-bar` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `table` · `tree-table` · `virtual-list` · `webhook-log`
+
+</details>
+
+<details>
+<summary><b>Charts</b> (64)</summary>
+
+`area-chart` · `bar-list` · `bar-race` · `box-plot-chart` · `budget-bars` · `bullet-chart` · `bump-chart` · `butterfly-chart` · `candlestick-chart` · `charts` · `chord-chart` · `circle-pack-chart` · `combo-chart` · `desk-kit` · `dumbbell-chart` · `forecast-chart` · `funnel-chart` · `gauge` · `half-donut-chart` · `health-vitals` · `heat-calendar` · `heatmap` · `histogram-chart` · `india-map` · `kpi-strip` · `line-chart` · `live-chart` · `lollipop-chart` · `marimekko-chart` · `matrix-heatmap` · `network-graph` · `outcome-bar` · `pace-chart` · `parallel-coordinates` · `pareto-chart` · `pie-chart` · `progress` · `progress-ring` · `punch-card-chart` · `radar-chart` · `radial-bar-chart` · `radial-line-chart` · `range-gauge` · `return-calculator` · `ridgeline-chart` · `ring-chart` · `rose-chart` · `sankey-chart` · `scatter-chart` · `slope-chart` · `stacked-bar-chart` · `stat-card` · `stream-chart` · `sunburst-chart` · `token-usage-chart` · `treemap` · `uptime-bar` · `usage-meter` · `venn-chart` · `waffle-chart` · `waterfall-chart` · `word-cloud` · `world-map` · `year-heatmap`
+
+</details>
+
+<details>
+<summary><b>Planning</b> (12)</summary>
+
+`approval-flow` · `challenge-tracker` · `gantt` · `hierarchy` · `kanban` · `onboarding-checklist` · `orderlane-kanban` · `org-chart` · `review-inbox` · `roadmap-timeline` · `shift-roster` · `swimlane-timeline`
+
+</details>
+
+<details>
+<summary><b>Reports</b> (20)</summary>
+
+`attendance-report` · `audit-report` · `balance-sheet` · `expense-report` · `feedback-report` · `incident-report` · `income-statement` · `inspection-report` · `invoice` · `lab-report` · `payroll-summary` · `performance-review` · `project-status-report` · `report-card` · `report-view` · `sales-report` · `sprint-report` · `stock-report` · `test-report` · `timesheet-report`
+
+</details>
+
+<details>
+<summary><b>Commerce</b> (9)</summary>
+
+`coupon-input` · `credit-card` · `order-summary` · `order-tracker` · `pricing-card` · `pricing-comparison` · `product-card` · `rating-breakdown` · `testimonial-card`
 
 </details>
 
@@ -261,51 +300,16 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Other</b> (12)</summary>
+<summary><b>AI</b> (17)</summary>
 
-`approval-flow` · `challenge-tracker` · `gantt` · `hierarchy` · `kanban` · `onboarding-checklist` · `orderlane-kanban` · `org-chart` · `review-inbox` · `roadmap-timeline` · `shift-roster` · `swimlane-timeline`
-
-</details>
-
-<details>
-<summary><b>Other</b> (64)</summary>
-
-`area-chart` · `bar-list` · `bar-race` · `box-plot-chart` · `budget-bars` · `bullet-chart` · `bump-chart` · `butterfly-chart` · `candlestick-chart` · `charts` · `chord-chart` · `circle-pack-chart` · `combo-chart` · `desk-kit` · `dumbbell-chart` · `forecast-chart` · `funnel-chart` · `gauge` · `half-donut-chart` · `health-vitals` · `heat-calendar` · `heatmap` · `histogram-chart` · `india-map` · `kpi-strip` · `line-chart` · `live-chart` · `lollipop-chart` · `marimekko-chart` · `matrix-heatmap` · `network-graph` · `outcome-bar` · `pace-chart` · `parallel-coordinates` · `pareto-chart` · `pie-chart` · `progress` · `progress-ring` · `punch-card-chart` · `radar-chart` · `radial-bar-chart` · `radial-line-chart` · `range-gauge` · `return-calculator` · `ridgeline-chart` · `ring-chart` · `rose-chart` · `sankey-chart` · `scatter-chart` · `slope-chart` · `stacked-bar-chart` · `stat-card` · `stream-chart` · `sunburst-chart` · `token-usage-chart` · `treemap` · `uptime-bar` · `usage-meter` · `venn-chart` · `waffle-chart` · `waterfall-chart` · `word-cloud` · `world-map` · `year-heatmap`
+`agent-trace` · `ai-chat` · `ai-message` · `artifact-panel` · `attachment` · `citation-popover` · `eval-table` · `message-feedback` · `model-picker` · `prompt-input` · `prompt-suggestions` · `sources` · `streaming-text` · `thinking` · `token-meter` · `tool-call` · `voice-wave`
 
 </details>
 
 <details>
-<summary><b>Other</b> (20)</summary>
-
-`attendance-report` · `audit-report` · `balance-sheet` · `expense-report` · `feedback-report` · `incident-report` · `income-statement` · `inspection-report` · `invoice` · `lab-report` · `payroll-summary` · `performance-review` · `project-status-report` · `report-card` · `report-view` · `sales-report` · `sprint-report` · `stock-report` · `test-report` · `timesheet-report`
-
-</details>
-
-<details>
-<summary><b>Other</b> (27)</summary>
-
-`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `editable-grid` · `feature-flag-table` · `file-manager` · `filter-bar` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `table` · `tree-table` · `virtual-list` · `webhook-log`
-
-</details>
-
-<details>
-<summary><b>Other</b> (11)</summary>
+<summary><b>Motion</b> (11)</summary>
 
 `border-beam` · `confetti` · `countdown` · `marquee` · `motion-hooks` · `number-ticker` · `reveal` · `shimmer-text` · `spotlight-card` · `tilt-card` · `typewriter`
-
-</details>
-
-<details>
-<summary><b>Other</b> (9)</summary>
-
-`coupon-input` · `credit-card` · `order-summary` · `order-tracker` · `pricing-card` · `pricing-comparison` · `product-card` · `rating-breakdown` · `testimonial-card`
-
-</details>
-
-<details>
-<summary><b>Other</b> (1)</summary>
-
-`icons`
 
 </details>
 <!-- components:end -->
@@ -324,7 +328,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (60)
+### Blocks (66)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -366,18 +370,23 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
 | `block:control-tower` | Operations | A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. |
 | `block:crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
+| `block:deal-radar` | Sales | Open deals circle today: the closer to the middle, the sooner they close, the bigger, the more they are worth. Drag one in or out to change its date, and warm up the ones nobody has called. |
 | `block:ecommerce-dashboard` | Sales | Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products. |
 | `block:energy-day` | Home and health | A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again. |
 | `block:finance-dashboard` | Money | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
 | `block:home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
 | `block:hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
 | `block:incident-room` | Operations | An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover. |
+| `block:invoice-deck` | Money | Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day. |
 | `block:kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
 | `block:lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
 | `block:ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
+| `block:order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
+| `block:people-wall` | Teams | Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead. |
 | `block:project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
 | `block:property-desk` | Money | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
 | `block:reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
+| `block:revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `block:sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `block:task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
@@ -388,6 +397,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:turbine-check` | Operations | A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power. |
 | `block:vitals-hub` | Home and health | A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month. |
 | `block:ward-board` | Operations | A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight. |
+| `block:warehouse-floor` | Operations | Stock as a 3D floor of racks that fills the screen, with panels floating over it. Colour the racks by days left, money tied up or what is not moving, and build an order that fits each rack. |
 | `block:wealth-review` | Money | Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax. |
 | `block:wellbeing-desk` | Home and health | A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. |
 <!-- blocks:end -->
@@ -540,14 +550,17 @@ Until the package is published to npm, run it as `npx github:RandomKid24/befui .
 The library is set up so a coding agent (Claude Code, Cursor, Copilot) uses it correctly without hand-holding.
 
 1. Run `npx github:RandomKid24/befui init`. It writes a marked block into `AGENTS.md` telling agents to reuse befui components, add missing ones with the CLI and use the theme tokens. Re-running refreshes only that block.
-2. `init` also registers the **MCP server** in `.mcp.json` (restart your AI tool). Agents then get `list_components`, `get_component` (exact source, import, example; `format: "html"` for the `<bef-*>` tags and an HTML example), `get_html_rules`, `get_design_rules` (how to compose a screen that does not look bland) and `add_components` (use `all` for the whole library). Without `init`: `claude mcp add befui -- npx -y github:RandomKid24/befui mcp`.
-3. **Claude Code** reads `CLAUDE.md`, so add the line `@AGENTS.md` to it. Cursor and Copilot read `AGENTS.md` directly.
-4. Just ask: *"Build a leave-approvals page with befui. Check llms-full.txt first."*
+2. `init` also registers the **MCP server** in `.mcp.json` (restart your AI tool). Agents then get `list_components` (search by a few words), `get_component` (props, types, import and example; `source: true` adds the file, `format` picks `html` or `flutter`), `add_components` (use `all` for the whole library), `get_design_rules`, `get_html_rules` and `get_flutter_rules`. Without `init`: `claude mcp add befui -- npx -y github:RandomKid24/befui mcp`.
+3. **Claude Code** reads `CLAUDE.md`, so add the line `@AGENTS.md` to it. Cursor and Copilot read `AGENTS.md` directly. There is also a skill with the same rules in [`skills/befui`](skills/befui/SKILL.md).
+4. Just ask: *"Build a leave-approvals page with befui."*
 
-The catalog for agents is plain text, regenerated on every build:
+No MCP? The same things are plain text on the docs site, made on every build:
 
-- [`public/llms.txt`](public/llms.txt): short index of every component
-- [`public/llms-full.txt`](public/llms-full.txt): every component with its import line, dependencies and a working example
+- [`llms.txt`](https://befui.vercel.app/llms.txt): the index. Which component fits which job, then every component, dashboard and block with a link. Read this first.
+- `r/<name>.md`, for example [`r/hierarchy.md`](https://befui.vercel.app/r/hierarchy.md): one page per component with props, types and a working example. Screens are `r/block-<name>.md`.
+- [`r/design.md`](https://befui.vercel.app/r/design.md): how to compose a page or a dashboard.
+- [`llms-html.txt`](https://befui.vercel.app/llms-html.txt) and [`llms-flutter.txt`](https://befui.vercel.app/llms-flutter.txt): the same components as HTML tags and as Flutter widgets.
+- [`llms-full.txt`](https://befui.vercel.app/llms-full.txt): every page in one file. It is large, so do not start with it.
 
 ## Storybook
 
@@ -572,7 +585,7 @@ npm run dev
 | `npm run dev` | Docs site with hot reload |
 | `npm run build` | Rebuilds the registry, typechecks and builds the site |
 | `npm run typecheck` | TypeScript only |
-| `npm run registry:build` | Regenerates `public/r/*.json`, `llms.txt` and `llms-full.txt` |
+| `npm run registry:build` | Regenerates `public/r` (JSON and one page per component), the `llms*.txt` files and the AI skill |
 | `npm run stories:gen` | Regenerates the Storybook stories |
 | `npm run storybook` | Storybook dev server |
 
@@ -596,8 +609,10 @@ src/
   html/                    the <bef-*> build: runtime (entry.ts), generated examples (demos/), hand-written behaviour (glue/), per-component CSS (css/)
   recipes/                 step-by-step guides with running code
   tests/                   vitest; e2e/ next to src/ holds the Playwright ones
-public/r/            registry JSON the CLI downloads
-public/llms*.txt     catalog for AI tools
+public/r/            registry JSON the CLI downloads, and one page per component for AI tools
+public/llms*.txt     index and catalogs for AI tools
+skills/befui/        the same rules as an agent skill
+scripts/ai-docs.mjs  which component fits which job, and the text of the files above
 cdn/                 the built HTML bundle (befui.js, chunks/, befui.css), served from jsDelivr
 bin/befui.mjs        the CLI
 scripts/             registry, stories and AI-rules generators; source.mjs is the one place that knows the folders
@@ -618,7 +633,7 @@ Style rules we keep: use theme tokens (`bg-primary`, `text-muted-foreground`), n
 
 **Is this an npm package?** Not yet. You copy files, or let the CLI copy them. That is the point: nothing to version-lock.
 
-**What does it depend on?** React 19, Tailwind 4, Radix primitives for behavior, `lucide-react` for icons in the older components, and `cmdk` for the command palette and combobox. The newer components use our own icons, and the animated pieces need no libraries.
+**What does it depend on?** React 19, Tailwind 4, Radix primitives for behavior, and `cmdk` for the command palette and combobox. Icons are our own, and the animated pieces need no libraries.
 
 **Does it work with Next.js?** I have only tested it with Vite. The components are plain React and Tailwind, so it should work: add `'use client'` to files that use state or effects and set up the `@` alias in your `tsconfig`.
 

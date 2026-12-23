@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { GROUPS, categories, components, type Category } from '@/registry';
-import { hasFlutter } from '@/site/docs/platform-lists';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/site/shell/router';
-import { SheetHead, title } from '@/site/shell/sheet';
+import { lede, title, wrap } from './type';
 
 /** True once the element has come near the viewport, and it stays true. */
 function useNear<T extends Element>() {
@@ -21,7 +20,7 @@ function useNear<T extends Element>() {
 
 /** Stands in for a family while its code loads, shaped like the specimens that replace it. */
 const Placeholders = () => (
-  <div className="gap-x-12 pt-2 md:columns-2" aria-label="Loading components">
+  <div className="gap-x-12 pt-2 md:columns-2" role="status" aria-label="Loading components">
     {[28, 20, 24, 20, 28, 24].map((h, i) => (
       <div key={i} className="mb-8 break-inside-avoid border-t pt-3">
         <Skeleton className="mb-4 h-4 w-28" />
@@ -42,11 +41,10 @@ export function Shelf() {
   const all = components.filter((x) => x.category === shown);
   const picks = GROUPS[shown].picks.map((s) => components.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
   return (
-    <section ref={ref} className="mx-auto max-w-[88rem] px-4 py-24 sm:px-6" aria-labelledby="shelf">
-      <SheetHead n={3} tag="src/components/ui/" />
+    <section ref={ref} className={`${wrap} py-28`} aria-labelledby="shelf">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 id="shelf" className={title}>{components.length} components,<br />running.</h2>
-        <p className="font-display max-w-md text-pretty text-lg text-muted-foreground">The real components, not screenshots. Pick a family and use them.</p>
+        <h2 id="shelf" className={`${title} sec-in`}>{components.length} parts<br />to build with</h2>
+        <p className={`${lede} sec-in max-w-md`}>Every screen above is made of these. They are running here, so pick a group and use them.</p>
       </div>
       <div className="mt-12 grid gap-x-16 gap-y-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <ul className="flex gap-x-6 overflow-x-auto border-b [scrollbar-width:none] lg:sticky lg:top-24 lg:block lg:self-start lg:border-b-0 lg:border-t [&::-webkit-scrollbar]:hidden" aria-label="Component families">
@@ -79,7 +77,7 @@ export function Shelf() {
             ) : <Placeholders />}
           </React.Suspense>
           <p className="mt-2 text-[13px] text-muted-foreground">
-            {picks.length} of {all.length} shown, {all.filter((x) => hasFlutter(x.slug)).length} with a Flutter widget.{' '}
+            {picks.length} of {all.length} shown.{' '}
             <Link to={`/groups/${shown.toLowerCase()}`} className="font-medium text-foreground underline underline-offset-4">All {all.length} in {shown}</Link>
           </p>
         </div>

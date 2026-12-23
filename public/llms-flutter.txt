@@ -1,6 +1,6 @@
 # befui for Flutter
 
-> The befui components as Flutter widgets for Android and iOS: the same design as the React ones (same colour tokens, radii, sizes, dark mode and ten palettes). Copy-paste: the CLI puts one Dart file per widget in your app and from then on it is yours. No package to depend on, no Tailwind, no React.
+> The befui components as Flutter widgets for Android and iOS: the same design as the React ones (same colour tokens, radii, sizes, dark mode and ten palettes). Copy-paste: the CLI puts one Dart file per widget in your app, where you edit it like any other file. No package to depend on, no Tailwind, no React.
 
 ## Setup
 - `npx github:RandomKid24/befui add button --flutter` copies `lib/befui/button.dart` plus the shared files it needs (`theme.dart`, `core.dart`, `icons.dart`). Several names are allowed. Run it in the folder with your `pubspec.yaml`.
@@ -12,7 +12,7 @@
 - Colours come from the theme, never hard-coded: `context.bef.primary`, `context.bef.mutedForeground`, `context.bef.border` (same names as the CSS variables, camelCased). Text: `BefText.style(context, size: 14, weight: FontWeight.w500)`. Radii: `BefRadius.md`.
 - Icons are our own set, painted without any package: `BefIcon(BefIcons.search, size: 16)`. Do not add an icon package.
 - The font is Inter. Add it with google_fonts or as an asset and pass `fontFamily` to `BefTheme.data`; without it the platform font is used and everything still works.
-- Edit the copied files freely, they belong to your app. To get the latest version of one: `add <name> --flutter --force` (overwrites your edits).
+- Edit the copied files freely. To get the latest version of one: `add <name> --flutter --force` (overwrites your edits).
 - Need a widget that has no Flutter version yet? Say so rather than rebuilding it from Material defaults: the design would drift from the React and web versions.
 
 ## Widgets

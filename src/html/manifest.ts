@@ -111,6 +111,7 @@ export const files: Record<string, string> = {
   "filter-bar": "FilterBar",
   "filter-builder": "FilterBuilder",
   "floating-shell": "GlassPanel FloatingShell",
+  "floating-stage": "FloatingStage FloatingPanel",
   "forecast-chart": "ForecastChart",
   "form-wizard": "FormWizard",
   "format": "Currency",

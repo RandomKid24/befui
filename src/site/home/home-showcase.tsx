@@ -5,6 +5,7 @@ import { components } from '@/registry';
 import { cn } from '@/lib/utils';
 import { Link } from '@/site/shell/router';
 import { highlight } from '@/site/docs/code';
+import { lede, title, wrap } from './type';
 
 const CMD = 'npx github:RandomKid24/befui add ';
 const TOUR = ['area-chart', 'hierarchy', 'date-picker', 'otp-input', 'stat-card', 'tag-input', 'gauge', 'stepper', 'prompt-input'];
@@ -12,10 +13,10 @@ const STEP = 5200; // ms each component stays on stage before the next one runs
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
 /**
- * The hero's working part. A strip of real components runs one after another on a stage; click one, or search all of
- * them, and that one runs instead. Beside it the install command always names whatever is on stage.
+ * One command and what it brings. Real components run one after another on a stage; click one, or search all of them, and
+ * that one runs instead. The command always names whatever is on stage, and the file it copies is drawn beside it.
  */
-export function Showcase({ headline, intro }: { headline: React.ReactNode; intro: React.ReactNode }) {
+export function Showcase() {
   const still = React.useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver, []);
   const [slug, setSlug] = React.useState(TOUR[0]!);
   const [auto, setAuto] = React.useState(!still);
@@ -45,23 +46,20 @@ export function Showcase({ headline, intro }: { headline: React.ReactNode; intro
 
   const cmd = CMD + slug;
   return (
-    <div>
-      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
-        {headline}
-        <div className="min-w-0 lg:max-w-xl lg:justify-self-end lg:pb-3">
-          {intro}
-          <div className="mt-8">
-            <p className="mb-2 font-mono text-[11px] text-white/60">One command copies the one on stage</p>
-            <div className="flex items-center gap-2 rounded-md border-2 border-white/80 bg-white/[0.04] py-1.5 pe-1.5 ps-3.5 shadow-[4px_4px_0_0_var(--primary)]">
-              <code className="min-w-0 flex-1 font-mono text-[12.5px] text-white [overflow-wrap:anywhere]"><span className="text-(--ink-accent)">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
-              <CopyButton value={cmd} className="size-8 shrink-0 border-white/25 bg-transparent text-white hover:bg-white/10" />
-            </div>
+    <section className={`${wrap} py-28`} aria-labelledby="command">
+      <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+        <h2 id="command" className={`${title} sec-in`}>One command,<br />one file</h2>
+        <div className="sec-in w-full max-w-xl">
+          <p className={lede}>The component lands in your project as source, with the few it needs. Open it and change the markup, the classes or the motion. There is no package to upgrade.</p>
+          <div className="mt-6 flex items-center gap-2 rounded-lg border bg-card py-1.5 pe-1.5 ps-4 shadow-sm">
+            <code className="min-w-0 flex-1 font-mono text-[13px] [overflow-wrap:anywhere]"><span className="text-primary">$</span> {CMD}<span key={slug} className="try-in inline-block font-semibold">{slug}</span></code>
+            <CopyButton value={cmd} className="size-8 shrink-0" />
           </div>
         </div>
       </div>
 
-      <div className="mt-12 min-w-0" data-held={held || undefined} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-        <div className="overflow-hidden rounded-xl border bg-card text-foreground shadow-2xl shadow-black/30 ring-1 ring-white/10">
+      <div className="sec-in mt-14 min-w-0" data-held={held || undefined} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+        <div className="overflow-hidden rounded-xl border bg-card text-foreground shadow-xl shadow-black/5">
           <div className="flex items-stretch border-b bg-muted/40">
             <div role="tablist" aria-label="Components to try" className="flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {TOUR.map((s) => (
@@ -98,7 +96,7 @@ export function Showcase({ headline, intro }: { headline: React.ReactNode; intro
               <p className="flex items-center gap-2 border-b px-3.5 py-2 font-mono text-[11px] text-muted-foreground">
                 <span aria-hidden className="size-1.5 rounded-full bg-success" />
                 <span className="min-w-0 truncate">src/components/ui/<span className="text-foreground">{entry.slug}.tsx</span></span>
-                <span className="ms-auto shrink-0">yours</span>
+                <span className="ms-auto shrink-0 tabular-nums">{lineCount ?? '...'} lines</span>
               </p>
               <div className="src-pane relative min-h-0 flex-1 overflow-hidden" aria-hidden>
                 <pre key={entry.slug} className="src-scroll try-in px-3.5 py-3 font-mono text-[11.5px] leading-[1.65] text-foreground/90">{code ?? '\n\n'}</pre>
@@ -106,11 +104,11 @@ export function Showcase({ headline, intro }: { headline: React.ReactNode; intro
             </div>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t bg-muted/40 px-4 py-3 text-[13px]">
-            <p className="min-w-0" aria-live="polite"><span className="font-semibold">{entry.name}</span> <span className="text-muted-foreground">· ui/{entry.slug}.tsx · {lineCount ?? '...'} lines · adds {entry.requires.length ? list(entry.requires) : 'nothing else'}</span></p>
+            <p className="min-w-0" aria-live="polite"><span className="font-semibold">{entry.name}</span> <span className="text-muted-foreground">comes with {entry.requires.length ? list(entry.requires) : 'nothing else'}</span></p>
             <Link to={`/components/${entry.slug}`} className="font-medium underline underline-offset-4">Open the page</Link>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,52 +1,31 @@
 import * as React from 'react';
 import { DirectionProvider } from '@radix-ui/react-direction';
-import { MonitorIcon, MoonIcon, PhoneIcon, SunIcon, TabletIcon } from '@/components/ui/icons';
+import { ExternalLinkIcon, MonitorIcon, MoonIcon, PhoneIcon, SunIcon, TabletIcon } from '@/components/ui/icons';
 import { Segmented } from '@/components/ui/segmented';
 import { Tooltip } from '@/components/ui/tooltip';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
+import { Link } from '@/site/shell/router';
 import { CodeBlock } from './code';
 
 const widths = { full: '100%', tablet: '768px', mobile: '390px' } as const;
 type Width = keyof typeof widths;
-type Theme = 'site' | 'light' | 'dark';
 
-/** Live render with Code (and optional Playground) tabs, plus width and theme switches. `bleed` drops the dotted backdrop and padding for page-size blocks. */
-export function Preview({
-  children,
-  code,
-  title,
-  bleed,
-  className,
-  playground,
-  variants,
-}: {
-  children: React.ReactNode;
-  code: string;
-  title: string;
-  bleed?: boolean;
-  className?: string;
-  playground?: React.ReactNode;
-  /** A set of ready-made designs, shown on their own tab so every page has the same frame. */
-  variants?: React.ReactNode;
-}) {
+const tool = 'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 aria-pressed:bg-primary/10 aria-pressed:text-primary [&_svg]:size-4';
+
+/**
+ * One frame for every page: the demo running, and the code that draws it straight underneath. No tabs, so nothing is hidden.
+ * `bleed` drops the dotted backdrop and padding for page-size screens; `view` adds a link to the screen on its own page.
+ */
+export function Preview({ children, code, title, bleed, view, className }: { children: React.ReactNode; code: string; title: string; bleed?: boolean; view?: string; className?: string }) {
   const [width, setWidth] = React.useState<Width>('full');
-  const [theme, setTheme] = React.useState<Theme>('site');
+  const [flip, setFlip] = React.useState(false);
   const [rtl, setRtl] = React.useState(false);
-  const [tab, setTab] = React.useState(variants ? 'variants' : 'preview');
+  const dark = document.documentElement.classList.contains('dark') !== flip;
   return (
-    <Tabs value={tab} onValueChange={setTab} className="min-w-0">
-      <div className="flex items-center justify-between gap-2">
-        <TabsList variant="pill">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          {variants && <TabsTrigger value="variants">Variants</TabsTrigger>}
-          {playground && <TabsTrigger value="playground">Playground</TabsTrigger>}
-          <TabsTrigger value="code">Code</TabsTrigger>
-        </TabsList>
-        <div className={cn('flex items-center gap-2', tab !== 'preview' && 'invisible')} aria-hidden={tab !== 'preview'}>
-          <Tooltip content={rtl ? 'Right-to-left: on' : 'Test right-to-left'}>
-            <button type="button" aria-pressed={rtl} onClick={() => setRtl(!rtl)} className={cn('h-8 rounded-md border px-2 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', rtl ? 'border-primary bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-secondary')}>RTL</button>
-          </Tooltip>
+    <div className="min-w-0 overflow-hidden rounded-xl border">
+      <div className="flex items-center justify-between gap-2 border-b bg-muted/40 py-1.5 pe-1.5 ps-4">
+        <span className="text-[13px] font-medium">Preview</span>
+        <div className="flex items-center gap-1">
           <Segmented<Width>
             className="hidden sm:inline-flex"
             value={width}
@@ -54,28 +33,21 @@ export function Preview({
             options={[
               { value: 'full', label: <Tooltip content="Full width"><MonitorIcon aria-label="Full width" /></Tooltip> },
               { value: 'tablet', label: <Tooltip content="Tablet, 768px"><TabletIcon aria-label="Tablet width" /></Tooltip> },
-              { value: 'mobile', label: <Tooltip content="Mobile, 390px"><PhoneIcon aria-label="Mobile width" /></Tooltip> },
+              { value: 'mobile', label: <Tooltip content="Phone, 390px"><PhoneIcon aria-label="Phone width" /></Tooltip> },
             ]}
           />
-          <Segmented<Theme>
-            value={theme}
-            onValueChange={setTheme}
-            options={[
-              { value: 'site', label: <Tooltip content="Follow site theme"><MonitorIcon aria-label="Site theme" /></Tooltip> },
-              { value: 'light', label: <Tooltip content="Light"><SunIcon aria-label="Light" /></Tooltip> },
-              { value: 'dark', label: <Tooltip content="Dark"><MoonIcon aria-label="Dark" /></Tooltip> },
-            ]}
-          />
+          <Tooltip content={dark ? 'See it in light' : 'See it in dark'}><button type="button" aria-label="Preview in the other theme" aria-pressed={flip} onClick={() => setFlip(!flip)} className={tool}>{dark ? <SunIcon /> : <MoonIcon />}</button></Tooltip>
+          <Tooltip content={rtl ? 'Back to left to right' : 'See it right to left'}><button type="button" aria-pressed={rtl} onClick={() => setRtl(!rtl)} className={tool}>RTL</button></Tooltip>
+          {view && <Link to={view} target="_blank" className={tool}><ExternalLinkIcon /> Full page</Link>}
         </div>
       </div>
-      <TabsContent value="preview" className="mt-3 animate-pop">
+      <div className={cn('transition-colors', width !== 'full' && 'bg-muted/60')}>
         <div
           className={cn(
-            'mx-auto rounded-xl border bg-background text-foreground transition-[max-width,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            theme === 'dark' && 'dark',
-            theme === 'light' && 'light',
-            !bleed && 'flex min-h-56 items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6 sm:p-10',
-            bleed && 'bg-muted/40 p-4 sm:p-6',
+            'mx-auto bg-background text-foreground transition-[max-width] duration-(--dur-slow) ease-(--ease-out)',
+            flip && (dark ? 'dark' : 'light'),
+            width !== 'full' && 'border-x',
+            bleed ? 'bg-muted/40 p-3 sm:p-5' : 'flex min-h-64 items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6 sm:p-10',
             className,
           )}
           style={{ maxWidth: widths[width] }}
@@ -83,15 +55,11 @@ export function Preview({
         >
           {/* dir on the wrapper flips CSS; Radix components (menus, tabs, toggle groups) read their arrow-key direction from this provider instead. */}
           <DirectionProvider dir={rtl ? 'rtl' : 'ltr'}>
-            <div data-stage className={cn(bleed ? 'mx-auto w-full max-w-6xl' : 'max-w-full')}>{children}</div>
+            <div data-stage className={bleed ? 'w-full' : 'max-w-full'}>{children}</div>
           </DirectionProvider>
         </div>
-      </TabsContent>
-      {variants && <TabsContent value="variants" className="mt-3 animate-pop">{variants}</TabsContent>}
-      {playground && <TabsContent value="playground" className="mt-3 animate-pop">{playground}</TabsContent>}
-      <TabsContent value="code" className="mt-3 animate-pop">
-        <CodeBlock code={code} title={title} maxHeight={480} />
-      </TabsContent>
-    </Tabs>
+      </div>
+      <CodeBlock code={code} title={title} maxHeight={bleed ? 220 : 340} className="rounded-none border-0 border-t" />
+    </div>
   );
 }

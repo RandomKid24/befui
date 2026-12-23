@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Segmented } from '@/components/ui/segmented';
 import { cn } from '@/lib/utils';
 
 const KEYWORDS =
@@ -22,7 +22,7 @@ export function highlight(code: string, mode: 'tsx' | 'html' | 'dart' = 'tsx'): 
     const start = match.index!;
     if (start > last) out.push(code.slice(last, start));
     const key = i++;
-    if (comment) out.push(<span key={key} className="text-muted-foreground/70 italic">{text}</span>);
+    if (comment) out.push(<span key={key} className="text-muted-foreground italic">{text}</span>);
     else if (str) out.push(<span key={key} className="text-emerald-700 dark:text-emerald-300">{text}</span>);
     else if (tag) out.push(<span key={key} className="text-blue-700 dark:text-blue-300">{text}</span>);
     else if (num) out.push(<span key={key} className="text-amber-700 dark:text-amber-300">{text}</span>);
@@ -55,7 +55,9 @@ export function CodeBlock({
   dart?: boolean;
 }) {
   const [expanded, setExpanded] = React.useState(false);
-  const clipped = maxHeight !== undefined && !expanded;
+  // about 20px a line, plus the padding: a file that already fits needs no fade and no button
+  const fits = maxHeight === undefined || (code.match(/\n/g)?.length ?? 0) * 20.3 + 52 <= maxHeight;
+  const clipped = !fits && !expanded;
   // a collapsed block only shows about 20 lines, so highlight the first 60 and the rest once it is expanded (long sources made pages slow to open)
   const shown = React.useMemo(() => {
     if (!clipped) return code;
@@ -71,7 +73,8 @@ export function CodeBlock({
       </div>
       <div className="relative">
         <pre
-          className="overflow-auto p-4 font-mono text-[12.5px] leading-relaxed"
+          tabIndex={0} // it scrolls, so the keyboard has to reach it
+          className="overflow-auto p-4 font-mono text-[12.5px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
           style={clipped ? { maxHeight } : undefined}
         >
           <code>{nodes}</code>
@@ -108,14 +111,13 @@ export function Command({ children }: { children: string }) {
   return (
     <div className="overflow-hidden rounded-lg border bg-muted/60">
       {swappable && (
-        <Tabs value={pm} onValueChange={(v) => { setPm(v); try { localStorage.setItem('befui-pm', v); } catch { /* storage can be blocked */ } window.dispatchEvent(new Event('befui-pm')); }}>
-          <TabsList variant="pill" className="m-1.5 mb-0">
-            {managers.map(([n]) => <TabsTrigger key={n} value={n} className="px-2.5 text-xs">{n}</TabsTrigger>)}
-          </TabsList>
-        </Tabs>
+        <Segmented
+          className="m-1.5 mb-0" aria-label="Package manager" value={pm} options={managers.map(([n]) => ({ value: n, label: n }))}
+          onValueChange={(v) => { setPm(v); try { localStorage.setItem('befui-pm', v); } catch { /* storage can be blocked */ } window.dispatchEvent(new Event('befui-pm')); }}
+        />
       )}
       <div className="flex items-center justify-between gap-3 py-1.5 pl-4 pr-1.5">
-        <code className="overflow-x-auto whitespace-nowrap font-mono text-[12.5px]">{text}</code>
+        <code tabIndex={0} className="overflow-x-auto whitespace-nowrap rounded font-mono text-[12.5px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50">{text}</code>
         <CopyButton value={text} className="size-7 shrink-0 border-transparent bg-transparent" />
       </div>
     </div>

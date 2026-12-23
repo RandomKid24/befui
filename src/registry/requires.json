@@ -217,6 +217,14 @@
     "reveal",
     "toast"
   ],
+  "block:deal-radar": [
+    "button",
+    "floating-stage",
+    "format",
+    "icons",
+    "segmented",
+    "toast"
+  ],
   "block:ecommerce-dashboard": [
     "app-shell",
     "avatar",
@@ -279,6 +287,14 @@
     "button",
     "icons",
     "input"
+  ],
+  "block:invoice-deck": [
+    "button",
+    "floating-stage",
+    "format",
+    "icons",
+    "segmented",
+    "toast"
   ],
   "block:invoice-page": [
     "button",
@@ -370,11 +386,25 @@
     "stepper",
     "switch"
   ],
+  "block:order-trail": [
+    "button",
+    "floating-stage",
+    "format",
+    "icons",
+    "number-stepper"
+  ],
   "block:otp-verify": [
     "button",
     "card",
     "icons",
     "otp-input"
+  ],
+  "block:people-wall": [
+    "avatar",
+    "button",
+    "floating-stage",
+    "icons",
+    "toast"
   ],
   "block:pricing-page": [
     "accordion",
@@ -438,6 +468,14 @@
     "input",
     "label",
     "password-input"
+  ],
+  "block:revenue-studio": [
+    "button",
+    "floating-stage",
+    "format",
+    "icons",
+    "number-stepper",
+    "select"
   ],
   "block:sales-dashboard": [
     "app-shell",
@@ -554,6 +592,15 @@
   ],
   "block:ward-board": [
     "button"
+  ],
+  "block:warehouse-floor": [
+    "button",
+    "floating-stage",
+    "format",
+    "icons",
+    "number-stepper",
+    "segmented",
+    "toast"
   ],
   "block:wealth-review": [
     "button",
@@ -815,6 +862,9 @@
     "icons",
     "stretch-nav",
     "theme-toggle"
+  ],
+  "floating-stage": [
+    "icons"
   ],
   "forecast-chart": [
     "area-chart",

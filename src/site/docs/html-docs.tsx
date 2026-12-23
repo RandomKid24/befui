@@ -44,7 +44,7 @@ export function HtmlLive({ html, wide }: { html: string; wide?: boolean }) {
     return () => { el.replaceChildren(); };
   }, [ready, html]);
   return (
-    <div className={cn('rounded-xl border bg-background', wide ? 'bg-muted/40 p-4 sm:p-6' : 'bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6 sm:p-10')}>
+    <div data-stage className={cn('rounded-xl border bg-background', wide ? 'bg-muted/40 p-4 sm:p-6' : 'bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6 sm:p-10')}>
       <style>{'[data-bef]{display:contents}[data-bef][style]{display:block}'}</style>
       <div ref={ref} className={cn('mx-auto min-h-40', wide ? 'w-full max-w-6xl' : 'flex flex-wrap items-center justify-center gap-4')} />
     </div>

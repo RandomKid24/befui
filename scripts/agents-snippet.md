@@ -1,16 +1,21 @@
 ## UI components (befui)
 
-This project uses [befui](https://github.com/RandomKid24/befui): copy-paste React components built on Radix, Tailwind 4 and CSS variables. Components live in `src/components/ui`, one file each, and are imported as `@/components/ui/<name>`.
+This project uses [befui](https://github.com/RandomKid24/befui): React components built on Radix, Tailwind 4 and CSS variables. Each is one file, copied into `src/components/ui` and imported as `@/components/ui/<name>`. Edit the copied files like any other file here.
+
+Work in this order, for any UI:
+1. **Find it.** Read the index once: https://befui.vercel.app/llms.txt. It says which component fits which job and lists every component, dashboard and block with one line and a link. With the `befui` MCP server, `list_components` with a few words does the same.
+2. **Read its page.** Open `https://befui.vercel.app/r/<name>.md` (screens: `block-<name>.md`), or call `get_component`. It has the props, the types, the import and a working example. Do not guess props, and do not read the full catalog (`llms-full.txt`) to find one component.
+3. **Add it.** `npx github:RandomKid24/befui add <name> [name...]`, or `add_components`. This also installs npm packages and the befui files it needs. There is no `befui` package on npm, so `npx befui` fails: use the `github:` form. Look in `src/components/ui` first, it may be there already.
+4. **Compose.** Before a whole page or dashboard, read https://befui.vercel.app/r/design.md (or call `get_design_rules`). Start from a finished screen when one is close.
+5. **Look at the result** in light, dark and at phone width before you call it done.
 
 Rules:
-- Before building any UI, check whether a befui component already exists. Full catalog with usage examples: https://raw.githubusercontent.com/RandomKid24/befui/main/public/llms-full.txt (short index: `llms.txt` in the same folder).
-- If a `befui` MCP server is connected (registered in `.mcp.json` by `init`), use its `list_components`, `get_component` (exact source, import and example; `format: "html"` gives `<bef-*>` tags and an HTML example), `get_html_rules`, `get_design_rules` and `add_components` tools instead of guessing.
-- Add a missing component with the CLI, never by retyping its code: `npx github:RandomKid24/befui add <name>` (several names allowed, `all` for everything). It also installs the npm packages and any befui components it depends on. There is no `befui` package on npm, so `npx befui` fails: use the `github:` form.
-- If the CLI or GitHub is blocked, fetch `https://raw.githubusercontent.com/RandomKid24/befui/main/public/r/<name>.json` (or the same `/r/<name>.json` path on the docs site) and write each `files[].content` to `src/<path>`. Do the same for every name in `requires` (almost always `icons`) and `npm i` its `deps`. Never replace a befui icon with lucide or another icon package: components import from `./icons`, so copy that file too.
-- Icons come from `@/components/ui/icons` (e.g. `import { SearchIcon } from '@/components/ui/icons'`). Do not add another icon package.
-- Style with the theme tokens (`bg-primary`, `text-muted-foreground`, `border`, ...). Do not hard-code colors, and do not add gradients.
-- Components that animate (loader, bottom-sheet, toast, ...) need keyframes in index.css. If one looks static or broken, run `npx github:RandomKid24/befui update`.
-- Colors: use theme tokens. Only `terminal`, `avatar` and `tag-manager` use fixed colors on purpose (dark terminal, per-name tints).
-- Merge classes with `cn` from `@/lib/utils`.
-- Edit copied component files freely; they belong to this project. To pull the latest version of one, re-run `add <name> --force` (this overwrites local edits).
-- No React in the page (plain HTML, htmx, server templates)? Use the `<bef-*>` custom elements from the HTML build instead: tag rules and an example per component are in https://raw.githubusercontent.com/RandomKid24/befui/main/public/llms-html.txt.
+- Never retype a component from memory, and never replace one with another library's.
+- Icons come from `@/components/ui/icons` (`import { SearchIcon } from '@/components/ui/icons'`; names in https://befui.vercel.app/r/icons.md). Do not add an icon package.
+- Style with the theme tokens (`bg-primary`, `text-muted-foreground`, `border`). Do not hard-code colours and do not add gradients. Merge classes with `cn` from `@/lib/utils`.
+- One thing on a screen is the most important: make it the largest. Status always has a word or an icon beside its colour. Design the empty state first.
+- A floating or spatial layout (a map, floor plan or timeline that fills the screen, with panels over it) fits things that have a place. It does not fit rows people compare, forms or settings. Details are in design.md.
+- An animated component that looks static or broken is missing its keyframes: run `npx github:RandomKid24/befui update`.
+- `add <name> --force` fetches the latest version of a file and overwrites local edits to it.
+- befui.vercel.app blocked? The same paths are under https://raw.githubusercontent.com/RandomKid24/befui/main/public/. CLI blocked? Write every `files[].content` of `r/<name>.json` to `src/<path>`, do the same for each name in `requires`, and `npm i` its `deps`.
+- No React in the page (plain HTML, htmx, server templates)? Use the `<bef-*>` tags: https://befui.vercel.app/llms-html.txt.

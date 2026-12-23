@@ -210,20 +210,64 @@ function writeMcpConfig() {
   ok('MCP server registered in .mcp.json (restart your AI tool to pick it up).');
 }
 
+/**
+ * Every word must appear in the name, title, keywords, group or description, in any order; where it appears decides the
+ * rank. When nothing has all the words, the entries with most of them come back, marked `near`.
+ */
+function search(items, query) {
+  const words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/(?<!s)s$/, '') : w));
+  if (!words.length) return items;
+  const scored = items.map((i) => {
+    const name = i.name.replace('block:', '');
+    const fields = [[`${name} ${name.replaceAll('-', '')}`, 8], [i.title, 6], [(i.keywords ?? []).join(' '), 4], [i.group, 3], [i.description, 1]].map(([t, points]) => [t.toLowerCase(), points]);
+    // short words ("ui", "map") only count at the start of a word, and a whole word beats a part of one
+    const points = words.map((w) => Math.max(0, ...fields.map(([t, p]) => ((w.length > 3 ? t.includes(w) : new RegExp(`\\b${w}`).test(t)) ? p + (new RegExp(`\\b${w}s?\\b`).test(t) ? 1 : 0) : 0))));
+    const exact = name === query.trim().toLowerCase().replace(/ +/g, '-') ? 100 : 0;
+    return { i, hits: points.filter(Boolean).length, score: exact + points.reduce((a, b) => a + b, 0) };
+  });
+  const most = Math.max(...scored.map((s) => s.hits));
+  if (!most) return [];
+  return scored.filter((s) => s.hits === most).sort((a, b) => b.score - a.score || a.i.name.length - b.i.name.length).map((s) => ({ ...s.i, near: most < words.length }));
+}
+
 /** Minimal MCP server over stdio (newline-delimited JSON-RPC): lets an AI list, read and add befui components. */
 async function mcp() {
-  const index = async () => /^https?:/.test(from) ? (await fetch(`${from}/index.json`)).json() : JSON.parse(readFileSync(join(from, 'index.json'), 'utf8'));
+  const read = async (file) => {
+    if (!/^https?:/.test(from)) return readFileSync(join(from, file), 'utf8');
+    const r = await fetch(`${from}/${file}`);
+    if (!r.ok) throw new Error(`${file}: ${r.status}`);
+    return r.text();
+  };
+  const index = async () => JSON.parse(await read('index.json'));
   const text = (t) => ({ content: [{ type: 'text', text: t }] });
+  const line = (i) => `${i.name} (${i.group}): ${i.description}`;
   const tools = {
     list_components: {
-      description: 'List every befui component and block with group and description.',
-      schema: { type: 'object', properties: { query: { type: 'string', description: 'optional filter on name, group or description' } } },
-      run: async ({ query }) => text((await index()).filter((i) => !query || `${i.name} ${i.group} ${i.description}`.toLowerCase().includes(query.toLowerCase())).map((i) => `${i.name} (${i.group}): ${i.description}`).join('\n')),
+      description: 'Find befui components, dashboards and blocks. Pass a few words for what you need ("date range", "tree select", "crm dashboard"); all words must match, in any order, best match first. Without a query it lists everything, which is long.',
+      schema: { type: 'object', properties: { query: { type: 'string', description: 'a few words for the job, e.g. "table filter" or "stock dashboard"' } } },
+      run: async ({ query }) => {
+        const found = search(await index(), query ?? '');
+        if (!found.length) return text(`Nothing matches "${query}". Try one word for the job, or read https://befui.vercel.app/llms.txt.`);
+        if (found[0].near) return text(`Nothing has all of "${query}". Closest:\n${found.slice(0, 12).map(line).join('\n')}`);
+        return text(found.map(line).join('\n'));
+      },
     },
     get_component: {
-      description: 'Get the exact source, usage example, npm packages and import path of one befui component (blocks are "block:<name>"). Pass format "html" for plain HTML/htmx projects (the <bef-*> tags and an HTML example) or "flutter" for Android and iOS apps (the Dart widget, its example and how to add it).',
-      schema: { type: 'object', properties: { name: { type: 'string' }, format: { type: 'string', enum: ['react', 'html', 'flutter'], description: 'react (default), html or flutter (Android and iOS widgets)' } }, required: ['name'] },
-      run: async ({ name, format }) => {
+      description: 'Everything needed to use one befui component: when to use it, import, props with their types and defaults, and a working example (dashboards and blocks are "block:<name>"). Pass source: true only when you must read or change the file itself. Pass format "html" for plain HTML/htmx projects (the <bef-*> tags and an HTML example) or "flutter" for Android and iOS apps (the Dart widget, its example and how to add it).',
+      schema: { type: 'object', properties: { name: { type: 'string' }, format: { type: 'string', enum: ['react', 'html', 'flutter'], description: 'react (default), html or flutter (Android and iOS widgets)' }, source: { type: 'boolean', description: 'add the full source file (React only)' } }, required: ['name'] },
+      run: async ({ name, format, source }) => {
+        const all = await index();
+        if (!validName(name) || !all.some((i) => i.name === name)) {
+          const block = all.some((i) => i.name === `block:${name}`) ? [{ name: `block:${name}` }] : [];
+          const near = [...new Set([...block, ...search(all, String(name))].map((i) => i.name))].slice(0, 6);
+          return { ...text(`No component is named "${name}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ''} Search with list_components.`), isError: true };
+        }
+        if (!format || format === 'react') {
+          const page = await read(`${name.replace(':', '-')}.md`);
+          if (!source) return text(page);
+          const c = await load(name);
+          return text(`${page}\n## Source (${c.files[0].path})\n\n\`\`\`tsx\n${c.files[0].content}\n\`\`\`\n`);
+        }
         const c = await load(name);
         if (format === 'flutter') {
           if (!c.flutter) return { ...text(`"${name}" has no Flutter version yet. Use list_components to see which have one (flutter: true).`), isError: true };
@@ -233,7 +277,7 @@ async function mcp() {
           if (!c.htmlExample) return { ...text(`"${name}" has no HTML example (blocks are React only). Use format "react".`), isError: true };
           return text(`# ${c.title} (${c.name}), HTML\n${c.description}\n\nTags: ${c.tags.map((t) => `<${t}>`).join(' ')}\n\nExample:\n\n\`\`\`html\n${c.htmlExample}\n\`\`\`\n\nProps are attributes in kebab-case; :name="json" for non-strings; function props need element.props. Call get_html_rules for the full rules.`);
         }
-        return text(`# ${c.title} (${c.name})\n${c.description}\n\nImport: import { ${(c.exports ?? []).join(', ')} } from '@/${c.name.startsWith('block:') ? `blocks/${c.name.slice(6)}` : `components/ui/${c.name}`}'\nAlso needs: ${c.requires.join(', ') || 'none'}\nnpm packages: ${c.deps.join(', ') || 'none'}\n\n## Example\n${c.example || '(none)'}\n\n## Source (${c.files[0].path})\n${c.files[0].content}`);
+        return { ...text(`Unknown format "${format}". Use react, html or flutter.`), isError: true };
       },
     },
     get_html_rules: {
@@ -246,7 +290,7 @@ async function mcp() {
       },
     },
     get_design_rules: {
-      description: 'How to compose a befui screen that looks designed, not bland: hierarchy, surfaces, colour for status, empty states, rows, demo data. Read once before building any page or dashboard.',
+      description: 'How to compose a befui screen that looks designed, not bland: picking a layout, when a floating one fits, hierarchy, surfaces, colour for status, empty states, rows, demo data. Read once before building any page or dashboard.',
       schema: { type: 'object', properties: {} },
       run: async () => {
         try {
@@ -264,7 +308,7 @@ async function mcp() {
       },
     },
     add_components: {
-      description: 'Copy befui components (and what they depend on) into the current project and install npm packages. Same as "befui add".',
+      description: 'Copy befui components (and what they depend on) into the current project and install npm packages. Dashboards and blocks are "block:<name>". Same as "befui add".',
       schema: { type: 'object', properties: { names: { type: 'array', items: { type: 'string' } }, force: { type: 'boolean' } }, required: ['names'] },
       run: async ({ names, force }) => {
         const r = spawnSync(process.execPath, [process.argv[1], 'add', ...names, ...(force ? ['--force'] : []), ...(has('from') ? ['--from', from] : []), ...(has('dir') ? ['--dir', dir] : [])], { encoding: 'utf8' });

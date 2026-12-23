@@ -75,3 +75,37 @@ What looking and testing caught: a sold seat shown as chosen in two demos, "0 le
 Decisions: the seat and asset colours come from the colour-blindness validator, with a label or bar beside every colour. The home page now opens its screens with the new ones.
 
 Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark at phone width was not read. Not tested with a screen reader or on a real phone. In Flutter, the annotated figure has pins and a list but no side labels, the grid has no range selection, the roster is tap only, and CSV import needs your own file picker.
+
+---
+
+# Round of 23 December 2026, version 1.31.0
+
+**Asked for:** unusual layouts (floating, layered) on real ERP and CRM screens, a better home page with parallax, less confusing docs pages after looking at how others do it, better files for AI tools, no "own it" wording.
+
+## What was looked at
+- Dribbble: 84 ERP, CRM, HR, stock and floating-panel shots, then 37 from the plain "dashboard" search. Most are a sidebar, four number tiles and a chart. Worth learning from: panels floating over a map, a warehouse drawn in 3D, a dark panel overlapping a light screen, solid colour tiles with hatching and very large numbers, cards standing in depth.
+- Docs sites opened and compared page by page: shadcn, HeroUI, Base UI, Mantine. They list 4 to 8 header links, show a component as one scroll with its code directly under the preview, give blocks the full width, and offer each page as plain text for AI tools.
+- Ours had 11 header links repeated in the sidebar, up to three search boxes, and tabs inside tabs.
+
+## Decisions
+| Decision | Why |
+|---|---|
+| Seven header links; the rest sits under Docs | Nothing is listed twice, so a link means one thing |
+| One search (Ctrl K), one filter on the list page | Three search boxes did three different things |
+| A component page is one scroll: see, install, variants, props, source | Tabs hid the variants and the code from people who did not click |
+| Props tables come from the types in the source | Written by hand they would drift |
+| Blocks and dashboards use the full width, and open on their own page | Floating layouts need room, and a frame in a frame is hard to judge |
+| Lists of screens show pictures, not live screens | 65 live screens on one page were slow |
+| The home page leads with screens: "Start from a finished screen" | The screens are what others do not have; the parts follow from them |
+| Depth from the pointer and CSS scroll timelines only | No script runs while scrolling, and no loop draws attention for nothing |
+| The hero holds still while a piece is being used | A moving target is annoying to click |
+| llms.txt is an index of small pages | Reading one 467 KB file first cost an agent most of its memory |
+
+## Result
+- Six dashboards, each with a tested rule: warehouse floor, order trail, deal radar (panels floating over a scene), and revenue studio, people wall, invoice deck (solid colour, very large numbers, overlapping panels). New component: floating stage.
+- 637 web tests pass. Contrast measured on the six screens in light and dark at 1440 and 390: no failures, though text over drawings could not all be judged by the tool. Axe on 13 site pages in light and dark: one thing left, white on the red button in dark (3.67 to 1), known from before.
+- Home page scrolled twice from top to bottom with the graphics card on: no frame over 30 ms.
+- The font no longer holds up the first paint.
+- llms.txt went from 90 KB to 57 KB and links to one page per component, usually 2 to 4 KB, with props read from the source. 319 of 326 components have props listed; the other seven take none of their own.
+
+**Gaps:** floating stage has no Flutter version. Scroll depth needs a browser with scroll timelines; others get the finished positions. Not tested on a real phone or with a screen reader. Installing the AI skill from GitHub is untested, only from a local folder.

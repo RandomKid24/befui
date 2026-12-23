@@ -113,19 +113,19 @@ export function Playground({ slug }: { slug: string }) {
       <div className="grid content-start gap-4 border-t bg-muted/40 p-4 lg:border-l lg:border-t-0">
         {spec.controls.map((c) => (
           <div key={c.key} className="grid gap-1.5">
-            <label className="text-xs font-medium text-muted-foreground">{c.key}</label>
+            <span className="text-xs font-medium text-muted-foreground">{c.key}</span>
             {c.type === 'select' && c.options.length <= 4 && (
-              <Segmented className="w-fit" value={String(v[c.key])} onValueChange={(x) => set(c.key, x)} options={c.options.map((o) => ({ value: o, label: o }))} />
+              <Segmented aria-label={c.key} className="w-fit" value={String(v[c.key])} onValueChange={(x) => set(c.key, x)} options={c.options.map((o) => ({ value: o, label: o }))} />
             )}
             {c.type === 'select' && c.options.length > 4 && (
               <Select value={String(v[c.key])} onValueChange={(x) => set(c.key, x)}>
-                <SelectTrigger className="h-8 text-[13px]"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={c.key} className="h-8 text-[13px]"><SelectValue /></SelectTrigger>
                 <SelectContent>{c.options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
               </Select>
             )}
-            {c.type === 'boolean' && <Switch checked={!!v[c.key]} onCheckedChange={(x) => set(c.key, x)} />}
-            {c.type === 'text' && <Input value={String(v[c.key])} onChange={(e) => set(c.key, e.target.value)} className="h-8 text-[13px]" />}
-            {c.type === 'number' && <Slider value={Number(v[c.key])} min={c.min} max={c.max} onValueChange={(x) => set(c.key, x)} />}
+            {c.type === 'boolean' && <Switch aria-label={c.key} checked={!!v[c.key]} onCheckedChange={(x) => set(c.key, x)} />}
+            {c.type === 'text' && <Input aria-label={c.key} value={String(v[c.key])} onChange={(e) => set(c.key, e.target.value)} className="h-8 text-[13px]" />}
+            {c.type === 'number' && <Slider aria-label={c.key} value={Number(v[c.key])} min={c.min} max={c.max} onValueChange={(x) => set(c.key, x)} />}
           </div>
         ))}
       </div>

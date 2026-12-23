@@ -4,21 +4,27 @@ import { axe } from 'vitest-axe';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import BoxOffice, { bestPrice, willSell } from '@/dashboards/box-office';
 import BusDepot, { charge, enough } from '@/dashboards/bus-depot';
+import DealRadar from '@/dashboards/deal-radar';
 import EnergyDay from '@/dashboards/energy-day';
 import IncidentRoom from '@/dashboards/incident-room';
+import InvoiceDeck from '@/dashboards/invoice-deck';
 import KitchenPass from '@/dashboards/kitchen-pass';
+import OrderTrail from '@/dashboards/order-trail';
+import PeopleWall from '@/dashboards/people-wall';
 import ReorgPlanner from '@/dashboards/reorg-planner';
+import RevenueStudio from '@/dashboards/revenue-studio';
 import TowerSection from '@/dashboards/tower-section';
 import TrainLoader, { loadRest, refuse } from '@/dashboards/train-loader';
 import TurbineCheck, { blocked, lost, safeStarts } from '@/dashboards/turbine-check';
 import WardBoard from '@/dashboards/ward-board';
+import WarehouseFloor from '@/dashboards/warehouse-floor';
 import WealthReview, { hundred, rebalance } from '@/dashboards/wealth-review';
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe('dashboards', () => {
-  it.each(Object.entries({ BoxOffice, BusDepot, EnergyDay, IncidentRoom, KitchenPass, ReorgPlanner, TowerSection, TrainLoader, TurbineCheck, WardBoard, WealthReview }))('%s has no accessibility violations', async (_, Demo: React.ComponentType) => {
+  it.each(Object.entries({ BoxOffice, BusDepot, DealRadar, EnergyDay, IncidentRoom, InvoiceDeck, KitchenPass, OrderTrail, PeopleWall, ReorgPlanner, RevenueStudio, TowerSection, TrainLoader, TurbineCheck, WarehouseFloor, WardBoard, WealthReview }))('%s has no accessibility violations', async (_, Demo: React.ComponentType) => {
     const { container } = render(<Demo />);
     expect((await axe(container, { rules: { region: { enabled: false }, 'heading-order': { enabled: false } } })).violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
   });

@@ -1,21 +1,20 @@
 import * as React from 'react';
+import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { components } from '@/registry';
 import { cn } from '@/lib/utils';
 import { CodeBlock, Command } from './code';
+import { PrevNext, h1, h2 } from '@/site/pages/parts';
 import { Link } from '@/site/shell/router';
 import { FlutterShot, examples, snake, useText, widgets } from './flutter-docs';
 import { hasFlutter, hasHtml, platformList } from './platform-lists';
 import { HtmlLive, demos, styles } from './html-docs';
 
-const h1 = 'text-3xl font-semibold tracking-tight sm:text-4xl';
-const h2 = 'mt-12 mb-4 scroll-mt-20 text-xl font-semibold tracking-tight';
 
 export type Platform = 'react' | 'html' | 'flutter';
 
-/** React, HTML and Flutter versions of one component, side by side as page tabs. */
 /** Start downloading what the other tab needs as soon as the pointer is near it, so the switch feels instant. */
 function warm(id: Platform, slug: string) {
   if (id === 'html') {
@@ -28,46 +27,34 @@ function warm(id: Platform, slug: string) {
   }
 }
 
-export function PlatformTabs({ slug, active, children }: { slug: string; active: Platform; children?: React.ReactNode }) {
-  const items: [Platform, string, string, boolean][] = [
-    ['react', 'React', `/components/${slug}`, true],
-    ['html', 'HTML', `/html/${slug}`, hasHtml(slug)],
-    ['flutter', 'Flutter', `/flutter/${slug}`, hasFlutter(slug)],
-  ];
+const PLATFORMS: [Platform, string, string][] = [['react', 'React', '/components'], ['html', 'HTML', '/html'], ['flutter', 'Flutter', '/flutter']];
+
+/** The top of every component page, the same on all three platforms: where you are, the name, what it is, and the platform switch. */
+export function ComponentHead({ slug, active, about, children }: { slug: string; active: Platform; about?: string; children?: React.ReactNode }) {
+  const c = components.find((x) => x.slug === slug)!;
+  const has = { react: true, html: hasHtml(slug), flutter: hasFlutter(slug) };
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-3">
-    <nav aria-label="Platform" className="inline-flex h-10 items-center gap-1 rounded-lg bg-secondary p-1">
-      {items.filter((i) => i[3]).map(([id, label, to]) => (
-        <Link
-          key={id}
-          to={to}
-          aria-current={id === active ? 'page' : undefined}
-          onPointerEnter={() => warm(id, slug)}
-          onTouchStart={() => warm(id, slug)}
-          onFocus={() => warm(id, slug)}
-          className={cn('rounded-md px-3 py-1 text-[13px] font-medium transition-colors', id === active ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
-        >
-          {label}
-        </Link>
-      ))}
-    </nav>
-    {children}
-    </div>
+    <header>
+      <Breadcrumb className="mb-3" items={[{ label: 'Components', href: '#/components' }, { label: c.category, href: `#/groups/${c.category.toLowerCase()}` }]} />
+      <h1 className={h1}>{c.name}{c.isNew && <Badge variant="primary" className="ml-3 align-middle">New</Badge>}</h1>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{about || c.description}</p>
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b">
+        <nav aria-label="Platform" className="flex gap-6">
+          {PLATFORMS.filter(([id]) => has[id]).map(([id, label, base]) => (
+            <Link
+              key={id} to={`${base}/${slug}`} aria-current={id === active ? 'page' : undefined}
+              onPointerEnter={() => warm(id, slug)} onTouchStart={() => warm(id, slug)} onFocus={() => warm(id, slug)}
+              className="-mb-px rounded-t border-b-2 border-transparent pb-2.5 pt-1 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:border-primary aria-[current=page]:text-foreground"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {children && <div className="flex items-center gap-1.5 pb-2">{children}</div>}
+      </div>
+    </header>
   );
 }
-
-function PrevNext({ list, slug, base }: { list: { slug: string; name: string }[]; slug: string; base: string }) {
-  const i = list.findIndex((x) => x.slug === slug);
-  const prev = list[i - 1];
-  const next = list[i + 1];
-  return (
-    <div className="mt-16 flex items-center justify-between gap-3 border-t pt-6">
-      {prev ? <Button asChild variant="outline"><Link to={`${base}/${prev.slug}`}>← {prev.name}</Link></Button> : <span />}
-      {next ? <Button asChild variant="outline"><Link to={`${base}/${next.slug}`}>{next.name} →</Link></Button> : <span />}
-    </div>
-  );
-}
-
 
 /* --------------------------------------------------------------- Flutter */
 
@@ -147,21 +134,18 @@ export function FlutterComponentPage({ slug }: { slug: string }) {
   const list = platformList('flutter');
   return (
     <article className="max-w-4xl">
-      <Breadcrumb className="mb-4" items={[{ label: 'Flutter', href: '#/flutter' }, { label: c.category }, { label: c.name }]} />
-      <h1 className={h1}>{c.name}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{info?.doc || c.description}</p>
-      <PlatformTabs slug={slug} active="flutter" />
+      <ComponentHead slug={slug} active="flutter" about={info?.doc} />
 
       <FlutterPreview slug={slug} />
 
-      <h2 className={h2}>Add it</h2>
+      <h2 className={h2}>Install</h2>
       <p className="mb-3 text-[13px] text-muted-foreground">In the folder with your pubspec.yaml. It also copies the theme, core and icon files this widget needs:</p>
       <Command>{`npx github:RandomKid24/befui add ${slug} --flutter`}</Command>
       <p className="mt-3 text-[13px] text-muted-foreground">
         New to befui on Flutter? <Link to="/flutter" className="font-medium text-primary hover:underline">Set the theme once</Link>, then every widget works.
       </p>
 
-      <h2 className={h2}>Use it</h2>
+      <h2 className={h2}>Example</h2>
       <Tabs value={tab === 'example' && !code ? 'source' : tab} onValueChange={setTab} className="min-w-0">
         <TabsList variant="pill">
           {code && <TabsTrigger value="example">Example</TabsTrigger>}
@@ -214,16 +198,13 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
   const list = platformList('html');
   return (
     <article className="max-w-4xl">
-      <Breadcrumb className="mb-4" items={[{ label: 'HTML', href: '#/html' }, { label: c.category }, { label: c.name }]} />
-      <h1 className={h1}>{c.name}</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{c.description}</p>
-      <PlatformTabs slug={slug} active="html" />
+      <ComponentHead slug={slug} active="html" />
 
       <div className="mt-8">
         {html !== null && <HtmlLive html={html} wide={c.wide} />}
       </div>
 
-      <h2 className={h2}>Add it</h2>
+      <h2 className={h2}>Install</h2>
       <p className="mb-3 text-[13px] text-muted-foreground">
         One stylesheet and one script on the page, then use the <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">&lt;{tag}&gt;</code> tag. The component's code loads only when it is on screen.{' '}
         <Link to="/html" className="font-medium text-primary hover:underline">How props map</Link>
@@ -234,7 +215,7 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
         code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RandomKid24/befui@main/cdn/befui.css">\n<script type="module" src="https://cdn.jsdelivr.net/gh/RandomKid24/befui@main/cdn/befui.js"></script>`}
       />
 
-      <h2 className={h2}>Use it</h2>
+      <h2 className={h2}>Example</h2>
       <Tabs defaultValue="html" className="min-w-0">
         <TabsList variant="pill">
           <TabsTrigger value="html">HTML</TabsTrigger>
