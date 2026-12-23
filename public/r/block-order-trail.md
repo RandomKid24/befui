@@ -22,16 +22,28 @@ import OrderTrail from '@/blocks/order-trail';
 
 The file lands in `src/blocks/order-trail.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+## Props
+
+### OrderTrail
+Wants one sales order with its deliveries, each with its invoice if there is one. Pass the saved order back after a callback: it replaces what is on screen, with the real numbers.
+
+- `order`: `Order`, default `START`
+- `today`: `string`, default `TODAY`. yyyy-mm-dd
+- `onSend`: `(orderId: string, qty: number) => void`
+- `onStock`: `(orderId: string, qty: number) => void`. New stock came in for what is left
+- `onBill`: `(tripId: string, amount: number) => void`
+- `onPaid`: `(tripId: string, amount: number) => void`
+
 ## Types
 
 ```ts
-type Order = { qty: number; price: number; stock: number; trips: Trip[] };
+type Order = { id: string; who: string; what: string; unit: string; day: string; qty: number; price: number; stock: number; terms: number; trips: Trip[] };
 
-type Trip = { id: string; qty: number; day: string; bill?: { id: string; paid: number; late: number } };
+type Trip = { id: string; qty: number; day: string; signed?: boolean; bill?: { id: string; paid: number; late: number; how?: string } };
 ```
 
 ## Functions
 
-- `trail({ qty, price, trips }: Order)`: Where the order's money stands. You can only bill what was sent, and only collect what was billed.
+- `trail({ qty, price, trips }: Pick<Order, 'qty' | 'price' | 'trips'>)`: Where the order's money stands. You can only bill what was sent, and only collect what was billed.
 
 Source: https://befui.vercel.app/r/block-order-trail.json (`files[0].content`).

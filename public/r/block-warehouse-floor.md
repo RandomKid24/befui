@@ -22,10 +22,20 @@ import WarehouseFloor from '@/blocks/warehouse-floor';
 
 The file lands in `src/blocks/warehouse-floor.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md), [segmented](https://befui.vercel.app/r/segmented.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+## Props
+
+### WarehouseFloor
+Wants one row per rack, in floor order (12 are drawn at a time). Pass [] while loading; a new array replaces what is on order, the unsent order stays.
+
+- `racks`: `Rack[]`, default `RACKS`
+- `name`: `string`, default `'Kharadi warehouse'`
+- `today`: `string`, default `TODAY`. yyyy-mm-dd
+- `onOrder`: `(lines: { id: string; qty: number }[], placed: boolean) => void`. The lines of an order that was placed, by rack id. `placed` is false when it is undone
+
 ## Types
 
 ```ts
-type Rack = { id: string; item: string; stock: number; room: number; use: number; wait: number; box: number; cost: number; idle: number; from: string };
+type Rack = { id: string; item: string; stock: number; room: number; use: number; wait: number; box: number; cost: number; idle: number; from: string; coming?: number };
 ```
 
 ## Functions

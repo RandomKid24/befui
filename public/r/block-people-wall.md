@@ -20,14 +20,25 @@ import PeopleWall from '@/blocks/people-wall';
 <PeopleWall />
 ```
 
-The file lands in `src/blocks/people-wall.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [icons](https://befui.vercel.app/r/icons.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+The file lands in `src/blocks/people-wall.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+## Props
+
+### PeopleWall
+Two weeks of who is in. Wants the teams, the leave that is agreed and the leave that waits for an answer; it finds the days that go wrong and the first dates that fit.
+
+- `teams`: `Team[]`, default `TEAMS`
+- `booked`: `Leave[]`, default `BOOKED`
+- `asks`: `Leave[]`, default `ASKS`
+- `monday`: `string`, default `MONDAY`. The first day shown, a Monday (yyyy-mm-dd)
+- `onAnswer`: `(leave: Leave, yes: boolean) => void`. Someone got a yes. `leave.from` is another day than asked for when other dates were offered. `yes` is false when it is undone
 
 ## Types
 
 ```ts
-type Leave = { who: string; team: string; from: number; days: number; why: string };
-
 type Team = { id: string; size: number; need: number };
+
+type Leave = { id?: string; who: string; team: string; from: number; days: number; why: string };
 ```
 
 ## Functions

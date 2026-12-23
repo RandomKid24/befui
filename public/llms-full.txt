@@ -25725,16 +25725,28 @@ import DealRadar from '@/blocks/deal-radar';
 
 The file lands in `src/blocks/deal-radar.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+### Props
+
+#### DealRadar
+Wants every open deal, one row each. Pass [] while loading; a new array replaces what was changed on screen.
+
+- `deals`: `Deal[]`, default `DEALS`
+- `target`: `number`, default `TARGET`. What the next 30 days should bring in
+- `onMove`: `(id: string, days: number) => void`. A deal was dragged, or moved with the arrow keys, to close in `days` days
+- `onCalled`: `(id: string) => void`
+- `onWon`: `(id: string, won: boolean) => void`. `won` is false when it is undone
+
 ### Types
 
 ```ts
-type Deal = { id: string; who: string; what: string; rep: number; value: number; days: number; quiet: number; stage: string; odds: number; next: string };
+type Deal = { id: string; who: string; what: string; rep: string; value: number; days: number; quiet: number; stage: string; odds: number; next: string };
 ```
 
 ### Functions
 
 - `chance(d: Deal)`: The chance a deal closes: by its stage, and half that once nobody has spoken for two weeks.
 - `forecast(deals: Deal[], days = 30)`: What the next `days` should bring in.
+- `layout(deals: Deal[])`: Where every deal sits: each rep has an equal slice, and a deal keeps its angle in it, so it only ever moves in or out. With many deals the bubbles shrink, and deals that close together sit apart.
 
 Source: https://befui.vercel.app/r/block-deal-radar.json (`files[0].content`).
 
@@ -25992,15 +26004,30 @@ import InvoiceDeck from '@/blocks/invoice-deck';
 
 The file lands in `src/blocks/invoice-deck.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+### Props
+
+#### InvoiceDeck
+Will there be enough on the day of the big payment, and whom to ask for money first. Wants the unpaid invoices, the bank balance and what goes out each week.
+
+- `invoices`: `Invoice[]`, default `START`
+- `bank`: `number`, default `BANK`
+- `plan`: `Week[]`, default `WEEKS`. The coming weeks, this one first. The one with the largest `out` is the big payment
+- `big`: `string`, default `'Salaries'`. What the big payment is for
+- `onRemind`: `(id: string) => void`
+- `onPromise`: `(id: string, week?: number) => void`. They said when they will pay: the week, or nothing when that was taken back
+- `onPaid`: `(id: string, paid: boolean) => void`. `paid` is false when it is undone
+
 ### Types
 
 ```ts
 type Invoice = { id: string; who: string; what: string; amount: number; late: number; reminded: number; today?: boolean; promised?: number };
+
+type Week = { label: string; out: number };
 ```
 
 ### Functions
 
-- `cash(invoices: Invoice[], bank = BANK)`: Money left at the end of each week. Only paid and promised money counts, never hope.
+- `cash(invoices: Invoice[], bank = BANK, weeks = WEEKS)`: Money left at the end of each week. Only paid and promised money counts, never hope.
 - `worthChasing(invoices: Invoice[], gap: number)`: The fewest late invoices, largest first, that would close a gap. All of them if even that is not enough.
 - `nextStep(i: Invoice)`: Kind for a week, firm for a month, then pick up the phone. A promise is left alone.
 
@@ -26116,17 +26143,29 @@ import OrderTrail from '@/blocks/order-trail';
 
 The file lands in `src/blocks/order-trail.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+### Props
+
+#### OrderTrail
+Wants one sales order with its deliveries, each with its invoice if there is one. Pass the saved order back after a callback: it replaces what is on screen, with the real numbers.
+
+- `order`: `Order`, default `START`
+- `today`: `string`, default `TODAY`. yyyy-mm-dd
+- `onSend`: `(orderId: string, qty: number) => void`
+- `onStock`: `(orderId: string, qty: number) => void`. New stock came in for what is left
+- `onBill`: `(tripId: string, amount: number) => void`
+- `onPaid`: `(tripId: string, amount: number) => void`
+
 ### Types
 
 ```ts
-type Order = { qty: number; price: number; stock: number; trips: Trip[] };
+type Order = { id: string; who: string; what: string; unit: string; day: string; qty: number; price: number; stock: number; terms: number; trips: Trip[] };
 
-type Trip = { id: string; qty: number; day: string; bill?: { id: string; paid: number; late: number } };
+type Trip = { id: string; qty: number; day: string; signed?: boolean; bill?: { id: string; paid: number; late: number; how?: string } };
 ```
 
 ### Functions
 
-- `trail({ qty, price, trips }: Order)`: Where the order's money stands. You can only bill what was sent, and only collect what was billed.
+- `trail({ qty, price, trips }: Pick<Order, 'qty' | 'price' | 'trips'>)`: Where the order's money stands. You can only bill what was sent, and only collect what was billed.
 
 Source: https://befui.vercel.app/r/block-order-trail.json (`files[0].content`).
 
@@ -26270,14 +26309,25 @@ import PeopleWall from '@/blocks/people-wall';
 <PeopleWall />
 ```
 
-The file lands in `src/blocks/people-wall.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [icons](https://befui.vercel.app/r/icons.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+The file lands in `src/blocks/people-wall.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### PeopleWall
+Two weeks of who is in. Wants the teams, the leave that is agreed and the leave that waits for an answer; it finds the days that go wrong and the first dates that fit.
+
+- `teams`: `Team[]`, default `TEAMS`
+- `booked`: `Leave[]`, default `BOOKED`
+- `asks`: `Leave[]`, default `ASKS`
+- `monday`: `string`, default `MONDAY`. The first day shown, a Monday (yyyy-mm-dd)
+- `onAnswer`: `(leave: Leave, yes: boolean) => void`. Someone got a yes. `leave.from` is another day than asked for when other dates were offered. `yes` is false when it is undone
 
 ### Types
 
 ```ts
-type Leave = { who: string; team: string; from: number; days: number; why: string };
-
 type Team = { id: string; size: number; need: number };
+
+type Leave = { id?: string; who: string; team: string; from: number; days: number; why: string };
 ```
 
 ### Functions
@@ -26396,6 +26446,23 @@ import RevenueStudio from '@/blocks/revenue-studio';
 ```
 
 The file lands in `src/blocks/revenue-studio.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md), [select](https://befui.vercel.app/r/select.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### RevenueStudio
+Wants the steps in order, with how many got that far. It works out where most stop and what a change would bring.
+
+- `steps`: `Step[]`, default `STEPS`
+- `deal`: `number`, default `550_000`. What one paid order brings in on average
+- `goal`: `number`, default `30_000_000`. What the period should bring in
+- `period`: `string`, default `'This quarter'`
+- `onRemind`: `(step: string) => void`. Someone wants to write to everyone who waits too long at a step
+
+### Types
+
+```ts
+interface Step { name: string; many: string; next: string; n: number; waiting: number[]; why: [string, number][] }
+```
 
 ### Functions
 
@@ -26807,10 +26874,20 @@ import WarehouseFloor from '@/blocks/warehouse-floor';
 
 The file lands in `src/blocks/warehouse-floor.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md), [segmented](https://befui.vercel.app/r/segmented.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+### Props
+
+#### WarehouseFloor
+Wants one row per rack, in floor order (12 are drawn at a time). Pass [] while loading; a new array replaces what is on order, the unsent order stays.
+
+- `racks`: `Rack[]`, default `RACKS`
+- `name`: `string`, default `'Kharadi warehouse'`
+- `today`: `string`, default `TODAY`. yyyy-mm-dd
+- `onOrder`: `(lines: { id: string; qty: number }[], placed: boolean) => void`. The lines of an order that was placed, by rack id. `placed` is false when it is undone
+
 ### Types
 
 ```ts
-type Rack = { id: string; item: string; stock: number; room: number; use: number; wait: number; box: number; cost: number; idle: number; from: string };
+type Rack = { id: string; item: string; stock: number; room: number; use: number; wait: number; box: number; cost: number; idle: number; from: string; coming?: number };
 ```
 
 ### Functions

@@ -22,6 +22,23 @@ import RevenueStudio from '@/blocks/revenue-studio';
 
 The file lands in `src/blocks/revenue-studio.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md), [select](https://befui.vercel.app/r/select.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
+## Props
+
+### RevenueStudio
+Wants the steps in order, with how many got that far. It works out where most stop and what a change would bring.
+
+- `steps`: `Step[]`, default `STEPS`
+- `deal`: `number`, default `550_000`. What one paid order brings in on average
+- `goal`: `number`, default `30_000_000`. What the period should bring in
+- `period`: `string`, default `'This quarter'`
+- `onRemind`: `(step: string) => void`. Someone wants to write to everyone who waits too long at a step
+
+## Types
+
+```ts
+interface Step { name: string; many: string; next: string; n: number; waiting: number[]; why: [string, number][] }
+```
+
 ## Functions
 
 - `whatIf(counts: readonly number[], step: number, more: number)`: The whole funnel again if `more` of every 100 at one step went on. Later steps keep their own rate.

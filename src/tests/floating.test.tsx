@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { keepInside } from '@/components/ui/floating-stage';
 import DealRadar, { chance, forecast } from '@/dashboards/deal-radar';
 import InvoiceDeck, { cash, nextStep, worthChasing, type Invoice } from '@/dashboards/invoice-deck';
@@ -35,7 +35,7 @@ describe('floating dashboards', () => {
   });
 
   it('order trail: only sent goods can be billed, and only billed ones collected', () => {
-    const t = trail({ qty: 10, price: 100, stock: 0, trips: [{ id: 'a', qty: 4, day: '', bill: { id: 'i', paid: 100, late: 0 } }, { id: 'b', qty: 3, day: '' }] });
+    const t = trail({ qty: 10, price: 100, trips: [{ id: 'a', qty: 4, day: '', bill: { id: 'i', paid: 100, late: 0 } }, { id: 'b', qty: 3, day: '' }] });
     expect(t).toMatchObject({ value: 1000, sent: 7, billed: 4, paid: 100, toSend: 300, toBill: 300, toCollect: 300 });
     render(<OrderTrail />);
     click('Make the invoice');
@@ -46,7 +46,7 @@ describe('floating dashboards', () => {
   });
 
   it('deal radar: silence halves the chance, a call brings it back', () => {
-    const d = { id: 'a', who: '', what: '', rep: 0, value: 1000, days: 10, quiet: 20, stage: '', odds: 0.5, next: '' };
+    const d = { id: 'a', who: '', what: '', rep: 'Asha', value: 1000, days: 10, quiet: 20, stage: '', odds: 0.5, next: '' };
     expect(chance(d)).toBe(0.25);
     expect(forecast([d, { ...d, quiet: 0 }, { ...d, days: 31 }])).toBe(750);
     render(<DealRadar />);
@@ -96,6 +96,64 @@ describe('floating dashboards', () => {
     fireEvent.click(screen.getByRole('radio', { name: '30 Jan' }));
     fireEvent.click(within(screen.getByRole('region', { name: 'Chase these first' })).getAllByRole('button', { name: /Nova|Orbit/ })[0]!);
     fireEvent.click(screen.getByRole('radio', { name: '23 Jan' }));
-    expect(h1()).toHaveTextContent('Salaries on 30 January are covered');
+    expect(h1()).toHaveTextContent('Salaries on 30 Jan are covered');
+  });
+});
+
+// your own rows: none yet, far more than the demo has, and every change handed to your code
+describe('floating dashboards with your data', () => {
+  const many = <T,>(n: number, make: (i: number) => T) => Array.from({ length: n }, (_, i) => make(i));
+
+  it('stand with nothing in them', () => {
+    render(<><WarehouseFloor racks={[]} /><DealRadar deals={[]} /><RevenueStudio steps={[]} /><PeopleWall teams={[]} booked={[]} asks={[]} /><InvoiceDeck invoices={[]} plan={[]} /></>);
+    expect(document.body.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+
+  it('invoice deck: shows seven of many, and tells your code who promised, was reminded and paid', () => {
+    const on = { onRemind: vi.fn(), onPromise: vi.fn(), onPaid: vi.fn() };
+    const invoices = many(60, (i): Invoice => ({ id: `I-${i}`, who: `Customer ${i}`, what: 'Chairs', amount: 10_000 + i, late: 60 - i, reminded: 0 }));
+    render(<InvoiceDeck invoices={invoices} bank={0} big="Rent" plan={[{ label: '2 Jan', out: 100 }, { label: '9 Jan', out: 45_000 }]} {...on} />);
+    expect(h1()).toHaveTextContent('Rent on 9 Jan are ₹45.1K short');
+    expect(screen.getByText('7 of 60 unpaid invoices, the latest first')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: '2 Jan' }));
+    click(/Remind them anyway/);
+    click('It is paid');
+    expect(on.onPromise).toHaveBeenCalledWith('I-0', 0);
+    expect(on.onRemind).toHaveBeenCalledWith('I-0');
+    expect(on.onPaid).toHaveBeenCalledWith('I-0', true);
+  });
+
+  it('people wall: many teams and big ones fit, other dates are handed over, and new rows replace the old', () => {
+    const onAnswer = vi.fn(), teams = many(14, (i) => ({ id: `Team ${i}`, size: 45, need: 40 }));
+    const booked = many(5, (i) => ({ id: `b${i}`, who: 'Same Name', team: 'Team 9', from: 0, days: 2, why: '' })), asks = [{ id: 'x', who: 'Same Name', team: 'Team 9', from: 0, days: 2, why: 'Trip' }];
+    const { rerender } = render(<PeopleWall teams={teams} booked={booked} asks={asks} monday="2026-03-30" onAnswer={onAnswer} />);
+    expect(screen.getByText('8 more teams with enough people')).toBeInTheDocument();
+    expect(screen.getByText(/1 short, needs 40/)).toBeInTheDocument(); // the one team in trouble is on the wall
+    click('Offer Wed 1 to Thu 2 April');
+    expect(onAnswer).toHaveBeenCalledWith({ ...asks[0], from: 2 }, true);
+    rerender(<PeopleWall teams={teams} booked={booked} asks={[{ ...asks[0]!, id: 'y', who: 'Someone Else' }]} monday="2026-03-30" onAnswer={onAnswer} />);
+    expect(screen.getByRole('button', { name: /^Someone Else/ })).toBeInTheDocument();
+  });
+
+  it('revenue studio: other steps, other money', () => {
+    const onRemind = vi.fn();
+    render(<RevenueStudio steps={[{ name: 'Visits', many: 'visits', next: 'an order', n: 48_000, waiting: [900, 400, 120], why: [] }, { name: 'Orders', many: 'orders', next: 'paid', n: 0, waiting: [0, 0], why: [] }, { name: 'Paid', many: '', next: '', n: 0, waiting: [], why: [] }]} deal={1200} goal={5_000_000} period="January" onRemind={onRemind} />);
+    expect(document.body.textContent).not.toMatch(/NaN|undefined|Infinity/);
+    expect(screen.getByRole('button', { name: 'Nobody waits that long' })).toBeDisabled();
+    click(/^Visits/);
+    click('Send a reminder to 120');
+    expect(onRemind).toHaveBeenCalledWith('Visits');
+  });
+
+  it('warehouse floor and deal radar take hundreds', () => {
+    const onOrder = vi.fn(), onCalled = vi.fn();
+    render(<WarehouseFloor racks={many(80, (i) => ({ id: `R${i}`, item: `Item ${i}`, stock: i ? 200 : 5, room: 240, use: 10, wait: 5, box: 4, cost: 100, idle: 0, from: 'Supplier' }))} onOrder={onOrder} />);
+    click(/^Add/);
+    click('Place the order');
+    expect(onOrder).toHaveBeenCalledWith([expect.objectContaining({ id: 'R0' })], true);
+    cleanup();
+    render(<DealRadar deals={many(150, (i) => ({ id: `D${i}`, who: `Company ${i}`, what: 'Desks', rep: `Rep ${i % 7}`, value: 1000 * (i + 1), days: i % 90, quiet: i % 25, stage: 'Quote', odds: 0.4, next: 'Call' }))} target={1000} onCalled={onCalled} />);
+    click('I called');
+    expect(onCalled).toHaveBeenCalledTimes(1);
   });
 });
