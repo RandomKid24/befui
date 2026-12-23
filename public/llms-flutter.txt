@@ -532,6 +532,120 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 }
 ```
 
+### Annotated figure (`annotated-figure`)
+A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.
+- Add: `npx github:RandomKid24/befui add annotated-figure --flutter`
+- Import: `import 'befui/annotated_figure.dart';` (classes: BefFigurePoint, BefAnnotatedFigure)
+- Also copies: core.dart, theme.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/annotated_figure.dart';
+import 'befui/theme.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) => BefAnnotatedFigure(
+    width: 380,
+    height: 250,
+    value: _part,
+    onChanged: (id) => set(() => _part = id),
+    points: const [
+      BefFigurePoint(id: 'tank', x: 92, y: 66, label: 'Water tank', note: '1.8 litres left'),
+      BefFigurePoint(
+        id: 'boiler',
+        x: 168,
+        y: 110,
+        label: 'Boiler',
+        state: 'Too hot',
+        note: '138 °C',
+        tone: BefFigureTone.destructive,
+      ),
+      BefFigurePoint(
+        id: 'pump',
+        x: 92,
+        y: 168,
+        label: 'Pump',
+        state: 'Normal',
+        note: '9.1 bar',
+        tone: BefFigureTone.success,
+      ),
+      BefFigurePoint(
+        id: 'group',
+        x: 250,
+        y: 104,
+        label: 'Group head',
+        state: 'Normal',
+        note: '92 °C',
+        tone: BefFigureTone.success,
+      ),
+      BefFigurePoint(
+        id: 'wand',
+        x: 322,
+        y: 152,
+        label: 'Steam wand',
+        state: 'Clean soon',
+        note: '41 uses',
+        tone: BefFigureTone.warning,
+      ),
+    ],
+    child: CustomPaint(painter: _Machine(context.bef.foreground, context.bef.muted, context.bef.background)),
+  ),
+);
+
+String _part = 'boiler';
+
+/// A coffee machine from the side, 380 by 250.
+class _Machine extends CustomPainter {
+  _Machine(this.ink, this.body, this.inside);
+  final Color ink, body, inside;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 380);
+    final line = Paint()
+      ..color = ink.withValues(alpha: 0.7)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..strokeJoin = StrokeJoin.round;
+    void shape(Path p, Color fill) => canvas
+      ..drawPath(p, Paint()..color = fill)
+      ..drawPath(p, line);
+    Path poly(List<double> xy) =>
+        Path()..addPolygon([for (var i = 0; i < xy.length; i += 2) Offset(xy[i], xy[i + 1])], true);
+    Path box(double x, double y, double w, double h, double r) =>
+        Path()..addRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)));
+    void wire(List<double> xy) => canvas.drawPath(
+      Path()..addPolygon([for (var i = 0; i < xy.length; i += 2) Offset(xy[i], xy[i + 1])], false),
+      line,
+    );
+
+    shape(poly([44, 34, 296, 34, 296, 90, 262, 90, 262, 202, 44, 202]), body);
+    shape(poly([34, 202, 334, 202, 334, 216, 34, 216]), body);
+    wire([52, 216, 52, 230]);
+    wire([318, 216, 318, 230]);
+    wire([92, 138, 92, 154]);
+    wire([116, 169, 169, 169, 169, 150]);
+    wire([196, 96, 230, 96]);
+    shape(box(58, 46, 68, 92, 4), inside);
+    shape(box(142, 72, 54, 78, 27), inside);
+    for (final y in [88.0, 100.0, 112.0, 124.0]) {
+      wire([152, y, 186, y]);
+    }
+    shape(box(70, 154, 46, 30, 3), inside);
+    shape(poly([224, 84, 278, 84, 278, 110, 268, 122, 234, 122, 224, 110]), inside);
+    shape(poly([236, 122, 266, 122, 266, 134, 236, 134]), inside);
+    wire([296, 62, 322, 62, 322, 128, 330, 162]);
+    shape(box(236, 166, 30, 30, 2), inside);
+  }
+
+  @override
+  bool shouldRepaint(_Machine old) => old.ink != ink;
+}
+```
+
 ### Attachment (`attachment`)
 A file attached to a prompt: icon or thumbnail, name, size, an upload progress line, an error state and a remove button.
 - Add: `npx github:RandomKid24/befui add attachment --flutter`
@@ -2434,6 +2548,51 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 }
 ```
 
+### CSV import (`csv-import`)
+Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.
+- Add: `npx github:RandomKid24/befui add csv-import --flutter`
+- Import: `import 'befui/csv_import.dart';` (classes: BefImportField, BefCsvImport)
+- Also copies: button.dart, icons.dart, theme.dart, input.dart, select.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/csv_import.dart';
+
+Widget example(BuildContext context) => BefCsvImport(
+  noun: 'people',
+  sample: _sample,
+  fields: const [
+    BefImportField(key: 'name', label: 'Full name', required: true, aliases: ['employee', 'name']),
+    BefImportField(
+      key: 'email',
+      label: 'Email',
+      required: true,
+      type: BefImportType.email,
+      aliases: ['mail id', 'e-mail'],
+    ),
+    BefImportField(key: 'team', label: 'Team', aliases: ['department', 'dept']),
+    BefImportField(
+      key: 'start',
+      label: 'Start date',
+      required: true,
+      type: BefImportType.date,
+      aliases: ['date of joining', 'joined'],
+    ),
+  ],
+  onImport: (rows) => debugPrint('${rows.length} people added'),
+);
+
+const _sample = '''Employee,Mail ID,Dept,Date of joining
+Asha Verma,asha@northwind.example,Design,2026-01-12
+"Menon, Ravi",ravi@northwind.example,Support,2026-02-02
+Lata Joshi,lata.northwind.example,Finance,2026-02-16
+Joel Mathew,joel@northwind.example,Design,soon
+Zoya Khan,zoya@northwind.example,,2026-03-09''';
+```
+
 ### Currency input (`currency-input`)
 Money field that groups digits as you type (1,25,000) and hands you a plain number.
 - Add: `npx github:RandomKid24/befui add currency-input --flutter`
@@ -2966,6 +3125,45 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 }
 ```
 
+### Editable grid (`editable-grid`)
+A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.
+- Add: `npx github:RandomKid24/befui add editable-grid --flutter`
+- Import: `import 'befui/editable_grid.dart';` (classes: BefGridColumn, BefEditableGrid)
+- Also copies: button.dart, icons.dart, theme.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/editable_grid.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) => BefEditableGrid(
+    columns: [
+      BefGridColumn(
+        key: 'item',
+        label: 'Item',
+        width: 150,
+        validate: (v) => v == '' ? 'Give the item a name' : null,
+      ),
+      const BefGridColumn(key: 'qty', label: 'In stock', number: true, width: 104),
+      BefGridColumn(key: 'price', label: 'Price', number: true, width: 104, format: (v) => '₹$v'),
+    ],
+    rows: _rows,
+    newRow: () => {'item': '', 'qty': 0, 'price': 0},
+    onChanged: (v) => set(() => _rows = v),
+  ),
+);
+
+List<Map<String, Object>> _rows = [
+  {'item': 'Copper wire', 'qty': 140, 'price': 820},
+  {'item': 'Junction box', 'qty': 65, 'price': 48},
+  {'item': 'Cable ties', 'qty': 'twelve', 'price': 310},
+  {'item': 'Conduit pipe', 'qty': 210, 'price': 92},
+];
+```
+
 ### Empty state (`empty-state`)
 Dashed placeholder with icon, text and an action.
 - Add: `npx github:RandomKid24/befui add empty-state --flutter`
@@ -3414,6 +3612,46 @@ class _DemoState extends State<_Demo> {
     valueLabel: 'people',
   );
 }
+```
+
+### Histogram range (`histogram-range`)
+A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.
+- Add: `npx github:RandomKid24/befui add histogram-range --flutter`
+- Import: `import 'befui/histogram_range.dart';` (classes: BefHistogramRange)
+- Also copies: theme.dart, input.dart
+
+Example:
+
+```dart
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import 'befui/histogram_range.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) => BefHistogramRange(
+    label: 'Price per night',
+    noun: 'stays',
+    data: _prices,
+    min: 500,
+    max: 13000,
+    step: 50,
+    value: _price,
+    format: (v) => '₹${v.toInt()}',
+    onChanged: (v) => set(() => _price = v),
+  ),
+);
+
+RangeValues _price = const RangeValues(2000, 6500);
+
+/// 240 nightly prices, most of them low with a long tail.
+final _prices = [
+  for (var i = 0; i < 240; i++)
+    ((900 + math.pow((math.sin(i * 12.9898) * 43758.5453).abs() % 1, 2.2) * 11000 + (i * 37 % 23) * 60) / 50)
+            .round() *
+        50,
+];
 ```
 
 ### Image viewer (`image-viewer`)
@@ -6006,6 +6244,48 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 }
 ```
 
+### QR code (`qr-code`)
+A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.
+- Add: `npx github:RandomKid24/befui add qr-code --flutter`
+- Import: `import 'befui/qr_code.dart';` (classes: BefQrCode)
+- Also copies: theme.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/icons.dart';
+import 'befui/input.dart';
+import 'befui/qr_code.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          BefQrCode(value: _link.isEmpty ? ' ' : _link, semanticLabel: 'Scan to open the link'),
+          const SizedBox(width: 24),
+          const BefQrCode(
+            value: 'WIFI:T:WPA;S:Studio guest;P:open-the-door;;',
+            size: 112,
+            semanticLabel: 'Scan to join the guest Wi-Fi',
+            child: BefIcon(BefIcons.wifi, size: 18, color: Color(0xFF0F172A)),
+          ),
+        ],
+      ),
+      const SizedBox(height: 16),
+      BefInput(initialValue: _link, semanticLabel: 'Link', onChanged: (v) => set(() => _link = v)),
+    ],
+  ),
+);
+
+String _link = 'https://befui.vercel.app';
+```
+
 ### Radar chart (`radar-chart`)
 Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series.
 - Add: `npx github:RandomKid24/befui add radar-chart --flutter`
@@ -6426,6 +6706,89 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
 }
 ```
 
+### Seat map (`seat-map`)
+Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.
+- Add: `npx github:RandomKid24/befui add seat-map --flutter`
+- Import: `import 'befui/seat_map.dart';` (classes: BefSeat, BefSeatRow, BefSeatZone, BefSeatMap)
+- Also copies: core.dart, icons.dart, theme.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/button.dart';
+import 'befui/number_stepper.dart';
+import 'befui/seat_map.dart';
+import 'befui/theme.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) {
+    final zone = {
+      for (final r in _rows)
+        for (final s in r.seats.nonNulls) s.id: s.zone,
+    };
+    final total = _seats.fold<num>(0, (n, id) => n + _zones.firstWhere((z) => z.id == zone[id]).price);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            BefNumberStepper(value: _party, min: 1, max: 6, onChanged: (v) => set(() => _party = v)),
+            BefButton(
+              label: 'Seat us together',
+              variant: BefButtonVariant.outline,
+              onPressed: () => set(() => _seats = befFindSeats(_rows, _party)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        BefSeatMap(
+          rows: _rows,
+          zones: _zones,
+          value: _seats,
+          max: 6,
+          curve: 12,
+          format: (p) => '₹$p',
+          onChanged: (v) => set(() => _seats = v),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                _seats.isEmpty ? 'No seats chosen' : 'Seats ${_seats.join(', ')}',
+                style: BefText.style(context, color: context.bef.mutedForeground),
+              ),
+            ),
+            Text('₹$total', style: BefText.style(context, size: 18, weight: FontWeight.w600)),
+          ],
+        ),
+      ],
+    );
+  },
+);
+
+int _party = 2;
+List<String> _seats = ['B8', 'B9'];
+const _zones = [
+  BefSeatZone(id: 'front', name: 'Front', price: 900),
+  BefSeatZone(id: 'rear', name: 'Rear', price: 550),
+];
+final _rows = [
+  BefSeatRow.pattern('A', 'oox.xxoooo.oox', 'front'),
+  BefSeatRow.pattern('B', 'ooo.xxxxoo.ooo', 'front'),
+  BefSeatRow.pattern('C', 'xoo.oooxxo.oxx', 'front'),
+  BefSeatRow.pattern('D', 'ooo.oooooo.ooo', 'rear'),
+  BefSeatRow.pattern('E', 'xxo.ohhhho.ooo', 'rear'),
+  BefSeatRow.pattern('F', 'wwo.oooooo.oww', 'rear'),
+];
+```
+
 ### Segmented control (`segmented`)
 Pick one of a few views or ranges. Smaller than tabs.
 - Add: `npx github:RandomKid24/befui add segmented --flutter`
@@ -6665,6 +7028,52 @@ Widget _groups(BuildContext context, List<(String, Widget)> groups) {
     ],
   );
 }
+```
+
+### Shift roster (`shift-roster`)
+A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.
+- Add: `npx github:RandomKid24/befui add shift-roster --flutter`
+- Import: `import 'befui/shift_roster.dart';` (classes: BefRosterPerson, BefShift, BefShiftRoster)
+- Also copies: core.dart, icons.dart, theme.dart
+
+Example:
+
+```dart
+import 'package:flutter/material.dart';
+
+import 'befui/shift_roster.dart';
+
+Widget example(BuildContext context) => StatefulBuilder(
+  builder: (context, set) => BefShiftRoster(
+    days: _days,
+    shifts: const [
+      BefShift(id: 'day', name: 'Day', start: 7, end: 15, need: 2),
+      BefShift(id: 'late', name: 'Late', start: 14, end: 22, need: 1),
+      BefShift(id: 'night', name: 'Night', start: 22, end: 31, need: 1),
+    ],
+    people: const [
+      BefRosterPerson(id: 'asha', name: 'Asha Verma', maxHours: 40),
+      BefRosterPerson(id: 'joel', name: 'Joel Mathew', maxHours: 40, off: {'Sat 10', 'Sun 11'}),
+      BefRosterPerson(id: 'zoya', name: 'Zoya Khan', maxHours: 24),
+      BefRosterPerson(id: 'ravi', name: 'Ravi Menon', maxHours: 45),
+    ],
+    value: _roster,
+    onChanged: (v) => set(() => _roster = v),
+  ),
+);
+
+const _days = ['Mon 5', 'Tue 6', 'Wed 7', 'Thu 8', 'Fri 9', 'Sat 10', 'Sun 11'];
+const _plan = {
+  'asha': ['day', 'day', 'day', 'day', 'day'],
+  'joel': ['late', 'day', 'day', 'late', ''],
+  'zoya': ['', 'day', '', 'day', 'late'],
+  'ravi': ['night', 'night', 'night', 'night', 'night'],
+};
+Map<String, String> _roster = {
+  for (final e in _plan.entries)
+    for (final (i, s) in e.value.indexed)
+      if (s.isNotEmpty) '${e.key}:${_days[i]}': s,
+};
 ```
 
 ### Shimmer text (`shimmer-text`)

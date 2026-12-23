@@ -5,6 +5,23 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.30.0 - 2026-12-23
+
+Seven components, six dashboards, and everything in its place
+
+- **Added:** Annotated figure: a drawing or photo with its parts named by labels that never overlap. Seat map: pick seats on a plan, with a finder for seats side by side. Both for React, HTML and Flutter. (Annotated figure, Seat map)
+- **Added:** Editable grid: type, copy, paste and undo as in a spreadsheet, and bad values are marked, never lost. CSV import: match columns to your fields and fix wrong rows in place. Both for React, HTML and Flutter. (Editable grid, CSV import)
+- **Added:** Shift roster: a week of shifts that checks rest time, leave and contract hours. Histogram range: a range filter that shows what it will hide. QR code: drawn without a library. All for React, HTML and Flutter. (Shift roster, Histogram range, QR code)
+- **Added:** Six dashboards where the thing itself is the screen: a wind turbine cut open, a freight train to scale, an office tower in section, power flowing to a depot of buses, a theatre’s seats, and savings as one hundred dots. (Turbine check, Train loader, Tower section, Bus depot, Box office, Wealth review)
+- **Changed:** Every dashboard can now be added with one command, like a block. Components, blocks and dashboards each have their own page, and every group of components has one too.
+- **Changed:** HTML: a value that is a record, such as a roster, is now written back to the tag by itself. (Shift roster)
+- **Fixed:** Soft buttons are a little lighter behind the text, so the words reach the 4.5 to 1 contrast they should. (Button)
+
+```bash
+npx github:RandomKid24/befui add annotated-figure seat-map editable-grid csv-import shift-roster histogram-range qr-code block:turbine-check block:train-loader block:tower-section block:bus-depot block:box-office block:wealth-review button --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.29.0 - 2026-12-23
 
 Tree select, drag to move, and five new dashboards

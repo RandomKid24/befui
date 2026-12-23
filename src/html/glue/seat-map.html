@@ -1,0 +1,25 @@
+<script type="module">
+  const map = document.querySelector('bef-seat-map');
+  const party = document.querySelector('bef-number-stepper');
+  const [names, total] = document.querySelectorAll('.border-t span');
+  const rows = JSON.parse(map.getAttribute(':rows'));
+  const price = Object.fromEntries(JSON.parse(map.getAttribute(':zones')).map((z) => [z.id, z.price]));
+  const zone = Object.fromEntries(rows.flatMap((r) => r.seats).filter(Boolean).map((s) => [s.id, s.zone]));
+  const show = (ids) => {
+    names.textContent = ids.length ? `Seats ${ids.join(', ')}` : 'No seats chosen';
+    total.textContent = `₹${ids.reduce((n, id) => n + price[zone[id]], 0).toLocaleString('en-IN')}`;
+  };
+  map.addEventListener('bef:value-change', (e) => show(e.detail));
+  // free seats side by side, nearest the middle of the hall, and never across an aisle
+  document.querySelector('bef-button').addEventListener('click', () => {
+    const count = Number(party.getAttribute(':value'));
+    let best = { ids: [], cost: Infinity };
+    rows.forEach((row, r) => row.seats.forEach((_, i) => {
+      const block = row.seats.slice(i, i + count);
+      const cost = Math.abs(i + (count - 1) / 2 - (row.seats.length - 1) / 2) + r * 0.6;
+      if (block.length === count && cost < best.cost && block.every((s) => s?.status === 'free' && !s.accessible)) best = { ids: block.map((s) => s.id), cost };
+    }));
+    map.setAttribute(':value', JSON.stringify(best.ids));
+    show(best.ids);
+  });
+</script>

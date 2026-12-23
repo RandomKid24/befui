@@ -19,6 +19,22 @@
   transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
   transition-duration: var(--tw-duration,var(--default-transition-duration));
 }
+.dark\:bg-\[\#0d9d7a\]:where(.dark,
+.dark *) {
+  background-color: #0d9d7a;
+}
+.dark\:bg-\[\#3b82f6\]:where(.dark,
+.dark *) {
+  background-color: #3b82f6;
+}
+.dark\:bg-\[\#d946ef\]:where(.dark,
+.dark *) {
+  background-color: #d946ef;
+}
+.dark\:bg-\[\#d97706\]:where(.dark,
+.dark *) {
+  background-color: #d97706;
+}
 .dark\:text-amber-300:where(.dark,
 .dark *) {
   color: var(--color-amber-300);

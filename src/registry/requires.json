@@ -28,6 +28,7 @@
     "icons"
   ],
   "analog-clock": [],
+  "annotated-figure": [],
   "api-key-manager": [
     "badge",
     "button",
@@ -151,6 +152,17 @@
     "progress",
     "table",
     "toast"
+  ],
+  "block:box-office": [
+    "button",
+    "icons",
+    "seat-map"
+  ],
+  "block:bus-depot": [
+    "button",
+    "icons",
+    "segmented",
+    "slider"
   ],
   "block:calendar-app": [
     "button",
@@ -509,7 +521,21 @@
     "toast",
     "user-menu"
   ],
+  "block:tower-section": [
+    "button",
+    "icons",
+    "range-slider",
+    "slider"
+  ],
   "block:trading-desk": [],
+  "block:train-loader": [
+    "button",
+    "icons"
+  ],
+  "block:turbine-check": [
+    "annotated-figure",
+    "button"
+  ],
   "block:user-management": [
     "avatar",
     "badge",
@@ -528,6 +554,11 @@
   ],
   "block:ward-board": [
     "button"
+  ],
+  "block:wealth-review": [
+    "button",
+    "segmented",
+    "slider"
   ],
   "block:wellbeing-desk": [
     "challenge-tracker",
@@ -672,6 +703,12 @@
   "cron-builder": [
     "copy-button"
   ],
+  "csv-import": [
+    "button",
+    "icons",
+    "input",
+    "select"
+  ],
   "currency-input": [],
   "data-table": [
     "button",
@@ -722,6 +759,9 @@
     "charts"
   ],
   "duration-input": [],
+  "editable-grid": [
+    "icons"
+  ],
   "empty-state": [],
   "error-state": [
     "icons"
@@ -812,6 +852,10 @@
   "histogram-chart": [
     "area-chart",
     "charts"
+  ],
+  "histogram-range": [
+    "input",
+    "range-slider"
   ],
   "hover-card": [],
   "icons": [],
@@ -1052,6 +1096,7 @@
   "punch-card-chart": [
     "charts"
   ],
+  "qr-code": [],
   "radar-chart": [
     "charts"
   ],
@@ -1140,6 +1185,7 @@
   "search-input": [
     "icons"
   ],
+  "seat-map": [],
   "segmented": [
     "motion-hooks"
   ],
@@ -1148,6 +1194,9 @@
   ],
   "separator": [],
   "settings-layout": [],
+  "shift-roster": [
+    "icons"
+  ],
   "shimmer-text": [],
   "shortcut-recorder": [
     "icons",

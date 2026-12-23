@@ -48,6 +48,9 @@
   "dropped onFocus (uses setBack)",
   "dropped onFocus (uses setBack)"
  ],
+ "editable-grid": [
+  "MANUAL newRow uses next"
+ ],
  "file-manager": [
   "dropped onNavigate (uses setTrail, trail)",
   "dropped onOpen (uses setTrail, trail)"
@@ -102,6 +105,9 @@
   "dropped onSelect (uses native, code)",
   "dropped onSave (uses setViews, views, setActive)",
   "dropped onDelete (uses setViews, views, active, setActive)"
+ ],
+ "seat-map": [
+  "dropped onClick (uses setSeats, party)"
  ],
  "shortcuts-dialog": [
   "dropped onClick (uses setOpen)"

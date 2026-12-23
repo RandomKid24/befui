@@ -141,7 +141,7 @@ function ScaledFrame({ children, height, design = 1200 }: { children: React.Reac
 }
 
 const screens = [...dashboards, ...blocks];
-const FEATURED = ['analytics-dashboard', 'sales-dashboard', 'project-overview', 'finance-dashboard', 'ecommerce-dashboard', 'hrms-overview', 'campaign-performance', 'lead-pipeline', 'billing-page', 'checkout-page'];
+const FEATURED = ['tower-section', 'turbine-check', 'box-office', 'wealth-review', 'train-loader', 'bus-depot', 'energy-day', 'reorg-planner', 'analytics-dashboard', 'finance-dashboard'];
 
 /** Whole screens on an ink band: a row of names over one wide live frame, so the screen is the loudest thing on the page. */
 export function BlocksViewer() {

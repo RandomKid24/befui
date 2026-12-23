@@ -1,0 +1,4 @@
+<script type="module">
+  const code = document.querySelector('bef-qr-code');
+  document.querySelector('bef-input').addEventListener('bef:change', (e) => code.setAttribute('value', e.detail || ' '));
+</script>

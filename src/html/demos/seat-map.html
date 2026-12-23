@@ -1,0 +1,42 @@
+<div class="grid w-full max-w-xl gap-5">
+  <div class="flex flex-wrap items-center gap-3 text-sm">
+    <span>We are</span>
+    <bef-number-stepper :value="2" :min="1" :max="6" emit="value-change"></bef-number-stepper>
+    <bef-button variant="outline">Seat us together</bef-button>
+  </div>
+  <bef-seat-map :rows='[{"label":"A","seats":[{"id":"A1","zone":"front","status":"free"},{"id":"A2","zone":"front","status":"free"},{"id":"A3","zone":"front","status":"taken"},null,{"id":"A4","zone":"front","status":"taken"},{"id":"A5","zone":"front","status":"taken"},{"id":"A6","zone":"front","status":"free"},{"id":"A7","zone":"front","status":"free"},{"id":"A8","zone":"front","status":"free"},{"id":"A9","zone":"front","status":"free"},null,{"id":"A10","zone":"front","status":"free"},{"id":"A11","zone":"front","status":"free"},{"id":"A12","zone":"front","status":"taken"}]},{"label":"B","seats":[{"id":"B1","zone":"front","status":"free"},{"id":"B2","zone":"front","status":"free"},{"id":"B3","zone":"front","status":"free"},null,{"id":"B4","zone":"front","status":"taken"},{"id":"B5","zone":"front","status":"taken"},{"id":"B6","zone":"front","status":"taken"},{"id":"B7","zone":"front","status":"taken"},{"id":"B8","zone":"front","status":"free"},{"id":"B9","zone":"front","status":"free"},null,{"id":"B10","zone":"front","status":"free"},{"id":"B11","zone":"front","status":"free"},{"id":"B12","zone":"front","status":"free"}]},{"label":"C","seats":[{"id":"C1","zone":"front","status":"taken"},{"id":"C2","zone":"front","status":"free"},{"id":"C3","zone":"front","status":"free"},null,{"id":"C4","zone":"front","status":"free"},{"id":"C5","zone":"front","status":"free"},{"id":"C6","zone":"front","status":"free"},{"id":"C7","zone":"front","status":"taken"},{"id":"C8","zone":"front","status":"taken"},{"id":"C9","zone":"front","status":"free"},null,{"id":"C10","zone":"front","status":"free"},{"id":"C11","zone":"front","status":"taken"},{"id":"C12","zone":"front","status":"taken"}]},{"label":"D","seats":[{"id":"D1","zone":"rear","status":"free"},{"id":"D2","zone":"rear","status":"free"},{"id":"D3","zone":"rear","status":"free"},null,{"id":"D4","zone":"rear","status":"free"},{"id":"D5","zone":"rear","status":"free"},{"id":"D6","zone":"rear","status":"free"},{"id":"D7","zone":"rear","status":"free"},{"id":"D8","zone":"rear","status":"free"},{"id":"D9","zone":"rear","status":"free"},null,{"id":"D10","zone":"rear","status":"free"},{"id":"D11","zone":"rear","status":"free"},{"id":"D12","zone":"rear","status":"free"}]},{"label":"E","seats":[{"id":"E1","zone":"rear","status":"taken"},{"id":"E2","zone":"rear","status":"taken"},{"id":"E3","zone":"rear","status":"free"},null,{"id":"E4","zone":"rear","status":"free"},{"id":"E5","zone":"rear","status":"held"},{"id":"E6","zone":"rear","status":"held"},{"id":"E7","zone":"rear","status":"held"},{"id":"E8","zone":"rear","status":"held"},{"id":"E9","zone":"rear","status":"free"},null,{"id":"E10","zone":"rear","status":"free"},{"id":"E11","zone":"rear","status":"free"},{"id":"E12","zone":"rear","status":"free"}]},{"label":"F","seats":[{"id":"F1","zone":"rear","status":"free","accessible":true},{"id":"F2","zone":"rear","status":"free","accessible":true},{"id":"F3","zone":"rear","status":"free"},null,{"id":"F4","zone":"rear","status":"free"},{"id":"F5","zone":"rear","status":"free"},{"id":"F6","zone":"rear","status":"free"},{"id":"F7","zone":"rear","status":"free"},{"id":"F8","zone":"rear","status":"free"},{"id":"F9","zone":"rear","status":"free"},null,{"id":"F10","zone":"rear","status":"free"},{"id":"F11","zone":"rear","status":"free","accessible":true},{"id":"F12","zone":"rear","status":"free","accessible":true}]}]' :zones='[{"id":"front","name":"Front","price":900},{"id":"rear","name":"Rear","price":550}]' :value='["B8","B9"]' :max="6" :curve="14" label="Hall 2" emit="value-change" id="g2"></bef-seat-map>
+  <div class="flex items-baseline justify-between gap-4 border-t pt-4 text-sm">
+    <span class="text-muted-foreground">Seats B8, B9</span>
+    <span class="text-lg font-semibold tabular-nums">₹1,800</span>
+  </div>
+</div>
+<script type="module">
+document.getElementById("g2").props = {
+  format: (v) => `₹${v.toLocaleString("en-IN")}`,
+};
+</script>
+<script type="module">
+  const map = document.querySelector('bef-seat-map');
+  const party = document.querySelector('bef-number-stepper');
+  const [names, total] = document.querySelectorAll('.border-t span');
+  const rows = JSON.parse(map.getAttribute(':rows'));
+  const price = Object.fromEntries(JSON.parse(map.getAttribute(':zones')).map((z) => [z.id, z.price]));
+  const zone = Object.fromEntries(rows.flatMap((r) => r.seats).filter(Boolean).map((s) => [s.id, s.zone]));
+  const show = (ids) => {
+    names.textContent = ids.length ? `Seats ${ids.join(', ')}` : 'No seats chosen';
+    total.textContent = `₹${ids.reduce((n, id) => n + price[zone[id]], 0).toLocaleString('en-IN')}`;
+  };
+  map.addEventListener('bef:value-change', (e) => show(e.detail));
+  // free seats side by side, nearest the middle of the hall, and never across an aisle
+  document.querySelector('bef-button').addEventListener('click', () => {
+    const count = Number(party.getAttribute(':value'));
+    let best = { ids: [], cost: Infinity };
+    rows.forEach((row, r) => row.seats.forEach((_, i) => {
+      const block = row.seats.slice(i, i + count);
+      const cost = Math.abs(i + (count - 1) / 2 - (row.seats.length - 1) / 2) + r * 0.6;
+      if (block.length === count && cost < best.cost && block.every((s) => s?.status === 'free' && !s.accessible)) best = { ids: block.map((s) => s.id), cost };
+    }));
+    map.setAttribute(':value', JSON.stringify(best.ids));
+    show(best.ids);
+  });
+</script>

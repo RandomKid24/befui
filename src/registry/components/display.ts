@@ -32,4 +32,6 @@ export default [
   m('empty-state', 'Empty state', 'Display', 'Dashed placeholder with icon, text and an action.', { keywords: ['blank', 'no data', 'zero'] }),
   m('timeline', 'Timeline', 'Display', 'Vertical activity feed with tone-colored markers.', { keywords: ['activity', 'history', 'log', 'feed'] }),
   m('smart-home-tiles', 'Smart home tiles', 'Display', 'Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked.', { requires: ['slider', 'stretch-nav', 'switch'], keywords: ['smart home', 'iot', 'devices', 'toggle', 'control'], wide: true }),
+  m('annotated-figure', 'Annotated figure', 'Display', 'A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.', { keywords: ['callout', 'diagram', 'hotspot', 'parts', 'machine', 'image map', 'label'], wide: true }),
+  m('qr-code', 'QR code', 'Display', 'A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.', { keywords: ['barcode', 'scan', 'ticket', 'link', 'wifi', 'pay'] }),
 ];

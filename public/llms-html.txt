@@ -148,6 +148,27 @@ SVG clock for any time zone, with a second hand that ticks with a small bounce.
 </div>
 ```
 
+## Annotated figure (annotated-figure)
+A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.
+```html
+<bef-annotated-figure label="Coffee machine 2" :width="380" :height="250" :points='[{"id":"tank","x":92,"y":66,"label":"Water tank","note":"1.8 litres left"},{"id":"boiler","x":168,"y":110,"label":"Boiler","state":"Too hot","note":"138 °C","tone":"destructive"},{"id":"pump","x":92,"y":168,"label":"Pump","note":"9.1 bar","tone":"success","state":"Normal"},{"id":"group","x":250,"y":128,"label":"Group head","note":"92 °C","tone":"success","state":"Normal"},{"id":"wand","x":322,"y":152,"label":"Steam wand","state":"Clean soon","note":"41 uses","tone":"warning"},{"id":"tray","x":262,"y":220,"label":"Drip tray","note":"Emptied 08:10"}]' value="boiler" class="max-w-3xl" emit="value-change">
+  <svg viewBox="0 0 380 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" class="text-foreground/70" aria-hidden="true">
+    <path d="M44 34h252v56h-34v112H44z" class="fill-muted"></path>
+    <path d="M44 202h290v14H34v-14zM52 216v14M318 216v14"></path>
+    <rect x="58" y="46" width="68" height="92" rx="4" class="fill-background"></rect>
+    <path d="M58 74h68" stroke-dasharray="4 3"></path>
+    <rect x="142" y="72" width="54" height="78" rx="27" class="fill-background"></rect>
+    <path d="M152 88h34M152 100h34M152 112h34M152 124h34"></path>
+    <rect x="70" y="154" width="46" height="30" rx="3" class="fill-background"></rect>
+    <circle cx="92" cy="169" r="8"></circle>
+    <path d="M116 169h53v-19M196 96h34M92 138v16"></path>
+    <path d="M224 84h54v26l-10 12h-34l-10-12zM236 122v12h30v-12M266 128h26" class="fill-background"></path>
+    <path d="M296 62h26v66l8 34"></path>
+    <path d="M212 202v-6h100v6M236 196v-30h30v30M266 172h10v14h-10"></path>
+  </svg>
+</bef-annotated-figure>
+```
+
 ## API key manager (api-key-manager)
 List, create and revoke API keys. A new key shows once with Show and Copy; stored keys show only their start. Revoke asks first.
 ```html
@@ -1060,6 +1081,22 @@ Pick a schedule in words (every N minutes, daily, weekly, monthly) and get the c
 <bef-cron-builder class="w-[34rem] max-w-full" value="0 9 * * 1" emit="change"></bef-cron-builder>
 ```
 
+## CSV import (csv-import)
+Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.
+```html
+<bef-csv-import :fields='[{"key":"name","label":"Full name","required":true,"aliases":["employee","name"]},{"key":"email","label":"Email","required":true,"type":"email","aliases":["mail id","e-mail"]},{"key":"team","label":"Team","aliases":["department","dept"]},{"key":"start","label":"Start date","type":"date","required":true,"aliases":["joining","date of joining","joined"]}]' noun="people" sample="Employee,Mail ID,Dept,Date of joining
+Asha Verma,asha@northwind.example,Design,2026-01-12
+&quot;Menon, Ravi&quot;,ravi@northwind.example,Support,2026-02-02
+Lata Joshi,lata.northwind.example,Finance,2026-02-16
+Joel Mathew,joel@northwind.example,Design,soon
+Zoya Khan,zoya@northwind.example,,2026-03-09" class="max-w-2xl" id="g1"></bef-csv-import>
+<script type="module">
+document.getElementById("g1").props = {
+  onImport: (rows) => befui.toast.success(`${rows.length} people added`),
+};
+</script>
+```
+
 ## Currency input (currency-input)
 Money field that groups digits as you type (1,25,000) and hands you a plain number.
 ```html
@@ -1377,6 +1414,48 @@ Type lengths of time the way people say them (1h 30m, 90m, 2d) and get seconds b
   <bef-duration-input :value="5400" :min="60" :max="604800" emit="change"></bef-duration-input>
   <p class="text-xs text-muted-foreground">5400 seconds. Try 90m, 2d or 1h30m.</p>
 </div>
+```
+
+## Editable grid (editable-grid)
+A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.
+```html
+<div class="grid w-full max-w-2xl gap-3">
+  <bef-editable-grid label="Stock list" :rows='[{"id":"1","item":"Copper wire, 2.5 mm","unit":"Kilo","qty":140,"price":820},{"id":"2","item":"Junction box","unit":"Piece","qty":65,"price":48},{"id":"3","item":"Cable ties","unit":"Box","qty":"twelve","price":310},{"id":"4","item":"Circuit breaker, 16 A","unit":"Piece","qty":38,"price":265},{"id":"5","item":"Conduit pipe","unit":"Piece","qty":210,"price":92}]' emit="rows-change" id="g1"></bef-editable-grid>
+  <p class="text-[13px] text-muted-foreground">Type to change a cell, drag or hold Shift to select more, and paste straight from Excel.</p>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  columns: [
+    {
+      key: "item",
+      label: "Item",
+      width: 190,
+      validate: (v) => v === "" ? "Give the item a name" : void 0,
+    },
+    { key: "unit", label: "Unit", options: ["Box", "Kilo", "Piece"], width: 100 },
+    {
+      key: "qty",
+      label: "In stock",
+      type: "number",
+      width: 110,
+      validate: (v) => Number(v) < 0 ? "Stock cannot be below zero" : void 0,
+    },
+    {
+      key: "price",
+      label: "Price",
+      type: "number",
+      width: 110,
+      format: (v) => `₹${Number(v).toLocaleString("en-IN")}`,
+    },
+  ],
+};
+</script>
+<script type="module">
+  // with newRow, "Add row" appears and a paste may run past the last row
+  const grid = document.querySelector('bef-editable-grid');
+  let id = 5;
+  grid.props = { ...grid.extra, ...grid.props, newRow: () => ({ id: String(++id), item: '', unit: 'Piece', qty: 0, price: 0 }) };
+</script>
 ```
 
 ## Empty state (empty-state)
@@ -1755,6 +1834,19 @@ Counts how many values fall in each range from raw data, with a smooth curve ove
 <script type="module">
 document.getElementById("g1").props = {
   format: (n) => `₹${Math.round(n)}`,
+};
+</script>
+```
+
+## Histogram range (histogram-range)
+A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.
+```html
+<div class="w-full max-w-sm">
+  <bef-histogram-range label="Price per night" noun="stays" :data="[900,10950,1200,5100,2750,2900,5750,1450,6650,3550,1000,2100,8450,2150,1900,2900,11250,3150,6400,2600,7150,5000,5850,4250,9700,5750,4500,12500,8400,5100,11900,7500,2250,2650,2200,4600,12700,10800,3800,2350,2850,2250,4600,7600,2800,8100,1600,4300,1350,2150,2300,1050,2100,3100,5600,1700,3700,8150,6200,9350,1850,1150,8850,1400,2250,1700,4700,7950,5150,5500,5750,3500,9300,11800,7850,5300,1450,7000,1850,1050,7450,3050,11100,7000,9950,5800,3950,6350,4700,1150,9000,1600,3600,7350,7600,7900,10850,8750,11500,3750,7700,1600,10200,9250,3700,10750,2650,4300,7200,11100,2550,5800,11050,12250,3850,3750,4500,1250,5600,12400,1550,7850,11650,2200,1550,6550,2650,7900,2200,7150,4250,2200,1800,12800,4850,8150,2150,8300,8100,2050,3000,2450,1950,1100,10900,1900,2300,1600,2500,4050,10150,2150,1650,6250,4550,9950,2250,3850,6950,6500,1500,2800,10950,3450,2300,3450,6400,7600,3700,6700,1550,1700,2000,1650,4600,2850,8150,5650,1400,3250,12050,3200,7000,8700,900,1800,1250,2700,4400,8900,3200,8350,3900,1600,11400,5800,2150,8750,1800,3150,5250,8600,4400,5650,1250,3150,6950,1000,12050,2850,2650,1850,8000,8500,4700,2500,1550,9450,2000,5400,3400,4150,6250,7550,3550,4600,1700,3500,9350,2850,8550,3550,1800,5650,5850,2400,7900,4700,6050,3000]" :min="500" :max="13000" :step="50" :value="[2000,6500]" emit="value-change" id="g1"></bef-histogram-range>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  format: (v) => `₹${v.toLocaleString("en-IN")}`,
 };
 </script>
 ```
@@ -2792,6 +2884,24 @@ document.getElementById("g1").props = {
 </script>
 ```
 
+## QR code (qr-code)
+A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.
+```html
+<div class="grid w-full max-w-sm gap-4">
+  <div class="flex flex-wrap items-end gap-6">
+    <bef-qr-code value="https://befui.vercel.app/#/components/qr-code" label="Scan to open the link"></bef-qr-code>
+    <bef-qr-code value="WIFI:T:WPA;S:Studio guest;P:open-the-door;;" :size="112" label="Scan to join the guest Wi-Fi">
+      <bef-bef-mark class="size-full"></bef-bef-mark>
+    </bef-qr-code>
+  </div>
+  <label class="grid gap-1.5 text-sm font-medium">Link<bef-input value="https://befui.vercel.app/#/components/qr-code" emit="change"></bef-input></label>
+</div>
+<script type="module">
+  const code = document.querySelector('bef-qr-code');
+  document.querySelector('bef-input').addEventListener('bef:change', (e) => code.setAttribute('value', e.detail || ' '));
+</script>
+```
+
 ## Radar chart (radar-chart)
 Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series.
 ```html
@@ -3207,6 +3317,53 @@ Search field with a clear button, Escape to clear and a slash shortcut to focus.
 </div>
 ```
 
+## Seat map (seat-map)
+Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.
+```html
+<div class="grid w-full max-w-xl gap-5">
+  <div class="flex flex-wrap items-center gap-3 text-sm">
+    <span>We are</span>
+    <bef-number-stepper :value="2" :min="1" :max="6" emit="value-change"></bef-number-stepper>
+    <bef-button variant="outline">Seat us together</bef-button>
+  </div>
+  <bef-seat-map :rows='[{"label":"A","seats":[{"id":"A1","zone":"front","status":"free"},{"id":"A2","zone":"front","status":"free"},{"id":"A3","zone":"front","status":"taken"},null,{"id":"A4","zone":"front","status":"taken"},{"id":"A5","zone":"front","status":"taken"},{"id":"A6","zone":"front","status":"free"},{"id":"A7","zone":"front","status":"free"},{"id":"A8","zone":"front","status":"free"},{"id":"A9","zone":"front","status":"free"},null,{"id":"A10","zone":"front","status":"free"},{"id":"A11","zone":"front","status":"free"},{"id":"A12","zone":"front","status":"taken"}]},{"label":"B","seats":[{"id":"B1","zone":"front","status":"free"},{"id":"B2","zone":"front","status":"free"},{"id":"B3","zone":"front","status":"free"},null,{"id":"B4","zone":"front","status":"taken"},{"id":"B5","zone":"front","status":"taken"},{"id":"B6","zone":"front","status":"taken"},{"id":"B7","zone":"front","status":"taken"},{"id":"B8","zone":"front","status":"free"},{"id":"B9","zone":"front","status":"free"},null,{"id":"B10","zone":"front","status":"free"},{"id":"B11","zone":"front","status":"free"},{"id":"B12","zone":"front","status":"free"}]},{"label":"C","seats":[{"id":"C1","zone":"front","status":"taken"},{"id":"C2","zone":"front","status":"free"},{"id":"C3","zone":"front","status":"free"},null,{"id":"C4","zone":"front","status":"free"},{"id":"C5","zone":"front","status":"free"},{"id":"C6","zone":"front","status":"free"},{"id":"C7","zone":"front","status":"taken"},{"id":"C8","zone":"front","status":"taken"},{"id":"C9","zone":"front","status":"free"},null,{"id":"C10","zone":"front","status":"free"},{"id":"C11","zone":"front","status":"taken"},{"id":"C12","zone":"front","status":"taken"}]},{"label":"D","seats":[{"id":"D1","zone":"rear","status":"free"},{"id":"D2","zone":"rear","status":"free"},{"id":"D3","zone":"rear","status":"free"},null,{"id":"D4","zone":"rear","status":"free"},{"id":"D5","zone":"rear","status":"free"},{"id":"D6","zone":"rear","status":"free"},{"id":"D7","zone":"rear","status":"free"},{"id":"D8","zone":"rear","status":"free"},{"id":"D9","zone":"rear","status":"free"},null,{"id":"D10","zone":"rear","status":"free"},{"id":"D11","zone":"rear","status":"free"},{"id":"D12","zone":"rear","status":"free"}]},{"label":"E","seats":[{"id":"E1","zone":"rear","status":"taken"},{"id":"E2","zone":"rear","status":"taken"},{"id":"E3","zone":"rear","status":"free"},null,{"id":"E4","zone":"rear","status":"free"},{"id":"E5","zone":"rear","status":"held"},{"id":"E6","zone":"rear","status":"held"},{"id":"E7","zone":"rear","status":"held"},{"id":"E8","zone":"rear","status":"held"},{"id":"E9","zone":"rear","status":"free"},null,{"id":"E10","zone":"rear","status":"free"},{"id":"E11","zone":"rear","status":"free"},{"id":"E12","zone":"rear","status":"free"}]},{"label":"F","seats":[{"id":"F1","zone":"rear","status":"free","accessible":true},{"id":"F2","zone":"rear","status":"free","accessible":true},{"id":"F3","zone":"rear","status":"free"},null,{"id":"F4","zone":"rear","status":"free"},{"id":"F5","zone":"rear","status":"free"},{"id":"F6","zone":"rear","status":"free"},{"id":"F7","zone":"rear","status":"free"},{"id":"F8","zone":"rear","status":"free"},{"id":"F9","zone":"rear","status":"free"},null,{"id":"F10","zone":"rear","status":"free"},{"id":"F11","zone":"rear","status":"free","accessible":true},{"id":"F12","zone":"rear","status":"free","accessible":true}]}]' :zones='[{"id":"front","name":"Front","price":900},{"id":"rear","name":"Rear","price":550}]' :value='["B8","B9"]' :max="6" :curve="14" label="Hall 2" emit="value-change" id="g2"></bef-seat-map>
+  <div class="flex items-baseline justify-between gap-4 border-t pt-4 text-sm">
+    <span class="text-muted-foreground">Seats B8, B9</span>
+    <span class="text-lg font-semibold tabular-nums">₹1,800</span>
+  </div>
+</div>
+<script type="module">
+document.getElementById("g2").props = {
+  format: (v) => `₹${v.toLocaleString("en-IN")}`,
+};
+</script>
+<script type="module">
+  const map = document.querySelector('bef-seat-map');
+  const party = document.querySelector('bef-number-stepper');
+  const [names, total] = document.querySelectorAll('.border-t span');
+  const rows = JSON.parse(map.getAttribute(':rows'));
+  const price = Object.fromEntries(JSON.parse(map.getAttribute(':zones')).map((z) => [z.id, z.price]));
+  const zone = Object.fromEntries(rows.flatMap((r) => r.seats).filter(Boolean).map((s) => [s.id, s.zone]));
+  const show = (ids) => {
+    names.textContent = ids.length ? `Seats ${ids.join(', ')}` : 'No seats chosen';
+    total.textContent = `₹${ids.reduce((n, id) => n + price[zone[id]], 0).toLocaleString('en-IN')}`;
+  };
+  map.addEventListener('bef:value-change', (e) => show(e.detail));
+  // free seats side by side, nearest the middle of the hall, and never across an aisle
+  document.querySelector('bef-button').addEventListener('click', () => {
+    const count = Number(party.getAttribute(':value'));
+    let best = { ids: [], cost: Infinity };
+    rows.forEach((row, r) => row.seats.forEach((_, i) => {
+      const block = row.seats.slice(i, i + count);
+      const cost = Math.abs(i + (count - 1) / 2 - (row.seats.length - 1) / 2) + r * 0.6;
+      if (block.length === count && cost < best.cost && block.every((s) => s?.status === 'free' && !s.accessible)) best = { ids: block.map((s) => s.id), cost };
+    }));
+    map.setAttribute(':value', JSON.stringify(best.ids));
+    show(best.ids);
+  });
+</script>
+```
+
 ## Segmented control (segmented)
 Pick one of a few views or ranges. Smaller than tabs.
 ```html
@@ -3265,6 +3422,12 @@ Settings page frame: vertical section list on the left, SettingsSection rows (ti
     </bef-field>
   </bef-settings-section>
 </bef-settings-layout>
+```
+
+## Shift roster (shift-roster)
+A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.
+```html
+<bef-shift-roster label="Kitchen, 5 to 11 January" :people='[{"id":"asha","name":"Asha Verma","role":"Lead","maxHours":40},{"id":"joel","name":"Joel Mathew","role":"Cook","maxHours":40,"off":["Sat 10","Sun 11"]},{"id":"zoya","name":"Zoya Khan","role":"Cook","maxHours":24},{"id":"ravi","name":"Ravi Menon","role":"Porter","maxHours":45}]' :days='["Mon 5","Tue 6","Wed 7","Thu 8","Fri 9","Sat 10","Sun 11"]' :shifts='[{"id":"day","name":"Day","start":7,"end":15,"need":2},{"id":"late","name":"Late","start":14,"end":22,"need":1},{"id":"night","name":"Night","start":22,"end":31,"need":1}]' :value='{"asha:Mon 5":"day","asha:Tue 6":"day","asha:Wed 7":"day","asha:Thu 8":"day","asha:Fri 9":"day","joel:Mon 5":"late","joel:Tue 6":"late","joel:Wed 7":"day","joel:Thu 8":"late","zoya:Tue 6":"day","zoya:Thu 8":"day","zoya:Fri 9":"late","ravi:Mon 5":"night","ravi:Tue 6":"night","ravi:Wed 7":"night","ravi:Thu 8":"night","ravi:Fri 9":"night"}' class="w-full" emit="value-change"></bef-shift-roster>
 ```
 
 ## Shimmer text (shimmer-text)

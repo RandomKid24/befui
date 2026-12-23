@@ -27,4 +27,5 @@ export default [
   m('file-manager', 'File manager', 'Tables', 'Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open.', { requires: ['icons'], keywords: ['files', 'folders', 'documents', 'drive', 'explorer'] }),
   m('saved-views', 'Saved views', 'Tables', 'Menu of saved table setups: pick one, save the current one under a name, delete.', { requires: ['button', 'icons', 'popover'], keywords: ['filters', 'presets', 'bookmarks', 'table', 'segments'] }),
   m('table', 'Table', 'Tables', 'Dense table parts with hover rows, a selected state, footer and caption.', { keywords: ['grid', 'list', 'rows', 'data'] }),
+  m('editable-grid', 'Editable grid', 'Tables', 'A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.', { keywords: ['spreadsheet', 'excel', 'cells', 'paste', 'bulk edit', 'inline', 'data entry'], wide: true }),
 ];

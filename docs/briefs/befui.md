@@ -44,3 +44,34 @@ Not opened: Behance (refused the visit). Seven Dribbble shots were rate limited,
 **One sentence:** the thing itself is the interface.
 **Rival swap:** a template shop could not reuse these screens for another industry, because the drawing and the rule are the screen.
 Directions weighed: (a) new skins on the same card grid, rejected, it is what Square UI does; (b) one mega "operations" dashboard, rejected, hard to copy from; (c) one subject, one drawing, one real rule per screen: **chosen**.
+
+## 4. Storyboard
+Each screen answers one question, has one drawing and one real rule that the code works out.
+
+| Screen | Question | The drawing | The rule |
+|---|---|---|---|
+| Turbine check | Which part is failing, and when can someone climb up? | Cutaway of the nacelle with callouts | Wind must stay under the climbing limit for the whole repair; waiting costs lost power |
+| Train loader | What still has to go on, and where does it fit? | The train from the side, to scale | Length, weight, power for cold boxes, dangerous goods kept apart |
+| Box office | What is unsold, and what should we do about it? | The theatre's seats | Price by zone, held seats, expected sales by opening night |
+| Tower section | Which floors are working, which are lit for nobody? | The building cut open | Lights, cooling and people per floor through the day |
+| Bus depot | Will every bus leave charged? | Ribbons of power from the grid to each bus | One site limit shared out in 15 minute steps |
+| Wealth review | How far has the plan drifted, and what fixes it? | One hundred dots, one per percent | Whole units only, smallest set of trades |
+
+New components: annotated figure, seat map, histogram range, editable grid, CSV import, shift roster, QR code. Each in React, HTML and Flutter.
+
+## 5. Result (version 1.30.0)
+Built: all six screens and all seven components from the storyboard. Components are in React, HTML and Flutter; dashboards are React.
+
+Evidence, 23 December 2026:
+- 608 web tests and 292 Flutter tests pass. Each dashboard has a test for its rule, and axe finds nothing.
+- Contrast and target size measured in a real browser, light and dark, 1440 wide: no failures. The first run found 18; the soft button was one of them (4.48 to 1), fixed at its source.
+- Frames read at 1440 in light and dark, and at 390 in light.
+- QR codes: 43 from the web encoder (four levels, up to 480 bytes, Hindi text) and one from Flutter read back with the scanner built into macOS.
+- The seven HTML demos were used in a browser, not only loaded.
+- `befui add block:box-office block:turbine-check` works in an empty project.
+
+What looking and testing caught: a sold seat shown as chosen in two demos, "0 left out" after an import that skipped rows, a label line running through another part, cut-off box numbers.
+
+Decisions: the seat and asset colours come from the colour-blindness validator, with a label or bar beside every colour. The home page now opens its screens with the new ones.
+
+Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark at phone width was not read. Not tested with a screen reader or on a real phone. In Flutter, the annotated figure has pins and a list but no side labels, the grid has no range selection, the roster is tap only, and CSV import needs your own file picker.

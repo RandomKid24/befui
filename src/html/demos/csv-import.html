@@ -1,0 +1,11 @@
+<bef-csv-import :fields='[{"key":"name","label":"Full name","required":true,"aliases":["employee","name"]},{"key":"email","label":"Email","required":true,"type":"email","aliases":["mail id","e-mail"]},{"key":"team","label":"Team","aliases":["department","dept"]},{"key":"start","label":"Start date","type":"date","required":true,"aliases":["joining","date of joining","joined"]}]' noun="people" sample="Employee,Mail ID,Dept,Date of joining
+Asha Verma,asha@northwind.example,Design,2026-01-12
+&quot;Menon, Ravi&quot;,ravi@northwind.example,Support,2026-02-02
+Lata Joshi,lata.northwind.example,Finance,2026-02-16
+Joel Mathew,joel@northwind.example,Design,soon
+Zoya Khan,zoya@northwind.example,,2026-03-09" class="max-w-2xl" id="g1"></bef-csv-import>
+<script type="module">
+document.getElementById("g1").props = {
+  onImport: (rows) => befui.toast.success(`${rows.length} people added`),
+};
+</script>

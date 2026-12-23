@@ -1,5 +1,68 @@
 [
   {
+    "version": "1.30.0",
+    "date": "2026-12-23",
+    "title": "Seven components, six dashboards, and everything in its place",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Annotated figure: a drawing or photo with its parts named by labels that never overlap. Seat map: pick seats on a plan, with a finder for seats side by side. Both for React, HTML and Flutter.",
+        "slugs": [
+          "annotated-figure",
+          "seat-map"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Editable grid: type, copy, paste and undo as in a spreadsheet, and bad values are marked, never lost. CSV import: match columns to your fields and fix wrong rows in place. Both for React, HTML and Flutter.",
+        "slugs": [
+          "editable-grid",
+          "csv-import"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Shift roster: a week of shifts that checks rest time, leave and contract hours. Histogram range: a range filter that shows what it will hide. QR code: drawn without a library. All for React, HTML and Flutter.",
+        "slugs": [
+          "shift-roster",
+          "histogram-range",
+          "qr-code"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Six dashboards where the thing itself is the screen: a wind turbine cut open, a freight train to scale, an office tower in section, power flowing to a depot of buses, a theatre’s seats, and savings as one hundred dots.",
+        "slugs": [
+          "block:turbine-check",
+          "block:train-loader",
+          "block:tower-section",
+          "block:bus-depot",
+          "block:box-office",
+          "block:wealth-review"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "Every dashboard can now be added with one command, like a block. Components, blocks and dashboards each have their own page, and every group of components has one too.",
+        "slugs": []
+      },
+      {
+        "kind": "changed",
+        "text": "HTML: a value that is a record, such as a roster, is now written back to the tag by itself.",
+        "slugs": [
+          "shift-roster"
+        ]
+      },
+      {
+        "kind": "fixed",
+        "text": "Soft buttons are a little lighter behind the text, so the words reach the 4.5 to 1 contrast they should.",
+        "slugs": [
+          "button"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.29.0",
     "date": "2026-12-23",
     "title": "Tree select, drag to move, and five new dashboards",

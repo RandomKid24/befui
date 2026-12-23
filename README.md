@@ -4,8 +4,8 @@
 
 **Interfaces people actually enjoy using.**
 
-318 copy-paste React components, 389 hand-drawn icons and 54 full-page blocks.<br/>
-Plus **123 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
+325 copy-paste React components, 389 hand-drawn icons and 60 full-page blocks.<br/>
+Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. You own every file.
 
 [![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
@@ -132,7 +132,7 @@ Time picker, analog clock, world clock, stopwatch, countdown timer and live rela
 
 ## What is inside
 
-### Use in Flutter (123 widgets)
+### Use in Flutter (130 widgets)
 
 The mobile components exist as Flutter widgets too, for Android and iOS apps. One Dart file per widget, copy-paste like the React ones, no package to depend on: buttons, inputs, cards, dialogs, sheets, toasts, tabs, bottom nav, charts, calendar, chat, kanban, pickers and more. Colours, radii and the ten palettes come from the same source as the React components, and light and dark both follow.
 
@@ -202,7 +202,7 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (318)
+### Components (325)
 
 <details>
 <summary><b>Layout</b> (7)</summary>
@@ -219,16 +219,16 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Inputs</b> (59)</summary>
+<summary><b>Inputs</b> (62)</summary>
 
-`api-key-manager` · `autocomplete` · `autosize-textarea` · `avatar-upload` · `button` · `button-group` · `calendar` · `cascader` · `checkbox` · `chip` · `color-picker` · `combobox` · `copy-button` · `currency-input` · `date-picker` · `datetime-picker` · `dropzone` · `duration-input` · `fab` · `file-uploader` · `filter-builder` · `form-wizard` · `gradient-picker` · `image-upload` · `inline-edit` · `input` · `input-group` · `kv-editor` · `label` · `login-pass` · `mention-input` · `notification-preferences` · `number-stepper` · `otp-input` · `paint-grid` · `password-input` · `phone-input` · `radio-group` · `range-slider` · `rating` · `rich-text-editor` · `schema-form` · `search-bar` · `search-input` · `segmented` · `select` · `shortcut-recorder` · `signature-field` · `signature-pad` · `slider` · `split-button` · `switch` · `tag-input` · `team-invite` · `theme-toggle` · `toggle` · `toggle-group` · `transfer-list` · `tree-select`
+`api-key-manager` · `autocomplete` · `autosize-textarea` · `avatar-upload` · `button` · `button-group` · `calendar` · `cascader` · `checkbox` · `chip` · `color-picker` · `combobox` · `copy-button` · `csv-import` · `currency-input` · `date-picker` · `datetime-picker` · `dropzone` · `duration-input` · `fab` · `file-uploader` · `filter-builder` · `form-wizard` · `gradient-picker` · `histogram-range` · `image-upload` · `inline-edit` · `input` · `input-group` · `kv-editor` · `label` · `login-pass` · `mention-input` · `notification-preferences` · `number-stepper` · `otp-input` · `paint-grid` · `password-input` · `phone-input` · `radio-group` · `range-slider` · `rating` · `rich-text-editor` · `schema-form` · `search-bar` · `search-input` · `seat-map` · `segmented` · `select` · `shortcut-recorder` · `signature-field` · `signature-pad` · `slider` · `split-button` · `switch` · `tag-input` · `team-invite` · `theme-toggle` · `toggle` · `toggle-group` · `transfer-list` · `tree-select`
 
 </details>
 
 <details>
-<summary><b>Display</b> (31)</summary>
+<summary><b>Display</b> (33)</summary>
 
-`accordion` · `activity-feed` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
+`accordion` · `activity-feed` · `annotated-figure` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `qr-code` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
 
 </details>
 
@@ -261,9 +261,9 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Other</b> (11)</summary>
+<summary><b>Other</b> (12)</summary>
 
-`approval-flow` · `challenge-tracker` · `gantt` · `hierarchy` · `kanban` · `onboarding-checklist` · `orderlane-kanban` · `org-chart` · `review-inbox` · `roadmap-timeline` · `swimlane-timeline`
+`approval-flow` · `challenge-tracker` · `gantt` · `hierarchy` · `kanban` · `onboarding-checklist` · `orderlane-kanban` · `org-chart` · `review-inbox` · `roadmap-timeline` · `shift-roster` · `swimlane-timeline`
 
 </details>
 
@@ -282,9 +282,9 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Other</b> (26)</summary>
+<summary><b>Other</b> (27)</summary>
 
-`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `feature-flag-table` · `file-manager` · `filter-bar` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `table` · `tree-table` · `virtual-list` · `webhook-log`
+`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `editable-grid` · `feature-flag-table` · `file-manager` · `filter-bar` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `table` · `tree-table` · `virtual-list` · `webhook-log`
 
 </details>
 
@@ -324,7 +324,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (54)
+### Blocks (60)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -361,6 +361,8 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `block:user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
 | `block:analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
+| `block:box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
+| `block:bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
 | `block:campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
 | `block:control-tower` | Operations | A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. |
 | `block:crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
@@ -380,9 +382,13 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `block:task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `block:team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |
+| `block:tower-section` | Operations | An office tower cut open. Move the hour to see people come and go, find floors that are lit for nobody, and set the light and cooling timers to match. |
 | `block:trading-desk` | Money | A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards. |
+| `block:train-loader` | Operations | A freight train from the side, to scale. Pick a box and the wagons show where it may stand, or the rule that stops it: weight, sockets for cold boxes, distance between dangerous goods. |
+| `block:turbine-check` | Operations | A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power. |
 | `block:vitals-hub` | Home and health | A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month. |
 | `block:ward-board` | Operations | A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight. |
+| `block:wealth-review` | Money | Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax. |
 | `block:wellbeing-desk` | Home and health | A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. |
 <!-- blocks:end -->
 

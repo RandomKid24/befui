@@ -86,7 +86,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
-  --color-primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --color-primary-soft: color-mix(in srgb, var(--primary) 8%, transparent);
   --color-primary-ring: color-mix(in srgb, var(--primary) 35%, transparent);
   --shadow-xs: var(--elev-1);
   --shadow-sm: var(--elev-1);

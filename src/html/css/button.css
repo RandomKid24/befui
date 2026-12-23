@@ -159,7 +159,7 @@
 
 @supports (color:color-mix(in lab,red,red)) {
   .bg-primary-soft {
-    background-color: color-mix(in srgb,var(--primary) 10%,transparent);
+    background-color: color-mix(in srgb,var(--primary) 8%,transparent);
   }
 }
 

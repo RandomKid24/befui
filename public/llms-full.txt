@@ -1473,6 +1473,38 @@ export default function CopyButtonDemo() {
 }
 ```
 
+## CSV import (`csv-import`)
+Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.
+- Group: Inputs
+- Add: `npx github:RandomKid24/befui add csv-import`
+- Import: `import { parseCsv, matchColumns, CsvImport } from '@/components/ui/csv-import'`
+- Also needs: button, icons, input, select
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { CsvImport, type ImportField } from '@/components/ui/csv-import';
+import { toast } from '@/components/ui/toast';
+
+const FIELDS: ImportField[] = [
+  { key: 'name', label: 'Full name', required: true, aliases: ['employee', 'name'] },
+  { key: 'email', label: 'Email', required: true, type: 'email', aliases: ['mail id', 'e-mail'] },
+  { key: 'team', label: 'Team', aliases: ['department', 'dept'] },
+  { key: 'start', label: 'Start date', type: 'date', required: true, aliases: ['joining', 'date of joining', 'joined'] },
+];
+const SAMPLE = `Employee,Mail ID,Dept,Date of joining
+Asha Verma,asha@northwind.example,Design,2026-01-12
+"Menon, Ravi",ravi@northwind.example,Support,2026-02-02
+Lata Joshi,lata.northwind.example,Finance,2026-02-16
+Joel Mathew,joel@northwind.example,Design,soon
+Zoya Khan,zoya@northwind.example,,2026-03-09`;
+
+export default function CsvImportDemo() {
+  return <CsvImport fields={FIELDS} noun="people" sample={SAMPLE} onImport={(rows) => toast.success(`${rows.length} people added`)} className="max-w-2xl" />;
+}
+```
+
 ## Currency input (`currency-input`)
 Money field that groups digits as you type (1,25,000) and hands you a plain number.
 - Group: Inputs
@@ -1750,6 +1782,35 @@ export default function GradientPickerDemo() {
   const [stops, setStops] = React.useState<GradientStop[]>([{ color: '#6366f1', at: 0 }, { color: '#ec4899', at: 100 }]);
   const [angle, setAngle] = React.useState(135);
   return <GradientPicker stops={stops} angle={angle} onChange={(s, a) => { setStops(s); setAngle(a); }} />;
+}
+```
+
+## Histogram range (`histogram-range`)
+A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.
+- Group: Inputs
+- Add: `npx github:RandomKid24/befui add histogram-range`
+- Import: `import { HistogramRange } from '@/components/ui/histogram-range'`
+- Also needs: input, range-slider
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { HistogramRange } from '@/components/ui/histogram-range';
+
+// 240 nightly prices, most of them around 3,500 with a long tail
+const PRICES = Array.from({ length: 240 }, (_, i) => {
+  const wave = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+  return Math.round((900 + wave ** 2.2 * 11000 + ((i * 37) % 23) * 60) / 50) * 50;
+});
+
+export default function HistogramRangeDemo() {
+  const [price, setPrice] = React.useState<[number, number]>([2000, 6500]);
+  return (
+    <div className="w-full max-w-sm">
+      <HistogramRange label="Price per night" noun="stays" data={PRICES} min={500} max={13000} step={50} value={price} onValueChange={setPrice} format={(v) => `₹${v.toLocaleString('en-IN')}`} />
+    </div>
+  );
 }
 ```
 
@@ -2328,6 +2389,53 @@ export default function SearchInputDemo() {
 }
 ```
 
+## Seat map (`seat-map`)
+Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.
+- Group: Inputs
+- Add: `npx github:RandomKid24/befui add seat-map`
+- Import: `import { seatRow, findSeats, SeatMap } from '@/components/ui/seat-map'`
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { NumberStepper } from '@/components/ui/number-stepper';
+import { SeatMap, findSeats, seatRow } from '@/components/ui/seat-map';
+
+const ZONES = [{ id: 'front', name: 'Front', price: 900 }, { id: 'rear', name: 'Rear', price: 550 }];
+const ROWS = [
+  seatRow('A', 'oox.xxoooo.oox', 'front'),
+  seatRow('B', 'ooo.xxxxoo.ooo', 'front'),
+  seatRow('C', 'xoo.oooxxo.oxx', 'front'),
+  seatRow('D', 'ooo.oooooo.ooo', 'rear'),
+  seatRow('E', 'xxo.ohhhho.ooo', 'rear'),
+  seatRow('F', 'wwo.oooooo.oww', 'rear'),
+];
+const rupees = (v: number) => `₹${v.toLocaleString('en-IN')}`;
+
+export default function SeatMapDemo() {
+  const [seats, setSeats] = React.useState<string[]>(['B8', 'B9']);
+  const [party, setParty] = React.useState(2);
+  const all = ROWS.flatMap((r) => r.seats);
+  const total = seats.reduce((n, id) => n + (ZONES.find((z) => z.id === all.find((s) => s?.id === id)?.zone)?.price ?? 0), 0);
+  return (
+    <div className="grid w-full max-w-xl gap-5">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <span>We are</span>
+        <NumberStepper value={party} onValueChange={setParty} min={1} max={6} />
+        <Button variant="outline" onClick={() => setSeats(findSeats(ROWS, party))}>Seat us together</Button>
+      </div>
+      <SeatMap rows={ROWS} zones={ZONES} value={seats} onValueChange={setSeats} max={6} curve={14} format={rupees} label="Hall 2" />
+      <div className="flex items-baseline justify-between gap-4 border-t pt-4 text-sm">
+        <span className="text-muted-foreground">{seats.length ? `Seats ${seats.join(', ')}` : 'No seats chosen'}</span>
+        <span className="text-lg font-semibold tabular-nums">{rupees(total)}</span>
+      </div>
+    </div>
+  );
+}
+```
+
 ## Segmented control (`segmented`)
 Pick one of a few views or ranges. Smaller than tabs.
 - Group: Inputs
@@ -2773,6 +2881,49 @@ const items: Activity[] = [
 
 export default function ActivityFeedDemo() {
   return <ActivityFeed className="w-full max-w-md" items={items} />;
+}
+```
+
+## Annotated figure (`annotated-figure`)
+A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.
+- Group: Display
+- Add: `npx github:RandomKid24/befui add annotated-figure`
+- Import: `import { spread, AnnotatedFigure } from '@/components/ui/annotated-figure'`
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { AnnotatedFigure, type FigurePoint } from '@/components/ui/annotated-figure';
+
+const PARTS: FigurePoint[] = [
+  { id: 'tank', x: 92, y: 66, label: 'Water tank', note: '1.8 litres left' },
+  { id: 'boiler', x: 168, y: 110, label: 'Boiler', state: 'Too hot', note: '138 °C', tone: 'destructive' },
+  { id: 'pump', x: 92, y: 168, label: 'Pump', note: '9.1 bar', tone: 'success', state: 'Normal' },
+  { id: 'group', x: 250, y: 128, label: 'Group head', note: '92 °C', tone: 'success', state: 'Normal' },
+  { id: 'wand', x: 322, y: 152, label: 'Steam wand', state: 'Clean soon', note: '41 uses', tone: 'warning' },
+  { id: 'tray', x: 262, y: 220, label: 'Drip tray', note: 'Emptied 08:10' },
+];
+
+export default function AnnotatedFigureDemo() {
+  const [part, setPart] = React.useState('boiler');
+  return (
+    <AnnotatedFigure label="Coffee machine 2" width={380} height={250} points={PARTS} value={part} onValueChange={setPart} className="max-w-3xl">
+      <svg viewBox="0 0 380 250" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" className="text-foreground/70" aria-hidden>
+        <path d="M44 34h252v56h-34v112H44z" className="fill-muted" />
+        <path d="M44 202h290v14H34v-14zM52 216v14M318 216v14" />
+        <rect x="58" y="46" width="68" height="92" rx="4" className="fill-background" />
+        <path d="M58 74h68" strokeDasharray="4 3" />
+        <rect x="142" y="72" width="54" height="78" rx="27" className="fill-background" />
+        <path d="M152 88h34M152 100h34M152 112h34M152 124h34" />
+        <rect x="70" y="154" width="46" height="30" rx="3" className="fill-background" /><circle cx="92" cy="169" r="8" />
+        <path d="M116 169h53v-19M196 96h34M92 138v16" />
+        <path d="M224 84h54v26l-10 12h-34l-10-12zM236 122v12h30v-12M266 128h26" className="fill-background" />
+        <path d="M296 62h26v66l8 34" />
+        <path d="M212 202v-6h100v6M236 196v-30h30v30M266 172h10v14h-10" />
+      </svg>
+    </AnnotatedFigure>
+  );
 }
 ```
 
@@ -3363,6 +3514,37 @@ export default function ProfileCardDemo() {
       <Button variant="outline">Message</Button>
       <Button>View profile</Button>
     </ProfileCard>
+  );
+}
+```
+
+## QR code (`qr-code`)
+A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.
+- Group: Display
+- Add: `npx github:RandomKid24/befui add qr-code`
+- Import: `import { qrMatrix, QrCode } from '@/components/ui/qr-code'`
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { BefMark } from '@/components/ui/icons';
+import { Input } from '@/components/ui/input';
+import { QrCode } from '@/components/ui/qr-code';
+
+export default function QrCodeDemo() {
+  const [link, setLink] = React.useState('https://befui.vercel.app/#/components/qr-code');
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <div className="flex flex-wrap items-end gap-6">
+        <QrCode value={link || ' '} label="Scan to open the link" />
+        <QrCode value="WIFI:T:WPA;S:Studio guest;P:open-the-door;;" size={112} label="Scan to join the guest Wi-Fi"><BefMark className="size-full" /></QrCode>
+      </div>
+      <label className="grid gap-1.5 text-sm font-medium">
+        Link
+        <Input value={link} onChange={(e) => setLink(e.target.value)} />
+      </label>
+    </div>
   );
 }
 ```
@@ -6464,6 +6646,45 @@ export default function DumbbellChartDemo() {
 }
 ```
 
+## Editable grid (`editable-grid`)
+A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.
+- Group: Tables
+- Add: `npx github:RandomKid24/befui add editable-grid`
+- Import: `import { parseTsv, EditableGrid } from '@/components/ui/editable-grid'`
+- Also needs: icons
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { EditableGrid, type GridColumn, type GridRow } from '@/components/ui/editable-grid';
+
+const COLUMNS: GridColumn[] = [
+  { key: 'item', label: 'Item', width: 190, validate: (v) => (v === '' ? 'Give the item a name' : undefined) },
+  { key: 'unit', label: 'Unit', options: ['Box', 'Kilo', 'Piece'], width: 100 },
+  { key: 'qty', label: 'In stock', type: 'number', width: 110, validate: (v) => (Number(v) < 0 ? 'Stock cannot be below zero' : undefined) },
+  { key: 'price', label: 'Price', type: 'number', width: 110, format: (v) => `₹${Number(v).toLocaleString('en-IN')}` },
+];
+const ROWS: GridRow[] = [
+  { id: '1', item: 'Copper wire, 2.5 mm', unit: 'Kilo', qty: 140, price: 820 },
+  { id: '2', item: 'Junction box', unit: 'Piece', qty: 65, price: 48 },
+  { id: '3', item: 'Cable ties', unit: 'Box', qty: 'twelve', price: 310 },
+  { id: '4', item: 'Circuit breaker, 16 A', unit: 'Piece', qty: 38, price: 265 },
+  { id: '5', item: 'Conduit pipe', unit: 'Piece', qty: 210, price: 92 },
+];
+
+export default function EditableGridDemo() {
+  const [rows, setRows] = React.useState(ROWS);
+  const next = React.useRef(ROWS.length);
+  return (
+    <div className="grid w-full max-w-2xl gap-3">
+      <EditableGrid label="Stock list" columns={COLUMNS} rows={rows} onRowsChange={setRows} newRow={() => ({ id: String(++next.current), item: '', unit: 'Piece', qty: 0, price: 0 })} />
+      <p className="text-[13px] text-muted-foreground">Type to change a cell, drag or hold Shift to select more, and paste straight from Excel.</p>
+    </div>
+  );
+}
+```
+
 ## Expense report (`expense-report`)
 Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category.
 - Group: Reports
@@ -9141,6 +9362,45 @@ export default function ScatterChartDemo() {
       points={points}
     />
   );
+}
+```
+
+## Shift roster (`shift-roster`)
+A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.
+- Group: Planning
+- Add: `npx github:RandomKid24/befui add shift-roster`
+- Import: `import { rosterProblems, ShiftRoster } from '@/components/ui/shift-roster'`
+- Also needs: icons
+
+Example:
+
+```tsx
+import * as React from 'react';
+import { ShiftRoster, type Roster } from '@/components/ui/shift-roster';
+
+const DAYS = ['Mon 5', 'Tue 6', 'Wed 7', 'Thu 8', 'Fri 9', 'Sat 10', 'Sun 11'];
+const SHIFTS = [
+  { id: 'day', name: 'Day', start: 7, end: 15, need: 2 },
+  { id: 'late', name: 'Late', start: 14, end: 22, need: 1 },
+  { id: 'night', name: 'Night', start: 22, end: 31, need: 1 },
+];
+const PEOPLE = [
+  { id: 'asha', name: 'Asha Verma', role: 'Lead', maxHours: 40 },
+  { id: 'joel', name: 'Joel Mathew', role: 'Cook', maxHours: 40, off: ['Sat 10', 'Sun 11'] },
+  { id: 'zoya', name: 'Zoya Khan', role: 'Cook', maxHours: 24 },
+  { id: 'ravi', name: 'Ravi Menon', role: 'Porter', maxHours: 45 },
+];
+const PLAN: Record<string, string[]> = {
+  asha: ['day', 'day', 'day', 'day', 'day', '', ''],
+  joel: ['late', 'late', 'day', 'late', '', '', ''],
+  zoya: ['', 'day', '', 'day', 'late', '', ''],
+  ravi: ['night', 'night', 'night', 'night', 'night', '', ''],
+};
+const START: Roster = Object.fromEntries(Object.entries(PLAN).flatMap(([who, week]) => week.flatMap((s, i) => (s ? [[`${who}:${DAYS[i]}`, s]] : []))));
+
+export default function ShiftRosterDemo() {
+  const [roster, setRoster] = React.useState(START);
+  return <ShiftRoster label="Kitchen, 5 to 11 January" people={PEOPLE} days={DAYS} shifts={SHIFTS} value={roster} onValueChange={setRoster} className="w-full" />;
 }
 ```
 

@@ -1,0 +1,6 @@
+<script type="module">
+  // with newRow, "Add row" appears and a paste may run past the last row
+  const grid = document.querySelector('bef-editable-grid');
+  let id = 5;
+  grid.props = { ...grid.extra, ...grid.props, newRow: () => ({ id: String(++id), item: '', unit: 'Piece', qty: 0, price: 0 }) };
+</script>

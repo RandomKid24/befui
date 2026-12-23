@@ -89,7 +89,8 @@ function readProps(el: Element, host: Element): Record<string, unknown> {
       const prop = SYNC[ev] ?? (ev.endsWith('-change') ? ev.slice(0, -7) : null);
       // a selected node ({ id, label }) is written back as its id; other objects (an event) are not written back; a date range ({ from, to } of Dates) is
       const back = ev === 'select' && typeof (v as { id?: unknown } | null)?.id === 'string' ? (v as { id: string }).id : v;
-      const writable = !(back && typeof back === 'object' && !Array.isArray(back) && !(back instanceof Date) && !Object.values(back).every((x) => x == null || x instanceof Date));
+      const plain = ev.endsWith('-change') && !!back && Object.getPrototypeOf(back) === Object.prototype; // a value that is a record, such as a roster
+      const writable = plain || !(back && typeof back === 'object' && !Array.isArray(back) && !(back instanceof Date) && !Object.values(back).every((x) => x == null || x instanceof Date));
       if (el === host && prop && writable) {
         for (const a of [prop, `:${prop}`, `~${prop}`]) host.removeAttribute(a);
         try {

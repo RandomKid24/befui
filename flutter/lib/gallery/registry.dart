@@ -7,6 +7,7 @@ import '../examples/ai_chat.dart' as e_ai_chat;
 import '../examples/ai_message.dart' as e_ai_message;
 import '../examples/alert.dart' as e_alert;
 import '../examples/alert_dialog.dart' as e_alert_dialog;
+import '../examples/annotated_figure.dart' as e_annotated_figure;
 import '../examples/attachment.dart' as e_attachment;
 import '../examples/avatar.dart' as e_avatar;
 import '../examples/badge.dart' as e_badge;
@@ -31,6 +32,7 @@ import '../examples/copy_button.dart' as e_copy_button;
 import '../examples/countdown.dart' as e_countdown;
 import '../examples/coupon_input.dart' as e_coupon_input;
 import '../examples/credit_card.dart' as e_credit_card;
+import '../examples/csv_import.dart' as e_csv_import;
 import '../examples/currency_input.dart' as e_currency_input;
 import '../examples/date_picker.dart' as e_date_picker;
 import '../examples/datetime_picker.dart' as e_datetime_picker;
@@ -38,12 +40,14 @@ import '../examples/day_agenda.dart' as e_day_agenda;
 import '../examples/description_list.dart' as e_description_list;
 import '../examples/dialog.dart' as e_dialog;
 import '../examples/dropdown_menu.dart' as e_dropdown_menu;
+import '../examples/editable_grid.dart' as e_editable_grid;
 import '../examples/empty_state.dart' as e_empty_state;
 import '../examples/error_state.dart' as e_error_state;
 import '../examples/fab.dart' as e_fab;
 import '../examples/funnel_chart.dart' as e_funnel_chart;
 import '../examples/gauge.dart' as e_gauge;
 import '../examples/hierarchy.dart' as e_hierarchy;
+import '../examples/histogram_range.dart' as e_histogram_range;
 import '../examples/image_viewer.dart' as e_image_viewer;
 import '../examples/inline_edit.dart' as e_inline_edit;
 import '../examples/input.dart' as e_input;
@@ -77,6 +81,7 @@ import '../examples/progress_ring.dart' as e_progress_ring;
 import '../examples/prompt_input.dart' as e_prompt_input;
 import '../examples/prompt_suggestions.dart' as e_prompt_suggestions;
 import '../examples/pull_to_refresh.dart' as e_pull_to_refresh;
+import '../examples/qr_code.dart' as e_qr_code;
 import '../examples/radar_chart.dart' as e_radar_chart;
 import '../examples/radio_group.dart' as e_radio_group;
 import '../examples/rating.dart' as e_rating;
@@ -84,9 +89,11 @@ import '../examples/rating_breakdown.dart' as e_rating_breakdown;
 import '../examples/relative_time.dart' as e_relative_time;
 import '../examples/search_bar.dart' as e_search_bar;
 import '../examples/search_input.dart' as e_search_input;
+import '../examples/seat_map.dart' as e_seat_map;
 import '../examples/segmented.dart' as e_segmented;
 import '../examples/select.dart' as e_select;
 import '../examples/separator.dart' as e_separator;
+import '../examples/shift_roster.dart' as e_shift_roster;
 import '../examples/shimmer_text.dart' as e_shimmer_text;
 import '../examples/signature_pad.dart' as e_signature_pad;
 import '../examples/skeleton.dart' as e_skeleton;
@@ -179,6 +186,13 @@ final List<GalleryEntry> entries = [
     e_alert_dialog.preview,
   ),
   GalleryEntry(
+    'annotated-figure',
+    'Annotated figure',
+    'Display',
+    'A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list.',
+    e_annotated_figure.example,
+  ),
+  GalleryEntry(
     'attachment',
     'Attachment',
     'AI',
@@ -209,7 +223,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'bar-list',
     'Bar list',
-    'Data',
+    'Charts',
     'Ranked list with a bar behind each row: top pages, products, sources, countries.',
     e_bar_list.example,
   ),
@@ -266,7 +280,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'charts',
     'Charts',
-    'Data',
+    'Charts',
     'Sparkline, bar chart and donut in plain SVG. No chart library.',
     e_charts.example,
   ),
@@ -320,20 +334,33 @@ final List<GalleryEntry> entries = [
     'Copies text and morphs to a check.',
     e_copy_button.example,
   ),
-  GalleryEntry('countdown', 'Countdown', 'Data', 'Live countdown with flipping digits.', e_countdown.example),
+  GalleryEntry(
+    'countdown',
+    'Countdown',
+    'Motion',
+    'Live countdown with flipping digits.',
+    e_countdown.example,
+  ),
   GalleryEntry(
     'coupon-input',
     'Coupon input',
-    'Inputs',
+    'Commerce',
     'Promo code field with async validation, an error message and a removable applied chip.',
     e_coupon_input.example,
   ),
   GalleryEntry(
     'credit-card',
     'Credit card',
-    'Display',
+    'Commerce',
     'Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number.',
     e_credit_card.example,
+  ),
+  GalleryEntry(
+    'csv-import',
+    'CSV import',
+    'Inputs',
+    'Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows.',
+    e_csv_import.example,
   ),
   GalleryEntry(
     'currency-input',
@@ -386,6 +413,13 @@ final List<GalleryEntry> entries = [
     e_dropdown_menu.example,
   ),
   GalleryEntry(
+    'editable-grid',
+    'Editable grid',
+    'Tables',
+    'A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it.',
+    e_editable_grid.example,
+  ),
+  GalleryEntry(
     'empty-state',
     'Empty state',
     'Display',
@@ -409,23 +443,30 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'funnel-chart',
     'Funnel chart',
-    'Data',
+    'Charts',
     'Conversion funnel with a bar per stage and the step-to-step rate.',
     e_funnel_chart.example,
   ),
   GalleryEntry(
     'gauge',
     'Gauge',
-    'Data',
+    'Charts',
     'Half-circle meter with a needle that swings to the value.',
     e_gauge.example,
   ),
   GalleryEntry(
     'hierarchy',
     'Hierarchy',
-    'Data',
+    'Planning',
     'Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, drag to move, tick boxes, search, row actions and full keyboard control.',
     e_hierarchy.example,
+  ),
+  GalleryEntry(
+    'histogram-range',
+    'Histogram range',
+    'Inputs',
+    'A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count.',
+    e_histogram_range.example,
   ),
   GalleryEntry(
     'image-viewer',
@@ -458,7 +499,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'kanban',
     'Kanban board',
-    'Data',
+    'Planning',
     'Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library.',
     e_kanban.example,
   ),
@@ -472,14 +513,14 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'leaderboard',
     'Leaderboard',
-    'Data',
+    'Tables',
     'Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll.',
     e_leaderboard.example,
   ),
   GalleryEntry(
     'line-chart',
     'Line chart',
-    'Data',
+    'Charts',
     'Multi-series line or area chart in plain SVG with grid, axis labels, legend and a hover readout.',
     e_line_chart.example,
   ),
@@ -493,7 +534,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'marquee',
     'Marquee',
-    'Display',
+    'Motion',
     'Endless logo or tag scroll with edge fade. Pauses on hover.',
     e_marquee.example,
   ),
@@ -535,7 +576,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'number-ticker',
     'Number ticker',
-    'Data',
+    'Motion',
     'Counts up to a value with easing once it scrolls into view.',
     e_number_ticker.example,
   ),
@@ -549,21 +590,21 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'onboarding-checklist',
     'Onboarding checklist',
-    'Display',
+    'Planning',
     'Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible.',
     e_onboarding_checklist.example,
   ),
   GalleryEntry(
     'order-summary',
     'Order summary',
-    'Display',
+    'Commerce',
     'Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button.',
     e_order_summary.example,
   ),
   GalleryEntry(
     'order-tracker',
     'Order tracker',
-    'Navigation',
+    'Commerce',
     'Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones.',
     e_order_tracker.example,
   ),
@@ -599,14 +640,14 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'pricing-card',
     'Pricing card',
-    'Display',
+    'Commerce',
     'Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam.',
     e_pricing_card.example,
   ),
   GalleryEntry(
     'product-card',
     'Product card',
-    'Display',
+    'Commerce',
     'Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price.',
     e_product_card.example,
   ),
@@ -617,11 +658,11 @@ final List<GalleryEntry> entries = [
     'Person card with banner, avatar, role, stats and an actions slot.',
     e_profile_card.example,
   ),
-  GalleryEntry('progress', 'Progress', 'Data', 'Thin progress bar with four tones.', e_progress.example),
+  GalleryEntry('progress', 'Progress', 'Charts', 'Thin progress bar with four tones.', e_progress.example),
   GalleryEntry(
     'progress-ring',
     'Progress ring',
-    'Data',
+    'Charts',
     'Circular progress with an eased stroke animation.',
     e_progress_ring.example,
   ),
@@ -647,9 +688,16 @@ final List<GalleryEntry> entries = [
     e_pull_to_refresh.example,
   ),
   GalleryEntry(
+    'qr-code',
+    'QR code',
+    'Display',
+    'A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it.',
+    e_qr_code.example,
+  ),
+  GalleryEntry(
     'radar-chart',
     'Radar chart',
-    'Data',
+    'Charts',
     'Spider chart for several scores on the same axes: a pentagon with five, a hexagon with six. Shapes grow from the center on scroll; hover a legend name to highlight a series.',
     e_radar_chart.example,
   ),
@@ -670,7 +718,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'rating-breakdown',
     'Rating breakdown',
-    'Display',
+    'Commerce',
     'Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll.',
     e_rating_breakdown.example,
   ),
@@ -696,6 +744,13 @@ final List<GalleryEntry> entries = [
     e_search_input.example,
   ),
   GalleryEntry(
+    'seat-map',
+    'Seat map',
+    'Inputs',
+    'Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side.',
+    e_seat_map.example,
+  ),
+  GalleryEntry(
     'segmented',
     'Segmented control',
     'Inputs',
@@ -711,9 +766,16 @@ final List<GalleryEntry> entries = [
   ),
   GalleryEntry('separator', 'Separator', 'Display', 'Horizontal or vertical divider.', e_separator.example),
   GalleryEntry(
+    'shift-roster',
+    'Shift roster',
+    'Planning',
+    'A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short.',
+    e_shift_roster.example,
+  ),
+  GalleryEntry(
     'shimmer-text',
     'Shimmer text',
-    'Display',
+    'Motion',
     'Text with a light sweep passing over it.',
     e_shimmer_text.example,
   ),
@@ -741,7 +803,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'sortable-list',
     'Sortable list',
-    'Display',
+    'Tables',
     'Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library.',
     e_sortable_list.example,
   ),
@@ -762,14 +824,14 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'stacked-bar-chart',
     'Stacked bar chart',
-    'Data',
+    'Charts',
     'Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan.',
     e_stacked_bar_chart.example,
   ),
   GalleryEntry(
     'stat-card',
     'Stat card',
-    'Data',
+    'Charts',
     'KPI tile with value, trend delta and a sparkline slot.',
     e_stat_card.example,
   ),
@@ -818,7 +880,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'table',
     'Table',
-    'Display',
+    'Tables',
     'Dense table parts with hover rows, a selected state, footer and caption.',
     e_table.example,
   ),
@@ -833,7 +895,7 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'testimonial-card',
     'Testimonial card',
-    'Display',
+    'Commerce',
     'Customer quote with avatar, role and optional star rating.',
     e_testimonial_card.example,
   ),
@@ -931,14 +993,14 @@ final List<GalleryEntry> entries = [
   GalleryEntry(
     'typewriter',
     'Typewriter',
-    'Display',
+    'Motion',
     'Types, holds and deletes phrases in a loop. Static for reduced motion.',
     e_typewriter.example,
   ),
   GalleryEntry(
     'uptime-bar',
     'Uptime bar',
-    'Data',
+    'Charts',
     'Status-page strip with one tick per day in green, amber or red, the uptime percentage and an incident note on hover.',
     e_uptime_bar.example,
   ),

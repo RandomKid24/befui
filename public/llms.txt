@@ -96,7 +96,7 @@ Add the block with `add block:<name>`; it pulls in everything it uses. Layout fr
 Import from `@/components/ui/icons`. Use only these names; do not guess or add an icon package. Props: className (size-4 default, e.g. size-5), weight, draw.
 SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, ChevronRightIcon, SunIcon, MoonIcon, SparkleIcon, ZapIcon, ComponentsIcon, BlocksIcon, LayersIcon, PackageIcon, PaletteIcon, BookIcon, CommandKeyIcon, MonitorIcon, TabletIcon, PhoneIcon, UploadIcon, ChevronLeftIcon, ChevronDownIcon, ChevronUpIcon, ArrowLeftIcon, ArrowUpIcon, ArrowDownIcon, SortIcon, MinusIcon, MoreIcon, RefreshIcon, InfoIcon, AlertIcon, AlertCircleIcon, CheckCircleIcon, XCircleIcon, LoaderIcon, ShieldIcon, UserIcon, UsersIcon, MailIcon, BellIcon, CalendarIcon, ClockIcon, HomeIcon, SettingsIcon, LockIcon, GlobeIcon, StarIcon, HeartIcon, BookmarkIcon, EditIcon, TrashIcon, DownloadIcon, FilterIcon, EyeIcon, EyeOffIcon, LinkIcon, ExternalLinkIcon, LogOutIcon, ListIcon, FileIcon, FolderIcon, ImageIcon, PlayIcon, PauseIcon, BarChartIcon, TrendingIcon, CodeIcon, TerminalIcon, ArchiveIcon, CakeIcon, CreditCardIcon, FolderInputIcon, GitMergeIcon, InboxIcon, IndianRupeeIcon, LayoutDashboardIcon, LayoutGridIcon, MegaphoneIcon, MessageSquareIcon, MousePointerClickIcon, PanelLeftIcon, SaveIcon, Share2Icon, TargetIcon, UserCircleIcon, UserMinusIcon, UserPlusIcon, WalletIcon, ArrowUpRightIcon, ArrowDownRightIcon, PrinterIcon, CallIcon, MapPinIcon, CameraIcon, MicIcon, VideoIcon, WifiIcon, BatteryIcon, BluetoothIcon, ShareIcon, SendIcon, PaperclipIcon, TagIcon, FlagIcon, PinIcon, ThumbsUpIcon, SmileIcon, KeyIcon, UnlockIcon, TableIcon, DatabaseIcon, ServerIcon, CloudIcon, CloudUploadIcon, PieChartIcon, LineChartIcon, ActivityIcon, PercentIcon, CalculatorIcon, ReceiptIcon, TruckIcon, ShoppingCartIcon, ShoppingBagIcon, GiftIcon, BriefcaseIcon, BuildingIcon, GraduationCapIcon, AwardIcon, TrophyIcon, RocketIcon, LightbulbIcon, FlameIcon, DropletIcon, LeafIcon, MoreVerticalIcon, GripIcon, MaximizeIcon, MinimizeIcon, ZoomInIcon, ZoomOutIcon, UndoIcon, RedoIcon, BoldIcon, ItalicIcon, UnderlineIcon, AlignLeftIcon, AlignCenterIcon, QuoteIcon, HashIcon, AtSignIcon, GitBranchIcon, HelpCircleIcon, ShieldCheckIcon, BanIcon, LifeBuoyIcon, PowerIcon, TimerIcon, HourglassIcon, CompassIcon, MapIcon, NavigationIcon, BoxIcon, CornerDownRightIcon, ChevronsLeftIcon, ChevronsRightIcon, PlusCircleIcon, MinusCircleIcon, UserCheckIcon, FileTextIcon, FileSpreadsheetIcon, FolderPlusIcon, FolderOpenIcon, KanbanIcon, PanelRightIcon, ColumnsIcon, TextIcon, ClipboardIcon, ClipboardCheckIcon, CheckSquareIcon, SquareIcon, CircleIcon, VolumeIcon, VolumeOffIcon, SkipForwardIcon, SkipBackIcon, ChevronsUpDownIcon, ArrowUpLeftIcon, ArrowDownLeftIcon, ReplyIcon, ForwardIcon, RepeatIcon, ShuffleIcon, MoveIcon, RotateCwIcon, RotateCcwIcon, HistoryIcon, LogInIcon, SlidersIcon, ToggleIcon, GaugeIcon, ChartAreaIcon, BarChartHorizontalIcon, TrendingDownIcon, ListChecksIcon, LayoutListIcon, PanelTopIcon, PanelBottomIcon, RowsIcon, GridIcon, SidebarLeftIcon, WorkflowIcon, NetworkIcon, DiamondIcon, TriangleIcon, HexagonIcon, CircleDotIcon, AsteriskIcon, BellOffIcon, BellRingIcon, MailOpenIcon, MessageCircleIcon, IdCardIcon, UserXIcon, BadgeCheckIcon, CrownIcon, GemIcon, MedalIcon, WandIcon, BotIcon, MehIcon, FrownIcon, BanknoteIcon, CoinsIcon, DollarSignIcon, LandmarkIcon, StoreIcon, TicketIcon, WarehouseIcon, Building2Icon, ScaleIcon, FileCodeIcon, FilePlusIcon, FileCheckIcon, ClipboardListIcon, StickyNoteIcon, NewspaperIcon, RssIcon, FilmIcon, MusicIcon, HeadphonesIcon, CpuIcon, HardDriveIcon, LaptopIcon, PlugIcon, CloudDownloadIcon, WifiOffIcon, ScanIcon, QrCodeIcon, BugIcon, FlaskIcon, ShieldAlertIcon, OctagonAlertIcon, TriangleAlertIcon, CalendarCheckIcon, AlarmClockIcon, ThermometerIcon, CoffeeIcon, CarIcon, PillIcon, TypeIcon, StrikethroughIcon, AlignRightIcon, TranslateIcon, ContrastIcon, ScissorsIcon, CropIcon, RulerIcon, StethoscopeIcon, SyringeIcon, HeartPulseIcon, BrainIcon, BandageIcon, DnaIcon, MicroscopeIcon, AmbulanceIcon, HospitalIcon, ToothIcon, MedicalCrossIcon, BedIcon, EuroIcon, PoundIcon, YenIcon, BitcoinIcon, PiggyBankIcon, SafeIcon, HandshakeIcon, InvoiceIcon, ScatterChartIcon, FunnelIcon, SigmaIcon, RadarChartIcon, CandlestickChartIcon, DonutChartIcon, StackedBarIcon, HistogramIcon, CloudRainIcon, CloudSnowIcon, CloudLightningIcon, CloudSunIcon, CloudFogIcon, WindIcon, SunriseIcon, SunsetIcon, UmbrellaIcon, SnowflakeIcon, BusIcon, TrainIcon, BikeIcon, ShipIcon, PlaneIcon, FuelIcon, ParkingIcon, AnchorIcon, ScooterIcon, RoadIcon, KeyboardIcon, SignalBarsIcon, BatteryChargingIcon, CastIcon, FingerprintIcon, ArrowLeftRightIcon, ArrowUpDownIcon, ChevronsUpIcon, ChevronsDownIcon, CornerUpLeftIcon, CornerUpRightIcon, CornerDownLeftIcon, ArrowDownToLineIcon, ArrowUpFromLineIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, ExpandIcon, ShrinkIcon, FullscreenIcon, SidebarRightIcon, LayoutTemplateIcon, AlignJustifyIcon, ListOrderedIcon, Heading1Icon, Heading2Icon, Heading3Icon, IndentIcon, OutdentIcon, HighlighterIcon, PilcrowIcon, FileImageIcon, FileVideoIcon, FileAudioIcon, FileXIcon, FileDownIcon, FileUpIcon, FileArchiveIcon, FileJsonIcon, BracesIcon, BracketsIcon, WebhookIcon, PuzzleIcon, GitCommitIcon, GitPullRequestIcon, GitForkIcon, BinaryIcon, UnlinkIcon, PinOffIcon, ThumbsDownIcon, GripVerticalIcon, GripHorizontalIcon, ToggleRightIcon, CrosshairIcon, DotIcon, EqualIcon, UserCogIcon, CalendarPlusIcon, CalendarDaysIcon, CalendarXIcon, ReplyAllIcon
 
-## Components (318)
+## Components (325)
 
 ### Layout (7)
 - `app-shell`: Sidebar, topbar and scrolling content area, plus a page header. Exports: AppShell, Topbar, AppContent, PageHeader. Needs: sidebar.
@@ -131,7 +131,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `tree-view`: Nested expandable list with animated open and close. Exports: TreeView. Needs: icons.
 - `user-menu`: Avatar button for the topbar that opens a menu with name, email, your links and Sign out. Exports: UserMenu. Needs: avatar, dropdown-menu, icons.
 
-### Inputs (59)
+### Inputs (62)
 - `api-key-manager`: List, create and revoke API keys. A new key shows once with Show and Copy; stored keys show only their start. Revoke asks first. Exports: ApiKeyManager. Needs: badge, button, icons, input.
 - `autocomplete`: Text input that suggests as you type, from a fixed list or an async search (address, place). Keyboard friendly. Exports: Autocomplete. Needs: input.
 - `autosize-textarea`: A textarea that grows with the text up to a set number of lines, then scrolls, with an optional live character counter. Exports: AutosizeTextarea. Needs: input.
@@ -145,6 +145,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `color-picker`: Swatches, hex field and the native picker. Always returns a six-digit hex. Exports: ColorPicker. Needs: icons.
 - `combobox`: Searchable select, single or multiple, with descriptions under each option. Exports: Combobox, MultiCombobox. Needs: badge, command, icons, popover.
 - `copy-button`: Copies text and morphs to a check. Exports: CopyButton. Needs: icons.
+- `csv-import`: Brings a spreadsheet in: drop or paste a file, match its columns to your fields, then fix the wrong rows in place. Nothing is uploaded, and you get clean rows. Exports: parseCsv, matchColumns, CsvImport. Needs: button, icons, input, select.
 - `currency-input`: Money field that groups digits as you type (1,25,000) and hands you a plain number. Exports: CurrencyInput.
 - `date-picker`: Date and date range fields that open a calendar. The range picker has optional quick presets (Last 7 days, This month...) and a day count. Closes on pick. Exports: formatDate, DatePicker, defaultRangePresets, DateRangePicker. Needs: calendar, icons, popover.
 - `datetime-picker`: One field for a day and a time: calendar on top, time picker below. Exports: DateTimePicker. Needs: calendar, icons, popover, time-picker.
@@ -155,6 +156,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `filter-builder`: Field, operator and value rows that all must match, like the Notion or Linear filter, with a helper to filter an array. Exports: matchesFilters, FilterBuilder. Needs: button, icons, input.
 - `form-wizard`: A form split into steps: stepper on top, one step at a time, Back and Next with per-step validation. Exports: FormWizard. Needs: button, stepper.
 - `gradient-picker`: Edit a linear gradient: colours, positions, angle, two to five stops, live preview and CSS to copy. Exports: gradientCss, GradientPicker. Needs: copy-button.
+- `histogram-range`: A range filter that shows what it will hide: bars of how many items sit at each value, a two-handle slider under them, exact number boxes and a live count. Exports: HistogramRange. Needs: input, range-slider.
 - `image-upload`: Thumbnail grid with remove buttons, a cover label and a drop tile. Limits count, type and size. Exports: ImageUpload. Needs: icons.
 - `inline-edit`: Text that becomes a field on click. Enter saves, Escape cancels. Exports: InlineEdit. Needs: icons.
 - `input`: Text input and textarea with icon, trailing slot, and invalid state. Exports: Input, Textarea. Needs: spinner.
@@ -176,6 +178,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `schema-form`: Build a form from a description: text, email, number, date, select, textarea and checkbox fields, validation, and optional multi-step wizard with a stepper. Exports: SchemaForm. Needs: button, checkbox, input, label, select, stepper.
 - `search-bar`: Search field with live results, highlighted matches, recent searches and full keyboard control. Exports: SearchBar. Needs: icons.
 - `search-input`: Search field with a clear button, Escape to clear and a slash shortcut to focus. Exports: SearchInput. Needs: icons.
+- `seat-map`: Pick seats on a plan of rows, aisles and price zones. Taken and held seats, wheelchair spaces, arrow keys, a limit that explains itself, and a finder for seats side by side. Exports: seatRow, findSeats, SeatMap.
 - `segmented`: Pick one of a few views or ranges. Smaller than tabs. Exports: Segmented. Needs: motion-hooks.
 - `select`: Styled dropdown with groups, built on Radix Select. Exports: Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectLabel, SelectItem. Needs: icons.
 - `shortcut-recorder`: A field that records a keyboard shortcut as keycaps: press the keys, Esc cancels, Backspace clears. Saved as Mod+Shift+K so it works on Mac and Windows. Exports: ShortcutRecorder. Needs: icons, kbd.
@@ -192,9 +195,10 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `transfer-list`: Two lists with arrows between them: tick items and move them across, each side with search and select all. For roles, columns or members. Exports: TransferList. Needs: button, checkbox, icons.
 - `tree-select`: Form field that picks from a tree: one department, or many with tick boxes where a parent ticks everything under it. With search and form support. Exports: TreeSelect. Needs: hierarchy, icons, popover.
 
-### Display (31)
+### Display (33)
 - `accordion`: Collapsible sections with a smooth height animation. Single or multiple open. Exports: Accordion. Needs: icons.
 - `activity-feed`: Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail. Exports: ActivityFeed. Needs: avatar, relative-time.
+- `annotated-figure`: A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list. Exports: spread, AnnotatedFigure.
 - `avatar`: Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle. Exports: Avatar, AvatarGroup, UserInfo.
 - `badge`: Status pill with semantic colors and an optional dot. Exports: Badge.
 - `brand-icons`: Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists. Exports: GoogleIcon, GithubIcon, GitlabIcon, AppleIcon, XBrandIcon, FacebookIcon, InstagramIcon, YoutubeIcon, ....
@@ -215,6 +219,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `markdown`: Renders Markdown text as styled elements with no HTML injection: headings, bold, italic, code, code blocks, lists, quotes and safe links. For AI answers and notes. Exports: Markdown.
 - `media-player`: Video or audio player with themed controls: play, seek, time, mute and fullscreen. Exports: MediaPlayer. Needs: icons.
 - `profile-card`: Person card with banner, avatar, role, stats and an actions slot. Exports: ProfileCard. Needs: avatar.
+- `qr-code`: A QR code the component draws itself, with no library or service. Four strengths of error correction, room for a mark in the middle, and always dark on white so scanners can read it. Exports: qrMatrix, QrCode.
 - `separator`: Horizontal or vertical divider. Exports: Separator.
 - `smart-home-tiles`: Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked. Exports: SmartHomeTiles. Needs: slider, stretch-nav, switch.
 - `status-dot`: Small status light with an optional pulse and label. Exports: StatusDot.
@@ -290,7 +295,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `week-strip`: Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day. Exports: WeekStrip. Needs: icons.
 - `world-clock`: Cities with live local time, a day or night icon and the hour difference from you. Exports: WorldClock. Needs: icons.
 
-### Planning (11)
+### Planning (12)
 - `approval-flow`: Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons. Exports: ApprovalFlow. Needs: avatar, button, icons.
 - `challenge-tracker`: A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo. Exports: challengeStats, ChallengeTracker. Needs: button, format, icons.
 - `gantt`: Schedule view with a bar per task, progress fill, weekend shading and a today line. Exports: Gantt.
@@ -301,6 +306,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `org-chart`: Reporting tree with connector lines and collapsible teams. Exports: OrgChart. Needs: avatar, icons.
 - `review-inbox`: Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends. Exports: ReviewInbox. Needs: button, input, rating, segmented.
 - `roadmap-timeline`: A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today. Exports: RoadmapTimeline. Needs: charts.
+- `shift-roster`: A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short. Exports: rosterProblems, ShiftRoster. Needs: icons.
 - `swimlane-timeline`: Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today. Exports: SwimlaneTimeline. Needs: charts.
 
 ### Charts (64)
@@ -391,7 +397,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `test-report`: Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. Exports: TestReport. Needs: report-view.
 - `timesheet-report`: Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. Exports: TimesheetReport. Needs: report-view.
 
-### Tables (26)
+### Tables (27)
 - `audit-log`: Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top. Exports: auditTone, auditStamp, auditDay, auditTime, AuditLog. Needs: badge, search-input, table.
 - `audit-log-detail`: List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field. Exports: AuditLogDetail. Needs: audit-log, badge.
 - `audit-log-pro`: The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export. Exports: AuditLogPro. Needs: audit-log, badge, button, icons, search-input, table.
@@ -401,6 +407,7 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `cohort-table`: Retention triangle: a row per signup group, a column per period, each cell the percent still active and tinted by it. Exports: CohortTable. Needs: charts.
 - `comparison-table`: Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages. Exports: ComparisonTable. Needs: icons.
 - `data-table`: Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions. Exports: DataTable. Needs: button, checkbox, dropdown-menu, icons, pagination, table.
+- `editable-grid`: A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it. Exports: parseTsv, EditableGrid. Needs: icons.
 - `feature-flag-table`: Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled. Exports: FeatureFlagTable. Needs: badge, switch.
 - `file-manager`: Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open. Exports: FileManager. Needs: icons.
 - `filter-bar`: Removable filter chips with an Add filter menu: pick a field, then a value. Exports: FilterBar. Needs: button, icons, popover.
@@ -478,6 +485,8 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `block:top-nav-layout`: App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. Uses: button, card, icons, navbar, stat-card, theme-toggle, toast, user-menu.
 - `block:user-management`: Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. Uses: avatar, badge, button, data-table, dialog, dropdown-menu, icons, input, label, select, toast.
 - `block:analytics-dashboard`: Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. Uses: app-shell, avatar, button, icons, segmented, sidebar.
+- `block:box-office`: One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. Uses: button, icons, seat-map.
+- `block:bus-depot`: A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. Uses: button, icons, segmented, slider.
 - `block:campaign-performance`: Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. Uses: app-shell, avatar, button, icons, segmented, sidebar.
 - `block:control-tower`: A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. Uses: .
 - `block:crm-desk`: A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. Uses: avatar, button, checkbox, desk-kit, floating-shell, format, icons, kanban, reveal, toast.
@@ -497,7 +506,11 @@ SearchIcon, CopyIcon, CheckIcon, XIcon, PlusIcon, MenuIcon, ArrowRightIcon, Chev
 - `block:studio-planner`: A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. Uses: avatar.
 - `block:task-desk`: A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. Uses: app-shell, avatar, button, icons, segmented, sidebar.
 - `block:team-pulse`: Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. Uses: app-shell, avatar, button, icons, segmented, sidebar.
+- `block:tower-section`: An office tower cut open. Move the hour to see people come and go, find floors that are lit for nobody, and set the light and cooling timers to match. Uses: button, icons, range-slider, slider.
 - `block:trading-desk`: A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards. Uses: .
+- `block:train-loader`: A freight train from the side, to scale. Pick a box and the wagons show where it may stand, or the rule that stops it: weight, sockets for cold boxes, distance between dangerous goods. Uses: button, icons.
+- `block:turbine-check`: A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power. Uses: annotated-figure, button.
 - `block:vitals-hub`: A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month. Uses: icons.
 - `block:ward-board`: A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight. Uses: button.
+- `block:wealth-review`: Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax. Uses: button, segmented, slider.
 - `block:wellbeing-desk`: A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. Uses: challenge-tracker, checkbox, desk-kit, floating-shell, health-vitals, icons, reveal.

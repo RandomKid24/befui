@@ -1,0 +1,13 @@
+<div class="grid w-full max-w-sm gap-4">
+  <div class="flex flex-wrap items-end gap-6">
+    <bef-qr-code value="https://befui.vercel.app/#/components/qr-code" label="Scan to open the link"></bef-qr-code>
+    <bef-qr-code value="WIFI:T:WPA;S:Studio guest;P:open-the-door;;" :size="112" label="Scan to join the guest Wi-Fi">
+      <bef-bef-mark class="size-full"></bef-bef-mark>
+    </bef-qr-code>
+  </div>
+  <label class="grid gap-1.5 text-sm font-medium">Link<bef-input value="https://befui.vercel.app/#/components/qr-code" emit="change"></bef-input></label>
+</div>
+<script type="module">
+  const code = document.querySelector('bef-qr-code');
+  document.querySelector('bef-input').addEventListener('bef:change', (e) => code.setAttribute('value', e.detail || ' '));
+</script>
