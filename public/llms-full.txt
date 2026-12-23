@@ -1,6 +1,6 @@
 # befui
 
-> 326 React components and 67 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 324 components are also HTML tags, and 130 are also Flutter widgets.
+> 334 React components and 71 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## Set up a project once
 
@@ -562,6 +562,77 @@ export default function AlertDemo() {
 - Flutter: `BefAlert`, added with `npx github:RandomKid24/befui add alert --flutter`
 
 Source: https://befui.vercel.app/r/alert.json (`files[0].content`).
+
+---
+
+## Amount in words (`amount-words`)
+
+> Writes an amount out for a bill or a cheque: lakh and crore, or million and billion, in any currency. Use amountInWords for the text alone.
+
+Group: Display. See it work: https://befui.vercel.app/components/amount-words
+
+### When to use it
+
+- Money and accounts. Others for this job: `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add amount-words
+```
+
+```tsx
+import { AmountWords, amountInWords } from '@/components/ui/amount-words';
+```
+
+The file lands in `src/components/ui/amount-words.tsx`.
+
+### Props
+
+#### AmountWords
+An amount written out, for the foot of a bill, a cheque or a receipt.
+
+- `value` (required): `number`
+- `label`: `string`, default `'Amount in words'`
+- `system`: `'indian' | 'western'`
+- `unit`: `readonly [string, string]`
+
+Also takes <div> attributes without children.
+
+### Types
+
+```ts
+interface AmountWordsOptions { /** Lakh and crore, or million and billion. */ system?: 'indian' | 'western'; /** Whole and part, such as ['Rupees', 'Paise'] or ['Dollars', 'Cents']. */ unit?: readonly [string, string] }
+```
+
+### Functions
+
+- `amountInWords(n: number, { system = 'indian', unit = ['Rupees', 'Paise'] }: AmountWordsOptions = {})`: 125450.2 -> "Rupees One Lakh Twenty Five Thousand Four Hundred Fifty and Twenty Paise Only", as written on bills and cheques.
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { AmountWords } from '@/components/ui/amount-words';
+import { CurrencyInput } from '@/components/ui/currency-input';
+
+export default function AmountWordsDemo() {
+  const [amount, setAmount] = React.useState<number | null>(125450);
+  return (
+    <div className="grid w-full max-w-sm gap-4">
+      <CurrencyInput aria-label="Amount" value={amount} onValueChange={setAmount} />
+      <AmountWords value={amount ?? 0} />
+      <AmountWords value={amount ?? 0} label="In dollars" system="western" unit={['Dollars', 'Cents']} />
+    </div>
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-amount-words>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/amount-words.json
+
+Source: https://befui.vercel.app/r/amount-words.json (`files[0].content`).
 
 ---
 
@@ -2448,6 +2519,74 @@ export default function BarRaceDemo() {
 - HTML and htmx: `<bef-bar-race>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/bar-race.json
 
 Source: https://befui.vercel.app/r/bar-race.json (`files[0].content`).
+
+---
+
+## Barcode scan (`barcode-scan`)
+
+> One field for a hand scanner, the camera or typing. The scanner is heard anywhere on the page, a known code shows its name and an unknown one says so. Comes with a useBarcodeScanner hook.
+
+Group: Inputs. See it work: https://befui.vercel.app/components/barcode-scan
+
+### When to use it
+
+- Stock, orders, delivery. Others for this job: `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where), `block:orders-overview` (start here: what runs out, what goes today).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add barcode-scan
+```
+
+```tsx
+import { BarcodeScan, useBarcodeScanner } from '@/components/ui/barcode-scan';
+```
+
+The file lands in `src/components/ui/barcode-scan.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [input](https://befui.vercel.app/r/input.md).
+
+### Props
+
+#### BarcodeScan
+One field for every way to enter a code: a hand scanner, the phone's camera, or typing it. `find` says what a code is; without a match the person sees that at once. The camera button only shows where the browser can read codes itself (Chrome and Edge on Android and Mac).
+
+- `find`: `(code: string) => { name: string; more?: string } | undefined`. Looks a code up. Return nothing when there is no such code
+- `onScan` (required): `(code: string) => void`
+- `label`: `string`, default `'Scan or type a code'`
+- `anywhere`: `boolean`, default `true`. Also hear the scanner when another field, or nothing, has the focus
+- `className`: `string`
+
+### Functions
+
+- `useBarcodeScanner(onScan: (code: string) => void, { gap = 40, least = 4, enabled = true }: { gap?: number; /** Shortest code. */ least?: number; enabled?: boolean } = {})`: Hears a hand scanner anywhere on the page. A scanner types like a keyboard, only much faster, and ends with Enter: that is how it is told apart from a person. `gap` is the longest pause between two keys in milliseconds. Raise it for a slow Bluetooth scanner.
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { BarcodeScan } from '@/components/ui/barcode-scan';
+
+const items: Record<string, { name: string; more: string }> = {
+  '8901234567894': { name: 'Office chair, black', more: '34 in stock' },
+  '8901234500017': { name: 'Drawer slides', more: '410 in stock' },
+};
+
+export default function BarcodeScanDemo() {
+  const [cart, setCart] = React.useState<string[]>([]);
+  return (
+    <div className="w-full max-w-md">
+      <BarcodeScan find={(code) => items[code]} onScan={(code) => setCart((c) => [...c, code])} />
+      <p className="mt-3 text-xs text-muted-foreground">Try 8901234567894 or 8901234500017. A hand scanner works too, without a click first.</p>
+      <ul className="mt-3 text-sm">{Object.keys(items).filter((k) => cart.includes(k)).map((k) => <li key={k} className="flex justify-between border-t py-2"><span>{items[k]!.name}</span><span className="tabular-nums">{cart.filter((c) => c === k).length}</span></li>)}</ul>
+    </div>
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-barcode-scan>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/barcode-scan.json
+
+Source: https://befui.vercel.app/r/barcode-scan.json (`files[0].content`).
 
 ---
 
@@ -5947,6 +6086,8 @@ interface Column<T> {
   render?: (row: T) => React.ReactNode;
   sortable?: boolean;
   align?: 'left' | 'right';
+  /** Keep this column in view when the table scrolls sideways. Its width in pixels. Put frozen columns first. */
+  frozen?: number;
 }
 ```
 
@@ -5982,8 +6123,8 @@ const tone = { Active: 'success', 'On leave': 'warning', Notice: 'danger' } as c
 const date = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
 const columns: Column<Person>[] = [
-  { key: 'name', header: 'Name', sortable: true, value: (p) => p.name, render: (p) => <span className="flex items-center gap-2 whitespace-nowrap"><Avatar name={p.name} size="sm" />{p.name}</span> },
-  { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => <TruncatedText className="w-36 text-muted-foreground">{p.email}</TruncatedText> },
+  { key: 'name', header: 'Name', sortable: true, frozen: 170, value: (p) => p.name, render: (p) => <span className="flex items-center gap-2 whitespace-nowrap"><Avatar name={p.name} size="sm" />{p.name}</span> },
+  { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => <TruncatedText className="w-28 text-muted-foreground">{p.email}</TruncatedText> },
   { key: 'team', header: 'Team', sortable: true, value: (p) => p.team },
   { key: 'joined', header: 'Joined', sortable: true, value: (p) => p.joined, render: (p) => <span className="whitespace-nowrap text-muted-foreground">{date(p.joined)}</span> },
   { key: 'salary', header: 'Salary', sortable: true, align: 'right', value: (p) => p.salary, render: (p) => `₹${(p.salary / 100000).toFixed(1)}L` },
@@ -7391,6 +7532,111 @@ Source: https://befui.vercel.app/r/empty-state.json (`files[0].content`).
 
 ---
 
+## Entry lines (`entry-lines`)
+
+> Lines you type fast, for a bill, a purchase order or a journal: Enter goes to the next field, and after the last one it adds a line. Each line becomes a small form on a phone.
+
+Group: Tables. See it work: https://befui.vercel.app/components/entry-lines
+
+### When to use it
+
+- Money and accounts (typing any list of lines). Others for this job: `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add entry-lines
+```
+
+```tsx
+import { EntryText, EntryNumber, EntryLines } from '@/components/ui/entry-lines';
+```
+
+The file lands in `src/components/ui/entry-lines.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md).
+
+### Props
+
+#### EntryText
+A text field for one cell. With `options` the browser suggests from a list.
+
+- `options`: `readonly string[]`
+
+Also takes <input> attributes.
+
+#### EntryNumber
+A number field for one cell: empty for 0, keeps what you type until you leave it, takes 1,250.50 with the commas.
+
+- `value` (required): `number`
+- `onValueChange` (required): `(n: number) => void`
+- `max`: `number`
+
+Also takes <input> attributes without value, max.
+
+#### EntryLines
+Lines you type fast, for a bill, a purchase order or a journal: Enter goes to the next field, and after the last one it adds a line. On a narrow screen each line becomes a small form. You keep the lines; each needs an `id`.
+
+- `lines` (required): `T[]`
+- `onLinesChange` (required): `(lines: T[]) => void`
+- `columns` (required): `EntryColumn<T>[]`
+- `blank` (required): `() => T`. Makes a new, empty line
+- `label` (required): `string`. What the lines are, for screen readers
+- `addLabel`: `string`, default `'Add a line'`
+- `least`: `number`, default `1`. Lines that always stay
+- `className`: `string`
+
+### Types
+
+```ts
+interface EntryColumn<T> {
+  key: string; label: string;
+  /** A CSS grid width, such as '6rem' or 'minmax(10rem, 2fr)'. */
+  width?: string;
+  end?: boolean;
+  /** Takes the whole width of the small form on a phone. The first column always does. */
+  wide?: boolean;
+  /** Draw the field. Spread `field` on it, so it has a name for screen readers. */
+  cell: (line: T, set: (patch: Partial<T>) => void, field: { 'aria-label': string }) => React.ReactNode;
+}
+```
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { EntryLines, EntryNumber, EntryText } from '@/components/ui/entry-lines';
+import { formatCurrency } from '@/components/ui/format';
+
+const items = ['Teak plank, 6 ft', 'Drawer slides', 'Steel legs, set', 'Wood glue, 5 kg'];
+const blank = () => ({ id: crypto.randomUUID(), item: '', qty: 1, rate: 0 });
+
+/** A purchase order. Press Enter after the rate and a new line is ready. */
+export default function EntryLinesDemo() {
+  const [lines, setLines] = React.useState([{ id: 'a', item: 'Teak plank, 6 ft', qty: 40, rate: 1850 }, { id: 'b', item: 'Drawer slides', qty: 200, rate: 95 }]);
+  return (
+    <div className="w-full max-w-2xl">
+      <EntryLines
+        label="What to order" lines={lines} onLinesChange={setLines} blank={blank}
+        columns={[
+          { key: 'item', label: 'Item', width: 'minmax(8rem, 1fr)', cell: (l, set, field) => <EntryText {...field} value={l.item} options={items} onChange={(e) => set({ item: e.target.value })} /> },
+          { key: 'qty', label: 'Quantity', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.qty} onValueChange={(qty) => set({ qty })} /> },
+          { key: 'rate', label: 'Rate', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.rate} onValueChange={(rate) => set({ rate })} /> },
+          { key: 'amount', label: 'Amount', width: '7rem', end: true, cell: (l) => <span className="block px-2 py-2 text-sm tabular-nums">{formatCurrency(l.qty * l.rate)}</span> },
+        ]}
+      />
+      <p className="mt-3 text-end text-sm">Total <b className="ms-2 text-lg font-semibold tabular-nums">{formatCurrency(lines.reduce((a, l) => a + l.qty * l.rate, 0))}</b></p>
+    </div>
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-entry-text>`, `<bef-entry-number>`, `<bef-entry-lines>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/entry-lines.json
+
+Source: https://befui.vercel.app/r/entry-lines.json (`files[0].content`).
+
+---
+
 ## Error state (`error-state`)
 
 > Full-section error or not found screen with a code or icon, explanation and retry actions.
@@ -8686,7 +8932,7 @@ npx github:RandomKid24/befui add format
 ```
 
 ```tsx
-import { Currency, formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration } from '@/components/ui/format';
+import { Currency, formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration, dayPlus, dayGap, formatDay, plural } from '@/components/ui/format';
 ```
 
 The file lands in `src/components/ui/format.tsx`.
@@ -8711,6 +8957,10 @@ Renders an amount, tinted when `signed`: green for gains, red for losses, with a
 - `formatPercent(n: number, whole = false, digits = 1)`: 0.1234 -> "12.3%". Pass a whole number with `whole` (12.34 -> "12.3%").
 - `formatBytes(bytes: number)`: 1536 -> "1.5 KB".
 - `formatDuration(seconds: number)`: 3725 seconds -> "1h 2m". Seconds are dropped once past an hour.
+- `dayPlus(day: string, n: number)`
+- `dayGap(from: string, to: string)`
+- `formatDay(day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }, locale = 'en-GB')`: '2026-12-24' -> "24 Dec". Pass Intl options for more or less.
+- `plural(n: number, one: string, many = `${one}s`)`: 1, "bill" -> "1 bill"; 3, "bill" -> "3 bills".
 
 ### Example
 
@@ -10428,6 +10678,99 @@ Source: https://befui.vercel.app/r/inspection-report.json (`files[0].content`).
 
 ---
 
+## GST invoice entry (`invoice-entry`)
+
+> Type a GST bill: the customer sets the state, the item fills in HSN code, rate and tax. It works out CGST and SGST or IGST, rounds the total, writes it in words and checks the GSTIN.
+
+Group: Commerce. See it work: https://befui.vercel.app/components/invoice-entry
+
+### When to use it
+
+- Money and accounts (GST bill). Others for this job: `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add invoice-entry
+```
+
+```tsx
+import { GST_STATES, InvoiceEntry, checkGstin, lineTotal, gstTotals, invoiceProblem } from '@/components/ui/invoice-entry';
+```
+
+The file lands in `src/components/ui/invoice-entry.tsx`. It comes with: [amount-words](https://befui.vercel.app/r/amount-words.md), [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [input](https://befui.vercel.app/r/input.md), [select](https://befui.vercel.app/r/select.md).
+
+### Props
+
+#### InvoiceEntry
+Type a GST bill: pick a customer and the state follows from the GSTIN, pick an item and the HSN code, unit, rate and tax fill in. It works out CGST and SGST or IGST, rounds the total and writes it in words. `onSave` gets the bill without its empty lines.
+
+- `state` (required): `string`. Your own state
+- `items`: `readonly GstItem[]`, default `[]`
+- `customers`: `readonly GstParty[]`, default `[]`
+- `defaultValue`: `Partial<GstInvoice>`
+- `onSave`: `(invoice: GstInvoice, totals: ReturnType<typeof gstTotals>) => void`
+- `saveLabel`: `string`, default `'Save the bill'`
+- `className`: `string`
+
+### Types
+
+```ts
+interface GstItem { name: string; hsn: string; unit: string; rate: number; gst: number }
+
+interface GstParty { name: string; gstin?: string; state: string }
+
+interface GstInvoice { number: string; date: string; customer: GstParty; lines: GstLine[] }
+
+interface GstLine { id: string; item: string; hsn: string; qty: number; unit: string; rate: number; off: number; gst: number }
+```
+
+### Functions
+
+- `checkGstin(gstin: string)`: Whether a GSTIN is well formed and its last character, the check digit, is right; and the state it belongs to. It does not ask the GST portal.
+- `lineTotal(l: Pick<GstLine, 'qty' | 'rate' | 'off'>)`
+- `gstTotals(lines: readonly GstLine[], from: string, to: string)`: Tax for each rate: half CGST and half SGST inside your own state, IGST to any other. The total is rounded to a full rupee, and `round` is what that added.
+- `invoiceProblem(v: GstInvoice)`: What still stops the bill from being saved, or nothing.
+
+### Example
+
+```tsx
+import { InvoiceEntry } from '@/components/ui/invoice-entry';
+import { toast } from '@/components/ui/toast';
+
+const items = [
+  { name: 'Office chair, black', hsn: '940130', unit: 'Nos', rate: 4200, gst: 18 },
+  { name: 'Teak table, 6 seats', hsn: '940360', unit: 'Nos', rate: 28500, gst: 18 },
+  { name: 'Cotton cushion', hsn: '940490', unit: 'Nos', rate: 340, gst: 5 },
+  { name: 'Fitting at your place', hsn: '998732', unit: 'Job', rate: 1500, gst: 18 },
+];
+const customers = [
+  { name: 'Harbour House', gstin: '27AAPFU0939F1ZV', state: 'Maharashtra' },
+  { name: 'Orbit Labs', state: 'Karnataka' },
+];
+
+export default function InvoiceEntryDemo() {
+  return (
+    <InvoiceEntry
+      state="Maharashtra" items={items} customers={customers}
+      defaultValue={{
+        number: 'INV-2841', date: '2026-12-24', customer: customers[0],
+        lines: [{ id: 'a', item: 'Office chair, black', hsn: '940130', qty: 12, unit: 'Nos', rate: 4200, off: 10, gst: 18 }, { id: 'b', item: 'Cotton cushion', hsn: '940490', qty: 24, unit: 'Nos', rate: 340, off: 0, gst: 5 }],
+      }}
+      onSave={(bill, sum) => toast.success(`${bill.number} saved, ₹${sum.total.toLocaleString('en-IN')}`)}
+    />
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-gst_states>`, `<bef-invoice-entry>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/invoice-entry.json
+
+Source: https://befui.vercel.app/r/invoice-entry.json (`files[0].content`).
+
+---
+
 ## Invoice (`invoice`)
 
 > Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines.
@@ -10518,6 +10861,77 @@ export default function InvoiceDemo() {
 - HTML and htmx: `<bef-invoice>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/invoice.json
 
 Source: https://befui.vercel.app/r/invoice.json (`files[0].content`).
+
+---
+
+## Journal entry (`journal-entry`)
+
+> Double entry for the books: every amount is debit or credit, a new line already holds what is missing, and it only saves when both sides match.
+
+Group: Tables. See it work: https://befui.vercel.app/components/journal-entry
+
+### When to use it
+
+- Money and accounts. Others for this job: `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add journal-entry
+```
+
+```tsx
+import { JournalEntry, journalState } from '@/components/ui/journal-entry';
+```
+
+The file lands in `src/components/ui/journal-entry.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [input](https://befui.vercel.app/r/input.md).
+
+### Props
+
+#### JournalEntry
+A double entry: every amount is on one side, and both sides have to match before it can be saved. A new line already holds what is missing, so the last amount never has to be worked out.
+
+- `accounts`: `readonly string[]`
+- `defaultValue`: `Partial<Journal>`
+- `onSave`: `(journal: Journal) => void`
+- `className`: `string`
+
+### Types
+
+```ts
+interface Journal { date: string; about: string; lines: JournalLine[] }
+
+interface JournalLine { id: string; account: string; note: string; debit: number; credit: number }
+```
+
+### Functions
+
+- `journalState(lines: readonly JournalLine[], accounts?: readonly string[])`: Both sides added up, what is missing between them, and what still stops the entry from being saved.
+
+### Example
+
+```tsx
+import { JournalEntry } from '@/components/ui/journal-entry';
+import { toast } from '@/components/ui/toast';
+
+const accounts = ['Cash', 'Bank, HDFC', 'Rent', 'Salaries', 'Electricity', 'Office supplies', 'GST paid', 'Harbour House', 'Foam Works', 'Sales', 'Purchases', 'TDS to pay'];
+
+export default function JournalEntryDemo() {
+  return (
+    <JournalEntry
+      accounts={accounts}
+      defaultValue={{ date: '2026-12-24', about: 'Rent for December', lines: [{ id: 'a', account: 'Rent', note: 'Three branches', debit: 385000, credit: 0 }, { id: 'b', account: 'TDS to pay', note: '10%', debit: 0, credit: 38500 }] }}
+      onSave={(entry) => toast.success(`Saved with ${entry.lines.length} lines`)}
+    />
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-journal-entry>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/journal-entry.json
+
+Source: https://befui.vercel.app/r/journal-entry.json (`files[0].content`).
 
 ---
 
@@ -15250,6 +15664,91 @@ Source: https://befui.vercel.app/r/pricing-comparison.json (`files[0].content`).
 
 ---
 
+## Print sheet (`print-sheet`)
+
+> A sheet of paper on the screen (A4, A5, Letter or an 80 mm receipt) that prints without the page around it, with its header and footer on every page. printElement prints any other part of a page.
+
+Group: Reports. See it work: https://befui.vercel.app/components/print-sheet
+
+### When to use it
+
+- Money and accounts. Others for this job: `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add print-sheet
+```
+
+```tsx
+import { PrintSheet, printElement } from '@/components/ui/print-sheet';
+```
+
+The file lands in `src/components/ui/print-sheet.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md).
+
+### Props
+
+#### PrintSheet
+A sheet of paper on the screen, at the size it prints. The header and the footer come back on every page, and rows are not cut in half. The button prints only the sheet. Use `printElement` to print something else, such as a report.
+
+- `paper`: `'A4' | 'A5' | 'Letter' | 'receipt'`, default `'A4'`
+- `margin`: `number`, default `14`
+- `title` (required): `string`. The name of the PDF, and of the sheet for screen readers
+- `header`: `React.ReactNode`
+- `footer`: `React.ReactNode`
+- `actions`: `React.ReactNode`. Beside the print button
+- `children` (required): `React.ReactNode`
+- `className`: `string`
+
+### Types
+
+```ts
+type Paper = keyof typeof PAPER;
+```
+
+### Functions
+
+- `printElement(el: HTMLElement, { paper = 'A4', margin = 14, title = document.title }: { paper?: Paper; /** In millimetres. */ margin?: number; /** The name of the PDF. */ title?: string } = {})`: Prints one part of the page and nothing else: no menu, no buttons, always the light colours. It opens the print window, where a PDF can be saved too. Anything with the class `print:hidden` is left out. It prints a copy, so what somebody typed into a field and what is drawn on a canvas do not come along.
+
+### Example
+
+```tsx
+import { AmountWords } from '@/components/ui/amount-words';
+import { formatCurrency } from '@/components/ui/format';
+import { PrintSheet } from '@/components/ui/print-sheet';
+
+const lines = [['Office chair, black', 12, 3780], ['Cotton cushion', 24, 340], ['Fitting at your place', 1, 1500]] as const;
+const total = lines.reduce((a, [, qty, rate]) => a + qty * rate, 0);
+
+/** A delivery note. Press Print: only the sheet goes to the printer, or into a PDF. */
+export default function PrintSheetDemo() {
+  return (
+    <PrintSheet
+      paper="A5" title="Delivery note DN-1180"
+      header={<div className="flex justify-between gap-6"><div><p className="text-base font-semibold">Woodline Furniture</p><p className="text-muted-foreground">12 MG Road, Pune 411001</p></div><div className="text-end"><p className="font-medium">Delivery note</p><p className="text-muted-foreground">DN-1180, 24 Dec 2026</p></div></div>}
+      footer={<div className="flex justify-between border-t pt-3"><span>Received in good order</span><span>Signature</span></div>}
+    >
+      <p className="text-muted-foreground">Deliver to</p>
+      <p className="font-medium">Harbour House, Marine Drive, Mumbai</p>
+      <table className="mt-5 w-full">
+        <thead><tr className="border-b text-start text-xs text-muted-foreground"><th className="py-1.5 text-start font-normal">Item</th><th className="ps-4 text-end font-normal">Quantity</th><th className="ps-4 text-end font-normal">Amount</th></tr></thead>
+        <tbody>{lines.map(([name, qty, rate]) => <tr key={name} className="border-b"><td className="py-2">{name}</td><td className="ps-4 text-end tabular-nums">{qty}</td><td className="ps-4 text-end tabular-nums">{formatCurrency(qty * rate)}</td></tr>)}</tbody>
+      </table>
+      <p className="mt-3 text-end font-semibold tabular-nums">{formatCurrency(total)}</p>
+      <AmountWords value={total} className="mt-4" />
+    </PrintSheet>
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-print-sheet>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/print-sheet.json
+
+Source: https://befui.vercel.app/r/print-sheet.json (`files[0].content`).
+
+---
+
 ## Product card (`product-card`)
 
 > Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price.
@@ -18052,6 +18551,7 @@ Search field with a clear button and a shortcut hint. Press the shortcut key any
 - `shortcut`: `string`, default `'/'`. Single key that focuses the field. Pass an empty string to turn it off
 - `placeholder`: `string`, default `'Search'`
 - `className`: `string`
+- `aria-label`: `string`. The field's name for screen readers. The placeholder without one
 
 ### Example
 
@@ -20696,6 +21196,80 @@ export default function StepperDemo() {
 - Flutter: `BefStep`, `BefStepper`, added with `npx github:RandomKid24/befui add stepper --flutter`
 
 Source: https://befui.vercel.app/r/stepper.json (`files[0].content`).
+
+---
+
+## Stock count (`stock-count`)
+
+> Count the shelf against the books, by typing or by scanning. Where they differ it asks why, shows what the difference is worth and gives you only the changes.
+
+Group: Tables. See it work: https://befui.vercel.app/components/stock-count
+
+### When to use it
+
+- Stock, orders, delivery. Others for this job: `barcode-scan`, `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add stock-count
+```
+
+```tsx
+import { StockCount, stockChanges } from '@/components/ui/stock-count';
+```
+
+The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-scan](https://befui.vercel.app/r/barcode-scan.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md).
+
+### Props
+
+#### StockCount
+Count the shelf against the books. Type a count or scan the items one by one; where they differ it asks for a reason and shows what the difference is worth. `onSave` gets only the items that changed.
+
+- `items` (required): `readonly CountItem[]`
+- `reasons`: `readonly string[]`, default `REASONS`
+- `scan`: `boolean`, default `true`
+- `onSave`: `(changes: StockChange[]) => void`
+- `className`: `string`
+
+### Types
+
+```ts
+interface CountItem { id: string; name: string; code?: string; place?: string; unit?: string; system: number; cost: number }
+
+interface StockChange { id: string; count: number; by: number; value: number; reason: string }
+
+interface Counted { count: number; reason?: string }
+```
+
+### Functions
+
+- `stockChanges(items: readonly CountItem[], counted: Readonly<Record<string, Counted>>)`: The changes a count leads to, and the first item that is off without a reason. Items nobody counted are left alone.
+
+### Example
+
+```tsx
+import { StockCount } from '@/components/ui/stock-count';
+import { toast } from '@/components/ui/toast';
+
+const items = [
+  { id: 'ITM-40', name: 'Office chair, black', code: '8901234567894', place: 'Rack A1', system: 34, cost: 2900 },
+  { id: 'ITM-41', name: 'Foam block, 4 in', code: '8901234500024', place: 'Rack A3', system: 28, cost: 640 },
+  { id: 'ITM-42', name: 'Drawer slides', code: '8901234500017', place: 'Rack B1', system: 410, cost: 95 },
+  { id: 'ITM-43', name: 'Teak plank, 6 ft', code: '8901234500031', place: 'Yard', system: 90, cost: 1850 },
+  { id: 'ITM-44', name: 'Wood glue, 5 kg', code: '8901234500048', place: 'Rack C2', system: 22, cost: 780 },
+];
+
+export default function StockCountDemo() {
+  return <StockCount items={items} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-stock-count>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/stock-count.json
+
+Source: https://befui.vercel.app/r/stock-count.json (`files[0].content`).
 
 ---
 
@@ -24523,6 +25097,132 @@ Source: https://befui.vercel.app/r/word-cloud.json (`files[0].content`).
 
 ---
 
+## Work screen (`work-screen`)
+
+> The frame behind the daily work dashboards: a few figures, each with a chart, a plain sentence and its rows, and beside them what waits for a decision. You pass figures and rows; it filters, sorts, searches, exports and opens a row.
+
+Group: Layout. See it work: https://befui.vercel.app/components/work-screen
+
+### When to use it
+
+- ERP or business home screen, company overview (the same frame for any other job). Others for this job: `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add work-screen
+```
+
+```tsx
+import { WorkChart, WorkScreen, csvCell } from '@/components/ui/work-screen';
+```
+
+The file lands in `src/components/ui/work-screen.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [drawer](https://befui.vercel.app/r/drawer.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [search-input](https://befui.vercel.app/r/search-input.md), [table](https://befui.vercel.app/r/table.md), [toast](https://befui.vercel.app/r/toast.md).
+
+### Props
+
+#### WorkChart
+Columns you can pick, with the period before as a mark, or a running total with its target.
+
+- `view` (required): `WorkView`
+- `picked`: `string`
+- `onPick` (required): `(key?: string) => void`
+
+#### WorkScreen
+A screen for daily work: a few figures, each with a chart, a plain sentence and the rows behind it, and beside them what waits for a decision. You work out the figures from your own rows; this shows them, filters, sorts, searches, exports and opens a row.
+
+- `title` (required): `React.ReactNode`
+- `tools`: `React.ReactNode`
+- `views` (required): `WorkView[]`
+- `needs`: `WorkNeed[]`, default `[]`
+- `file`: `string`, default `''`
+- `onAct`: `(kind: string, id: string) => void`
+- `className`: `string`
+
+### Types
+
+```ts
+interface WorkView {
+  id: string; label: string;
+  /** Heading of the table, if it lists more than the figure counts. */
+  list?: string;
+  value: string; note: string; up?: boolean; tone: WorkTone;
+  /** The figure in one plain sentence. */
+  says: string;
+  /** What the mark on each column means. */
+  mark?: string;
+  /** Draw the running total, and this total at the end if there is a target. */
+  climb?: boolean; goal?: number;
+  money?: boolean; unit?: string;
+  heads: readonly [string, string, string, string];
+  columns: WorkColumn[];
+  rows: WorkRow[];
+  none: string;
+  /** Newest or largest first. */
+  down?: boolean;
+  /** Your own drawing instead of the columns. The columns still name what can be picked. */
+  chart?: (at: { picked?: string; onPick: (key?: string) => void; onOpen: (row: string) => void }) => React.ReactNode;
+}
+
+type WorkTone = 'good' | 'bad' | 'warn' | 'plain';
+
+interface WorkColumn { key: string; label: string; full: string; value: number; /** What to compare the column with. */ mark?: number; tone?: WorkTone; /** Not here yet: no column, and it cannot be picked. */ quiet?: boolean }
+
+interface WorkRow {
+  id: string;
+  /** The column or columns this row belongs to: picking one leaves only its rows. */
+  group: string | readonly string[];
+  name: string; more: string;
+  /** What the second cell says, and the number it sorts by. */
+  when: string; whenAt: number;
+  state: string; tone: WorkTone;
+  /** What the last cell says, and the number it sorts by and exports. */
+  value: string; n: number;
+  /** Shown when the row is opened. */
+  facts: readonly (readonly [string, string])[];
+  act?: WorkAct;
+}
+
+interface WorkAct { kind: string; label: string; done: string }
+
+interface WorkNeed { name: string; view?: string; items: { id: string; title: string; more: string; act: WorkAct; no?: WorkAct }[] }
+```
+
+### Functions
+
+- `csvCell(v: string | number)`: Safe for spreadsheets: quotes are doubled, and a cell cannot start a formula.
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { plural } from '@/components/ui/format';
+import { WorkScreen, type WorkView } from '@/components/ui/work-screen';
+
+const start = [{ id: 'T-31', who: 'Harbour House', what: 'Chair arm is loose', days: 4 }, { id: 'T-34', who: 'Mint Cafe', what: 'One table missing', days: 1 }, { id: 'T-35', who: 'Orbit Labs', what: 'Wrong colour', days: 0 }];
+
+/** A small one, for complaints. You work out the figures; the screen does the rest. */
+export default function WorkScreenDemo() {
+  const [open, setOpen] = React.useState(start);
+  const old = open.filter((t) => t.days > 2);
+  const views: WorkView[] = [{
+    id: 'open', label: 'Open complaints', value: String(open.length), note: old.length ? `${old.length} older than 2 days` : 'All new', tone: old.length ? 'bad' : 'good', heads: ['Customer', 'Waiting', 'Status', 'Number'], none: 'No complaints.',
+    says: old.length ? `${old[0]!.who} has waited ${old[0]!.days} days for an answer.` : 'Nobody has waited longer than two days.',
+    columns: ['Today', '1 to 2 days', 'Longer'].map((label, i) => ({ key: label, label, full: label, value: open.filter((t) => [t.days < 1, t.days > 0 && t.days < 3, t.days > 2][i]).length, tone: i === 2 ? 'bad' : 'plain' })),
+    rows: open.map((t) => ({ id: t.id, group: t.days < 1 ? 'Today' : t.days < 3 ? '1 to 2 days' : 'Longer', name: t.who, more: t.what, when: t.days ? plural(t.days, 'day', 'days') : 'Today', whenAt: -t.days, state: t.days > 2 ? 'Late' : 'Open', tone: t.days > 2 ? 'bad' : 'plain', value: t.id, n: 1, facts: [['What', t.what]], act: { kind: 'solve', label: 'Mark as solved', done: `${t.id} is solved` } })),
+  }];
+  return <WorkScreen className="rounded-xl border" title="Complaints" views={views} needs={[{ name: 'Answer', items: open.map((t) => ({ id: t.id, title: t.who, more: t.what, act: { kind: 'solve', label: 'Solved', done: `${t.id} is solved` } })) }]} onAct={(_, id) => setOpen((all) => all.filter((t) => t.id !== id))} />;
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-work-chart>`, `<bef-work-screen>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/work-screen.json
+
+Source: https://befui.vercel.app/r/work-screen.json (`files[0].content`).
+
+---
+
 ## World clock (`world-clock`)
 
 > Cities with live local time, a day or night icon and the hour difference from you.
@@ -24754,6 +25454,69 @@ Source: https://befui.vercel.app/r/year-heatmap.json (`files[0].content`).
 
 ---
 
+## Accounts (`block:accounts-overview`)
+
+> The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match.
+
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/accounts-overview
+
+### When to use it
+
+- Money and accounts (start here: the bank balance ahead, bills, GST). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:accounts-overview
+```
+
+```tsx
+import AccountsOverview from '@/blocks/accounts-overview';
+
+<AccountsOverview />
+```
+
+The file lands in `src/blocks/accounts-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### AccountsOverview
+The first screen for whoever keeps the books. Wants the bank balance, bills both ways, the regular payments, GST and unmatched bank lines, and works out the lowest day ahead. `onAct` is called when a bill is paid, a customer reminded, a bank line matched or GST filed; give back new `accounts` when it is saved.
+
+- `accounts`: `Accounts`, default `DEMO`
+- `today`: `string`, default `TODAY`
+- `safe`: `number`, default `1_000_000`
+- `onAct`: `(act: Act, id: string) => void`
+
+### Types
+
+```ts
+interface Accounts { bank: number; invoices: Invoice[]; bills: Bill[]; regular: Regular[]; lines: Line[]; gst: Gst[] }
+
+interface Invoice { id: string; customer: string; day: string; due: string; amount: number; paid: number; slow?: number }
+
+interface Bill { id: string; supplier: string; what: string; due: string; amount: number; paid: number }
+
+interface Regular { id: string; what: string; dayOfMonth: number; amount: number }
+
+interface Line { id: string; day: string; text: string; amount: number; fits?: string }
+
+interface Gst { month: string; charged: number; credit: number; due: string; filed?: boolean }
+
+type Act = 'pay' | 'remind' | 'match' | 'file';
+
+interface Move { id: string; day: string; what: string; more: string; amount: number }
+```
+
+### Functions
+
+- `moves(a: Pick<Accounts, 'invoices' | 'bills' | 'regular' | 'gst'>, today: string, end: string): Move[]`: Everything that will move the bank balance until `end`. Customers pay when they usually do; what is already later than that is counted a week from now.
+- `forecast(bank: number, list: readonly Move[], today: string, days: number)`: The balance at the end of each day from today, and its lowest day.
+
+Source: https://befui.vercel.app/r/block-accounts-overview.json (`files[0].content`).
+
+---
+
 ## Analytics dashboard (`block:analytics-dashboard`)
 
 > Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels.
@@ -24762,7 +25525,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytic
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows).
+- ERP or business home screen, company overview. Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job).
 
 ### Add it
 
@@ -24862,7 +25625,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/campaign
 
 ### When to use it
 
-- CRM. Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
+- CRM. Others for this job: `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
 
 ### Add it
 
@@ -24890,7 +25653,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/con
 
 ### When to use it
 
-- Stock, orders, delivery (shipments on a map). Others for this job: `block:train-loader` (what may stand where), `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers).
+- Stock, orders, delivery (shipments on a map). Others for this job: `block:train-loader` (what may stand where), `block:orders-overview` (start here: what runs out, what goes today), `stock-count`, `barcode-scan`, `block:warehouse-floor` (racks as a floor).
 
 ### Add it
 
@@ -24918,7 +25681,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/crm-desk
 
 ### When to use it
 
-- CRM. Others for this job: `block:campaign-performance`, `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages).
+- CRM. Others for this job: `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages).
 
 ### Add it
 
@@ -24946,7 +25709,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/deal-rad
 
 ### When to use it
 
-- CRM (deals by closing date). Others for this job: `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+- CRM (deals by closing date). Others for this job: `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes).
 
 ### Add it
 
@@ -25041,7 +25804,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/finance-
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:analytics-dashboard`, `block:sales-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`.
 
 ### Add it
 
@@ -25086,6 +25849,66 @@ import HomeDesk from '@/blocks/home-desk';
 The file lands in `src/blocks/home-desk.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [desk-kit](https://befui.vercel.app/r/desk-kit.md), [floating-shell](https://befui.vercel.app/r/floating-shell.md), [icons](https://befui.vercel.app/r/icons.md), [paint-grid](https://befui.vercel.app/r/paint-grid.md), [reveal](https://befui.vercel.app/r/reveal.md), [smart-home-tiles](https://befui.vercel.app/r/smart-home-tiles.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-home-desk.json (`files[0].content`).
+
+---
+
+## HR (`block:hr-overview`)
+
+> The first screen for whoever looks after people. Two weeks of who is away, with how many are left each day, and for every leave request how thin the team would get. Also late days, papers that end and open roles.
+
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/hr-overview
+
+### When to use it
+
+- People and HR (start here: who is away, leave, papers). Others for this job: `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:hr-overview
+```
+
+```tsx
+import HrOverview from '@/blocks/hr-overview';
+
+<HrOverview />
+```
+
+The file lands in `src/blocks/hr-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [select](https://befui.vercel.app/r/select.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### HrOverview
+The first screen for whoever looks after people. Wants people, leave, late days, papers with an end and open roles, and works out who is here, which leave leaves a team thin and what runs out. `onAct` is called when leave is decided, someone was called or a paper renewed; give back new `staff` when it is saved.
+
+- `staff`: `Staff`, default `DEMO`
+- `today`: `string`, default `TODAY`
+- `atLeast`: `number`, default `0.6`
+- `onAct`: `(act: Act, id: string) => void`
+
+### Types
+
+```ts
+interface Staff { people: Person[]; leave: Leave[]; misses: Miss[]; papers: Paper[]; roles: Role[] }
+
+interface Person { id: string; name: string; team: string }
+
+interface Leave { id: string; person: string; kind: string; from: string; to: string; asked?: boolean }
+
+interface Miss { id: string; person: string; day: string; at?: string }
+
+interface Paper { id: string; person: string; what: string; until: string }
+
+interface Role { id: string; title: string; team: string; since: string; people: number }
+
+type Act = 'approve' | 'refuse' | 'call' | 'renew';
+```
+
+### Functions
+
+- `thinnest(l: Leave, staff: Pick<Staff, 'people' | 'leave'>)`: The day in this leave when the fewest of the same team are left, counting it as approved. Other requests are not counted.
+
+Source: https://befui.vercel.app/r/block-hr-overview.json (`files[0].content`).
 
 ---
 
@@ -25153,7 +25976,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/invoice-
 
 ### When to use it
 
-- Money (who owes what, by days late). Others for this job: `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`.
+- Money and accounts (who owes what, by days late). Others for this job: `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST).
 
 ### Add it
 
@@ -25221,7 +26044,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/lead-pip
 
 ### When to use it
 
-- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen).
+- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen).
 
 ### Add it
 
@@ -25249,7 +26072,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/ledger-o
 
 ### When to use it
 
-- Money (invoices and costs). Others for this job: `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:invoice-deck` (who owes what, by days late).
+- Money and accounts (invoices and costs). Others for this job: `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill).
 
 ### Add it
 
@@ -25277,7 +26100,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/ord
 
 ### When to use it
 
-- Stock, orders, delivery (one order and its papers). Others for this job: `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where), `block:warehouse-floor` (racks as a floor).
+- Stock, orders, delivery (one order and its papers). Others for this job: `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where), `block:orders-overview` (start here: what runs out, what goes today), `stock-count`, `barcode-scan`.
 
 ### Add it
 
@@ -25309,6 +26132,61 @@ Source: https://befui.vercel.app/r/block-order-trail.json (`files[0].content`).
 
 ---
 
+## Orders and stock (`block:orders-overview`)
+
+> The first screen for whoever sends and buys. It draws the next four weeks of each item: how long it lasts, when new stock is here and the days without it. Also orders to send, deliveries coming in, sent on time and stock that is not moving.
+
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/orders-overview
+
+### When to use it
+
+- Stock, orders, delivery (start here: what runs out, what goes today). Others for this job: `stock-count`, `barcode-scan`, `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:orders-overview
+```
+
+```tsx
+import OrdersOverview from '@/blocks/orders-overview';
+
+<OrdersOverview />
+```
+
+The file lands in `src/blocks/orders-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [select](https://befui.vercel.app/r/select.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### OrdersOverview
+The first screen for whoever sends and buys. Wants orders, stock and purchases as plain rows and works out what runs out, what goes today and what is late. `onAct` is called when something is sent, ordered, asked for or received; give back new rows when it is saved.
+
+- `orders`: `Order[]`, default `DEMO_ORDERS`
+- `stock`: `Stock[]`, default `DEMO_STOCK`
+- `purchases`: `Purchase[]`, default `DEMO_BUYS`
+- `today`: `string`, default `TODAY`
+- `onAct`: `(act: Act, id: string) => void`
+
+### Types
+
+```ts
+interface Order { id: string; customer: string; branch: string; items: string; amount: number; promised: string; sent?: string }
+
+interface Stock { id: string; item: string; branch: string; left: number; perDay: number; wait: number; cost: number }
+
+interface Purchase { id: string; supplier: string; stock: string; qty: number; due: string; amount: number }
+
+type Act = 'send' | 'order' | 'ask' | 'receive';
+```
+
+### Functions
+
+- `runway(s: Stock, today: string, coming?: Purchase)`: How many days an item lasts, in how many days new stock is here (on its way, or if you order today), and how many days lie between: the days without it. `order` is enough for the wait and two weeks after.
+
+Source: https://befui.vercel.app/r/block-orders-overview.json (`files[0].content`).
+
+---
+
 ## Owner overview (`block:owner-overview`)
 
 > The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows.
@@ -25317,7 +26195,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/own
 
 ### When to use it
 
-- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
 
 ### Add it
 
@@ -25331,7 +26209,7 @@ import OwnerOverview from '@/blocks/owner-overview';
 <OwnerOverview />
 ```
 
-The file lands in `src/blocks/owner-overview.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [drawer](https://befui.vercel.app/r/drawer.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [search-input](https://befui.vercel.app/r/search-input.md), [segmented](https://befui.vercel.app/r/segmented.md), [select](https://befui.vercel.app/r/select.md), [table](https://befui.vercel.app/r/table.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+The file lands in `src/blocks/owner-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [segmented](https://befui.vercel.app/r/segmented.md), [select](https://befui.vercel.app/r/select.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 ### Props
 
@@ -25365,7 +26243,6 @@ type Act = 'approve' | 'refuse' | 'remind' | 'send' | 'order';
 
 - `periodOf(period: Period, today: string)`: The days a period covers, and the days it is compared with. "This month" is compared with the same days of last month.
 - `stockAdvice(s: Stock)`: How long an item lasts, whether it runs out before new stock can arrive, and how many to order for the wait plus two weeks.
-- `csvCell(v: string | number)`: Safe for spreadsheets: quotes are doubled, and a cell cannot start a formula.
 
 Source: https://befui.vercel.app/r/block-owner-overview.json (`files[0].content`).
 
@@ -25448,7 +26325,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/property
 
 ### When to use it
 
-- Money. Others for this job: `block:trading-desk`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`.
+- Money and accounts. Others for this job: `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`, `amount-words`.
 
 ### Add it
 
@@ -25476,7 +26353,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/reorg-pl
 
 ### When to use it
 
-- People and HR (try a new structure). Others for this job: `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`.
+- People and HR (try a new structure). Others for this job: `block:hr-overview` (start here: who is away, leave, papers), `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`.
 
 ### Add it
 
@@ -25504,7 +26381,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-
 
 ### When to use it
 
-- CRM (the funnel as the screen). Others for this job: `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`, `block:deal-radar` (deals by closing date).
+- CRM (the funnel as the screen). Others for this job: `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date).
 
 ### Add it
 
@@ -25537,7 +26414,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-da
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:analytics-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`.
 
 ### Add it
 
@@ -25554,6 +26431,68 @@ import SalesDashboard from '@/blocks/sales-dashboard';
 The file lands in `src/blocks/sales-dashboard.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-sales-dashboard.json (`files[0].content`).
+
+---
+
+## Sales and CRM (`block:sales-overview`)
+
+> The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost.
+
+A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/sales-overview
+
+### When to use it
+
+- CRM (start here: deals by stage, calls, quotes). Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:sales-overview
+```
+
+```tsx
+import SalesOverview from '@/blocks/sales-overview';
+
+<SalesOverview />
+```
+
+The file lands in `src/blocks/sales-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [select](https://befui.vercel.app/r/select.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### SalesOverview
+The first screen for whoever sells. Wants your deals as plain rows and works out who to call, which quotes to chase and what has gone quiet. `onAct` is called when someone was called, a quote was chased or a call was planned; give back new `deals` when it is saved.
+
+- `deals`: `Deal[]`, default `DEMO`
+- `today`: `string`, default `TODAY`
+- `target`: `number`, default `4_500_000`
+- `onAct`: `(act: Act, id: string) => void`
+
+### Types
+
+```ts
+interface Deal {
+  id: string; company: string; what: string; owner: string; amount: number; stage: Stage;
+  /** The day it reached this stage: the day of the quote, the win or the loss. */
+  since: string;
+  /** The last day anyone spoke with them. */
+  spoke: string;
+  /** The day of the next call or visit, if there is one. */
+  next?: string;
+  /** Why it was lost. */
+  why?: string;
+}
+
+type Stage = 'new' | 'talking' | 'quote' | 'agreed' | 'won' | 'lost';
+
+type Act = 'called' | 'chased' | 'planned';
+```
+
+### Functions
+
+- `isQuiet(d: Deal, today: string, days = 14)`: Nobody has spoken with them for two weeks and no call is planned.
+
+Source: https://befui.vercel.app/r/block-sales-overview.json (`files[0].content`).
 
 ---
 
@@ -25621,7 +26560,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pul
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`.
 
 ### Add it
 
@@ -25691,7 +26630,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-
 
 ### When to use it
 
-- Money. Others for this job: `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`.
+- Money and accounts. Others for this job: `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
 
 ### Add it
 
@@ -25719,7 +26658,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/tra
 
 ### When to use it
 
-- Stock, orders, delivery (what may stand where). Others for this job: `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map).
+- Stock, orders, delivery (what may stand where). Others for this job: `block:orders-overview` (start here: what runs out, what goes today), `stock-count`, `barcode-scan`, `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers).
 
 ### Add it
 
@@ -25852,7 +26791,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/war
 
 ### When to use it
 
-- Stock, orders, delivery (racks as a floor). Others for this job: `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where).
+- Stock, orders, delivery (racks as a floor). Others for this job: `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where), `block:orders-overview` (start here: what runs out, what goes today), `stock-count`.
 
 ### Add it
 
@@ -25890,7 +26829,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/wealth-r
 
 ### When to use it
 
-- Money. Others for this job: `block:property-desk`, `block:trading-desk`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs).
+- Money and accounts. Others for this job: `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`.
 
 ### Add it
 
@@ -26147,7 +27086,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/employee-di
 
 ### When to use it
 
-- People and HR. Others for this job: `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-wall` (the whole team as tiles).
+- People and HR. Others for this job: `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:hr-overview` (start here: who is away, leave, papers).
 
 ### Add it
 
@@ -26287,7 +27226,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-appro
 
 ### When to use it
 
-- People and HR. Others for this job: `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-wall` (the whole team as tiles), `block:hrms-overview`.
+- People and HR. Others for this job: `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:hr-overview` (start here: who is away, leave, papers), `block:people-wall` (the whole team as tiles).
 
 ### Add it
 
@@ -26315,7 +27254,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-reque
 
 ### When to use it
 
-- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`.
+- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:hr-overview` (start here: who is away, leave, papers), `block:people-wall` (the whole team as tiles), `block:hrms-overview`.
 
 ### Add it
 
@@ -26343,7 +27282,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/new-hire-fo
 
 ### When to use it
 
-- People and HR. Others for this job: `block:reorg-planner` (try a new structure), `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`.
+- People and HR. Others for this job: `block:reorg-planner` (try a new structure), `block:hr-overview` (start here: who is away, leave, papers), `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`.
 
 ### Add it
 

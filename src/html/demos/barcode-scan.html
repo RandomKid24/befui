@@ -1,0 +1,15 @@
+<div class="w-full max-w-md">
+  <bef-barcode-scan id="g1"></bef-barcode-scan>
+  <p class="mt-3 text-xs text-muted-foreground">Try 8901234567894 or 8901234500017. A hand scanner works too, without a click first.</p>
+  <ul class="mt-3 text-sm"></ul>
+</div>
+<script type="module">
+const items = {
+    '8901234567894': { name: 'Office chair, black', more: '34 in stock' },
+    '8901234500017': { name: 'Drawer slides', more: '410 in stock' },
+};
+
+document.getElementById("g1").props = {
+  find: (code) => items[code],
+};
+</script>

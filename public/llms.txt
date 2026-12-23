@@ -1,6 +1,6 @@
 # befui
 
-> 326 React components and 67 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 324 components are also HTML tags, and 130 are also Flutter widgets.
+> 334 React components and 71 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 940 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 980 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -69,12 +69,12 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ## Start from a finished screen
 
 - Admin app with a sidebar: block:admin-shell, block:top-nav-layout (no sidebar), app-shell
-- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
-- CRM: block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
-- Stock, orders, delivery: block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
+- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), work-screen (the same frame for any other job), block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
+- CRM: block:sales-overview (start here: deals by stage, calls, quotes), block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
+- Stock, orders, delivery: block:orders-overview (start here: what runs out, what goes today), stock-count, barcode-scan, block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
 - Shop: block:ecommerce-dashboard, block:checkout-page, block:invoice-page
-- Money: block:invoice-deck (who owes what, by days late), block:ledger-ops (invoices and costs), block:wealth-review, block:property-desk, block:trading-desk
-- People and HR: block:people-wall (the whole team as tiles), block:hrms-overview, block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
+- Money and accounts: block:accounts-overview (start here: the bank balance ahead, bills, GST), invoice-entry (GST bill), journal-entry, amount-words, entry-lines (typing any list of lines), print-sheet, block:invoice-deck (who owes what, by days late), block:ledger-ops (invoices and costs), block:wealth-review, block:property-desk, block:trading-desk
+- People and HR: block:hr-overview (start here: who is away, leave, papers), block:people-wall (the whole team as tiles), block:hrms-overview, block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
 - Projects and tasks: block:project-overview, block:task-desk, block:studio-planner (people by weeks), block:kanban-board-page, block:calendar-app
 - Live operations: block:incident-room (an outage played back), block:kitchen-pass, block:ward-board (beds on a plan), block:bus-depot, block:tower-section, block:turbine-check
 - Bookings and seats: block:box-office, seat-map, event-calendar
@@ -86,7 +86,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Reports list: block:reports-table, report-view
 - Errors: block:not-found-page, block:server-error-page, error-state
 
-## Components (326)
+## Components (334)
 
 ### Layout
 - [app-shell](https://befui.vercel.app/r/app-shell.md): Sidebar, topbar and scrolling content area, plus a page header
@@ -97,6 +97,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [settings-layout](https://befui.vercel.app/r/settings-layout.md): Settings page frame: vertical section list on the left
 - [sidebar](https://befui.vercel.app/r/sidebar.md): Collapsible nav with groups, nested links and badges
 - [split-pane](https://befui.vercel.app/r/split-pane.md): Two resizable panels with a draggable divider
+- [work-screen](https://befui.vercel.app/r/work-screen.md): The frame behind the daily work dashboards: a few figures
 
 ### Navigation
 - [bottom-nav](https://befui.vercel.app/r/bottom-nav.md): Mobile tab bar with icons, labels, an active pill and count badges
@@ -127,6 +128,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [autocomplete](https://befui.vercel.app/r/autocomplete.md): Text input that suggests as you type
 - [autosize-textarea](https://befui.vercel.app/r/autosize-textarea.md): A textarea that grows with the text up to a set number of lines
 - [avatar-upload](https://befui.vercel.app/r/avatar-upload.md): Click-to-change profile picture with instant preview
+- [barcode-scan](https://befui.vercel.app/r/barcode-scan.md): One field for a hand scanner, the camera or typing
 - [button](https://befui.vercel.app/r/button.md): Thirteen variants from plain to glow, shine and 3D press, pill shape
 - [button-group](https://befui.vercel.app/r/button-group.md): Buttons joined into one row or column with shared borders and rounded
 - [calendar](https://befui.vercel.app/r/calendar.md): Month grid for one day or a range
@@ -221,6 +223,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ### Display
 - [accordion](https://befui.vercel.app/r/accordion.md): Collapsible sections with a smooth height animation
 - [activity-feed](https://befui.vercel.app/r/activity-feed.md): Who did what and when, grouped under Today and Yesterday
+- [amount-words](https://befui.vercel.app/r/amount-words.md): Writes an amount out for a bill or a cheque: lakh and crore
 - [annotated-figure](https://befui.vercel.app/r/annotated-figure.md): A drawing or photo with its parts named
 - [avatar](https://befui.vercel.app/r/avatar.md): Image with initials fallback in a stable color
 - [badge](https://befui.vercel.app/r/badge.md): Status pill with semantic colors and an optional dot
@@ -265,9 +268,11 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [comparison-table](https://befui.vercel.app/r/comparison-table.md): Plans across the top, features down the side, a check
 - [data-table](https://befui.vercel.app/r/data-table.md): Sortable columns, a search box and pagination
 - [editable-grid](https://befui.vercel.app/r/editable-grid.md): A table you type into like a spreadsheet: arrow keys, range selection
+- [entry-lines](https://befui.vercel.app/r/entry-lines.md): Lines you type fast, for a bill, a purchase order or a journal
 - [feature-flag-table](https://befui.vercel.app/r/feature-flag-table.md): Flags with a switch, key, environments and a rollout slider
 - [file-manager](https://befui.vercel.app/r/file-manager.md): Folder browser with breadcrumb, list and grid views
 - [filter-bar](https://befui.vercel.app/r/filter-bar.md): Removable filter chips with an Add filter menu: pick a field
+- [journal-entry](https://befui.vercel.app/r/journal-entry.md): Double entry for the books: every amount is debit or credit
 - [json-tree](https://befui.vercel.app/r/json-tree.md): Collapsible JSON viewer with colour-coded values
 - [leaderboard](https://befui.vercel.app/r/leaderboard.md): Ranked people or teams with avatars, score bars, gold
 - [log-viewer](https://befui.vercel.app/r/log-viewer.md): Terminal-style log pane: coloured levels with counts as filters
@@ -278,6 +283,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [saved-views](https://befui.vercel.app/r/saved-views.md): Menu of saved table setups: pick one
 - [sortable-list](https://befui.vercel.app/r/sortable-list.md): Reorder rows by dragging with a mouse or finger
 - [sparkline-table](https://befui.vercel.app/r/sparkline-table.md): A table where every row has its own trend line and a green or red
+- [stock-count](https://befui.vercel.app/r/stock-count.md): Count the shelf against the books, by typing or by scanning
 - [table](https://befui.vercel.app/r/table.md): Dense table parts with hover rows, a selected state, footer and caption
 - [tree-table](https://befui.vercel.app/r/tree-table.md): Table whose rows have child rows
 - [virtual-list](https://befui.vercel.app/r/virtual-list.md): Windowed list that renders only the visible rows. 100,000 items stay
@@ -376,6 +382,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [lab-report](https://befui.vercel.app/r/lab-report.md): Laboratory results where every row draws its reference range as a track
 - [payroll-summary](https://befui.vercel.app/r/payroll-summary.md): Payroll summary screen: gross, deductions and net up top, then basic
 - [performance-review](https://befui.vercel.app/r/performance-review.md): Performance review: overall score and employee facts up top
+- [print-sheet](https://befui.vercel.app/r/print-sheet.md): A sheet of paper on the screen
 - [project-status-report](https://befui.vercel.app/r/project-status-report.md): Project status report: health, milestones done
 - [report-card](https://befui.vercel.app/r/report-card.md): School report card screen: student
 - [report-view](https://befui.vercel.app/r/report-view.md): The frame the befui reports share: a toolbar with title
@@ -388,6 +395,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ### Commerce
 - [coupon-input](https://befui.vercel.app/r/coupon-input.md): Promo code field with async validation
 - [credit-card](https://befui.vercel.app/r/credit-card.md): Payment card preview that flips in 3D to show the CVV
+- [invoice-entry](https://befui.vercel.app/r/invoice-entry.md): Type a GST bill: the customer sets the state
 - [order-summary](https://befui.vercel.app/r/order-summary.md): Cart lines with subtotal, discount, shipping
 - [order-tracker](https://befui.vercel.app/r/order-tracker.md): Delivery progress as steps joined by a line that fills up
 - [pricing-card](https://befui.vercel.app/r/pricing-card.md): Plan card whose price counts to the new value
@@ -442,9 +450,16 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tilt-card](https://befui.vercel.app/r/tilt-card.md): 3D card that tilts toward the cursor with a moving sheen
 - [typewriter](https://befui.vercel.app/r/typewriter.md): Types, holds and deletes phrases in a loop
 
-## Dashboards (37)
+## Dashboards (41)
 
 Whole work screens, each built around one job.
+
+### Daily work
+- [block:accounts-overview](https://befui.vercel.app/r/block-accounts-overview.md): The first screen for whoever keeps the books
+- [block:hr-overview](https://befui.vercel.app/r/block-hr-overview.md): The first screen for whoever looks after people
+- [block:orders-overview](https://befui.vercel.app/r/block-orders-overview.md): The first screen for whoever sends and buys
+- [block:owner-overview](https://befui.vercel.app/r/block-owner-overview.md): The first screen of an ERP
+- [block:sales-overview](https://befui.vercel.app/r/block-sales-overview.md): The first screen for whoever sells
 
 ### Sales
 - [block:analytics-dashboard](https://befui.vercel.app/r/block-analytics-dashboard.md): Full app screen: grouped sidebar, date-range switch
@@ -491,9 +506,6 @@ Whole work screens, each built around one job.
 - [block:studio-planner](https://befui.vercel.app/r/block-studio-planner.md): A resource planner where the timeline is the interface
 - [block:task-desk](https://befui.vercel.app/r/block-task-desk.md): A personal task list: greeting, a summary strip
 - [block:team-pulse](https://befui.vercel.app/r/block-team-pulse.md): Team progress: three headline numbers
-
-### Daily work
-- [block:owner-overview](https://befui.vercel.app/r/block-owner-overview.md): The first screen of an ERP
 
 ## Blocks (30)
 

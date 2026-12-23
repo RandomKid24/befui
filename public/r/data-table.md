@@ -51,6 +51,8 @@ interface Column<T> {
   render?: (row: T) => React.ReactNode;
   sortable?: boolean;
   align?: 'left' | 'right';
+  /** Keep this column in view when the table scrolls sideways. Its width in pixels. Put frozen columns first. */
+  frozen?: number;
 }
 ```
 
@@ -86,8 +88,8 @@ const tone = { Active: 'success', 'On leave': 'warning', Notice: 'danger' } as c
 const date = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
 const columns: Column<Person>[] = [
-  { key: 'name', header: 'Name', sortable: true, value: (p) => p.name, render: (p) => <span className="flex items-center gap-2 whitespace-nowrap"><Avatar name={p.name} size="sm" />{p.name}</span> },
-  { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => <TruncatedText className="w-36 text-muted-foreground">{p.email}</TruncatedText> },
+  { key: 'name', header: 'Name', sortable: true, frozen: 170, value: (p) => p.name, render: (p) => <span className="flex items-center gap-2 whitespace-nowrap"><Avatar name={p.name} size="sm" />{p.name}</span> },
+  { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => <TruncatedText className="w-28 text-muted-foreground">{p.email}</TruncatedText> },
   { key: 'team', header: 'Team', sortable: true, value: (p) => p.team },
   { key: 'joined', header: 'Joined', sortable: true, value: (p) => p.joined, render: (p) => <span className="whitespace-nowrap text-muted-foreground">{date(p.joined)}</span> },
   { key: 'salary', header: 'Salary', sortable: true, align: 'right', value: (p) => p.salary, render: (p) => `₹${(p.salary / 100000).toFixed(1)}L` },

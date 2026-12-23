@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root, .light {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #0f172a;
   --card: #ffffff;
@@ -38,6 +39,7 @@
 [data-density='comfortable'] { --control-h: 2.5rem; --control-h-sm: 2.25rem; --control-h-lg: 3rem; }
 
 .dark {
+  color-scheme: dark; /* date fields, lists and scrollbars the browser draws */
   --background: #0a0c10;
   --foreground: #e6e9ef;
   --card: #0f1218;

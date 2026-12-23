@@ -18,7 +18,12 @@ export interface Column<T> {
   render?: (row: T) => React.ReactNode;
   sortable?: boolean;
   align?: 'left' | 'right';
+  /** Keep this column in view when the table scrolls sideways. Its width in pixels. Put frozen columns first. */
+  frozen?: number;
 }
+
+/** A frozen cell needs a solid background, also while its row is pointed at or picked. */
+const pin = 'sticky z-10 bg-background group-hover:bg-muted group-data-[state=selected]:bg-accent';
 
 /**
  * Table with click-to-sort headers, a filter box and pagination. You pass rows and columns; it holds the rest of the state.
@@ -65,6 +70,13 @@ export function DataTable<T>({
   const [picked, setPicked] = React.useState<Set<string>>(new Set());
   const [hidden, setHidden] = React.useState<Set<string>>(new Set());
   const cols = columns.filter((c) => !hidden.has(c.key));
+  // each frozen column stops where the ones before it end; the tick boxes stay with them
+  const anyFrozen = cols.some((c) => c.frozen), box = selectable && anyFrozen ? 40 : 0, lastFrozen = cols.map((c) => !!c.frozen).lastIndexOf(true);
+  const stay = (i: number): React.HTMLAttributes<HTMLElement> => {
+    const c = cols[i]!;
+    if (!c.frozen) return {};
+    return { style: { insetInlineStart: box + cols.slice(0, i).reduce((a, x) => a + (x.frozen ?? 0), 0), minWidth: c.frozen, maxWidth: c.frozen }, className: cn(pin, i === lastFrozen && 'border-e') };
+  };
 
   const data = React.useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -113,19 +125,19 @@ export function DataTable<T>({
       </div>
       <div className="overflow-hidden rounded-xl border">
         <Table wrapperClassName={maxHeight ? 'overflow-y-auto' : undefined} wrapperStyle={maxHeight ? { maxHeight } : undefined}>
-          <TableHeader className={maxHeight ? 'sticky top-0 z-10 bg-background' : undefined}>
+          <TableHeader className={maxHeight ? 'sticky top-0 z-20 bg-background' : undefined}>
             <TableRow>
               {selectable && (
-                <TableHead className="w-10 pr-0">
+                <TableHead className={cn('w-10 pr-0', anyFrozen && pin, anyFrozen && 'start-0')}>
                   <Checkbox aria-label="Select page" checked={onPage === 0 ? false : onPage === pageKeys.length ? true : 'indeterminate'} onCheckedChange={(on) => setPicked((s) => flip(s, pageKeys, !!on))} />
                 </TableHead>
               )}
-              {cols.map((c) => {
+              {cols.map((c, i) => {
                 const on = sort?.key === c.key;
                 return (
-                  <TableHead key={c.key} className={c.align === 'right' ? 'text-right' : undefined} aria-sort={on ? (sort!.dir === 1 ? 'ascending' : 'descending') : undefined}>
+                  <TableHead key={c.key} style={stay(i).style} className={cn(c.align === 'right' && 'text-right', stay(i).className)} aria-sort={on ? (sort!.dir === 1 ? 'ascending' : 'descending') : undefined}>
                     {c.sortable ? (
-                      <button type="button" onClick={() => toggle(c.key)} className={cn('inline-flex items-center gap-1 rounded outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40', on && 'text-foreground')}>
+                      <button type="button" onClick={() => toggle(c.key)} className={cn('inline-flex items-center gap-1 rounded uppercase tracking-wider outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40', on && 'text-foreground')}>
                         {c.header}
                         {on ? (sort!.dir === 1 ? <ArrowUpIcon className="size-3.5" /> : <ArrowDownIcon className="size-3.5" />) : <SortIcon className="size-3.5 opacity-40" />}
                       </button>
@@ -140,18 +152,18 @@ export function DataTable<T>({
             {slice.map((r) => (
               <TableRow
                 key={rowKey(r)}
-                className={cn('animate-in', onRowClick && 'cursor-pointer')}
+                className={cn('group animate-in', onRowClick && 'cursor-pointer')}
                 data-state={picked.has(rowKey(r)) ? 'selected' : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(r) : undefined}
                 onKeyDown={onRowClick ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRowClick(r); } } : undefined}
               >
                 {selectable && (
-                  <TableCell className="w-10 pr-0">
+                  <TableCell className={cn('w-10 pr-0', anyFrozen && pin, anyFrozen && 'start-0')}>
                     <Checkbox aria-label="Select row" checked={picked.has(rowKey(r))} onCheckedChange={(on) => setPicked((s) => flip(s, [rowKey(r)], !!on))} />
                   </TableCell>
                 )}
-                {cols.map((c) => <TableCell key={c.key} className={c.align === 'right' ? 'text-right tabular-nums' : undefined}>{c.render ? c.render(r) : c.value(r)}</TableCell>)}
+                {cols.map((c, i) => <TableCell key={c.key} style={stay(i).style} className={cn(c.align === 'right' && 'text-right tabular-nums', anyFrozen && 'whitespace-nowrap', c.frozen && 'truncate', stay(i).className)}>{c.render ? c.render(r) : c.value(r)}</TableCell>)}
                 {rowActions && <TableCell className="w-10 pr-3 text-right" onClick={(e) => e.stopPropagation()}>{rowActions(r)}</TableCell>}
               </TableRow>
             ))}

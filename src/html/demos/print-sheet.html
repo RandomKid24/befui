@@ -1,0 +1,32 @@
+<bef-print-sheet paper="A5" title="Delivery note DN-1180" :header='"<div class=\"flex justify-between gap-6\"><div><p class=\"text-base font-semibold\">Woodline Furniture</p><p class=\"text-muted-foreground\">12 MG Road, Pune 411001</p></div><div class=\"text-end\"><p class=\"font-medium\">Delivery note</p><p class=\"text-muted-foreground\">DN-1180, 24 Dec 2026</p></div></div>"' :footer='"<div class=\"flex justify-between border-t pt-3\"><span>Received in good order</span><span>Signature</span></div>"'>
+  <p class="text-muted-foreground">Deliver to</p>
+  <p class="font-medium">Harbour House, Marine Drive, Mumbai</p>
+  <table class="mt-5 w-full">
+    <thead>
+      <tr class="border-b text-start text-xs text-muted-foreground">
+        <th class="py-1.5 text-start font-normal">Item</th>
+        <th class="ps-4 text-end font-normal">Quantity</th>
+        <th class="ps-4 text-end font-normal">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="py-2">Office chair, black</td>
+        <td class="ps-4 text-end tabular-nums">12</td>
+        <td class="ps-4 text-end tabular-nums">₹45,360</td>
+      </tr>
+      <tr class="border-b">
+        <td class="py-2">Cotton cushion</td>
+        <td class="ps-4 text-end tabular-nums">24</td>
+        <td class="ps-4 text-end tabular-nums">₹8,160</td>
+      </tr>
+      <tr class="border-b">
+        <td class="py-2">Fitting at your place</td>
+        <td class="ps-4 text-end tabular-nums">1</td>
+        <td class="ps-4 text-end tabular-nums">₹1,500</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mt-3 text-end font-semibold tabular-nums">₹55,020</p>
+  <bef-amount-words :value="55020" class="mt-4"></bef-amount-words>
+</bef-print-sheet>

@@ -2,7 +2,8 @@ import * as React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, expect, it, vi } from 'vitest';
-import OwnerOverview, { csvCell, periodOf, stockAdvice, type Books } from '@/dashboards/owner-overview';
+import OwnerOverview, { periodOf, stockAdvice, type Books } from '@/dashboards/owner-overview';
+import { csvCell } from '@/components/ui/work-screen';
 
 const none: Books = { invoices: [], payments: [], orders: [], stock: [], approvals: [] };
 const books: Books = {
@@ -51,7 +52,7 @@ describe('owner overview', () => {
     expect(table()).toBe(1);
     fireEvent.click(tab(/^Unpaid/));
     expect(screen.getByRole('table')).toHaveTextContent('19 days late');
-    fireEvent.change(screen.getByPlaceholderText('Search unpaid bills'), { target: { value: 'nobody' } });
+    fireEvent.change(screen.getByLabelText('Search unpaid bills'), { target: { value: 'nobody' } });
     expect(screen.getByRole('table')).toHaveTextContent('Nothing matches');
   });
 

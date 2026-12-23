@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { Link, useRoute } from '@/site/shell/router';
+import { item } from '@/registry';
 import { pages, titleOf } from '@/site/routes';
 
 function Site() {
@@ -57,4 +58,13 @@ test('every page has its own address, title and description', () => {
   const open = pages.filter((p) => !p.sameAs);
   expect(new Set(open.map((p) => p.title)).size).toBe(open.length);
   expect(titleOf('/nope')).toBe('Page not found · befui');
+});
+
+test('a file that cannot be read is asked for once, not on every drawing of the page', async () => {
+  const ask = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+  const first = item('nothing-here');
+  expect((await first).files[0]!.content).toBe('');
+  expect(item('nothing-here')).toBe(first);
+  expect(ask).toHaveBeenCalledTimes(1);
+  ask.mockRestore();
 });

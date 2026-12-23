@@ -15,7 +15,7 @@ npx github:RandomKid24/befui add format
 ```
 
 ```tsx
-import { Currency, formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration } from '@/components/ui/format';
+import { Currency, formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration, dayPlus, dayGap, formatDay, plural } from '@/components/ui/format';
 ```
 
 The file lands in `src/components/ui/format.tsx`.
@@ -40,6 +40,10 @@ Renders an amount, tinted when `signed`: green for gains, red for losses, with a
 - `formatPercent(n: number, whole = false, digits = 1)`: 0.1234 -> "12.3%". Pass a whole number with `whole` (12.34 -> "12.3%").
 - `formatBytes(bytes: number)`: 1536 -> "1.5 KB".
 - `formatDuration(seconds: number)`: 3725 seconds -> "1h 2m". Seconds are dropped once past an hour.
+- `dayPlus(day: string, n: number)`
+- `dayGap(from: string, to: string)`
+- `formatDay(day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }, locale = 'en-GB')`: '2026-12-24' -> "24 Dec". Pass Intl options for more or less.
+- `plural(n: number, one: string, many = `${one}s`)`: 1, "bill" -> "1 bill"; 3, "bill" -> "3 bills".
 
 ## Example
 

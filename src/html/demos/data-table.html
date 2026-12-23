@@ -11,10 +11,10 @@ const TruncatedText = T.TruncatedText;
 const tone = { Active: 'success', 'On leave': 'warning', Notice: 'danger' };
 const date = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 const columns = [
-    { key: 'name', header: 'Name', sortable: true, value: (p) => p.name, render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" },
+    { key: 'name', header: 'Name', sortable: true, frozen: 170, value: (p) => p.name, render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" },
             __h(Avatar, { name: p.name, size: "sm" }),
             p.name) },
-    { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => __h(TruncatedText, { className: "w-36 text-muted-foreground" }, p.email) },
+    { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => __h(TruncatedText, { className: "w-28 text-muted-foreground" }, p.email) },
     { key: 'team', header: 'Team', sortable: true, value: (p) => p.team },
     { key: 'joined', header: 'Joined', sortable: true, value: (p) => p.joined, render: (p) => __h("span", { className: "whitespace-nowrap text-muted-foreground" }, date(p.joined)) },
     { key: 'salary', header: 'Salary', sortable: true, align: 'right', value: (p) => p.salary, render: (p) => `₹${(p.salary / 100000).toFixed(1)}L` },
@@ -27,6 +27,7 @@ document.getElementById("g1").props = {
       key: "name",
       header: "Name",
       sortable: true,
+      frozen: 170,
       value: (p) => p.name,
       render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" }, __h(T.Avatar, { name: p.name, size: "sm" }), p.name),
     },
@@ -34,7 +35,7 @@ document.getElementById("g1").props = {
       key: "email",
       header: "Email",
       value: (p) => p.email,
-      render: (p) => __h(T.TruncatedText, { className: "w-36 text-muted-foreground" }, p.email),
+      render: (p) => __h(T.TruncatedText, { className: "w-28 text-muted-foreground" }, p.email),
     },
     { key: "team", header: "Team", sortable: true, value: (p) => p.team },
     {

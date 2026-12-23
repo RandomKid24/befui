@@ -35,6 +35,15 @@ export const formatDuration = (seconds: number) => {
   return h ? `${h}h ${m}m` : m ? `${m}m${s ? ` ${s}s` : ''}` : `${s}s`;
 };
 
+// Days as yyyy-mm-dd text: they sort and compare as they are, and no time zone can move them.
+export const dayPlus = (day: string, n: number) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
+export const dayGap = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 864e5);
+/** '2026-12-24' -> "24 Dec". Pass Intl options for more or less. */
+export const formatDay = (day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }, locale = 'en-GB') => new Date(day).toLocaleDateString(locale, { timeZone: 'UTC', ...opts });
+
+/** 1, "bill" -> "1 bill"; 3, "bill" -> "3 bills". */
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
 /** Renders an amount, tinted when `signed`: green for gains, red for losses, with an explicit + sign. */
 export function Currency({ value, signed = false, className, ...opts }: { value: number; signed?: boolean; className?: string; currency?: string; locale?: string; compact?: boolean; decimals?: number }) {
   const text = formatCurrency(Math.abs(value), opts);

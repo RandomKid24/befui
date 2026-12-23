@@ -1,0 +1,55 @@
+<div class="w-full max-w-2xl">
+  <bef-entry-lines label="What to order" :lines='[{"id":"a","item":"Teak plank, 6 ft","qty":40,"rate":1850},{"id":"b","item":"Drawer slides","qty":200,"rate":95}]' emit="lines-change" id="g1"></bef-entry-lines>
+  <p class="mt-3 text-end text-sm">Total <b class="ms-2 text-lg font-semibold tabular-nums">₹93,000</b></p>
+</div>
+<script type="module">
+const { h: __h, T, Fragment: __Fragment } = befui;
+const EntryNumber = T.EntryNumber;
+const EntryText = T.EntryText;
+const formatCurrency = (n, opts = {}) => {
+  const { currency = "INR", locale = "en-IN", compact = false, decimals } = opts;
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    notation: compact ? "compact" : "standard",
+    maximumFractionDigits: decimals ?? (compact ? 1 : Number.isInteger(n) ? 0 : 2),
+    minimumFractionDigits: decimals
+  }).format(n);
+};
+
+const items = ['Teak plank, 6 ft', 'Drawer slides', 'Steel legs, set', 'Wood glue, 5 kg'];
+const blank = () => ({ id: crypto.randomUUID(), item: '', qty: 1, rate: 0 });
+
+document.getElementById("g1").props = {
+  blank: () => ({ id: crypto.randomUUID(), item: "", qty: 1, rate: 0 }),
+  columns: [
+    {
+      key: "item",
+      label: "Item",
+      width: "minmax(8rem, 1fr)",
+      cell: (l, set, field) => __h(T.EntryText, { ...field, value: l.item, options: items, onChange: (e) => set({ item: e.target.value }) }),
+    },
+    {
+      key: "qty",
+      label: "Quantity",
+      width: "6rem",
+      end: true,
+      cell: (l, set, field) => __h(T.EntryNumber, { ...field, value: l.qty, onValueChange: (qty) => set({ qty }) }),
+    },
+    {
+      key: "rate",
+      label: "Rate",
+      width: "6rem",
+      end: true,
+      cell: (l, set, field) => __h(T.EntryNumber, { ...field, value: l.rate, onValueChange: (rate) => set({ rate }) }),
+    },
+    {
+      key: "amount",
+      label: "Amount",
+      width: "7rem",
+      end: true,
+      cell: (l) => __h("span", { className: "block px-2 py-2 text-sm tabular-nums" }, formatCurrency(l.qty * l.rate)),
+    },
+  ],
+};
+</script>

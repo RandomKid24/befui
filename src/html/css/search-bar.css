@@ -2,6 +2,7 @@
 
 /* Theme variables it reads (set them on :root, or .dark for dark mode) */
 :root {
+  --accent: #eff6ff;
   --background: #fff;
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -13,6 +14,7 @@
   --font-weight-semibold: 600;
   --foreground: #0f172a;
   --input: #e2e8f0;
+  --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --popover: #fff;
   --popover-foreground: #0f172a;
@@ -29,11 +31,13 @@
 }
 
 .dark {
+  --accent: #14213d;
   --background: #0a0c10;
   --elev-1: 0 1px 2px #0006, inset 0 1px 0 #ffffff0a;
   --elev-3: 0 2px 4px #0006, 0 14px 28px -6px #0009, 0 4px 8px -4px #0006, inset 0 1px 0 #ffffff0f;
   --foreground: #e6e9ef;
   --input: #272d3a;
+  --muted: #11141b;
   --muted-foreground: #8b94a5;
   --popover: #0f1218;
   --popover-foreground: #e6e9ef;
@@ -264,8 +268,14 @@ box-shadow\] {
     --tw-scale-z: 105%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .group-hover\:bg-muted:is(:where(.group):hover *) {
+    background-color: var(--muted);
+  }
   .group-hover\:bg-primary:is(:where(.group):hover *) {
     background-color: var(--primary);
+  }
+  .group-hover\:text-foreground:is(:where(.group):hover *) {
+    color: var(--foreground);
   }
   .group-hover\:text-primary:is(:where(.group):hover *) {
     color: var(--primary);
@@ -288,8 +298,18 @@ box-shadow\] {
 .group-focus-visible\:opacity-100:is(:where(.group):focus-visible *) {
   opacity: 1;
 }
+.group-aria-selected\:font-medium:is(:where(.group)[aria-selected=true] *) {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.group-aria-selected\:text-primary:is(:where(.group)[aria-selected=true] *) {
+  color: var(--primary);
+}
 .group-data-\[state\=open\]\:rotate-180:is(:where(.group)[data-state=open] *) {
   rotate: 180deg;
+}
+.group-data-\[state\=selected\]\:bg-accent:is(:where(.group)[data-state=selected] *) {
+  background-color: var(--accent);
 }
 .group-data-\[variant\=pill\]\:rounded-md:is(:where(.group)[data-variant=pill] *) {
   border-radius: var(--radius);
@@ -313,7 +333,8 @@ box-shadow\] {
 .group-data-\[variant\=underline\]\:pb-2\.5:is(:where(.group)[data-variant=underline] *) {
   padding-bottom: calc(var(--spacing) * 2.5);
 }
-.placeholder\:text-muted-foreground::placeholder {
+.placeholder\:text-muted-foreground::placeholder,
+.placeholder\:text-muted-foreground\/70::placeholder {
   color: var(--muted-foreground);
 }
 

@@ -6,7 +6,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/own
 
 ## When to use it
 
-- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
 
 ## Add it
 
@@ -20,7 +20,7 @@ import OwnerOverview from '@/blocks/owner-overview';
 <OwnerOverview />
 ```
 
-The file lands in `src/blocks/owner-overview.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [drawer](https://befui.vercel.app/r/drawer.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [search-input](https://befui.vercel.app/r/search-input.md), [segmented](https://befui.vercel.app/r/segmented.md), [select](https://befui.vercel.app/r/select.md), [table](https://befui.vercel.app/r/table.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+The file lands in `src/blocks/owner-overview.tsx`. It comes with: [format](https://befui.vercel.app/r/format.md), [segmented](https://befui.vercel.app/r/segmented.md), [select](https://befui.vercel.app/r/select.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 ## Props
 
@@ -54,6 +54,5 @@ type Act = 'approve' | 'refuse' | 'remind' | 'send' | 'order';
 
 - `periodOf(period: Period, today: string)`: The days a period covers, and the days it is compared with. "This month" is compared with the same days of last month.
 - `stockAdvice(s: Stock)`: How long an item lasts, whether it runs out before new stock can arrive, and how many to order for the wait plus two weeks.
-- `csvCell(v: string | number)`: Safe for spreadsheets: quotes are doubled, and a cell cannot start a formula.
 
 Source: https://befui.vercel.app/r/block-owner-overview.json (`files[0].content`).

@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('amount-words', 'Amount in words', 'Display', 'Writes an amount out for a bill or a cheque: lakh and crore, or million and billion, in any currency. Use amountInWords for the text alone.', { keywords: ['number to words', 'rupees', 'cheque', 'invoice', 'lakh', 'crore', 'currency', 'gst'] }),
   m('diff-viewer', 'Diff viewer', 'Display', 'Before and after text as a unified diff: red removed lines, green added lines, line numbers, and unchanged stretches folded.', { keywords: ['diff', 'compare', 'changes', 'versions', 'code', 'config', 'review', 'audit'] }),
   m('image-gallery', 'Image gallery', 'Display', 'Masonry grid of images of different heights with a hover zoom and caption. onSelect gives the index.', { keywords: ['gallery', 'masonry', 'photos', 'images', 'grid', 'portfolio'] }),
   m('media-player', 'Media player', 'Display', 'Video or audio player with themed controls: play, seek, time, mute and fullscreen.', { requires: ['icons'], keywords: ['video', 'audio', 'player', 'media', 'podcast'] }),

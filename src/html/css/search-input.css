@@ -7,12 +7,10 @@
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --dur-spring: .4s;
   --ease-spring: linear(0, .4 8%, .85 20%, 1.06 32%, 1.02 46%, 1 60%, 1);
-  --elev-1: 0 1px 2px #0f172a0a, 0 1px 1px #0f172a08;
   --foreground: #0f172a;
   --input: #e2e8f0;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
-  --primary: #2563eb;
   --radius: .5rem;
   --ring: #3b82f6;
   --secondary: #f1f5f9;
@@ -23,12 +21,10 @@
 
 .dark {
   --background: #0a0c10;
-  --elev-1: 0 1px 2px #0006, inset 0 1px 0 #ffffff0a;
   --foreground: #e6e9ef;
   --input: #272d3a;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
-  --primary: #3b82f6;
   --secondary: #171b23;
 }
 
@@ -39,17 +35,11 @@
 .absolute {
   position: absolute;
 }
-.relative {
-  position: relative;
-}
 .right-2 {
   right: calc(var(--spacing) * 2);
 }
 .left-3 {
   left: calc(var(--spacing) * 3);
-}
-.flex {
-  display: flex;
 }
 .grid {
   display: grid;
@@ -65,9 +55,6 @@
 .h-5 {
   height: calc(var(--spacing) * 5);
 }
-.h-9 {
-  height: calc(var(--spacing) * 9);
-}
 .w-full {
   width: 100%;
 }
@@ -79,9 +66,6 @@
 }
 .place-items-center {
   place-items: center;
-}
-.items-center {
-  align-items: center;
 }
 .rounded {
   border-radius: .25rem;
@@ -144,74 +128,8 @@ box-shadow\] {
   --tw-outline-style: none;
   outline-style: none;
 }
-.group-focus-within\:text-primary:is(:where(.group):focus-within *) {
-  color: var(--primary);
-}
-.group-focus-within\:opacity-100:is(:where(.group):focus-within *) {
-  opacity: 1;
-}
-
-@media (hover:hover) {
-  .group-hover\:translate-y-0:is(:where(.group):hover *) {
-    --tw-translate-y: 0px;
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .group-hover\:scale-105:is(:where(.group):hover *) {
-    --tw-scale-x: 105%;
-    --tw-scale-y: 105%;
-    --tw-scale-z: 105%;
-    scale: var(--tw-scale-x) var(--tw-scale-y);
-  }
-  .group-hover\:bg-primary:is(:where(.group):hover *) {
-    background-color: var(--primary);
-  }
-  .group-hover\:text-primary:is(:where(.group):hover *) {
-    color: var(--primary);
-  }
-  .group-hover\:opacity-100:is(:where(.group):hover *) {
-    opacity: 1;
-  }
-  .group-hover\:\[animation-play-state\:paused\]:is(:where(.group):hover *) {
-    animation-play-state: paused;
-  }
-}
-
-.group-focus-visible\:translate-y-0:is(:where(.group):focus-visible *) {
-  --tw-translate-y: 0px;
-  translate: var(--tw-translate-x) var(--tw-translate-y);
-}
-.group-focus-visible\:bg-primary:is(:where(.group):focus-visible *) {
-  background-color: var(--primary);
-}
-.group-focus-visible\:opacity-100:is(:where(.group):focus-visible *) {
-  opacity: 1;
-}
-.group-data-\[state\=open\]\:rotate-180:is(:where(.group)[data-state=open] *) {
-  rotate: 180deg;
-}
-.group-data-\[variant\=pill\]\:rounded-md:is(:where(.group)[data-variant=pill] *) {
-  border-radius: var(--radius);
-}
-.group-data-\[variant\=pill\]\:px-3:is(:where(.group)[data-variant=pill] *) {
-  padding-inline: calc(var(--spacing) * 3);
-}
-.group-data-\[variant\=pill\]\:py-1:is(:where(.group)[data-variant=pill] *) {
-  padding-block: var(--spacing);
-}
-.group-data-\[variant\=underline\]\:-mb-px:is(:where(.group)[data-variant=underline] *) {
-  margin-bottom: -1px;
-}
-.group-data-\[variant\=underline\]\:border-b-2:is(:where(.group)[data-variant=underline] *) {
-  border-bottom-style: var(--tw-border-style);
-  border-bottom-width: 2px;
-}
-.group-data-\[variant\=underline\]\:border-transparent:is(:where(.group)[data-variant=underline] *) {
-  border-color: #0000;
-}
-.group-data-\[variant\=underline\]\:pb-2\.5:is(:where(.group)[data-variant=underline] *) {
-  padding-bottom: calc(var(--spacing) * 2.5);
-}
-.placeholder\:text-muted-foreground::placeholder {
+.placeholder\:text-muted-foreground::placeholder,
+.placeholder\:text-muted-foreground\/70::placeholder {
   color: var(--muted-foreground);
 }
 
@@ -257,35 +175,6 @@ box-shadow\] {
   }
 }
 
-.group-data-\[variant\=pill\]\:data-\[state\=active\]\:bg-background:is(:where(.group)[data-variant=pill] *)[data-state=active] {
-  background-color: var(--background);
-}
-.group-data-\[variant\=pill\]\:data-\[state\=active\]\:shadow-sm:is(:where(.group)[data-variant=pill] *)[data-state=active] {
-  --tw-shadow: var(--elev-1);
-  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
-}
-.group-data-\[indicator\]\:group-data-\[variant\=pill\]\:data-\[state\=active\]\:bg-transparent:is(:where(.group)[data-indicator] *):is(:where(.group)[data-variant=pill] *)[data-state=active] {
-  background-color: #0000;
-}
-.group-data-\[indicator\]\:group-data-\[variant\=pill\]\:data-\[state\=active\]\:shadow-none:is(:where(.group)[data-indicator] *):is(:where(.group)[data-variant=pill] *)[data-state=active] {
-  --tw-shadow: 0 0 #0000;
-  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
-}
-.group-data-\[variant\=underline\]\:data-\[state\=active\]\:border-primary:is(:where(.group)[data-variant=underline] *)[data-state=active] {
-  border-color: var(--primary);
-}
-.group-data-\[indicator\]\:group-data-\[variant\=underline\]\:data-\[state\=active\]\:border-transparent:is(:where(.group)[data-indicator] *):is(:where(.group)[data-variant=underline] *)[data-state=active] {
-  border-color: #0000;
-}
-.\[\&\:\:-webkit-search-cancel-button\]\:hidden::-webkit-search-cancel-button {
-  display: none;
-}
-.icon-draw:hover *,
-.group:hover .icon-draw * {
-  animation: icon-draw var(--icon-ms,.9s) cubic-bezier(.45,0,.2,1) backwards;
-  animation-delay: calc(var(--i,0) * .14s);
-}
-
 /* Animations */
 @keyframes pop {
   0% {
@@ -298,35 +187,6 @@ box-shadow\] {
   }
 }
 
-@keyframes icon-draw {
-  0% {
-    stroke-dashoffset: 1px;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@property --tw-translate-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-translate-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-scale-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-scale-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;

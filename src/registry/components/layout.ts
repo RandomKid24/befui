@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('work-screen', 'Work screen', 'Layout', 'The frame behind the daily work dashboards: a few figures, each with a chart, a plain sentence and its rows, and beside them what waits for a decision. You pass figures and rows; it filters, sorts, searches, exports and opens a row.', { requires: ['button', 'drawer', 'format', 'icons', 'search-input', 'table', 'toast'], wide: true, keywords: ['dashboard', 'erp', 'crm', 'overview', 'kpi', 'home', 'page', 'admin'] }),
   m('floating-stage', 'Floating stage', 'Layout', 'A scene that fills the frame, such as a map or a floor plan, with panels that float over it. Drag a panel by its header or move it with the arrow keys; it stays inside and comes to the front. On a phone the panels stack under the scene.', { requires: ['icons'], wide: true, keywords: ['floating', 'panels', 'windows', 'drag', 'canvas', 'map', 'overlay', 'dashboard', 'erp', 'crm'] }),
   m('resizable-panels', 'Resizable panels', 'Layout', 'Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts.', { requires: ['icons'], keywords: ['panels', 'split', 'resize', 'sidebar', 'inbox', 'ide', 'layout'] }),
   m('settings-layout', 'Settings layout', 'Layout', 'Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right).', { keywords: ['preferences', 'account', 'profile', 'sections', 'form'] }),

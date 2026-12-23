@@ -2,21 +2,28 @@
 
 /* Theme variables it reads (set them on :root, or .dark for dark mode) */
 :root {
+  --accent: #eff6ff;
   --background: #fff;
   --card: #fff;
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --dur-base: .25s;
   --elev-1: 0 1px 2px #0f172a0a, 0 1px 1px #0f172a08;
+  --font-weight-medium: 500;
+  --foreground: #0f172a;
+  --muted: #f8fafc;
   --primary: #2563eb;
   --radius: .5rem;
   --spacing: .25rem;
 }
 
 .dark {
+  --accent: #14213d;
   --background: #0a0c10;
   --card: #0f1218;
   --elev-1: 0 1px 2px #0006, inset 0 1px 0 #ffffff0a;
+  --foreground: #e6e9ef;
+  --muted: #11141b;
   --primary: #3b82f6;
 }
 
@@ -99,8 +106,14 @@
     --tw-scale-z: 105%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .group-hover\:bg-muted:is(:where(.group):hover *) {
+    background-color: var(--muted);
+  }
   .group-hover\:bg-primary:is(:where(.group):hover *) {
     background-color: var(--primary);
+  }
+  .group-hover\:text-foreground:is(:where(.group):hover *) {
+    color: var(--foreground);
   }
   .group-hover\:text-primary:is(:where(.group):hover *) {
     color: var(--primary);
@@ -123,8 +136,18 @@
 .group-focus-visible\:opacity-100:is(:where(.group):focus-visible *) {
   opacity: 1;
 }
+.group-aria-selected\:font-medium:is(:where(.group)[aria-selected=true] *) {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.group-aria-selected\:text-primary:is(:where(.group)[aria-selected=true] *) {
+  color: var(--primary);
+}
 .group-data-\[state\=open\]\:rotate-180:is(:where(.group)[data-state=open] *) {
   rotate: 180deg;
+}
+.group-data-\[state\=selected\]\:bg-accent:is(:where(.group)[data-state=selected] *) {
+  background-color: var(--accent);
 }
 .group-data-\[variant\=pill\]\:rounded-md:is(:where(.group)[data-variant=pill] *) {
   border-radius: var(--radius);

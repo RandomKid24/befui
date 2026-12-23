@@ -1,0 +1,6 @@
+<bef-journal-entry :accounts='["Cash","Bank, HDFC","Rent","Salaries","Electricity","Office supplies","GST paid","Harbour House","Foam Works","Sales","Purchases","TDS to pay"]' :default-value='{"date":"2026-12-24","about":"Rent for December","lines":[{"id":"a","account":"Rent","note":"Three branches","debit":385000,"credit":0},{"id":"b","account":"TDS to pay","note":"10%","debit":0,"credit":38500}]}' id="g1"></bef-journal-entry>
+<script type="module">
+document.getElementById("g1").props = {
+  onSave: (entry) => befui.toast.success(`Saved with ${entry.lines.length} lines`),
+};
+</script>

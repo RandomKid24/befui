@@ -45,7 +45,7 @@ export interface PropGroup { name: string; doc?: string; extends?: string[]; pro
 export interface Item { files: { content: string }[]; example?: string; props?: PropGroup[]; htmlExample?: string; flutter?: { files: { content: string }[]; example?: string } }
 
 const found = new Map<string, Promise<Item>>();
-/** One small file per page: source, example, props, HTML and Flutter. Empty when it cannot be read, so the page still stands. */
+/** One small file per page: source, example, props, HTML and Flutter. Empty when it cannot be read, so the page still stands; it stays empty for ten seconds, or a page would ask again and again. */
 export function item(name: string): Promise<Item> {
   let it = found.get(name);
   if (!it) {
@@ -53,7 +53,7 @@ export function item(name: string): Promise<Item> {
     it = (import.meta.env.SSR
       ? import('node:fs/promises').then((fs) => fs.readFile(`public/${file}`, 'utf8')).then((t) => JSON.parse(t) as Item)
       : fetch(import.meta.env.BASE_URL + file).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Item>; })
-    ).catch(() => { found.delete(name); return { files: [{ content: '' }] }; });
+    ).catch(() => { setTimeout(() => found.delete(name), 10_000); return { files: [{ content: '' }] }; });
     found.set(name, it);
   }
   return it;

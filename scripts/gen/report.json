@@ -17,6 +17,9 @@
   "dropped onRemove (uses setFiles, f)",
   "dropped onRemove (uses setFiles, f)"
  ],
+ "barcode-scan": [
+  "dropped onScan (uses setCart)"
+ ],
  "bottom-sheet": [
   "dropped onClick (uses setOpen)"
  ],
@@ -154,5 +157,8 @@
  ],
  "voice-wave": [
   "dropped onClick (uses setOn, on)"
+ ],
+ "work-screen": [
+  "dropped onAct (uses setOpen)"
  ]
 }

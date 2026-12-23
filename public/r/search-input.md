@@ -30,6 +30,7 @@ Search field with a clear button and a shortcut hint. Press the shortcut key any
 - `shortcut`: `string`, default `'/'`. Single key that focuses the field. Pass an empty string to turn it off
 - `placeholder`: `string`, default `'Search'`
 - `className`: `string`
+- `aria-label`: `string`. The field's name for screen readers. The placeholder without one
 
 ## Example
 

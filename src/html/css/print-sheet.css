@@ -1,0 +1,44 @@
+/* The rules this component uses, taken from befui.css. Load befui.css to get all of it; this is for reading, porting or restyling. */
+
+/* Theme variables it reads (set them on :root, or .dark for dark mode) */
+:root {
+  --foreground: #0f172a;
+  --muted: #f8fafc;
+  --radius: .5rem;
+  --spacing: .25rem;
+}
+
+.dark {
+  --foreground: #e6e9ef;
+  --muted: #11141b;
+}
+
+/* Utility rules */
+.w-full {
+  width: 100%;
+}
+.border-collapse {
+  border-collapse: collapse;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.rounded-xl {
+  border-radius: calc(var(--radius) + 6px);
+}
+.bg-muted {
+  background-color: var(--muted);
+}
+.p-4 {
+  padding: calc(var(--spacing) * 4);
+}
+.text-foreground,
+.text-foreground\/10 {
+  color: var(--foreground);
+}
+
+@media print {
+  .print\:hidden {
+    display: none;
+  }
+}

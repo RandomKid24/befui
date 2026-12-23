@@ -1,11 +1,11 @@
 # Components
 
-Every befui component and block. **326 React components**, **324 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **67 page blocks**.
+Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **71 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
 
-## Layout (8, 0 on Flutter)
+## Layout (9, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -17,6 +17,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `settings-layout` | Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right). | ✓ |  |
 | `sidebar` | Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile. | ✓ |  |
 | `split-pane` | Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical. | ✓ |  |
+| `work-screen` | The frame behind the daily work dashboards: a few figures, each with a chart, a plain sentence and its rows, and beside them what waits for a decision. You pass figures and rows; it filters, sorts, searches, exports and opens a row. | ✓ |  |
 
 ## Navigation (22, 8 on Flutter)
 
@@ -45,7 +46,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tree-view` | Nested expandable list with animated open and close. | ✓ | ✓ |
 | `user-menu` | Avatar button for the topbar that opens a menu with name, email, your links and Sign out. | ✓ | ✓ |
 
-## Inputs (62, 37 on Flutter)
+## Inputs (63, 37 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -53,6 +54,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `autocomplete` | Text input that suggests as you type, from a fixed list or an async search (address, place). Keyboard friendly. | ✓ |  |
 | `autosize-textarea` | A textarea that grows with the text up to a set number of lines, then scrolls, with an optional live character counter. | ✓ |  |
 | `avatar-upload` | Click-to-change profile picture with instant preview, size and type checks, and a Remove link. | ✓ |  |
+| `barcode-scan` | One field for a hand scanner, the camera or typing. The scanner is heard anywhere on the page, a known code shows its name and an unknown one says so. Comes with a useBarcodeScanner hook. | ✓ |  |
 | `button` | Thirteen variants from plain to glow, shine and 3D press, pill shape, five sizes, loading state, and asChild for links. | ✓ | ✓ |
 | `button-group` | Buttons joined into one row or column with shared borders and rounded outer corners. | ✓ | ✓ |
 | `calendar` | Month grid for one day or a range. Arrow keys, Page Up/Down, Home and End work. | ✓ | ✓ |
@@ -150,12 +152,13 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `toast` | Call toast.success() from anywhere. No provider needed. | ✓ | ✓ |
 | `update-progress` | App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button. | ✓ |  |
 
-## Display (34, 19 on Flutter)
+## Display (35, 19 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `accordion` | Collapsible sections with a smooth height animation. Single or multiple open. | ✓ | ✓ |
 | `activity-feed` | Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail. | ✓ | ✓ |
+| `amount-words` | Writes an amount out for a bill or a cheque: lakh and crore, or million and billion, in any currency. Use amountInWords for the text alone. | ✓ |  |
 | `annotated-figure` | A drawing or photo with its parts named. Labels stand beside it, joined by thin lines, and never overlap; pick one to select the part. In a narrow space they become numbered pins and a list. | ✓ | ✓ |
 | `avatar` | Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle. | ✓ | ✓ |
 | `badge` | Status pill with semantic colors and an optional dot. | ✓ | ✓ |
@@ -189,7 +192,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
 | `version-log` | Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter. | ✓ |  |
 
-## Tables (27, 4 on Flutter)
+## Tables (30, 4 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -203,9 +206,11 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `comparison-table` | Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages. | ✓ |  |
 | `data-table` | Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions. | ✓ |  |
 | `editable-grid` | A table you type into like a spreadsheet: arrow keys, range selection, copy and paste with Excel, undo, lists in cells, and checks that mark a bad value without losing it. | ✓ | ✓ |
+| `entry-lines` | Lines you type fast, for a bill, a purchase order or a journal: Enter goes to the next field, and after the last one it adds a line. Each line becomes a small form on a phone. | ✓ |  |
 | `feature-flag-table` | Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled. | ✓ |  |
 | `file-manager` | Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open. | ✓ |  |
 | `filter-bar` | Removable filter chips with an Add filter menu: pick a field, then a value. | ✓ |  |
+| `journal-entry` | Double entry for the books: every amount is debit or credit, a new line already holds what is missing, and it only saves when both sides match. | ✓ |  |
 | `json-tree` | Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON. | ✓ |  |
 | `leaderboard` | Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll. | ✓ | ✓ |
 | `log-viewer` | Terminal-style log pane: coloured levels with counts as filters, search with marked matches, and a Follow switch that tracks new lines. | ✓ |  |
@@ -216,6 +221,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `saved-views` | Menu of saved table setups: pick one, save the current one under a name, delete. | ✓ |  |
 | `sortable-list` | Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library. | ✓ | ✓ |
 | `sparkline-table` | A table where every row has its own trend line and a green or red change chip. Metrics by team, product or region. | ✓ |  |
+| `stock-count` | Count the shelf against the books, by typing or by scanning. Where they differ it asks why, shows what the difference is worth and gives you only the changes. | ✓ |  |
 | `table` | Dense table parts with hover rows, a selected state, footer and caption. | ✓ | ✓ |
 | `tree-table` | Table whose rows have child rows. Expand and collapse branches by click or arrow keys. | ✓ |  |
 | `virtual-list` | Windowed list that renders only the visible rows. 100,000 items stay smooth. | ✓ |  |
@@ -307,7 +313,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `shift-roster` | A week of shifts, people down and days across. Drag to place a shift; it checks rest between shifts, leave and contract hours, and shows which days are still short. | ✓ | ✓ |
 | `swimlane-timeline` | Rows for people, teams or machines with bars on a shared day axis. Overlapping bars stack; a line marks today. | ✓ |  |
 
-## Reports (20, 0 on Flutter)
+## Reports (21, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -323,6 +329,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `lab-report` | Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range. | ✓ |  |
 | `payroll-summary` | Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department. | ✓ |  |
 | `performance-review` | Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve. | ✓ |  |
+| `print-sheet` | A sheet of paper on the screen (A4, A5, Letter or an 80 mm receipt) that prints without the page around it, with its header and footer on every page. printElement prints any other part of a page. | ✓ |  |
 | `project-status-report` | Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps. | ✓ |  |
 | `report-card` | School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note. | ✓ |  |
 | `report-view` | The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer. | ✓ |  |
@@ -332,12 +339,13 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `test-report` | Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. | ✓ |  |
 | `timesheet-report` | Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. | ✓ |  |
 
-## Commerce (9, 8 on Flutter)
+## Commerce (10, 8 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `coupon-input` | Promo code field with async validation, an error message and a removable applied chip. | ✓ | ✓ |
 | `credit-card` | Payment card preview that flips in 3D to show the CVV. Formats as the user types, guesses Visa, Mastercard, AmEx or RuPay, and can mask the number. | ✓ | ✓ |
+| `invoice-entry` | Type a GST bill: the customer sets the state, the item fills in HSN code, rate and tax. It works out CGST and SGST or IGST, rounds the total, writes it in words and checks the GSTIN. | ✓ |  |
 | `order-summary` | Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button. | ✓ | ✓ |
 | `order-tracker` | Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones. | ✓ | ✓ |
 | `pricing-card` | Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam. | ✓ | ✓ |
@@ -401,7 +409,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
 
-## Blocks (67)
+## Blocks (71)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -437,6 +445,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `team-page` | Marketing | Heading, a grid of team members with roles and short bios, and a hiring call to action. |
 | `top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
+| `accounts-overview` | Daily work | The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match. |
 | `analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
 | `box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
@@ -448,6 +457,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `energy-day` | Home and health | A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again. |
 | `finance-dashboard` | Money | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
 | `home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
+| `hr-overview` | Daily work | The first screen for whoever looks after people. Two weeks of who is away, with how many are left each day, and for every leave request how thin the team would get. Also late days, papers that end and open roles. |
 | `hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
 | `incident-room` | Operations | An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover. |
 | `invoice-deck` | Money | Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day. |
@@ -455,6 +465,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
 | `ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
 | `order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
+| `orders-overview` | Daily work | The first screen for whoever sends and buys. It draws the next four weeks of each item: how long it lasts, when new stock is here and the days without it. Also orders to send, deliveries coming in, sent on time and stock that is not moving. |
 | `owner-overview` | Daily work | The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows. |
 | `people-wall` | Teams | Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead. |
 | `project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
@@ -462,6 +473,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
 | `revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
+| `sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
 | `studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |

@@ -6,7 +6,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/campaign
 
 ## When to use it
 
-- CRM. Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
+- CRM. Others for this job: `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
 
 ## Add it
 

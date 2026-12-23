@@ -27,6 +27,7 @@
     "dialog",
     "icons"
   ],
+  "amount-words": [],
   "analog-clock": [],
   "annotated-figure": [],
   "api-key-manager": [
@@ -110,6 +111,15 @@
     "motion-hooks"
   ],
   "bar-race": [],
+  "barcode-scan": [
+    "button",
+    "icons",
+    "input"
+  ],
+  "block:accounts-overview": [
+    "format",
+    "work-screen"
+  ],
   "block:admin-shell": [
     "app-shell",
     "avatar",
@@ -269,6 +279,11 @@
     "smart-home-tiles",
     "toast"
   ],
+  "block:hr-overview": [
+    "format",
+    "select",
+    "work-screen"
+  ],
   "block:hrms-overview": [
     "app-shell",
     "avatar",
@@ -393,6 +408,12 @@
     "icons",
     "number-stepper"
   ],
+  "block:orders-overview": [
+    "format",
+    "icons",
+    "select",
+    "work-screen"
+  ],
   "block:otp-verify": [
     "button",
     "card",
@@ -400,15 +421,10 @@
     "otp-input"
   ],
   "block:owner-overview": [
-    "button",
-    "drawer",
     "format",
-    "icons",
-    "search-input",
     "segmented",
     "select",
-    "table",
-    "toast"
+    "work-screen"
   ],
   "block:people-wall": [
     "avatar",
@@ -495,6 +511,11 @@
     "icons",
     "segmented",
     "sidebar"
+  ],
+  "block:sales-overview": [
+    "format",
+    "select",
+    "work-screen"
   ],
   "block:server-error-page": [
     "button",
@@ -821,6 +842,10 @@
     "icons"
   ],
   "empty-state": [],
+  "entry-lines": [
+    "button",
+    "icons"
+  ],
   "error-state": [
     "icons"
   ],
@@ -950,6 +975,21 @@
   ],
   "invoice": [
     "badge"
+  ],
+  "invoice-entry": [
+    "amount-words",
+    "button",
+    "entry-lines",
+    "format",
+    "input",
+    "select"
+  ],
+  "journal-entry": [
+    "button",
+    "entry-lines",
+    "format",
+    "icons",
+    "input"
   ],
   "json-tree": [
     "icons"
@@ -1128,6 +1168,10 @@
     "number-ticker"
   ],
   "pricing-comparison": [
+    "icons"
+  ],
+  "print-sheet": [
+    "button",
     "icons"
   ],
   "product-card": [
@@ -1346,6 +1390,11 @@
   "stepper": [
     "icons"
   ],
+  "stock-count": [
+    "barcode-scan",
+    "button",
+    "format"
+  ],
   "stock-report": [
     "report-view"
   ],
@@ -1493,6 +1542,15 @@
   ],
   "word-cloud": [
     "charts"
+  ],
+  "work-screen": [
+    "button",
+    "drawer",
+    "format",
+    "icons",
+    "search-input",
+    "table",
+    "toast"
   ],
   "world-clock": [
     "icons"

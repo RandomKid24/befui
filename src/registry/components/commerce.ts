@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('invoice-entry', 'GST invoice entry', 'Commerce', 'Type a GST bill: the customer sets the state, the item fills in HSN code, rate and tax. It works out CGST and SGST or IGST, rounds the total, writes it in words and checks the GSTIN.', { requires: ['amount-words', 'button', 'entry-lines', 'format', 'input', 'select'], keywords: ['gst', 'bill', 'tax', 'hsn', 'cgst', 'sgst', 'igst', 'gstin', 'india', 'billing', 'erp'], wide: true }),
   m('order-tracker', 'Order tracker', 'Commerce', 'Delivery progress as steps joined by a line that fills up to the current one. Horizontal on wide screens, vertical on phones.', { requires: ['icons'], keywords: ['shipping', 'delivery', 'status', 'progress', 'ecommerce', 'tracking', 'steps', 'timeline'] }),
   m('pricing-comparison', 'Pricing comparison', 'Commerce', 'The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells.', { requires: ['icons'], keywords: ['pricing', 'plans', 'compare', 'features', 'table', 'saas'] }),
   m('rating-breakdown', 'Rating breakdown', 'Commerce', 'Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll.', { requires: ['charts', 'icons'], keywords: ['reviews', 'stars', 'feedback', 'product', 'app store', 'animated', 'histogram', 'ratings'] }),

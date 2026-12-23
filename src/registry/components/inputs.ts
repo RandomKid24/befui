@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('barcode-scan', 'Barcode scan', 'Inputs', 'One field for a hand scanner, the camera or typing. The scanner is heard anywhere on the page, a known code shows its name and an unknown one says so. Comes with a useBarcodeScanner hook.', { requires: ['button', 'icons', 'input'], keywords: ['scanner', 'camera', 'qr', 'ean', 'sku', 'warehouse', 'pos', 'stock', 'erp'] }),
   m('button', 'Button', 'Inputs', 'Thirteen variants from plain to glow, shine and 3D press, pill shape, five sizes, loading state, and asChild for links.', { deps: ['@radix-ui/react-slot'], keywords: ['cta', 'action', 'submit'] }),
   m('input', 'Input', 'Inputs', 'Text input and textarea with icon, trailing slot, and invalid state.', { keywords: ['text', 'field', 'form', 'textarea', 'search'] }),
   m('label', 'Label and Field', 'Inputs', 'Label with required marker, plus Field for label, control and hint or error.', { deps: ['@radix-ui/react-label'], keywords: ['form', 'error', 'hint'] }),

@@ -1,6 +1,7 @@
 import { m } from '../meta';
 
 export default [
+  m('print-sheet', 'Print sheet', 'Reports', 'A sheet of paper on the screen (A4, A5, Letter or an 80 mm receipt) that prints without the page around it, with its header and footer on every page. printElement prints any other part of a page.', { requires: ['button', 'icons'], keywords: ['print', 'pdf', 'paper', 'a4', 'receipt', 'thermal', 'layout', 'document', 'letterhead'], wide: true }),
   m('report-view', 'Report view', 'Reports', 'The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer.', { requires: ['icons', 'table'], keywords: ['report', 'screen', 'toolbar', 'summary', 'table', 'print', 'layout'], wide: true }),
   m('sales-report', 'Sales report', 'Reports', 'Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary.', { keywords: ['report', 'sales', 'revenue', 'monthly', 'orders', 'print', 'document'], wide: true }),
   m('income-statement', 'Income statement', 'Reports', 'Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets.', { keywords: ['report', 'finance', 'profit', 'loss', 'p&l', 'accounts', 'quarter', 'print', 'document'], wide: true }),

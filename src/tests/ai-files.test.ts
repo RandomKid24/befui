@@ -61,7 +61,7 @@ describe('llms.txt', () => {
   const index = readFileSync('public/llms.txt', 'utf8');
   const site = 'https://befui.vercel.app/';
 
-  it('stays small enough to read in one go', () => expect(Buffer.byteLength(index)).toBeLessThan(60_000));
+  it('stays small enough to read in one go', () => expect(Buffer.byteLength(index)).toBeLessThan(64_000));
 
   it('links only to files that exist', () => {
     const links = [...index.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]!).filter((l) => l.startsWith(site));

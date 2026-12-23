@@ -6,7 +6,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/invoice-
 
 ## When to use it
 
-- Money (who owes what, by days late). Others for this job: `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`.
+- Money and accounts (who owes what, by days late). Others for this job: `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST).
 
 ## Add it
 

@@ -6,7 +6,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-
 
 ## When to use it
 
-- Money. Others for this job: `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`.
+- Money and accounts. Others for this job: `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
 
 ## Add it
 

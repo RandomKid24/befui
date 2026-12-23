@@ -6,7 +6,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/reorg-pl
 
 ## When to use it
 
-- People and HR (try a new structure). Others for this job: `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`.
+- People and HR (try a new structure). Others for this job: `block:hr-overview` (start here: who is away, leave, papers), `block:people-wall` (the whole team as tiles), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`.
 
 ## Add it
 

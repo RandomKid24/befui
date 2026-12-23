@@ -6,7 +6,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/con
 
 ## When to use it
 
-- Stock, orders, delivery (shipments on a map). Others for this job: `block:train-loader` (what may stand where), `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers).
+- Stock, orders, delivery (shipments on a map). Others for this job: `block:train-loader` (what may stand where), `block:orders-overview` (start here: what runs out, what goes today), `stock-count`, `barcode-scan`, `block:warehouse-floor` (racks as a floor).
 
 ## Add it
 

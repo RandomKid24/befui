@@ -146,7 +146,8 @@ box-shadow\] {
   --tw-outline-style: none;
   outline-style: none;
 }
-.placeholder\:text-muted-foreground::placeholder {
+.placeholder\:text-muted-foreground::placeholder,
+.placeholder\:text-muted-foreground\/70::placeholder {
   color: var(--muted-foreground);
 }
 .focus-visible\:border-ring:focus-visible {

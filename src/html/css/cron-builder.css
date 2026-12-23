@@ -2,6 +2,7 @@
 
 /* Theme variables it reads (set them on :root, or .dark for dark mode) */
 :root {
+  --accent: #eff6ff;
   --background: #fff;
   --card: #fff;
   --default-transition-duration: .15s;
@@ -25,6 +26,7 @@
 }
 
 .dark {
+  --accent: #14213d;
   --background: #0a0c10;
   --card: #0f1218;
   --destructive: #f43f5e;
@@ -160,9 +162,6 @@
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
 }
-.\[color-scheme\:light\] {
-  color-scheme: light;
-}
 .transition-colors {
   transition-property: color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
   transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
@@ -190,8 +189,14 @@
     --tw-scale-z: 105%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .group-hover\:bg-muted:is(:where(.group):hover *) {
+    background-color: var(--muted);
+  }
   .group-hover\:bg-primary:is(:where(.group):hover *) {
     background-color: var(--primary);
+  }
+  .group-hover\:text-foreground:is(:where(.group):hover *) {
+    color: var(--foreground);
   }
   .group-hover\:text-primary:is(:where(.group):hover *) {
     color: var(--primary);
@@ -214,8 +219,18 @@
 .group-focus-visible\:opacity-100:is(:where(.group):focus-visible *) {
   opacity: 1;
 }
+.group-aria-selected\:font-medium:is(:where(.group)[aria-selected=true] *) {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.group-aria-selected\:text-primary:is(:where(.group)[aria-selected=true] *) {
+  color: var(--primary);
+}
 .group-data-\[state\=open\]\:rotate-180:is(:where(.group)[data-state=open] *) {
   rotate: 180deg;
+}
+.group-data-\[state\=selected\]\:bg-accent:is(:where(.group)[data-state=selected] *) {
+  background-color: var(--accent);
 }
 .group-data-\[variant\=pill\]\:rounded-md:is(:where(.group)[data-variant=pill] *) {
   border-radius: var(--radius);
@@ -319,10 +334,6 @@
 }
 .group-data-\[indicator\]\:group-data-\[variant\=underline\]\:data-\[state\=active\]\:border-transparent:is(:where(.group)[data-indicator] *):is(:where(.group)[data-variant=underline] *)[data-state=active] {
   border-color: #0000;
-}
-.dark\:\[color-scheme\:dark\]:where(.dark,
-.dark *) {
-  color-scheme: dark;
 }
 .icon-draw:hover *,
 .group:hover .icon-draw * {

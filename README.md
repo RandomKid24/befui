@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-325 copy-paste React components, 389 hand-drawn icons and 67 full-page blocks.<br/>
+333 copy-paste React components, 389 hand-drawn icons and 71 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -219,12 +219,12 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (326)
+### Components (334)
 
 <details>
-<summary><b>Layout</b> (8)</summary>
+<summary><b>Layout</b> (9)</summary>
 
-`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane`
+`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `work-screen`
 
 </details>
 
@@ -236,9 +236,9 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Inputs</b> (62)</summary>
+<summary><b>Inputs</b> (63)</summary>
 
-`api-key-manager` · `autocomplete` · `autosize-textarea` · `avatar-upload` · `button` · `button-group` · `calendar` · `cascader` · `checkbox` · `chip` · `color-picker` · `combobox` · `copy-button` · `csv-import` · `currency-input` · `date-picker` · `datetime-picker` · `dropzone` · `duration-input` · `fab` · `file-uploader` · `filter-builder` · `form-wizard` · `gradient-picker` · `histogram-range` · `image-upload` · `inline-edit` · `input` · `input-group` · `kv-editor` · `label` · `login-pass` · `mention-input` · `notification-preferences` · `number-stepper` · `otp-input` · `paint-grid` · `password-input` · `phone-input` · `radio-group` · `range-slider` · `rating` · `rich-text-editor` · `schema-form` · `search-bar` · `search-input` · `seat-map` · `segmented` · `select` · `shortcut-recorder` · `signature-field` · `signature-pad` · `slider` · `split-button` · `switch` · `tag-input` · `team-invite` · `theme-toggle` · `toggle` · `toggle-group` · `transfer-list` · `tree-select`
+`api-key-manager` · `autocomplete` · `autosize-textarea` · `avatar-upload` · `barcode-scan` · `button` · `button-group` · `calendar` · `cascader` · `checkbox` · `chip` · `color-picker` · `combobox` · `copy-button` · `csv-import` · `currency-input` · `date-picker` · `datetime-picker` · `dropzone` · `duration-input` · `fab` · `file-uploader` · `filter-builder` · `form-wizard` · `gradient-picker` · `histogram-range` · `image-upload` · `inline-edit` · `input` · `input-group` · `kv-editor` · `label` · `login-pass` · `mention-input` · `notification-preferences` · `number-stepper` · `otp-input` · `paint-grid` · `password-input` · `phone-input` · `radio-group` · `range-slider` · `rating` · `rich-text-editor` · `schema-form` · `search-bar` · `search-input` · `seat-map` · `segmented` · `select` · `shortcut-recorder` · `signature-field` · `signature-pad` · `slider` · `split-button` · `switch` · `tag-input` · `team-invite` · `theme-toggle` · `toggle` · `toggle-group` · `transfer-list` · `tree-select`
 
 </details>
 
@@ -257,16 +257,16 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Display</b> (34)</summary>
+<summary><b>Display</b> (35)</summary>
 
-`accordion` · `activity-feed` · `annotated-figure` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `icons` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `qr-code` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
+`accordion` · `activity-feed` · `amount-words` · `annotated-figure` · `avatar` · `badge` · `brand-icons` · `card` · `carousel` · `changelog` · `chat` · `code-block` · `collapsible` · `comment-thread` · `compare` · `description-list` · `diff-viewer` · `empty-state` · `format` · `icons` · `image-gallery` · `kbd` · `markdown` · `media-player` · `profile-card` · `qr-code` · `separator` · `smart-home-tiles` · `status-dot` · `status-page` · `swipe-actions` · `tag-manager` · `terminal` · `timeline` · `version-log`
 
 </details>
 
 <details>
-<summary><b>Tables</b> (27)</summary>
+<summary><b>Tables</b> (30)</summary>
 
-`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `editable-grid` · `feature-flag-table` · `file-manager` · `filter-bar` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `table` · `tree-table` · `virtual-list` · `webhook-log`
+`audit-log` · `audit-log-detail` · `audit-log-pro` · `audit-log-terminal` · `audit-record-history` · `audit-timeline` · `cohort-table` · `comparison-table` · `data-table` · `editable-grid` · `entry-lines` · `feature-flag-table` · `file-manager` · `filter-bar` · `journal-entry` · `json-tree` · `leaderboard` · `log-viewer` · `order-pipeline-table` · `permission-matrix` · `pivot-table` · `resizable-table` · `saved-views` · `sortable-list` · `sparkline-table` · `stock-count` · `table` · `tree-table` · `virtual-list` · `webhook-log`
 
 </details>
 
@@ -285,16 +285,16 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>Reports</b> (20)</summary>
+<summary><b>Reports</b> (21)</summary>
 
-`attendance-report` · `audit-report` · `balance-sheet` · `expense-report` · `feedback-report` · `incident-report` · `income-statement` · `inspection-report` · `invoice` · `lab-report` · `payroll-summary` · `performance-review` · `project-status-report` · `report-card` · `report-view` · `sales-report` · `sprint-report` · `stock-report` · `test-report` · `timesheet-report`
+`attendance-report` · `audit-report` · `balance-sheet` · `expense-report` · `feedback-report` · `incident-report` · `income-statement` · `inspection-report` · `invoice` · `lab-report` · `payroll-summary` · `performance-review` · `print-sheet` · `project-status-report` · `report-card` · `report-view` · `sales-report` · `sprint-report` · `stock-report` · `test-report` · `timesheet-report`
 
 </details>
 
 <details>
-<summary><b>Commerce</b> (9)</summary>
+<summary><b>Commerce</b> (10)</summary>
 
-`coupon-input` · `credit-card` · `order-summary` · `order-tracker` · `pricing-card` · `pricing-comparison` · `product-card` · `rating-breakdown` · `testimonial-card`
+`coupon-input` · `credit-card` · `invoice-entry` · `order-summary` · `order-tracker` · `pricing-card` · `pricing-comparison` · `product-card` · `rating-breakdown` · `testimonial-card`
 
 </details>
 
@@ -334,7 +334,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (67)
+### Blocks (71)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -370,6 +370,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:team-page` | Marketing | Heading, a grid of team members with roles and short bios, and a hiring call to action. |
 | `block:top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `block:user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
+| `block:accounts-overview` | Daily work | The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match. |
 | `block:analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
 | `block:box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `block:bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
@@ -381,6 +382,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:energy-day` | Home and health | A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again. |
 | `block:finance-dashboard` | Money | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
 | `block:home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
+| `block:hr-overview` | Daily work | The first screen for whoever looks after people. Two weeks of who is away, with how many are left each day, and for every leave request how thin the team would get. Also late days, papers that end and open roles. |
 | `block:hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
 | `block:incident-room` | Operations | An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover. |
 | `block:invoice-deck` | Money | Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day. |
@@ -388,6 +390,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
 | `block:ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
 | `block:order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
+| `block:orders-overview` | Daily work | The first screen for whoever sends and buys. It draws the next four weeks of each item: how long it lasts, when new stock is here and the days without it. Also orders to send, deliveries coming in, sent on time and stock that is not moving. |
 | `block:owner-overview` | Daily work | The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows. |
 | `block:people-wall` | Teams | Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead. |
 | `block:project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
@@ -395,6 +398,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
 | `block:revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `block:sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
+| `block:sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `block:task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `block:team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |

@@ -285,8 +285,14 @@
     --tw-scale-z: 105%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .group-hover\:bg-muted:is(:where(.group):hover *) {
+    background-color: var(--muted);
+  }
   .group-hover\:bg-primary:is(:where(.group):hover *) {
     background-color: var(--primary);
+  }
+  .group-hover\:text-foreground:is(:where(.group):hover *) {
+    color: var(--foreground);
   }
   .group-hover\:text-primary:is(:where(.group):hover *) {
     color: var(--primary);
@@ -309,8 +315,18 @@
 .group-focus-visible\:opacity-100:is(:where(.group):focus-visible *) {
   opacity: 1;
 }
+.group-aria-selected\:font-medium:is(:where(.group)[aria-selected=true] *) {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.group-aria-selected\:text-primary:is(:where(.group)[aria-selected=true] *) {
+  color: var(--primary);
+}
 .group-data-\[state\=open\]\:rotate-180:is(:where(.group)[data-state=open] *) {
   rotate: 180deg;
+}
+.group-data-\[state\=selected\]\:bg-accent:is(:where(.group)[data-state=selected] *) {
+  background-color: var(--accent);
 }
 .group-data-\[variant\=pill\]\:rounded-md:is(:where(.group)[data-variant=pill] *) {
   border-radius: var(--radius);

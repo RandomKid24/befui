@@ -46,12 +46,12 @@ export const TASKS = {
 /** Page to build, and the finished screens to start from. Same format; screens carry `block:`. */
 export const RECIPES = {
   'Admin app with a sidebar': 'block:admin-shell; block:top-nav-layout (no sidebar); app-shell',
-  'ERP or business home screen, company overview': 'block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows); block:analytics-dashboard; block:sales-dashboard; block:finance-dashboard; block:team-pulse',
-  'CRM': 'block:deal-radar (deals by closing date); block:revenue-studio (the funnel as the screen); block:lead-pipeline (inbox and stages); block:crm-desk; block:campaign-performance',
-  'Stock, orders, delivery': 'block:warehouse-floor (racks as a floor); block:order-trail (one order and its papers); block:control-tower (shipments on a map); block:train-loader (what may stand where)',
+  'ERP or business home screen, company overview': 'block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows); work-screen (the same frame for any other job); block:analytics-dashboard; block:sales-dashboard; block:finance-dashboard; block:team-pulse',
+  'CRM': 'block:sales-overview (start here: deals by stage, calls, quotes); block:deal-radar (deals by closing date); block:revenue-studio (the funnel as the screen); block:lead-pipeline (inbox and stages); block:crm-desk; block:campaign-performance',
+  'Stock, orders, delivery': 'block:orders-overview (start here: what runs out, what goes today); stock-count; barcode-scan; block:warehouse-floor (racks as a floor); block:order-trail (one order and its papers); block:control-tower (shipments on a map); block:train-loader (what may stand where)',
   'Shop': 'block:ecommerce-dashboard; block:checkout-page; block:invoice-page',
-  'Money': 'block:invoice-deck (who owes what, by days late); block:ledger-ops (invoices and costs); block:wealth-review; block:property-desk; block:trading-desk',
-  'People and HR': 'block:people-wall (the whole team as tiles); block:hrms-overview; block:employee-directory; block:leave-approvals; block:leave-request-form; block:new-hire-form; block:reorg-planner (try a new structure)',
+  'Money and accounts': 'block:accounts-overview (start here: the bank balance ahead, bills, GST); invoice-entry (GST bill); journal-entry; amount-words; entry-lines (typing any list of lines); print-sheet; block:invoice-deck (who owes what, by days late); block:ledger-ops (invoices and costs); block:wealth-review; block:property-desk; block:trading-desk',
+  'People and HR': 'block:hr-overview (start here: who is away, leave, papers); block:people-wall (the whole team as tiles); block:hrms-overview; block:employee-directory; block:leave-approvals; block:leave-request-form; block:new-hire-form; block:reorg-planner (try a new structure)',
   'Projects and tasks': 'block:project-overview; block:task-desk; block:studio-planner (people by weeks); block:kanban-board-page; block:calendar-app',
   'Live operations': 'block:incident-room (an outage played back); block:kitchen-pass; block:ward-board (beds on a plan); block:bus-depot; block:tower-section; block:turbine-check',
   'Bookings and seats': 'block:box-office; seat-map; event-calendar',

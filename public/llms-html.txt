@@ -34,7 +34,7 @@ Collapsible sections with a smooth height animation. Single or multiple open.
 ## Activity feed (activity-feed)
 Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail.
 ```html
-<bef-activity-feed class="w-full max-w-md" :items='[{"id":"1","actor":"Aarav Mehta","action":"commented on","target":"Leave policy 2025","at":"~now-12m","icon":"<bef-message-square-icon></bef-message-square-icon>","detail":"“Carry-forward cap should be 12 days, not 10. Checked with Finance.”"},{"id":"2","actor":"Diya Rao","action":"uploaded","target":"offer-letter-v3.pdf","at":"~now-2h","icon":"<bef-file-icon></bef-file-icon>","detail":"248 KB · PDF"},{"id":"3","actor":"Isha Nair","action":"added","target":"Kabir Shah to Engineering","at":"~now-5h","icon":"<bef-user-plus-icon></bef-user-plus-icon>"},{"id":"4","actor":"Rohan Das","action":"merged","target":"Payroll export fixes","at":"~now-27h","icon":"<bef-git-merge-icon></bef-git-merge-icon>"},{"id":"5","actor":"Meera Iyer","action":"approved","target":"September expense report","at":"~now-30h"},{"id":"6","actor":"Vikram Joshi","action":"closed","target":"Duplicate employee IDs","at":1797678971699}]'></bef-activity-feed>
+<bef-activity-feed class="w-full max-w-md" :items='[{"id":"1","actor":"Aarav Mehta","action":"commented on","target":"Leave policy 2025","at":"~now-12m","icon":"<bef-message-square-icon></bef-message-square-icon>","detail":"“Carry-forward cap should be 12 days, not 10. Checked with Finance.”"},{"id":"2","actor":"Diya Rao","action":"uploaded","target":"offer-letter-v3.pdf","at":"~now-2h","icon":"<bef-file-icon></bef-file-icon>","detail":"248 KB · PDF"},{"id":"3","actor":"Isha Nair","action":"added","target":"Kabir Shah to Engineering","at":"~now-5h","icon":"<bef-user-plus-icon></bef-user-plus-icon>"},{"id":"4","actor":"Rohan Das","action":"merged","target":"Payroll export fixes","at":"~now-27h","icon":"<bef-git-merge-icon></bef-git-merge-icon>"},{"id":"5","actor":"Meera Iyer","action":"approved","target":"September expense report","at":"~now-30h"},{"id":"6","actor":"Vikram Joshi","action":"closed","target":"Duplicate employee IDs","at":1797696911278}]'></bef-activity-feed>
 ```
 
 ## Agent trace (agent-trace)
@@ -126,6 +126,16 @@ Inline message in info, success, warning and danger.
   <bef-alert variant="success" title="Leave approved"></bef-alert>
   <bef-alert variant="warning" title="3 documents expire this month">Review them in the compliance tab.</bef-alert>
   <bef-alert variant="danger" title="Sync failed">The biometric device did not respond. Retrying in 5 minutes.</bef-alert>
+</div>
+```
+
+## Amount in words (amount-words)
+Writes an amount out for a bill or a cheque: lakh and crore, or million and billion, in any currency. Use amountInWords for the text alone.
+```html
+<div class="grid w-full max-w-sm gap-4">
+  <bef-currency-input aria-label="Amount" :value="125450" emit="value-change"></bef-currency-input>
+  <bef-amount-words :value="125450"></bef-amount-words>
+  <bef-amount-words :value="125450" label="In dollars" system="western" :unit='["Dollars","Cents"]'></bef-amount-words>
 </div>
 ```
 
@@ -291,7 +301,7 @@ List of events on the left and the selected event on the right: who, when, IP, r
 ## Audit log with filters (audit-log-pro)
 The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export.
 ```html
-<bef-audit-log-pro class="w-full max-w-5xl" :entries='[{"id":"0","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-24m","ip":"10.0.4.10","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"1","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-4h","ip":"10.0.4.11","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"2","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-8h","ip":"10.0.4.12"},{"id":"3","actor":"Rohan Das","action":"viewed","target":"Payroll, October","at":"~now-12h","ip":"10.0.4.13"},{"id":"4","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-15h","ip":"203.0.113.9","status":"failed"},{"id":"5","actor":"Meera Iyer","action":"updated","target":"Leave policy 2026","at":"~now-19h","ip":"10.0.4.10","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"6","actor":"Isha Nair","action":"updated","target":"Salary structure, Engineering","at":"~now-23h","ip":"10.0.4.11","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"7","actor":"Kabir Shah","action":"created","target":"Employee EMP-0412","at":"~now-26h","ip":"10.0.4.12","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"8","actor":"Rohan Das","action":"exported","target":"Payroll report, September","at":"~now-30h","ip":"10.0.4.13"},{"id":"9","actor":"Aarav Mehta","action":"viewed","target":"Payroll, October","at":"~now-34h","ip":"10.0.4.14"},{"id":"10","actor":"Meera Iyer","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.10"},{"id":"11","actor":"Isha Nair","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.11","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"12","actor":"Kabir Shah","action":"updated","target":"Salary structure, Engineering","at":"~now-2d","ip":"10.0.4.12","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"13","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-2d","ip":"203.0.113.9","status":"failed"},{"id":"14","actor":"Aarav Mehta","action":"exported","target":"Payroll report, September","at":"~now-2d","ip":"10.0.4.14"},{"id":"15","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-2d","ip":"10.0.4.10"},{"id":"16","actor":"Isha Nair","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.11"},{"id":"17","actor":"Kabir Shah","action":"updated","target":"Leave policy 2026","at":"~now-3d","ip":"10.0.4.12","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"18","actor":"Rohan Das","action":"updated","target":"Salary structure, Engineering","at":"~now-3d","ip":"10.0.4.13","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"19","actor":"Aarav Mehta","action":"created","target":"Employee EMP-0412","at":"~now-3d","ip":"10.0.4.14","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"20","actor":"Meera Iyer","action":"exported","target":"Payroll report, September","at":1797771131845,"ip":"10.0.4.10"},{"id":"21","actor":"Isha Nair","action":"viewed","target":"Payroll, October","at":1797757811845,"ip":"10.0.4.11"},{"id":"22","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":1797744491845,"ip":"203.0.113.9","status":"failed"},{"id":"23","actor":"Rohan Das","action":"updated","target":"Leave policy 2026","at":1797731171845,"ip":"10.0.4.13","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log-pro>
+<bef-audit-log-pro class="w-full max-w-5xl" :entries='[{"id":"0","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-24m","ip":"10.0.4.10","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"1","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-4h","ip":"10.0.4.11","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"2","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-8h","ip":"10.0.4.12"},{"id":"3","actor":"Rohan Das","action":"viewed","target":"Payroll, October","at":"~now-12h","ip":"10.0.4.13"},{"id":"4","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-15h","ip":"203.0.113.9","status":"failed"},{"id":"5","actor":"Meera Iyer","action":"updated","target":"Leave policy 2026","at":"~now-19h","ip":"10.0.4.10","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"6","actor":"Isha Nair","action":"updated","target":"Salary structure, Engineering","at":"~now-23h","ip":"10.0.4.11","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"7","actor":"Kabir Shah","action":"created","target":"Employee EMP-0412","at":"~now-26h","ip":"10.0.4.12","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"8","actor":"Rohan Das","action":"exported","target":"Payroll report, September","at":"~now-30h","ip":"10.0.4.13"},{"id":"9","actor":"Aarav Mehta","action":"viewed","target":"Payroll, October","at":"~now-34h","ip":"10.0.4.14"},{"id":"10","actor":"Meera Iyer","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.10"},{"id":"11","actor":"Isha Nair","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.11","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"12","actor":"Kabir Shah","action":"updated","target":"Salary structure, Engineering","at":"~now-2d","ip":"10.0.4.12","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"13","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-2d","ip":"203.0.113.9","status":"failed"},{"id":"14","actor":"Aarav Mehta","action":"exported","target":"Payroll report, September","at":"~now-2d","ip":"10.0.4.14"},{"id":"15","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-2d","ip":"10.0.4.10"},{"id":"16","actor":"Isha Nair","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.11"},{"id":"17","actor":"Kabir Shah","action":"updated","target":"Leave policy 2026","at":"~now-3d","ip":"10.0.4.12","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"18","actor":"Rohan Das","action":"updated","target":"Salary structure, Engineering","at":"~now-3d","ip":"10.0.4.13","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"19","actor":"Aarav Mehta","action":"created","target":"Employee EMP-0412","at":"~now-3d","ip":"10.0.4.14","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"20","actor":"Meera Iyer","action":"exported","target":"Payroll report, September","at":1797789071416,"ip":"10.0.4.10"},{"id":"21","actor":"Isha Nair","action":"viewed","target":"Payroll, October","at":1797775751416,"ip":"10.0.4.11"},{"id":"22","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":1797762431416,"ip":"203.0.113.9","status":"failed"},{"id":"23","actor":"Rohan Das","action":"updated","target":"Leave policy 2026","at":1797749111416,"ip":"10.0.4.13","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log-pro>
 ```
 
 ## Audit log, terminal (audit-log-terminal)
@@ -309,7 +319,7 @@ Every event on one row: time, who, action, what (with before and after values), 
 ## Record history (audit-record-history)
 The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time.
 ```html
-<bef-audit-record-history class="w-full max-w-lg" title="Salary structure, Engineering" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"2","actor":"Kabir Shah","action":"approved","target":"Salary structure, Engineering","at":"~now-26h","changes":[{"field":"Status","from":"Pending","to":"Approved"}]},{"id":"3","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":1797750971853,"changes":[{"field":"Basic","from":"₹55,000","to":"₹60,000"},{"field":"Status","from":"Approved","to":"Pending"}]},{"id":"4","actor":"Isha Nair","action":"created","target":"Salary structure, Engineering","at":1796598971853,"changes":[{"field":"Basic","to":"₹55,000"},{"field":"HRA","to":"₹22,000"},{"field":"Status","to":"Approved"}]}]'></bef-audit-record-history>
+<bef-audit-record-history class="w-full max-w-lg" title="Salary structure, Engineering" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"2","actor":"Kabir Shah","action":"approved","target":"Salary structure, Engineering","at":"~now-26h","changes":[{"field":"Status","from":"Pending","to":"Approved"}]},{"id":"3","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":1797768911422,"changes":[{"field":"Basic","from":"₹55,000","to":"₹60,000"},{"field":"Status","from":"Approved","to":"Pending"}]},{"id":"4","actor":"Isha Nair","action":"created","target":"Salary structure, Engineering","at":1796616911422,"changes":[{"field":"Basic","to":"₹55,000"},{"field":"HRA","to":"₹22,000"},{"field":"Status","to":"Approved"}]}]'></bef-audit-record-history>
 ```
 
 ## Audit report (audit-report)
@@ -404,7 +414,7 @@ Balance sheet as a statement table: totals of assets, liabilities and equity up 
 Announcement bar that collapses smoothly when dismissed.
 ```html
 <div class="w-full overflow-hidden rounded-lg border">
-  <bef-banner persist-key="payroll-2" :action='"<a href=\"#/\" class=\"underline underline-offset-2\">Read more</a>"'>Payroll 2.0 is live for everyone.</bef-banner>
+  <bef-banner persist-key="payroll-2" :action='"<a href=\"/changelog\" class=\"underline underline-offset-2\">Read more</a>"'>Payroll 2.0 is live for everyone.</bef-banner>
   <div class="p-6 text-sm text-muted-foreground">Dismiss the bar and the page slides up. With persistKey it stays gone on your next visit (clear site data to see it again).</div>
 </div>
 ```
@@ -422,6 +432,26 @@ Bars that re-sort and grow as time moves, frame by frame, with play and a scrubb
 <script type="module">
 document.getElementById("g1").props = {
   format: (n) => `${n}K`,
+};
+</script>
+```
+
+## Barcode scan (barcode-scan)
+One field for a hand scanner, the camera or typing. The scanner is heard anywhere on the page, a known code shows its name and an unknown one says so. Comes with a useBarcodeScanner hook.
+```html
+<div class="w-full max-w-md">
+  <bef-barcode-scan id="g1"></bef-barcode-scan>
+  <p class="mt-3 text-xs text-muted-foreground">Try 8901234567894 or 8901234500017. A hand scanner works too, without a click first.</p>
+  <ul class="mt-3 text-sm"></ul>
+</div>
+<script type="module">
+const items = {
+    '8901234567894': { name: 'Office chair, black', more: '34 in stock' },
+    '8901234500017': { name: 'Drawer slides', more: '410 in stock' },
+};
+
+document.getElementById("g1").props = {
+  find: (code) => items[code],
 };
 </script>
 ```
@@ -1009,7 +1039,7 @@ document.getElementById("g3").props = {
 ## Cookie consent (cookie-consent)
 Bottom-left consent card that remembers Accept or Decline.
 ```html
-<bef-cookie-consent storage-key="befui-demo-consent-never-saved" class="absolute"></bef-cookie-consent>
+<bef-cookie-consent storage-key="befui-demo-consent-never-saved" class="static"></bef-cookie-consent>
 ```
 
 ## Copy button (copy-button)
@@ -1024,7 +1054,7 @@ Copies text and morphs to a check.
 ## Countdown (countdown)
 Live countdown with flipping digits.
 ```html
-<bef-countdown :to="1798312572061"></bef-countdown>
+<bef-countdown :to="1798330511615"></bef-countdown>
 ```
 
 ## Coupon input (coupon-input)
@@ -1122,10 +1152,10 @@ const TruncatedText = T.TruncatedText;
 const tone = { Active: 'success', 'On leave': 'warning', Notice: 'danger' };
 const date = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 const columns = [
-    { key: 'name', header: 'Name', sortable: true, value: (p) => p.name, render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" },
+    { key: 'name', header: 'Name', sortable: true, frozen: 170, value: (p) => p.name, render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" },
             __h(Avatar, { name: p.name, size: "sm" }),
             p.name) },
-    { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => __h(TruncatedText, { className: "w-36 text-muted-foreground" }, p.email) },
+    { key: 'email', header: 'Email', value: (p) => p.email, render: (p) => __h(TruncatedText, { className: "w-28 text-muted-foreground" }, p.email) },
     { key: 'team', header: 'Team', sortable: true, value: (p) => p.team },
     { key: 'joined', header: 'Joined', sortable: true, value: (p) => p.joined, render: (p) => __h("span", { className: "whitespace-nowrap text-muted-foreground" }, date(p.joined)) },
     { key: 'salary', header: 'Salary', sortable: true, align: 'right', value: (p) => p.salary, render: (p) => `₹${(p.salary / 100000).toFixed(1)}L` },
@@ -1138,6 +1168,7 @@ document.getElementById("g1").props = {
       key: "name",
       header: "Name",
       sortable: true,
+      frozen: 170,
       value: (p) => p.name,
       render: (p) => __h("span", { className: "flex items-center gap-2 whitespace-nowrap" }, __h(T.Avatar, { name: p.name, size: "sm" }), p.name),
     },
@@ -1145,7 +1176,7 @@ document.getElementById("g1").props = {
       key: "email",
       header: "Email",
       value: (p) => p.email,
-      render: (p) => __h(T.TruncatedText, { className: "w-36 text-muted-foreground" }, p.email),
+      render: (p) => __h(T.TruncatedText, { className: "w-28 text-muted-foreground" }, p.email),
     },
     { key: "team", header: "Team", sortable: true, value: (p) => p.team },
     {
@@ -1464,6 +1495,66 @@ Dashed placeholder with icon, text and an action.
 <bef-empty-state class="w-full max-w-md" :icon='"<bef-inbox-icon></bef-inbox-icon>"' title="No leave requests" description="When someone on your team applies for leave, it shows up here." :action='"<bef-button size=\"sm\" variant=\"outline\">Invite teammate</bef-button>"'></bef-empty-state>
 ```
 
+## Entry lines (entry-lines)
+Lines you type fast, for a bill, a purchase order or a journal: Enter goes to the next field, and after the last one it adds a line. Each line becomes a small form on a phone.
+```html
+<div class="w-full max-w-2xl">
+  <bef-entry-lines label="What to order" :lines='[{"id":"a","item":"Teak plank, 6 ft","qty":40,"rate":1850},{"id":"b","item":"Drawer slides","qty":200,"rate":95}]' emit="lines-change" id="g1"></bef-entry-lines>
+  <p class="mt-3 text-end text-sm">Total <b class="ms-2 text-lg font-semibold tabular-nums">₹93,000</b></p>
+</div>
+<script type="module">
+const { h: __h, T, Fragment: __Fragment } = befui;
+const EntryNumber = T.EntryNumber;
+const EntryText = T.EntryText;
+const formatCurrency = (n, opts = {}) => {
+  const { currency = "INR", locale = "en-IN", compact = false, decimals } = opts;
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    notation: compact ? "compact" : "standard",
+    maximumFractionDigits: decimals ?? (compact ? 1 : Number.isInteger(n) ? 0 : 2),
+    minimumFractionDigits: decimals
+  }).format(n);
+};
+
+const items = ['Teak plank, 6 ft', 'Drawer slides', 'Steel legs, set', 'Wood glue, 5 kg'];
+const blank = () => ({ id: crypto.randomUUID(), item: '', qty: 1, rate: 0 });
+
+document.getElementById("g1").props = {
+  blank: () => ({ id: crypto.randomUUID(), item: "", qty: 1, rate: 0 }),
+  columns: [
+    {
+      key: "item",
+      label: "Item",
+      width: "minmax(8rem, 1fr)",
+      cell: (l, set, field) => __h(T.EntryText, { ...field, value: l.item, options: items, onChange: (e) => set({ item: e.target.value }) }),
+    },
+    {
+      key: "qty",
+      label: "Quantity",
+      width: "6rem",
+      end: true,
+      cell: (l, set, field) => __h(T.EntryNumber, { ...field, value: l.qty, onValueChange: (qty) => set({ qty }) }),
+    },
+    {
+      key: "rate",
+      label: "Rate",
+      width: "6rem",
+      end: true,
+      cell: (l, set, field) => __h(T.EntryNumber, { ...field, value: l.rate, onValueChange: (rate) => set({ rate }) }),
+    },
+    {
+      key: "amount",
+      label: "Amount",
+      width: "7rem",
+      end: true,
+      cell: (l) => __h("span", { className: "block px-2 py-2 text-sm tabular-nums" }, formatCurrency(l.qty * l.rate)),
+    },
+  ],
+};
+</script>
+```
+
 ## Error state (error-state)
 Full-section error or not found screen with a code or icon, explanation and retry actions.
 ```html
@@ -1487,7 +1578,7 @@ Test questions run against several models or prompt versions side by side: pass 
 ## Event calendar (event-calendar)
 Month view with events on their days, multi-day spans, +n more overflow, locale-aware names and RTL arrows.
 ```html
-<bef-event-calendar class="w-full" :events='[{"id":"1","title":"Sprint planning","start":"~2026-12-02T18:30:00.000Z","tone":"primary"},{"id":"2","title":"Diwali break","start":"~2026-12-08T18:30:00.000Z","end":"~2026-12-11T18:30:00.000Z","tone":"warning"},{"id":"3","title":"Payroll run","start":"~2026-12-14T18:30:00.000Z","tone":"success"},{"id":"4","title":"Design review","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"5","title":"Offsite","start":"~2026-12-14T18:30:00.000Z","end":"~2026-12-15T18:30:00.000Z","tone":"muted"},{"id":"6","title":"1:1 with Meera","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"7","title":"Audit deadline","start":"~now+3h","tone":"destructive"}]' :week-starts-on="1" id="g1"></bef-event-calendar>
+<bef-event-calendar class="w-full" :events='[{"id":"1","title":"Sprint planning","start":"~2026-12-02T18:30:00.000Z","tone":"primary"},{"id":"2","title":"Diwali break","start":"~2026-12-08T18:30:00.000Z","end":"~2026-12-11T18:30:00.000Z","tone":"warning"},{"id":"3","title":"Payroll run","start":"~2026-12-14T18:30:00.000Z","tone":"success"},{"id":"4","title":"Design review","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"5","title":"Offsite","start":"~2026-12-14T18:30:00.000Z","end":"~2026-12-15T18:30:00.000Z","tone":"muted"},{"id":"6","title":"1:1 with Meera","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"7","title":"Audit deadline","start":"~now-2h","tone":"destructive"}]' :week-starts-on="1" id="g1"></bef-event-calendar>
 <script type="module">
 document.getElementById("g1").props = {
   onEventClick: (e) => befui.toast.info(e.title),
@@ -1758,7 +1849,7 @@ Conversion funnel with a bar per stage and the step-to-step rate.
 ## Gantt chart (gantt)
 Schedule view with a bar per task, progress fill, weekend shading and a today line.
 ```html
-<bef-gantt :tasks='[{"id":"1","name":"Discovery","owner":"Isha Nair","start":"2026-12-13","end":"2026-12-19","progress":100,"tone":"success"},{"id":"2","name":"Design system","owner":"Diya Rao","start":"2026-12-17","end":"2026-12-26","progress":70,"tone":"info"},{"id":"3","name":"Backend APIs","owner":"Rohan Das","start":"2026-12-20","end":"2027-01-01","progress":40},{"id":"4","name":"Frontend build","owner":"Aarav Mehta","start":"2026-12-24","end":"2027-01-06","progress":10},{"id":"5","name":"QA and fixes","owner":"Vikram Joshi","start":"2027-01-02","end":"2027-01-10","progress":0,"tone":"warning"},{"id":"6","name":"Launch","owner":"Meera Iyer","start":"2027-01-11","end":"2027-01-13","progress":0,"tone":"danger"}]'></bef-gantt>
+<bef-gantt :tasks='[{"id":"1","name":"Discovery","owner":"Isha Nair","start":"2026-12-14","end":"2026-12-20","progress":100,"tone":"success"},{"id":"2","name":"Design system","owner":"Diya Rao","start":"2026-12-18","end":"2026-12-27","progress":70,"tone":"info"},{"id":"3","name":"Backend APIs","owner":"Rohan Das","start":"2026-12-21","end":"2027-01-02","progress":40},{"id":"4","name":"Frontend build","owner":"Aarav Mehta","start":"2026-12-25","end":"2027-01-07","progress":10},{"id":"5","name":"QA and fixes","owner":"Vikram Joshi","start":"2027-01-03","end":"2027-01-11","progress":0,"tone":"warning"},{"id":"6","name":"Launch","owner":"Meera Iyer","start":"2027-01-12","end":"2027-01-14","progress":0,"tone":"danger"}]'></bef-gantt>
 ```
 
 ## Gauge (gauge)
@@ -2001,10 +2092,32 @@ Inspection report: result and counts up top, then a table per area with a pass, 
 <bef-inspection-report title="Monthly fire and safety inspection" number="FS-2026-11" site="Kiran Foods warehouse, Bhiwandi, Unit 3" date="14 November 2026" inspector="Imran Shaikh" :sections='[{"title":"Fire safety","items":[{"check":"Extinguishers in date and sealed","result":"pass"},{"check":"Exit routes clear","result":"fail","note":"Pallets stacked in front of the east exit."},{"check":"Alarm test completed","result":"pass"},{"check":"Sprinkler valves open","result":"na"}]},{"title":"Electrical","items":[{"check":"Panels closed and labelled","result":"pass"},{"check":"No exposed or taped cables","result":"fail","note":"Taped extension lead near the packing bench."},{"check":"Earthing test within 12 months","result":"pass"}]},{"title":"Storage","items":[{"check":"Racks within load rating","result":"pass"},{"check":"Stacks no higher than 1.8 m","result":"pass"},{"check":"Chemicals kept apart from food stock","result":"pass"}]},{"title":"People","items":[{"check":"First aid box stocked","result":"pass"},{"check":"Drill held this quarter","result":"pass"}]}]'></bef-inspection-report>
 ```
 
+## GST invoice entry (invoice-entry)
+Type a GST bill: the customer sets the state, the item fills in HSN code, rate and tax. It works out CGST and SGST or IGST, rounds the total, writes it in words and checks the GSTIN.
+```html
+<bef-invoice-entry state="Maharashtra" :items='[{"name":"Office chair, black","hsn":"940130","unit":"Nos","rate":4200,"gst":18},{"name":"Teak table, 6 seats","hsn":"940360","unit":"Nos","rate":28500,"gst":18},{"name":"Cotton cushion","hsn":"940490","unit":"Nos","rate":340,"gst":5},{"name":"Fitting at your place","hsn":"998732","unit":"Job","rate":1500,"gst":18}]' :customers='[{"name":"Harbour House","gstin":"27AAPFU0939F1ZV","state":"Maharashtra"},{"name":"Orbit Labs","state":"Karnataka"}]' :default-value='{"number":"INV-2841","date":"2026-12-24","customer":{"name":"Harbour House","gstin":"27AAPFU0939F1ZV","state":"Maharashtra"},"lines":[{"id":"a","item":"Office chair, black","hsn":"940130","qty":12,"unit":"Nos","rate":4200,"off":10,"gst":18},{"id":"b","item":"Cotton cushion","hsn":"940490","qty":24,"unit":"Nos","rate":340,"off":0,"gst":5}]}' id="g1"></bef-invoice-entry>
+<script type="module">
+document.getElementById("g1").props = {
+  onSave: (bill, sum) => befui.toast.success(`${bill.number} saved, ₹${sum.total.toLocaleString("en-IN")}`),
+};
+</script>
+```
+
 ## Invoice (invoice)
 Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines.
 ```html
 <bef-invoice class="w-full max-w-2xl" number="INV-2026-0142" status="unpaid" issued="1 Oct 2026" due="15 Oct 2026" :tax-rate="0.18" :from='{"name":"Acme Industries Pvt Ltd","lines":["12 MG Road, Pune 411001","GSTIN 27AAACA1234A1Z9"]}' :to='{"name":"Northwind Traders","lines":["44 Park Street, Kolkata 700016","accounts@northwind.in"]}' :lines='[{"description":"Business plan, 12 seats, October","qty":12,"price":1299},{"description":"Extra storage (100 GB)","qty":2,"price":500}]' notes="Pay by bank transfer within 14 days. Late payments add 1.5% a month." :actions='"<bef-button size=\"sm\" variant=\"outline\"><bef-download-icon></bef-download-icon> PDF</bef-button>"'></bef-invoice>
+```
+
+## Journal entry (journal-entry)
+Double entry for the books: every amount is debit or credit, a new line already holds what is missing, and it only saves when both sides match.
+```html
+<bef-journal-entry :accounts='["Cash","Bank, HDFC","Rent","Salaries","Electricity","Office supplies","GST paid","Harbour House","Foam Works","Sales","Purchases","TDS to pay"]' :default-value='{"date":"2026-12-24","about":"Rent for December","lines":[{"id":"a","account":"Rent","note":"Three branches","debit":385000,"credit":0},{"id":"b","account":"TDS to pay","note":"10%","debit":0,"credit":38500}]}' id="g1"></bef-journal-entry>
+<script type="module">
+document.getElementById("g1").props = {
+  onSave: (entry) => befui.toast.success(`Saved with ${entry.lines.length} lines`),
+};
+</script>
 ```
 
 ## JSON tree (json-tree)
@@ -2458,17 +2571,17 @@ Number field with plus and minus buttons and arrow keys.
 ## Number ticker (number-ticker)
 Counts up to a value with easing once it scrolls into view.
 ```html
-<div class="grid grid-cols-3 gap-10 text-center">
+<div class="grid grid-cols-3 gap-6 sm:gap-10 text-center">
   <div>
-    <bef-number-ticker count-up :value="14820" prefix="" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="14820" prefix="" class="text-3xl font-semibold sm:text-4xl tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Employees onboarded</p>
   </div>
   <div>
-    <bef-number-ticker count-up :value="98.6" suffix="%" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="98.6" suffix="%" :decimals="1" class="text-3xl font-semibold sm:text-4xl tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Payroll accuracy</p>
   </div>
   <div>
-    <bef-number-ticker count-up :value="4.2" prefix="₹" suffix="Cr" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="4.2" prefix="₹" suffix="Cr" :decimals="1" class="text-3xl font-semibold sm:text-4xl tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Revenue</p>
   </div>
 </div>
@@ -2768,6 +2881,43 @@ The feature grid under a pricing page: plans across the top, features down the s
 <bef-pricing-comparison class="w-[44rem] max-w-full" :plans='[{"name":"Starter","price":"₹0"},{"name":"Team","price":"₹499","note":"per seat, monthly","featured":true},{"name":"Business","price":"₹1,299","note":"per seat, monthly"}]' :features='[{"group":"Core"},{"label":"Projects","values":["3","Unlimited","Unlimited"]},{"label":"Team members","values":["2","25","250"]},{"label":"Activity history","values":["7 days","1 year","Forever"]},{"group":"Security"},{"label":"Single sign-on","values":[false,false,true]},{"label":"Audit log","values":[false,true,true]},{"label":"Priority support","values":[false,true,true]}]'></bef-pricing-comparison>
 ```
 
+## Print sheet (print-sheet)
+A sheet of paper on the screen (A4, A5, Letter or an 80 mm receipt) that prints without the page around it, with its header and footer on every page. printElement prints any other part of a page.
+```html
+<bef-print-sheet paper="A5" title="Delivery note DN-1180" :header='"<div class=\"flex justify-between gap-6\"><div><p class=\"text-base font-semibold\">Woodline Furniture</p><p class=\"text-muted-foreground\">12 MG Road, Pune 411001</p></div><div class=\"text-end\"><p class=\"font-medium\">Delivery note</p><p class=\"text-muted-foreground\">DN-1180, 24 Dec 2026</p></div></div>"' :footer='"<div class=\"flex justify-between border-t pt-3\"><span>Received in good order</span><span>Signature</span></div>"'>
+  <p class="text-muted-foreground">Deliver to</p>
+  <p class="font-medium">Harbour House, Marine Drive, Mumbai</p>
+  <table class="mt-5 w-full">
+    <thead>
+      <tr class="border-b text-start text-xs text-muted-foreground">
+        <th class="py-1.5 text-start font-normal">Item</th>
+        <th class="ps-4 text-end font-normal">Quantity</th>
+        <th class="ps-4 text-end font-normal">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b">
+        <td class="py-2">Office chair, black</td>
+        <td class="ps-4 text-end tabular-nums">12</td>
+        <td class="ps-4 text-end tabular-nums">₹45,360</td>
+      </tr>
+      <tr class="border-b">
+        <td class="py-2">Cotton cushion</td>
+        <td class="ps-4 text-end tabular-nums">24</td>
+        <td class="ps-4 text-end tabular-nums">₹8,160</td>
+      </tr>
+      <tr class="border-b">
+        <td class="py-2">Fitting at your place</td>
+        <td class="ps-4 text-end tabular-nums">1</td>
+        <td class="ps-4 text-end tabular-nums">₹1,500</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mt-3 text-end font-semibold tabular-nums">₹55,020</p>
+  <bef-amount-words :value="55020" class="mt-4"></bef-amount-words>
+</bef-print-sheet>
+```
+
 ## Product card (product-card)
 Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price.
 ```html
@@ -2903,12 +3053,12 @@ A QR code the component draws itself, with no library or service. Four strengths
 ```html
 <div class="grid w-full max-w-sm gap-4">
   <div class="flex flex-wrap items-end gap-6">
-    <bef-qr-code value="https://befui.vercel.app/#/components/qr-code" label="Scan to open the link"></bef-qr-code>
+    <bef-qr-code value="https://befui.vercel.app/components/qr-code" label="Scan to open the link"></bef-qr-code>
     <bef-qr-code value="WIFI:T:WPA;S:Studio guest;P:open-the-door;;" :size="112" label="Scan to join the guest Wi-Fi">
       <bef-bef-mark class="size-full"></bef-bef-mark>
     </bef-qr-code>
   </div>
-  <label class="grid gap-1.5 text-sm font-medium">Link<bef-input value="https://befui.vercel.app/#/components/qr-code" emit="change"></bef-input></label>
+  <label class="grid gap-1.5 text-sm font-medium">Link<bef-input value="https://befui.vercel.app/components/qr-code" emit="change"></bef-input></label>
 </div>
 <script type="module">
   const code = document.querySelector('bef-qr-code');
@@ -2991,23 +3141,23 @@ Star rating with hover preview. Read-only when no handler is given.
 <ul class="w-72 divide-y rounded-xl border bg-card text-sm">
   <li class="flex justify-between px-4 py-2.5">
     <span>Leave approved</span>
-    <bef-relative-time :date="1798038947680" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798056887237" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Payslip generated</span>
-    <bef-relative-time :date="1798038132680" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798056072237" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Review submitted</span>
-    <bef-relative-time :date="1798020972680" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798038912237" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Joined the team</span>
-    <bef-relative-time :date="1797779772680" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1797797712237" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Offer expires</span>
-    <bef-relative-time :date="1798211772680" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798229712237" class="text-muted-foreground"></bef-relative-time>
   </li>
 </ul>
 ```
@@ -3850,6 +4000,25 @@ Horizontal steps for multi-step forms and onboarding.
 </script>
 ```
 
+## Stock count (stock-count)
+Count the shelf against the books, by typing or by scanning. Where they differ it asks why, shows what the difference is worth and gives you only the changes.
+```html
+<bef-stock-count :items='[{"id":"ITM-40","name":"Office chair, black","code":"8901234567894","place":"Rack A1","system":34,"cost":2900},{"id":"ITM-41","name":"Foam block, 4 in","code":"8901234500024","place":"Rack A3","system":28,"cost":640},{"id":"ITM-42","name":"Drawer slides","code":"8901234500017","place":"Rack B1","system":410,"cost":95},{"id":"ITM-43","name":"Teak plank, 6 ft","code":"8901234500031","place":"Yard","system":90,"cost":1850},{"id":"ITM-44","name":"Wood glue, 5 kg","code":"8901234500048","place":"Rack C2","system":22,"cost":780}]' id="g1"></bef-stock-count>
+<script type="module">
+const items = [
+    { id: 'ITM-40', name: 'Office chair, black', code: '8901234567894', place: 'Rack A1', system: 34, cost: 2900 },
+    { id: 'ITM-41', name: 'Foam block, 4 in', code: '8901234500024', place: 'Rack A3', system: 28, cost: 640 },
+    { id: 'ITM-42', name: 'Drawer slides', code: '8901234500017', place: 'Rack B1', system: 410, cost: 95 },
+    { id: 'ITM-43', name: 'Teak plank, 6 ft', code: '8901234500031', place: 'Yard', system: 90, cost: 1850 },
+    { id: 'ITM-44', name: 'Wood glue, 5 kg', code: '8901234500048', place: 'Rack C2', system: 22, cost: 780 },
+];
+
+document.getElementById("g1").props = {
+  onSave: (changes) => befui.toast.success(`${changes.length} items changed`),
+};
+</script>
+```
+
 ## Stock report (stock-report)
 Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder.
 ```html
@@ -4658,8 +4827,8 @@ document.getElementById("g1").props = {
 Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day.
 ```html
 <div class="grid w-[26rem] max-w-full gap-3">
-  <bef-week-strip ~value="now" :marks='{"2026-12-22":1,"2026-12-23":2,"2026-12-24":3,"2026-12-26":true}' emit="change"></bef-week-strip>
-  <p class="text-center text-xs text-muted-foreground">Selected: Wed Dec 23 2026</p>
+  <bef-week-strip ~value="now" :marks='{"2026-12-23":1,"2026-12-24":2,"2026-12-25":3,"2026-12-27":true}' emit="change"></bef-week-strip>
+  <p class="text-center text-xs text-muted-foreground">Selected: Thu Dec 24 2026</p>
 </div>
 ```
 
@@ -4667,6 +4836,12 @@ Seven day pills with previous and next week arrows, a selected day and dots unde
 Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters.
 ```html
 <bef-word-cloud class="w-[36rem] max-w-full" :words='[{"text":"pricing","value":98},{"text":"login","value":84},{"text":"export","value":61},{"text":"invoice","value":57},{"text":"slow","value":52},{"text":"mobile","value":48},{"text":"refund","value":40},{"text":"API","value":38},{"text":"dark mode","value":33},{"text":"SSO","value":30},{"text":"billing","value":28},{"text":"search","value":24},{"text":"import","value":22},{"text":"webhook","value":19},{"text":"GST","value":17},{"text":"crash","value":15},{"text":"reports","value":14},{"text":"onboarding","value":12},{"text":"widgets","value":10},{"text":"timezone","value":9}]'></bef-word-cloud>
+```
+
+## Work screen (work-screen)
+The frame behind the daily work dashboards: a few figures, each with a chart, a plain sentence and its rows, and beside them what waits for a decision. You pass figures and rows; it filters, sorts, searches, exports and opens a row.
+```html
+<bef-work-screen class="rounded-xl border" title="Complaints" :views='[{"id":"open","label":"Open complaints","value":"3","note":"1 older than 2 days","tone":"bad","heads":["Customer","Waiting","Status","Number"],"none":"No complaints.","says":"Harbour House has waited 4 days for an answer.","columns":[{"key":"Today","label":"Today","full":"Today","value":1,"tone":"plain"},{"key":"1 to 2 days","label":"1 to 2 days","full":"1 to 2 days","value":1,"tone":"plain"},{"key":"Longer","label":"Longer","full":"Longer","value":1,"tone":"bad"}],"rows":[{"id":"T-31","group":"Longer","name":"Harbour House","more":"Chair arm is loose","when":"4 days","whenAt":-4,"state":"Late","tone":"bad","value":"T-31","n":1,"facts":[["What","Chair arm is loose"]],"act":{"kind":"solve","label":"Mark as solved","done":"T-31 is solved"}},{"id":"T-34","group":"1 to 2 days","name":"Mint Cafe","more":"One table missing","when":"1 day","whenAt":-1,"state":"Open","tone":"plain","value":"T-34","n":1,"facts":[["What","One table missing"]],"act":{"kind":"solve","label":"Mark as solved","done":"T-34 is solved"}},{"id":"T-35","group":"Today","name":"Orbit Labs","more":"Wrong colour","when":"Today","whenAt":0,"state":"Open","tone":"plain","value":"T-35","n":1,"facts":[["What","Wrong colour"]],"act":{"kind":"solve","label":"Mark as solved","done":"T-35 is solved"}}]}]' :needs='[{"name":"Answer","items":[{"id":"T-31","title":"Harbour House","more":"Chair arm is loose","act":{"kind":"solve","label":"Solved","done":"T-31 is solved"}},{"id":"T-34","title":"Mint Cafe","more":"One table missing","act":{"kind":"solve","label":"Solved","done":"T-34 is solved"}},{"id":"T-35","title":"Orbit Labs","more":"Wrong colour","act":{"kind":"solve","label":"Solved","done":"T-35 is solved"}}]}]'></bef-work-screen>
 ```
 
 ## World clock (world-clock)

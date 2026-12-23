@@ -11,6 +11,7 @@ export function SearchInput({
   shortcut = '/',
   placeholder = 'Search',
   className,
+  'aria-label': label,
 }: {
   value: string;
   onValueChange: (v: string) => void;
@@ -18,6 +19,8 @@ export function SearchInput({
   shortcut?: string;
   placeholder?: string;
   className?: string;
+  /** The field's name for screen readers. The placeholder without one. */
+  'aria-label'?: string;
 }) {
   const ref = React.useRef<HTMLInputElement>(null);
   React.useEffect(() => {
@@ -38,6 +41,7 @@ export function SearchInput({
       <input
         ref={ref}
         type="search"
+        aria-label={label}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onValueChange(e.target.value)}

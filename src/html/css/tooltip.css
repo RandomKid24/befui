@@ -287,12 +287,9 @@
 .dark *) {
   color: var(--color-violet-300);
 }
-.dark\:\[color-scheme\:dark\]:where(.dark,
-.dark *) {
-  color-scheme: dark;
-}
 :root,
 .light {
+  color-scheme: light;
   --background: #fff;
   --foreground: #0f172a;
   --card: #fff;
@@ -324,6 +321,7 @@
   --elev-3: 0 2px 4px #0f172a0d, 0 12px 24px -6px #0f172a1f, 0 4px 8px -4px #0f172a0f;
 }
 .dark {
+  color-scheme: dark;
   --background: #0a0c10;
   --foreground: #e6e9ef;
   --card: #0f1218;
