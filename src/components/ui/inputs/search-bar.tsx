@@ -98,7 +98,7 @@ export function SearchBar({
             >
               <span className="text-muted-foreground [&_svg]:size-4">{it.icon ?? (q ? <SearchIcon /> : <ClockIcon />)}</span>
               <span className="min-w-0 flex-1 truncate text-muted-foreground">{mark(it.label, q)}</span>
-              {it.hint && <span className="shrink-0 text-xs text-muted-foreground/70">{it.hint}</span>}
+              {it.hint && <span className="shrink-0 text-xs text-muted-foreground">{it.hint}</span>}
             </li>
           ))}
         </ul>

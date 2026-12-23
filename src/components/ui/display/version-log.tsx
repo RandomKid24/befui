@@ -70,7 +70,7 @@ function Release({ r, latest, open, onToggle, kind, active, id }: { r: VersionRe
         </span>
         <ChevronDownIcon className={cn('size-4 text-muted-foreground transition-transform duration-(--dur-base)', open && 'rotate-180')} />
       </button>
-      {r.title && <p className="text-base font-medium">{r.title}</p>}
+      {r.title && <h3 className="text-base font-medium">{r.title}</h3>}
 
       <div className={cn('grid transition-[grid-template-rows] duration-(--dur-medium) motion-reduce:transition-none', ease)} style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
         <div className="overflow-hidden">

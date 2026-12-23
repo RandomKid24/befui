@@ -6,6 +6,7 @@
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --destructive: #e11d48;
   --dur-fast: .15s;
+  --foreground: #0f172a;
   --muted-foreground: #5b6b80;
   --spacing: .25rem;
   --text-xs: .75rem;
@@ -14,6 +15,7 @@
 
 .dark {
   --destructive: #f43f5e;
+  --foreground: #e6e9ef;
   --muted-foreground: #8b94a5;
 }
 
@@ -49,6 +51,13 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-muted-foreground,
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);

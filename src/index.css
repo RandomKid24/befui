@@ -139,6 +139,10 @@
   --animate-loader-dots: loader-dots 1.2s ease-in-out infinite;
   --animate-loader-bar: loader-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   --animate-loader-ring: loader-ring 1.4s ease-out infinite;
+  /* status colours as text: a little of the text colour mixed in, so they reach 4.5:1 on the page and on their own 10% tint. Fills keep the pure colour. */
+  --text-color-warning: color-mix(in srgb, var(--warning) 70%, var(--foreground));
+  --text-color-destructive: color-mix(in srgb, var(--destructive) 85%, var(--foreground));
+  --text-color-info: color-mix(in srgb, var(--info) 90%, var(--foreground));
 }
 
 @property --beam-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }

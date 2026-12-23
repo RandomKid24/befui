@@ -96,14 +96,9 @@
 .text-foreground\/10 {
   color: var(--foreground);
 }
-.text-muted-foreground\/60 {
+.text-muted-foreground,
+.text-muted-foreground\/30 {
   color: var(--muted-foreground);
-}
-
-@supports (color:color-mix(in lab,red,red)) {
-  .text-muted-foreground\/60 {
-    color: color-mix(in oklab,var(--muted-foreground) 60%,transparent);
-  }
 }
 
 @property --tw-border-style {

@@ -96,5 +96,11 @@ describe('befui init in a Next.js app', () => {
     expect(p.update().status).toBe(0);
     expect(p.css()).toContain("@import 'tailwindcss' source('..')");
     expect(p.update().stdout).not.toContain('covers');
+    // a theme from before the readable status text gets those lines, inside @theme, once
+    writeFileSync(p.file, p.css().replace(/^\s*--text-color-.*\n/gm, ''));
+    expect(p.css()).not.toContain('--text-color-');
+    expect(p.update().stdout).toContain('text-color-warning');
+    expect(p.css().match(/--text-color-warning:/g)).toHaveLength(1);
+    expect(p.update().stdout).toContain('up to date');
   });
 });

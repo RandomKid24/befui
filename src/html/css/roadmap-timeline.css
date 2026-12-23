@@ -152,6 +152,13 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-foreground,
 .text-foreground\/10 {
   color: var(--foreground);
@@ -159,6 +166,13 @@
 .text-info {
   color: var(--info);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-info {
+    color: color-mix(in srgb,var(--info) 90%,var(--foreground));
+  }
+}
+
 .text-muted-foreground,
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
@@ -172,6 +186,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .opacity-70 {
   opacity: .7;
 }

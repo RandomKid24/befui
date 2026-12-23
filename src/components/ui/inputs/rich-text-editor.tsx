@@ -48,7 +48,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'Write something
         <button type="button" title="Clear formatting" aria-label="Clear formatting" onMouseDown={(e) => e.preventDefault()} onClick={() => run('removeFormat')} className={cn(btn, 'ml-auto text-xs font-medium text-muted-foreground')}>Clear</button>
       </div>
       <div className="relative">
-        {!value.replace(/<[^>]*>/g, '').trim() && <span className="pointer-events-none absolute left-3 top-2.5 text-sm text-muted-foreground/70">{placeholder}</span>}
+        {!value.replace(/<[^>]*>/g, '').trim() && <span className="pointer-events-none absolute left-3 top-2.5 text-sm text-muted-foreground">{placeholder}</span>}
         <div
           ref={ref}
           contentEditable

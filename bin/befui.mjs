@@ -3,7 +3,7 @@
 // befui add all            copy every component
 // befui add block:sign-in copy a block
 // befui init             add the theme CSS and cn() helper
-// befui update           add animations (keyframes) that newer components need to your index.css; --check only reports
+// befui update           add what newer components need to your index.css (animations, readable status text); --check only reports
 // befui list             show everything available
 // befui diff <name...>   show how your copy of a component differs from the latest
 // befui remove <name...> delete a component's files (refuses while other files import it, unless --force)
@@ -132,9 +132,9 @@ function install(deps) {
 }
 
 
-/** Pulls `--animate-*` theme lines and `@keyframes` blocks out of a stylesheet. */
+/** Pulls `--animate-*` and `--text-color-*` theme lines and `@keyframes` blocks out of a stylesheet. */
 function animationsIn(css) {
-  const vars = new Map([...css.matchAll(/^\s*(--animate-([\w-]+)):[^;]+;/gm)].map((m) => [m[2], m[0].trim()]));
+  const vars = new Map([...css.matchAll(/^\s*--((?:animate|text-color)-[\w-]+):[^;]+;/gm)].map((m) => [m[1].replace('animate-', ''), m[0].trim()]));
   const frames = new Map();
   for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)) {
     let i = m.index + m[0].length, depth = 1;
@@ -172,8 +172,8 @@ async function update() {
     ok(`${file} now covers your components.`);
   }
   const n = missing.vars.length + missing.frames.length;
-  if (!n) return ok('Animations are up to date.');
-  console.log(`  ${file} is missing ${missing.vars.length} animation${missing.vars.length === 1 ? '' : 's'}: ${missing.vars.map(([k]) => k).join(', ') || '(keyframes only)'}`);
+  if (!n) return ok('Your theme is up to date.');
+  console.log(`  ${file} is missing ${missing.vars.length} theme line${missing.vars.length === 1 ? '' : 's'}: ${missing.vars.map(([k]) => k).join(', ') || '(keyframes only)'}`);
   if (has('check')) { console.log('  Run "befui update" to add them.'); process.exit(1); }
   let css = readFileSync(file, 'utf8');
   if (missing.vars.length) {
@@ -187,7 +187,7 @@ async function update() {
   }
   if (missing.frames.length) css += `\n/* added by befui update */\n${missing.frames.map(([, f]) => f).join('\n')}\n`;
   writeFileSync(file, css);
-  ok(`Added ${n} animation rule${n === 1 ? '' : 's'} to ${file}.`);
+  ok(`Added ${n} theme rule${n === 1 ? '' : 's'} to ${file}.`);
 }
 
 /** After "add": warn when a copied component uses an animate-* class the project's CSS does not define, or when that CSS does not cover the components at all. */

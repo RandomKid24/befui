@@ -204,6 +204,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .opacity-60 {
   opacity: .6;
 }
@@ -229,6 +236,17 @@
   .hover\:text-destructive:hover {
     color: var(--destructive);
   }
+}
+
+@media (hover:hover) {
+  @supports (color:color-mix(in lab,red,red)) {
+    .hover\:text-destructive:hover {
+      color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+    }
+  }
+}
+
+@media (hover:hover) {
   .hover\:text-foreground:hover {
     color: var(--foreground);
   }

@@ -3,6 +3,7 @@
 /* Theme variables it reads (set them on :root, or .dark for dark mode) */
 :root {
   --destructive: #e11d48;
+  --foreground: #0f172a;
   --info: #2563eb;
   --primary: #2563eb;
   --success: #047857;
@@ -11,6 +12,7 @@
 
 .dark {
   --destructive: #f43f5e;
+  --foreground: #e6e9ef;
   --info: #60a5fa;
   --primary: #3b82f6;
   --success: #10b981;
@@ -36,9 +38,23 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-info {
   color: var(--info);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-info {
+    color: color-mix(in srgb,var(--info) 90%,var(--foreground));
+  }
+}
+
 .text-primary {
   color: var(--primary);
 }
@@ -48,6 +64,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .ease-out {
   --tw-ease: cubic-bezier(.22, 1, .36, 1);
   transition-timing-function: cubic-bezier(.22,1,.36,1);

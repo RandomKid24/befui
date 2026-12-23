@@ -82,7 +82,7 @@ export function SignaturePad({
           onPointerUp={end}
           onPointerCancel={end}
         />
-        {empty && <span className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-muted-foreground/60">{label}</span>}
+        {empty && <span className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-muted-foreground">{label}</span>}
         <span aria-hidden className="pointer-events-none absolute inset-x-6 bottom-8 border-b border-dashed" />
       </div>
       <div className="flex justify-end">

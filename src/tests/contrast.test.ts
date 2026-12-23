@@ -23,3 +23,19 @@ describe('muted-foreground contrast', () => {
     });
   }
 });
+
+// text-warning and the like, on a card and on their own 10% tint (badges)
+describe('status text contrast', () => {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a: string, b: string, part: number) => `#${rgb(a).map((v, i) => Math.round(v * part + rgb(b)[i]! * (1 - part)).toString(16).padStart(2, '0')).join('')}`;
+  for (const [mode, sel] of [['light', ':root, .light {'], ['dark', '.dark {']] as const) {
+    it(`${mode}: >= 4.5`, () => {
+      const b = block(sel);
+      for (const name of ['success', 'warning', 'destructive', 'info']) {
+        const part = Number(css.match(new RegExp(`--text-color-${name}: color-mix\\(in srgb, var\\(--${name}\\) (\\d+)%`))?.[1] ?? 100) / 100;
+        const text = mix(tok(b, name), tok(b, 'foreground'), part);
+        for (const bg of [tok(b, 'card'), mix(tok(b, name), tok(b, 'card'), 0.1)]) expect(ratio(text, bg), `${name} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+});

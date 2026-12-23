@@ -48,6 +48,13 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-success {
   color: var(--success);
 }

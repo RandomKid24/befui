@@ -211,13 +211,13 @@
 .bg-primary {
   background-color: var(--primary);
 }
-.bg-primary\/10 {
+.bg-primary\/8 {
   background-color: var(--primary);
 }
 
 @supports (color:color-mix(in lab,red,red)) {
-  .bg-primary\/10 {
-    background-color: color-mix(in oklab,var(--primary) 10%,transparent);
+  .bg-primary\/8 {
+    background-color: color-mix(in oklab,var(--primary) 8%,transparent);
   }
 }
 
@@ -270,16 +270,6 @@
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
 }
-.text-muted-foreground\/80 {
-  color: var(--muted-foreground);
-}
-
-@supports (color:color-mix(in lab,red,red)) {
-  .text-muted-foreground\/80 {
-    color: color-mix(in oklab,var(--muted-foreground) 80%,transparent);
-  }
-}
-
 .text-primary {
   color: var(--primary);
 }

@@ -40,7 +40,7 @@ export function DiffViewer({ before, after, title, context = 2, className }: { b
     items.push({ fold: j - i, from: i });
     i = j - 1;
   }
-  const num = 'w-10 shrink-0 select-none px-2 text-right text-[11px] tabular-nums text-muted-foreground/70';
+  const num = 'w-10 shrink-0 select-none px-2 text-right text-[11px] tabular-nums text-muted-foreground';
 
   return (
     <figure className={cn('overflow-hidden rounded-xl border bg-card', className)}>

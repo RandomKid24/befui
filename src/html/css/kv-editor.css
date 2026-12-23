@@ -89,6 +89,17 @@
   .hover\:text-destructive:hover {
     color: var(--destructive);
   }
+}
+
+@media (hover:hover) {
+  @supports (color:color-mix(in lab,red,red)) {
+    .hover\:text-destructive:hover {
+      color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+    }
+  }
+}
+
+@media (hover:hover) {
   .hover\:text-foreground:hover {
     color: var(--foreground);
   }

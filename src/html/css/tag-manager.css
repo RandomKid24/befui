@@ -279,6 +279,13 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-emerald-700 {
   color: var(--color-emerald-700);
 }
@@ -442,6 +449,14 @@
 @media (hover:hover) {
   .hover\:text-destructive:hover {
     color: var(--destructive);
+  }
+}
+
+@media (hover:hover) {
+  @supports (color:color-mix(in lab,red,red)) {
+    .hover\:text-destructive:hover {
+      color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+    }
   }
 }
 

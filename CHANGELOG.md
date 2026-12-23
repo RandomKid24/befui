@@ -5,6 +5,29 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.34.0 - 2026-12-24
+
+A working ERP to start from
+
+- **Added:** ERP starter: sign in, overview, bills, a bill, a new bill, stock and accounts, joined into one small working app. Add it with `befui add block:erp-starter`. (ERP starter)
+- **Added:** Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people. (Sales and CRM, Orders and stock, Accounts, HR)
+- **Added:** Work screen: the frame those screens share, with a title, figures that open their own rows, a main area and a side column. (Work screen)
+- **Added:** Invoice entry with GST: CGST and SGST or IGST by state, a GSTIN check, discounts, round-off and the amount in words. (GST invoice entry, Amount in words)
+- **Added:** Journal entry that shows what is missing until both sides agree, stock count that lists what will change, and entry lines, the keyboard-first grid under all three. (Journal entry, Stock count, Entry lines)
+- **Added:** Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes. (Barcode scan)
+- **Added:** Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page. (Print sheet)
+- **Added:** Data table columns can stay in place while the rest scrolls sideways, with `frozen`. (Data table)
+- **Changed:** Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds. (Warehouse floor, Order trail, Deal radar, Revenue studio, People wall, Invoice deck)
+- **Changed:** Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner.
+- **Fixed:** In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it.
+- **Fixed:** Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines. (Badge)
+- **Fixed:** Two toast areas on one page no longer show each message twice, the search field passes `aria-label` on, and the date picker icon can be seen in dark mode. (Toast, Search input)
+
+```bash
+npx github:RandomKid24/befui add block:erp-starter block:sales-overview block:orders-overview block:accounts-overview block:hr-overview work-screen invoice-entry amount-words journal-entry stock-count entry-lines barcode-scan print-sheet data-table block:warehouse-floor block:order-trail block:deal-radar block:revenue-studio block:people-wall block:invoice-deck badge toast search-input --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.33.0 - 2026-12-24
 
 Everything builds in a new app

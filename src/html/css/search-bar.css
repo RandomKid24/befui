@@ -215,16 +215,6 @@
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
 }
-.text-muted-foreground\/70 {
-  color: var(--muted-foreground);
-}
-
-@supports (color:color-mix(in lab,red,red)) {
-  .text-muted-foreground\/70 {
-    color: color-mix(in oklab,var(--muted-foreground) 70%,transparent);
-  }
-}
-
 .text-popover-foreground {
   color: var(--popover-foreground);
 }

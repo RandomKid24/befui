@@ -46,7 +46,7 @@ export function ShortcutRecorder({ value, onChange, requireModifier = true, plac
           onKeyDown={key}
           className={cn('flex h-9 min-w-0 flex-1 items-center gap-1 rounded-md border border-input bg-background px-3 text-sm outline-none transition-[border,box-shadow] hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/15', rec && 'border-primary ring-3 ring-primary/20')}
         >
-          {rec ? <span className="text-primary">Press keys...</span> : value ? show(value).map((p, i) => <Kbd key={i}>{p}</Kbd>) : <span className="text-muted-foreground/70">{placeholder}</span>}
+          {rec ? <span className="text-primary">Press keys...</span> : value ? show(value).map((p, i) => <Kbd key={i}>{p}</Kbd>) : <span className="text-muted-foreground">{placeholder}</span>}
         </button>
         {value && !rec && <button type="button" aria-label="Clear shortcut" onClick={() => onChange?.(undefined)} className="grid size-8 place-items-center rounded-md text-muted-foreground outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"><XIcon className="size-4" /></button>}
       </div>

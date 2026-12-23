@@ -48,7 +48,7 @@ export function SidebarWorkspace({ header, groups, value, onChange, onSearch, us
                       <button type="button" aria-current={it.id === value ? 'page' : undefined} onClick={() => onChange(it.id)} className={cn('flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0', it.id === value ? 'bg-secondary font-medium text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
                         {it.icon}
                         <span className="min-w-0 flex-1 truncate">{it.label}</span>
-                        {!!it.count && <span className="rounded-full bg-primary/10 px-1.5 text-[11px] font-medium tabular-nums text-primary">{it.count}</span>}
+                        {!!it.count && <span className="rounded-full bg-primary/8 px-1.5 text-[11px] font-medium tabular-nums text-primary">{it.count}</span>}
                       </button>
                     </li>
                   ))}

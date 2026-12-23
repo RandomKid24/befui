@@ -5,6 +5,7 @@
   --color-black: #000;
   --color-white: #fff;
   --font-weight-medium: 500;
+  --foreground: #0f172a;
   --info: #2563eb;
   --primary: #2563eb;
   --primary-foreground: #fff;
@@ -17,6 +18,7 @@
 }
 
 .dark {
+  --foreground: #e6e9ef;
   --info: #60a5fa;
   --primary: #3b82f6;
   --primary-foreground: #0a0c10;
@@ -119,6 +121,13 @@
 .text-info {
   color: var(--info);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-info {
+    color: color-mix(in srgb,var(--info) 90%,var(--foreground));
+  }
+}
+
 .text-primary {
   color: var(--primary);
 }
@@ -132,6 +141,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .text-white {
   color: var(--color-white);
 }

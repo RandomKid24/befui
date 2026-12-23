@@ -116,7 +116,6 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Decision:** owner overview. One sheet without cards; groups are made by space, alignment and hairlines. A figure is a tab: it drives the sentence, the chart and the table, so every number leads to its rows. The side column holds only what needs a decision.
 - **Chart:** running total against the period before and the target, with single days as a strip under it. Day-against-day marks were tried and dropped: weekdays do not line up, so they were noise.
 - **Checked:** 8 tests for the rules and actions; empty books, 6,000 bills and 1 January opened in a browser; axe in light, dark and at 390.
-- **Next, if this one is liked:** sales and CRM, orders and stock, accounts, people, on the same layout.
 
 ## Round of 24 December 2026, version 1.33.0
 - **Asked:** what can we add, and fix our pages.
@@ -125,4 +124,13 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Pages:** Getting started is a few commands for Vite, Next.js or an existing app. HTML and Flutter pages start with how to begin and have a searchable list. Component lists open as rows on a phone. Every picture was retaken: small demos fill their frame, tall ones show their top. A test fails when a picture is missing.
 - **Learned:** with reduced motion on, our CSS gives every property a tiny transition, so a size read right after setting it is still the old one. Measure a moment later.
 - **Checked:** new Vite app with all components and screens, new Next.js app with a few of them; axe on six pages in light, dark and at 390.
-- **Next:** sales and CRM, orders and stock, accounts, people on the owner overview layout; real web addresses instead of `#/`; a starter that joins the screens into one app.
+
+## Round of 24 December 2026, version 1.34.0
+- **Asked:** all five things on the list, a faster site, and only the newest Vercel deployment kept.
+- **Screens:** sales, orders and stock, accounts, people, on one shared frame (work screen), so they read as one product.
+- **Starter:** one state for the whole small app. A payment changes the bill, the overview and the accounts at once. It uses hash addresses, so it runs in any router.
+- **ERP parts:** one keyboard-first grid (entry lines) carries the bill, the journal and the stock count. The GSTIN check covers the form and the check digit, not whether the number is registered.
+- **Floating dashboards:** rows, dates and names come from props. Large data showed five faults the demo rows had hidden: numbers that collide, names that push dates out, a note under a headline.
+- **Site:** prerendered pages with real addresses. On a slow line with a slow processor the home page shows its largest part after 1.3 s instead of 3.2 s, and a dashboard page no longer jumps while it loads.
+- **Learned:** a build that passes proves nothing about looks. Next.js apps built well and had no component styles since 1.33.0. Open the page.
+- **Gaps:** camera scanning was not tried on a real device; the new parts have no Flutter version; a print copy leaves out typed field values and canvas drawings.

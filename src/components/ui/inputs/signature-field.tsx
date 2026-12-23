@@ -37,7 +37,7 @@ export function SignatureField({ onChange, className }: { onChange?: (dataUrl: s
         <div className="grid gap-2">
           <Input aria-label="Type your full name" placeholder="Type your full name" value={name} onChange={(e) => { setName(e.target.value); onChange?.(e.target.value.trim() ? typedToPng(e.target.value.trim()) : null); }} />
           <div className="grid h-24 place-items-center rounded-lg border bg-background px-4 text-center text-4xl text-foreground" style={{ fontFamily: '"Snell Roundhand", "Brush Script MT", "Segoe Script", cursive', fontStyle: 'italic' }}>
-            {name || <span className="text-base text-muted-foreground/60" style={{ fontFamily: 'inherit', fontStyle: 'normal' }}>Your signature appears here</span>}
+            {name || <span className="text-base text-muted-foreground" style={{ fontFamily: 'inherit', fontStyle: 'normal' }}>Your signature appears here</span>}
           </div>
         </div>
       )}

@@ -8,6 +8,7 @@
   --dur-fast: .15s;
   --dur-medium: .5s;
   --ease-spring: linear(0, .4 8%, .85 20%, 1.06 32%, 1.02 46%, 1 60%, 1);
+  --foreground: #0f172a;
   --ring: #3b82f6;
   --spacing: .25rem;
   --warning: #d97706;
@@ -15,6 +16,7 @@
 
 .dark {
   --border: #1f2430;
+  --foreground: #e6e9ef;
   --warning: #f59e0b;
 }
 
@@ -47,6 +49,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .transition-\[color\,
 background-color\,
 border-color\,

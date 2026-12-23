@@ -52,6 +52,13 @@
 .text-info {
   color: var(--info);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-info {
+    color: color-mix(in srgb,var(--info) 90%,var(--foreground));
+  }
+}
+
 .text-primary {
   color: var(--primary);
 }
@@ -61,6 +68,13 @@
 .text-warning {
   color: var(--warning);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
+}
+
 .ease-out {
   --tw-ease: cubic-bezier(.22, 1, .36, 1);
   transition-timing-function: cubic-bezier(.22,1,.36,1);

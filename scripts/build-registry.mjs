@@ -10,8 +10,6 @@ const lacking = [...uiFiles().values(), ...screenFiles().values()].filter((path)
 if (lacking.length) throw new Error(`Missing 'use client' in: ${lacking.join(', ')}. Run node scripts/add-use-client.mjs`);
 
 const out = 'public/r';
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
 
 const reg = registryText();
 const info = {};
@@ -23,6 +21,11 @@ for (const [, slug, name, module, desc] of reg.matchAll(/slug: '([^']+)', name: 
 const releases = JSON.parse(readFileSync('src/registry/changelog.json', 'utf8'));
 const nameOf = (slug) => (slug.startsWith('block:') ? info[`blocks/${slug.slice(6)}`] : info[`ui/${slug}`])?.name;
 for (const r of releases) for (const e of r.entries) for (const slug of e.slugs ?? []) if (!nameOf(slug)) throw new Error(`changelog ${r.version}: unknown component "${slug}"`);
+
+// everything above is checked before the old files go
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
 const useIt = (r) => {
   const slugs = [...new Set(r.entries.flatMap((e) => e.slugs ?? []))];
   return slugs.length ? `\n\`\`\`bash\nnpx github:RandomKid24/befui add ${slugs.join(' ')} --force\nnpx github:RandomKid24/befui update\n\`\`\`\n` : '';

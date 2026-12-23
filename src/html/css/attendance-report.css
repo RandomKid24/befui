@@ -4,6 +4,7 @@
 :root {
   --destructive: #e11d48;
   --font-weight-medium: 500;
+  --foreground: #0f172a;
   --muted-foreground: #5b6b80;
   --spacing: .25rem;
   --text-xs: .75rem;
@@ -13,6 +14,7 @@
 
 .dark {
   --destructive: #f43f5e;
+  --foreground: #e6e9ef;
   --muted-foreground: #8b94a5;
   --warning: #f59e0b;
 }
@@ -38,12 +40,25 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-muted-foreground,
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
 }
 .text-warning {
   color: var(--warning);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-warning {
+    color: color-mix(in srgb,var(--warning) 70%,var(--foreground));
+  }
 }
 
 @media (hover:hover) {

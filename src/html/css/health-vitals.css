@@ -10,6 +10,7 @@
   --dur-base: .25s;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
+  --foreground: #0f172a;
   --info: #2563eb;
   --muted-foreground: #5b6b80;
   --radius: .5rem;
@@ -26,6 +27,7 @@
 .dark {
   --card: #0f1218;
   --destructive: #f43f5e;
+  --foreground: #e6e9ef;
   --info: #60a5fa;
   --muted-foreground: #8b94a5;
 }
@@ -182,6 +184,13 @@
 .text-destructive {
   color: var(--destructive);
 }
+
+@supports (color:color-mix(in lab,red,red)) {
+  .text-destructive {
+    color: color-mix(in srgb,var(--destructive) 85%,var(--foreground));
+  }
+}
+
 .text-muted-foreground,
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);

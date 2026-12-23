@@ -35,6 +35,7 @@ export function ChangelogPage() {
     <article className="max-w-3xl">
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Changelog</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">What changed in each version. Click a component or block to open it.</p>
+      <h2 className="sr-only">All releases</h2>
       <VersionLog className="mt-6" releases={data} openCount={2} />
     </article>
   );

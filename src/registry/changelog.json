@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.34.0",
+    "date": "2026-12-24",
+    "title": "A working ERP to start from",
+    "entries": [
+      { "kind": "added", "text": "ERP starter: sign in, overview, bills, a bill, a new bill, stock and accounts, joined into one small working app. Add it with `befui add block:erp-starter`.", "slugs": ["block:erp-starter"] },
+      { "kind": "added", "text": "Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people.", "slugs": ["block:sales-overview", "block:orders-overview", "block:accounts-overview", "block:hr-overview"] },
+      { "kind": "added", "text": "Work screen: the frame those screens share, with a title, figures that open their own rows, a main area and a side column.", "slugs": ["work-screen"] },
+      { "kind": "added", "text": "Invoice entry with GST: CGST and SGST or IGST by state, a GSTIN check, discounts, round-off and the amount in words.", "slugs": ["invoice-entry", "amount-words"] },
+      { "kind": "added", "text": "Journal entry that shows what is missing until both sides agree, stock count that lists what will change, and entry lines, the keyboard-first grid under all three.", "slugs": ["journal-entry", "stock-count", "entry-lines"] },
+      { "kind": "added", "text": "Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes.", "slugs": ["barcode-scan"] },
+      { "kind": "added", "text": "Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page.", "slugs": ["print-sheet"] },
+      { "kind": "added", "text": "Data table columns can stay in place while the rest scrolls sideways, with `frozen`.", "slugs": ["data-table"] },
+      { "kind": "changed", "text": "Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds.", "slugs": ["block:warehouse-floor", "block:order-trail", "block:deal-radar", "block:revenue-studio", "block:people-wall", "block:invoice-deck"] },
+      { "kind": "changed", "text": "Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner.", "slugs": [] },
+      { "kind": "fixed", "text": "In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it.", "slugs": [] },
+      { "kind": "fixed", "text": "Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines.", "slugs": ["badge"] },
+      { "kind": "fixed", "text": "Two toast areas on one page no longer show each message twice, the search field passes `aria-label` on, and the date picker icon can be seen in dark mode.", "slugs": ["toast", "search-input"] }
+    ]
+  },
+  {
     "version": "1.33.0",
     "date": "2026-12-24",
     "title": "Everything builds in a new app",

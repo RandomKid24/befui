@@ -113,7 +113,7 @@ export function SidebarGroup({ label, children }: { label?: string; children: Re
         (collapsed ? (
           <span className="mx-auto mb-1 h-px w-5 bg-border" />
         ) : (
-          <p className="mb-1 px-2.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">{label}</p>
+          <p className="mb-1 px-2.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
         ))}
       {children}
     </div>
@@ -174,7 +174,7 @@ export function SidebarItem({ icon, label, href, active, badge, onClick, items }
       ) : (
         <>
           <span className="flex-1 truncate text-left">{label}</span>
-          {badge && <span className="rounded-full bg-primary/10 px-1.5 text-[11px] font-semibold text-primary">{badge}</span>}
+          {badge && <span className="rounded-full bg-primary/8 px-1.5 text-[11px] font-semibold text-primary">{badge}</span>}
           {items && <ChevronDownIcon className={cn('!size-3.5 transition-transform', open && 'rotate-180')} />}
         </>
       )}
