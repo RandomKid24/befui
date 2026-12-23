@@ -43,7 +43,9 @@ function analyse(src) {
   const requires = new Set();
   for (const [, spec] of src.matchAll(/from '([^']+)'/g)) {
     const ui = spec.match(/^(?:@\/components\/ui|\.)\/([\w-]+)$/);
+    const screen = spec.match(/^@\/(?:blocks|dashboards)\/([\w-]+)$/);
     if (ui) requires.add(ui[1]);
+    else if (screen) requires.add(`block:${screen[1]}`);
     else if (!spec.startsWith('.') && !spec.startsWith('@/') && !HELPERS.has(spec)) deps.add(spec);
   }
   return { deps: [...deps].sort(), requires: [...requires].sort() };
@@ -55,7 +57,7 @@ const examples = exampleFiles();
 for (const [kind, sources, prefix] of [['ui', uiFiles(), ''], ['blocks', screenFiles(), 'block:']]) {
   for (const [slug, file] of sources) {
     const text = readFileSync(file, 'utf8');
-    const content = kind === 'ui' ? published(text) : text;
+    const content = kind === 'ui' ? published(text) : text.replaceAll("'@/dashboards/", "'@/blocks/"); // in an app every screen lands in blocks/
     const meta = info[`${kind}/${slug}`] ?? { name: slug, group: kind, description: '' };
     const a = analyse(content);
     const entry = {

@@ -86,13 +86,18 @@ const icons = {
 
 const none: typeof items = []; // what a server draws: toasts only exist in the browser
 
+const drawers: object[] = [];
+
+/** Put one in your app. When a screen brings its own as well, only the first one draws, so no message shows twice. */
 export function Toaster() {
+  const [me] = React.useState(() => ({}));
   const list = React.useSyncExternalStore(
-    (cb) => {
+    React.useCallback((cb: () => void) => {
       listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => items,
+      drawers.push(me);
+      return () => { listeners.delete(cb); drawers.splice(drawers.indexOf(me), 1); listeners.forEach((l) => l()); };
+    }, [me]),
+    () => (drawers[0] === me ? items : none),
     () => none,
   );
   return (

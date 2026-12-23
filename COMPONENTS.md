@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **71 page blocks**.
+Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **72 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -409,7 +409,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
 
-## Blocks (71)
+## Blocks (72)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -423,6 +423,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `checkout-page` | Shop | Delivery address form with validation, shipping options, coupon code and a live order summary. |
 | `contact-page` | Marketing | Contact form with validation and a confirmation, beside an FAQ accordion. |
 | `employee-directory` | People | Searchable table with status filter, row selection, actions and pagination. |
+| `erp-starter` | Starters | A small working app: sign in, overview, bills with a list, a printable bill and a GST bill form, stock count and accounts. All screens share one set of data, so a payment on a bill shows everywhere. One command adds all of it. |
 | `inbox` | App pages | Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile. |
 | `invoice-page` | Shop | A full invoice with print, download and send actions. |
 | `kanban-board-page` | App pages | Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys. |

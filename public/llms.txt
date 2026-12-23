@@ -1,6 +1,6 @@
 # befui
 
-> 334 React components and 71 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 334 React components and 72 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -69,6 +69,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ## Start from a finished screen
 
 - Admin app with a sidebar: block:admin-shell, block:top-nav-layout (no sidebar), app-shell
+- A whole small ERP or business app: block:erp-starter (start here: sign in, overview, bills with a GST form and print, stock count, accounts, all on the same data, added with one command)
 - ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), work-screen (the same frame for any other job), block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
 - CRM: block:sales-overview (start here: deals by stage, calls, quotes), block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
 - Stock, orders, delivery: block:orders-overview (start here: what runs out, what goes today), stock-count, barcode-scan, block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
@@ -507,7 +508,7 @@ Whole work screens, each built around one job.
 - [block:task-desk](https://befui.vercel.app/r/block-task-desk.md): A personal task list: greeting, a summary strip
 - [block:team-pulse](https://befui.vercel.app/r/block-team-pulse.md): Team progress: three headline numbers
 
-## Blocks (30)
+## Blocks (31)
 
 Pages for an app: sign in, settings, checkout.
 
@@ -546,6 +547,9 @@ Pages for an app: sign in, settings, checkout.
 - [block:leave-approvals](https://befui.vercel.app/r/block-leave-approvals.md): Manager inbox with tabs, balance bars and approve or reject toasts
 - [block:leave-request-form](https://befui.vercel.app/r/block-leave-request-form.md): Date range, approver combobox, multi-select notify list
 - [block:new-hire-form](https://befui.vercel.app/r/block-new-hire-form.md): Sectioned onboarding form with ten dropdowns: selects
+
+### Starters
+- [block:erp-starter](https://befui.vercel.app/r/block-erp-starter.md): A small working app: sign in, overview, bills with a list
 
 ### Errors
 - [block:not-found-page](https://befui.vercel.app/r/block-not-found-page.md): A terminal-style 404: block-letter ASCII art with a flickering zero

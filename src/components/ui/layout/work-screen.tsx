@@ -166,7 +166,7 @@ export function WorkScreen({ title, tools, views, needs = [], file = '', onAct, 
   );
 
   return (
-    <div className={cn('@container/page overflow-hidden bg-background text-foreground', className)}>
+    <div className={cn('@container/page w-full overflow-hidden bg-background text-foreground', className)}>
       <Toaster />
       <div className="grid @5xl/page:grid-cols-[minmax(0,1fr)_20.5rem] @5xl/page:grid-rows-[auto_1fr]">
         <div className="min-w-0 px-4 pt-6 @3xl/page:px-8">

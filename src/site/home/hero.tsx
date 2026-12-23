@@ -109,7 +109,7 @@ export function Hero({ bench }: { bench: Bench }) {
       </div>
       <div className="mt-14 lg:mt-10"><Stage wide={wide} /></div>
       <p className="mx-auto mt-10 max-w-[90rem] px-4 text-[15px] text-white/65 sm:px-6">
-        Also here: <Link to="/blocks" className="font-medium text-white underline underline-offset-4">{blocks.length} page blocks</Link>, <Link to="/html" className="font-medium text-white underline underline-offset-4">{htmlSlugs.length} components as plain HTML tags</Link> and <Link to="/flutter" className="font-medium text-white underline underline-offset-4">{flutterSlugs.length} as Flutter widgets</Link>.
+        Building an ERP? Start from the <Link to="/blocks/erp-starter" className="font-medium text-white underline underline-offset-4">ERP starter</Link>, a small app that already works. Also here: <Link to="/blocks" className="font-medium text-white underline underline-offset-4">{blocks.length} page blocks</Link>, <Link to="/html" className="font-medium text-white underline underline-offset-4">{htmlSlugs.length} components as plain HTML tags</Link> and <Link to="/flutter" className="font-medium text-white underline underline-offset-4">{flutterSlugs.length} as Flutter widgets</Link>.
       </p>
     </section>
   );

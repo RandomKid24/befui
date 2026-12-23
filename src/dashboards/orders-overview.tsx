@@ -79,7 +79,7 @@ function Runway({ rows, today, onOpen }: { rows: { id: string; item: string; lef
 export default function OrdersOverview({ orders = DEMO_ORDERS, stock = DEMO_STOCK, purchases = DEMO_BUYS, today = TODAY, onAct }: { orders?: Order[]; stock?: Stock[]; purchases?: Purchase[]; today?: string; onAct?: (act: Act, id: string) => void }) {
   const [branch, setBranch] = React.useState('all');
   const [did, setDid] = React.useState<Record<string, Act>>({});
-  React.useEffect(() => setDid({}), [orders, stock, purchases]);
+  React.useEffect(() => setDid((d) => Object.fromEntries(Object.entries(d).filter(([, a]) => a === 'ask'))), [orders, stock, purchases]); // new data shows the rest by itself
 
   const branches = [...new Set([...orders, ...stock].map((r) => r.branch))].sort(), here = (r: { branch: string }) => branch === 'all' || r.branch === branch;
   const item = new Map(stock.map((s) => [s.id, s])), bought = purchases.filter((p) => did[p.id] !== 'receive');

@@ -2,6 +2,7 @@ import type { ScreenMeta } from './meta';
 
 /** Pages you drop into an app: sign in, settings, checkout and so on. Files: src/blocks/<slug>.tsx */
 export const blockMetas: ScreenMeta[] = [
+  { slug: 'erp-starter', name: 'ERP starter', module: 'Starters', description: 'A small working app: sign in, overview, bills with a list, a printable bill and a GST bill form, stock count and accounts. All screens share one set of data, so a payment on a bill shows everywhere. One command adds all of it.' },
   { slug: 'sign-up', name: 'Sign up', module: 'Sign in', description: 'Registration card with name, email, password strength meter, terms checkbox, validation and a check-your-inbox confirmation.' },
   { slug: 'reset-password', name: 'Reset password', module: 'Sign in', description: 'Four steps: ask for email, check your inbox with a resend timer, choose a new password, done.' },
   { slug: 'sign-in', name: 'Sign in', module: 'Sign in', description: 'Login card with validation, loading button and an error alert.' },

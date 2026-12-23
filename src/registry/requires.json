@@ -261,6 +261,27 @@
     "button",
     "slider"
   ],
+  "block:erp-starter": [
+    "amount-words",
+    "app-shell",
+    "badge",
+    "block:accounts-overview",
+    "block:owner-overview",
+    "button",
+    "currency-input",
+    "data-table",
+    "format",
+    "icons",
+    "input",
+    "invoice-entry",
+    "print-sheet",
+    "segmented",
+    "sidebar",
+    "stock-count",
+    "theme-toggle",
+    "toast",
+    "user-menu"
+  ],
   "block:finance-dashboard": [
     "app-shell",
     "avatar",

@@ -105,14 +105,14 @@ export function Platforms() {
 // ---- AI tools ----------------------------------------------------------------------------------------------------
 
 const INIT = 'npx github:RandomKid24/befui init';
-const block = blocks.find((b) => b.slug === 'leave-approvals')!;
+const block = blocks.find((b) => b.slug === 'erp-starter')!;
 
 /** What happens after one request to an AI tool that has befui connected: three short reads, then the screen itself. */
 export function Agents() {
   const steps: [string, string, React.ReactNode][] = [
-    ['list_components', '"leave approvals"', <>Finds <b>block:{block.slug}</b> among {components.length + dashboards.length + blocks.length} names</>],
+    ['list_components', '"erp starter"', <>Finds <b>block:{block.slug}</b> among {components.length + dashboards.length + blocks.length} names</>],
     ['get_component', `"block:${block.slug}"`, <>Reads one short page: what it does, its parts, an example</>],
-    ['add_components', `["block:${block.slug}"]`, <>Copies the screen and the {block.uses.length} components it uses</>],
+    ['add_components', `["block:${block.slug}"]`, <>Copies the app, its screens and every part they use</>],
   ];
   return (
     <section className="ink-band" aria-labelledby="agents">
@@ -127,7 +127,7 @@ export function Agents() {
           <p className="mt-5 text-sm"><Link to="/ai" className="font-medium underline underline-offset-4">Setup for each tool, and the files they read</Link></p>
         </div>
         <div className="min-w-0">
-          <p className="sec-in ms-auto w-fit max-w-md rounded-2xl rounded-ee-sm bg-primary px-5 py-3 text-[17px] text-primary-foreground">Add a page where a manager approves leave.</p>
+          <p className="sec-in ms-auto w-fit max-w-md rounded-2xl rounded-ee-sm bg-primary px-5 py-3 text-[17px] text-primary-foreground">Start an ERP with bills, stock and accounts.</p>
           <ol className="mt-6 grid gap-px overflow-hidden rounded-xl border border-white/15 bg-white/15">
             {steps.map(([tool, arg, what]) => (
               <li key={tool} className="sec-in grid gap-1 bg-[#12151c] px-5 py-4 text-[13px]">

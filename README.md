@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-333 copy-paste React components, 389 hand-drawn icons and 71 full-page blocks.<br/>
+333 copy-paste React components, 389 hand-drawn icons and 72 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -334,7 +334,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (71)
+### Blocks (72)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -348,6 +348,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:checkout-page` | Shop | Delivery address form with validation, shipping options, coupon code and a live order summary. |
 | `block:contact-page` | Marketing | Contact form with validation and a confirmation, beside an FAQ accordion. |
 | `block:employee-directory` | People | Searchable table with status filter, row selection, actions and pagination. |
+| `block:erp-starter` | Starters | A small working app: sign in, overview, bills with a list, a printable bill and a GST bill form, stock count and accounts. All screens share one set of data, so a payment on a bill shows everywhere. One command adds all of it. |
 | `block:inbox` | App pages | Two-pane mail view: searchable list with unread dots, message reader with reply, archive and delete. Single pane on mobile. |
 | `block:invoice-page` | Shop | A full invoice with print, download and send actions. |
 | `block:kanban-board-page` | App pages | Full-page board with search, a priority filter, column totals and a dialog for each task. Drag a card or move it with Alt and the arrow keys. |

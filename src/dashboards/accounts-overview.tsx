@@ -104,7 +104,7 @@ function Balance({ line, low, safe, weeks, picked, onPick }: { line: { day: stri
  */
 export default function AccountsOverview({ accounts = DEMO, today = TODAY, safe = 1_000_000, onAct }: { accounts?: Accounts; today?: string; /** The balance you do not want to go below. */ safe?: number; onAct?: (act: Act, id: string) => void }) {
   const [did, setDid] = React.useState<Record<string, Act>>({});
-  React.useEffect(() => setDid({}), [accounts]);
+  React.useEffect(() => setDid((d) => Object.fromEntries(Object.entries(d).filter(([, a]) => a === 'remind'))), [accounts]); // new data shows the rest by itself
 
   const matched = new Set(accounts.lines.filter((l) => did[l.id] === 'match').map((l) => l.fits)); // a matched line settles its bill; the money has already moved
   const invoices = accounts.invoices.filter((i) => i.amount > i.paid && !matched.has(i.id)), bills = accounts.bills.filter((b) => b.amount > b.paid && did[b.id] !== 'pay' && !matched.has(b.id));

@@ -101,7 +101,7 @@ function Planner({ leave, days, left, name, size, picked, onPick, onOpen }: { le
 export default function HrOverview({ staff = DEMO, today = TODAY, atLeast = 0.6, onAct }: { staff?: Staff; today?: string; /** The share of a team that has to be here. */ atLeast?: number; onAct?: (act: Act, id: string) => void }) {
   const [team, setTeam] = React.useState('all');
   const [did, setDid] = React.useState<Record<string, Act>>({});
-  React.useEffect(() => setDid({}), [staff]);
+  React.useEffect(() => setDid((d) => Object.fromEntries(Object.entries(d).filter(([, a]) => a === 'call'))), [staff]); // new data shows the rest by itself
 
   const teams = [...new Set(staff.people.map((p) => p.team))], people = staff.people.filter((p) => team === 'all' || p.team === team), by = new Map(staff.people.map((p) => [p.id, p])), name = (id: string) => by.get(id) ?? { id, name: id, team: '' };
   const ours = <T extends { person: string }>(xs: readonly T[]) => xs.filter((x) => team === 'all' || name(x.person).team === team);

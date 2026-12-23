@@ -74,7 +74,7 @@ export default function OwnerOverview({ books = DEMO, today = TODAY, target = 9_
   const [branch, setBranch] = React.useState('all');
   const [period, setPeriod] = React.useState<Period>('month');
   const [did, setDid] = React.useState<Record<string, Act>>({});
-  React.useEffect(() => setDid({}), [books]);
+  React.useEffect(() => setDid((d) => Object.fromEntries(Object.entries(d).filter(([, a]) => a === 'remind'))), [books]); // new data shows the rest by itself
 
   const mine = <T extends { branch: string }>(rows: readonly T[]) => (branch === 'all' ? rows : rows.filter((r) => r.branch === branch));
   const branches = [...new Set([...books.invoices, ...books.orders, ...books.stock].map((r) => r.branch))].sort();

@@ -68,7 +68,8 @@ describe('befui init in a Next.js app', () => {
     mkdirSync(join(dir, 'src/app'), { recursive: true });
     writeFileSync(join(dir, 'src/app/globals.css'), 'body { margin: 0 }');
     const run = (...args: string[]) => spawnSync(process.execPath, [join(root, 'bin/befui.mjs'), 'init', ...args, '--from', from, '--no-install'], { cwd: dir, encoding: 'utf8' });
-    return { run, css: () => readFileSync(join(dir, 'src/app/globals.css'), 'utf8'), stray: () => existsSync(join(dir, 'src/index.css')) };
+    const update = (...args: string[]) => spawnSync(process.execPath, [join(root, 'bin/befui.mjs'), 'update', ...args, '--from', from], { cwd: dir, encoding: 'utf8' });
+    return { run, update, file: join(dir, 'src/app/globals.css'), css: () => readFileSync(join(dir, 'src/app/globals.css'), 'utf8'), stray: () => existsSync(join(dir, 'src/index.css')) };
   };
 
   it('leaves your globals.css alone unless told otherwise', () => {
@@ -83,5 +84,17 @@ describe('befui init in a Next.js app', () => {
     expect(p.run('--force', '--theme', 'rose').status).toBe(0);
     expect(token(p.css(), ':root, .light {', 'primary')).toBe(themes.rose.light.primary);
     expect(p.stray()).toBe(false);
+  });
+
+  // without this Tailwind only reads src/app, and every component comes out without styles
+  it('makes Tailwind look in the folder the components are in, and update repairs an older file', () => {
+    const p = project();
+    p.run('--force');
+    expect(p.css()).toContain("@import 'tailwindcss' source('..')");
+    writeFileSync(p.file, p.css().replace("source('..')", "source('.')"));
+    expect(p.update('--check').status).toBe(1);
+    expect(p.update().status).toBe(0);
+    expect(p.css()).toContain("@import 'tailwindcss' source('..')");
+    expect(p.update().stdout).not.toContain('covers');
   });
 });

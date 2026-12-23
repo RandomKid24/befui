@@ -30,6 +30,9 @@ const cssPath = () => flag('css') ?? [join(dir, 'index.css'), join(dir, 'app/glo
 const from = (flag('from') ?? process.env.BEFUI_URL ?? DEFAULT_FROM).replace(/\/$/, '');
 const dir = flag('dir', existsSync('src') ? 'src' : '.');
 
+/** Tailwind has to look where the components are. In Next.js the CSS sits one folder deeper, so source('.') would miss them all and the page has no styles. */
+const scansApp = (css, file) => css.replace(/(@import\s+['"]tailwindcss['"]\s+source\()['"]\.['"]\)/, `$1'${relative(dirname(file), dir).replaceAll('\\', '/') || '.'}')`);
+
 const die = (m) => { console.error(`\x1b[31m✗\x1b[0m ${m}`); process.exit(1); };
 const ok = (m) => console.log(`\x1b[32m✓\x1b[0m ${m}`);
 
@@ -161,6 +164,13 @@ async function missingAnimations() {
 async function update() {
   const { file, missing } = await missingAnimations();
   if (!file) die('No index.css found. Run "befui init" first, or pass --css <file>.');
+  const now = readFileSync(file, 'utf8'), fixed = scansApp(now, file);
+  if (fixed !== now) {
+    console.log(`  ${file} does not look for classes in your components, so they have no styles.`);
+    if (has('check')) { console.log('  Run "befui update" to fix it.'); process.exit(1); }
+    writeFileSync(file, fixed);
+    ok(`${file} now covers your components.`);
+  }
   const n = missing.vars.length + missing.frames.length;
   if (!n) return ok('Animations are up to date.');
   console.log(`  ${file} is missing ${missing.vars.length} animation${missing.vars.length === 1 ? '' : 's'}: ${missing.vars.map(([k]) => k).join(', ') || '(keyframes only)'}`);
@@ -180,8 +190,10 @@ async function update() {
   ok(`Added ${n} animation rule${n === 1 ? '' : 's'} to ${file}.`);
 }
 
-/** After "add": warn when a copied component uses an animate-* class the project's CSS does not define. */
+/** After "add": warn when a copied component uses an animate-* class the project's CSS does not define, or when that CSS does not cover the components at all. */
 async function warnAnimations(items) {
+  const css = cssPath(), text = css && readFileSync(css, 'utf8');
+  if (text && scansApp(text, css) !== text) console.log(`\x1b[33m!\x1b[0m ${css} does not look for classes in your components, so they have no styles. Run "befui update".`);
   const used = new Set(items.flatMap((i) => i.files.flatMap((f) => [...f.content.matchAll(/animate-([\w-]+)/g)].map((m) => m[1]))));
   const { missing } = await missingAnimations().catch(() => ({ missing: null }));
   const need = missing?.vars.map(([k]) => k).filter((k) => used.has(k));
@@ -411,8 +423,8 @@ if (has('version') || cmd === 'version') {
     if (result.error) die(`Could not apply the theme to ${target}: ${result.error}. Run init --force to start from befui's index.css.`);
     themed = { target, css: result.css };
   }
-  write(init.files.map((f) => (f.path === 'index.css' ? { ...f, path: relative(dir, css) } : f)));
-  if (themed) { writeFileSync(themed.target, themed.css); ok(`Theme "${themeName}" applied to ${themed.target}.`); }
+  write(init.files.map((f) => (f.path === 'index.css' ? { ...f, path: relative(dir, css), content: scansApp(f.content, css) } : f)));
+  if (themed) { writeFileSync(themed.target, scansApp(themed.css, themed.target)); ok(`Theme "${themeName}" applied to ${themed.target}.`); }
   install(new Set(init.deps.filter((d) => !next || d !== '@tailwindcss/vite')));
   ok('Theme and helpers added.');
   await writeAgentRules();
