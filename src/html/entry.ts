@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
-import { manifest } from './manifest';
+import { files as exportsOf, kebab, manifest } from './manifest';
 
 // Every exported component becomes a <bef-kebab-name> tag: DataTable -> <bef-data-table>, DialogTrigger -> <bef-dialog-trigger>.
 // The outermost bef-* element turns its light DOM into a React tree (nested bef-* tags map to components, other tags stay plain HTML).
@@ -20,7 +20,7 @@ function loadFile(file: string) {
   let p = fileLoads.get(file);
   if (!p) {
     p = loaders[`/src/components/ui/${file}.tsx`]!().then((mod) => {
-      for (const [tag, [f, name]] of Object.entries(manifest)) if (f === file && isComponent(mod[name])) loaded.set(tag, mod[name] as React.ElementType);
+      for (const name of exportsOf[file]!.split(' ')) if (manifest[`bef-${kebab(name)}`] === file && isComponent(mod[name])) loaded.set(`bef-${kebab(name)}`, mod[name] as React.ElementType);
     });
     fileLoads.set(file, p);
   }
@@ -30,7 +30,7 @@ function loadFile(file: string) {
 /** Downloads the code for these tags (and the other tags in the same files). */
 function load(tags: Iterable<string>) {
   const files = new Set<string>();
-  for (const t of tags) if (!loaded.has(t) && manifest[t]) files.add(manifest[t][0]);
+  for (const t of tags) if (!loaded.has(t) && manifest[t]) files.add(manifest[t]);
   return Promise.all([...files].map(loadFile));
 }
 
@@ -87,13 +87,14 @@ function readProps(el: Element, host: Element): Record<string, unknown> {
       host.dispatchEvent(new CustomEvent(`bef:${ev}`, { bubbles: true, detail: v }));
       // value-change / open-change / checked-change (and select, save, flip, wishlist) on the host also write the new value back (:value="..."), so controlled components just work
       const prop = SYNC[ev] ?? (ev.endsWith('-change') ? ev.slice(0, -7) : null);
-      // objects (a tree node, an event) are not written back; a date range ({ from, to } of Dates) is
-      const writable = !(v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date) && !Object.values(v).every((x) => x == null || x instanceof Date));
+      // a selected node ({ id, label }) is written back as its id; other objects (an event) are not written back; a date range ({ from, to } of Dates) is
+      const back = ev === 'select' && typeof (v as { id?: unknown } | null)?.id === 'string' ? (v as { id: string }).id : v;
+      const writable = !(back && typeof back === 'object' && !Array.isArray(back) && !(back instanceof Date) && !Object.values(back).every((x) => x == null || x instanceof Date));
       if (el === host && prop && writable) {
         for (const a of [prop, `:${prop}`, `~${prop}`]) host.removeAttribute(a);
         try {
-          if (v instanceof Date) host.setAttribute(`~${prop}`, v.toISOString());
-          else if (v !== undefined) host.setAttribute(`:${prop}`, JSON.stringify(v, (_, x) => (x instanceof Date ? `~${x.toISOString()}` : x)));
+          if (back instanceof Date) host.setAttribute(`~${prop}`, back.toISOString());
+          else if (back !== undefined) host.setAttribute(`:${prop}`, JSON.stringify(back, (_, x) => (x instanceof Date ? `~${x.toISOString()}` : x)));
         } catch { /* not JSON, leave it */ }
       }
     };
@@ -132,7 +133,6 @@ function toReact(node: Node, host: Element): React.ReactNode {
 /** What befui.h returns: markup that is already escaped. */
 class Html { constructor(readonly html: string) {} toString() { return this.html; } }
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const kebab = (n: string) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();
 const Fragment = Symbol('Fragment');
 function hAttrs(props: Record<string, unknown> | null) {
   let out = '';

@@ -123,13 +123,15 @@ class _BefAiMessageState extends State<BefAiMessage> with SingleTickerProviderSt
                         crossAxisAlignment: WrapCrossAlignment.end,
                         children: [
                           widget.child,
-                          FadeTransition(
-                            opacity: _blink,
-                            child: Container(
-                              width: 2,
-                              height: 16,
-                              margin: const EdgeInsets.only(left: 2, bottom: 3),
-                              color: c.primary,
+                          RepaintBoundary(
+                            child: FadeTransition(
+                              opacity: _blink,
+                              child: Container(
+                                width: 2,
+                                height: 16,
+                                margin: const EdgeInsets.only(left: 2, bottom: 3),
+                                color: c.primary,
+                              ),
                             ),
                           ),
                         ],

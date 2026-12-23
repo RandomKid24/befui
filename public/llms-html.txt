@@ -34,7 +34,7 @@ Collapsible sections with a smooth height animation. Single or multiple open.
 ## Activity feed (activity-feed)
 Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail.
 ```html
-<bef-activity-feed class="w-full max-w-md" :items='[{"id":"1","actor":"Aarav Mehta","action":"commented on","target":"Leave policy 2025","at":"~now-12m","icon":"<bef-message-square-icon></bef-message-square-icon>","detail":"“Carry-forward cap should be 12 days, not 10. Checked with Finance.”"},{"id":"2","actor":"Diya Rao","action":"uploaded","target":"offer-letter-v3.pdf","at":"~now-2h","icon":"<bef-file-icon></bef-file-icon>","detail":"248 KB · PDF"},{"id":"3","actor":"Isha Nair","action":"added","target":"Kabir Shah to Engineering","at":"~now-5h","icon":"<bef-user-plus-icon></bef-user-plus-icon>"},{"id":"4","actor":"Rohan Das","action":"merged","target":"Payroll export fixes","at":"~now-27h","icon":"<bef-git-merge-icon></bef-git-merge-icon>"},{"id":"5","actor":"Meera Iyer","action":"approved","target":"September expense report","at":"~now-30h"},{"id":"6","actor":"Vikram Joshi","action":"closed","target":"Duplicate employee IDs","at":1791628596217}]'></bef-activity-feed>
+<bef-activity-feed class="w-full max-w-md" :items='[{"id":"1","actor":"Aarav Mehta","action":"commented on","target":"Leave policy 2025","at":"~now-12m","icon":"<bef-message-square-icon></bef-message-square-icon>","detail":"“Carry-forward cap should be 12 days, not 10. Checked with Finance.”"},{"id":"2","actor":"Diya Rao","action":"uploaded","target":"offer-letter-v3.pdf","at":"~now-2h","icon":"<bef-file-icon></bef-file-icon>","detail":"248 KB · PDF"},{"id":"3","actor":"Isha Nair","action":"added","target":"Kabir Shah to Engineering","at":"~now-5h","icon":"<bef-user-plus-icon></bef-user-plus-icon>"},{"id":"4","actor":"Rohan Das","action":"merged","target":"Payroll export fixes","at":"~now-27h","icon":"<bef-git-merge-icon></bef-git-merge-icon>"},{"id":"5","actor":"Meera Iyer","action":"approved","target":"September expense report","at":"~now-30h"},{"id":"6","actor":"Vikram Joshi","action":"closed","target":"Duplicate employee IDs","at":1797678971699}]'></bef-activity-feed>
 ```
 
 ## Agent trace (agent-trace)
@@ -255,10 +255,52 @@ document.getElementById("g3").props = {
 </script>
 ```
 
+## Attendance report (attendance-report)
+Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals.
+```html
+<bef-attendance-report organization="Kiran Foods Pvt Ltd" title="Attendance report" period="October 2026" number="HR-ATT-10" generated="1 Nov 2026" :working-days="22" :rows='[{"name":"Meera Joshi","role":"Accounts","present":21,"absent":0,"late":1,"leave":0,"hours":178},{"name":"Rohan Desai","role":"Warehouse","present":16,"absent":3,"late":3,"leave":0,"hours":141},{"name":"Anita Rao","role":"Sales","present":18,"absent":0,"late":0,"leave":4,"hours":150},{"name":"Imran Shaikh","role":"Dispatch","present":20,"absent":1,"late":1,"leave":0,"hours":169}]'></bef-attendance-report>
+```
+
+## Audit log with detail panel (audit-log-detail)
+List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field.
+```html
+<bef-audit-log-detail class="w-full max-w-4xl" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","ip":"10.0.4.21","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"},{"field":"Approved by","from":"Pending","to":"Kabir Shah"}]},{"id":"2","actor":"Unknown","action":"login","target":"Admin console, 3rd wrong password","at":"~now-72m","ip":"203.0.113.9","status":"failed"},{"id":"3","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-3h","ip":"10.0.4.18","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"4","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-5h","ip":"10.0.4.21"},{"id":"5","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-20h","ip":"10.0.7.5"},{"id":"6","actor":"Rohan Das","action":"deleted","target":"Draft offer letter v1","at":"~now-30h","ip":"10.0.4.33"},{"id":"7","actor":"Aarav Mehta","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.2","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log-detail>
+```
+
+## Audit log with filters (audit-log-pro)
+The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export.
+```html
+<bef-audit-log-pro class="w-full max-w-5xl" :entries='[{"id":"0","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-24m","ip":"10.0.4.10","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"1","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-4h","ip":"10.0.4.11","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"2","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-8h","ip":"10.0.4.12"},{"id":"3","actor":"Rohan Das","action":"viewed","target":"Payroll, October","at":"~now-12h","ip":"10.0.4.13"},{"id":"4","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-15h","ip":"203.0.113.9","status":"failed"},{"id":"5","actor":"Meera Iyer","action":"updated","target":"Leave policy 2026","at":"~now-19h","ip":"10.0.4.10","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"6","actor":"Isha Nair","action":"updated","target":"Salary structure, Engineering","at":"~now-23h","ip":"10.0.4.11","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"7","actor":"Kabir Shah","action":"created","target":"Employee EMP-0412","at":"~now-26h","ip":"10.0.4.12","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"8","actor":"Rohan Das","action":"exported","target":"Payroll report, September","at":"~now-30h","ip":"10.0.4.13"},{"id":"9","actor":"Aarav Mehta","action":"viewed","target":"Payroll, October","at":"~now-34h","ip":"10.0.4.14"},{"id":"10","actor":"Meera Iyer","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.10"},{"id":"11","actor":"Isha Nair","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.11","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"12","actor":"Kabir Shah","action":"updated","target":"Salary structure, Engineering","at":"~now-2d","ip":"10.0.4.12","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"13","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":"~now-2d","ip":"203.0.113.9","status":"failed"},{"id":"14","actor":"Aarav Mehta","action":"exported","target":"Payroll report, September","at":"~now-2d","ip":"10.0.4.14"},{"id":"15","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-2d","ip":"10.0.4.10"},{"id":"16","actor":"Isha Nair","action":"deleted","target":"Draft offer letter v1","at":"~now-2d","ip":"10.0.4.11"},{"id":"17","actor":"Kabir Shah","action":"updated","target":"Leave policy 2026","at":"~now-3d","ip":"10.0.4.12","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]},{"id":"18","actor":"Rohan Das","action":"updated","target":"Salary structure, Engineering","at":"~now-3d","ip":"10.0.4.13","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"19","actor":"Aarav Mehta","action":"created","target":"Employee EMP-0412","at":"~now-3d","ip":"10.0.4.14","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"20","actor":"Meera Iyer","action":"exported","target":"Payroll report, September","at":1797771131845,"ip":"10.0.4.10"},{"id":"21","actor":"Isha Nair","action":"viewed","target":"Payroll, October","at":1797757811845,"ip":"10.0.4.11"},{"id":"22","actor":"Unknown","action":"login","target":"Admin console, wrong password","at":1797744491845,"ip":"203.0.113.9","status":"failed"},{"id":"23","actor":"Rohan Das","action":"updated","target":"Leave policy 2026","at":1797731171845,"ip":"10.0.4.13","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log-pro>
+```
+
+## Audit log, terminal (audit-log-terminal)
+Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red.
+```html
+<bef-audit-log-terminal class="w-full max-w-4xl" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","ip":"10.0.4.21","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"},{"field":"Approved by","from":"Pending","to":"Kabir Shah"}]},{"id":"2","actor":"Unknown","action":"login","target":"Admin console, 3rd wrong password","at":"~now-72m","ip":"203.0.113.9","status":"failed"},{"id":"3","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-3h","ip":"10.0.4.18","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"4","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-5h","ip":"10.0.4.21"},{"id":"5","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-20h","ip":"10.0.7.5"},{"id":"6","actor":"Rohan Das","action":"deleted","target":"Draft offer letter v1","at":"~now-30h","ip":"10.0.4.33"},{"id":"7","actor":"Aarav Mehta","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.2","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log-terminal>
+```
+
 ## Audit log (audit-log)
 Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top.
 ```html
-<bef-audit-log class="w-full max-w-xl" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","ip":"10.0.4.21","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"},{"field":"Effective from","from":"","to":"01 Nov 2026"}]},{"id":"2","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-3h","ip":"10.0.4.18","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"3","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-20h","ip":"10.0.7.5"},{"id":"4","actor":"Rohan Das","action":"deleted","target":"Draft offer letter v1","at":"~now-30h","ip":"10.0.4.33"},{"id":"5","actor":"Aarav Mehta","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.2","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log>
+<bef-audit-log class="w-full max-w-4xl" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","ip":"10.0.4.21","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"},{"field":"Effective from","from":"","to":"01 Nov 2026"},{"field":"Approved by","from":"Pending","to":"Kabir Shah"}]},{"id":"6","actor":"Unknown (sign-in)","action":"login","target":"Admin console, 3rd wrong password","at":"~now-72m","ip":"203.0.113.9","status":"failed"},{"id":"2","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-3h","ip":"10.0.4.18","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"3","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-20h","ip":"10.0.7.5"},{"id":"4","actor":"Rohan Das","action":"deleted","target":"Draft offer letter v1","at":"~now-30h","ip":"10.0.4.33"},{"id":"5","actor":"Aarav Mehta","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.2","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-log>
+```
+
+## Record history (audit-record-history)
+The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time.
+```html
+<bef-audit-record-history class="w-full max-w-lg" title="Salary structure, Engineering" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"}]},{"id":"2","actor":"Kabir Shah","action":"approved","target":"Salary structure, Engineering","at":"~now-26h","changes":[{"field":"Status","from":"Pending","to":"Approved"}]},{"id":"3","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":1797750971853,"changes":[{"field":"Basic","from":"₹55,000","to":"₹60,000"},{"field":"Status","from":"Approved","to":"Pending"}]},{"id":"4","actor":"Isha Nair","action":"created","target":"Salary structure, Engineering","at":1796598971853,"changes":[{"field":"Basic","to":"₹55,000"},{"field":"HRA","to":"₹22,000"},{"field":"Status","to":"Approved"}]}]'></bef-audit-record-history>
+```
+
+## Audit report (audit-report)
+Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first.
+```html
+<bef-audit-report organization="Kiran Foods Pvt Ltd" title="Internal audit report" period="Procurement, FY 2025-26" number="IA-2026-04" generated="12 Nov 2026" auditor="Internal Audit" scope="Purchase orders above 50,000 rupees raised between April 2025 and March 2026, and the approvals and payments that followed." opinion="Satisfactory, with exceptions" :findings='[{"ref":"F-01","title":"Orders split to stay under the approval limit","severity":"major","detail":"Nine orders to one supplier were each just under 50,000 rupees within two weeks, avoiding second approval.","recommendation":"Total orders per supplier per month and approve on the total.","where":"Purchasing, Jan to Feb 2026"},{"ref":"F-02","title":"Vendor bank details changed without a check","severity":"critical","detail":"Two vendors changed bank accounts by email and were paid the same week with no call-back.","recommendation":"Confirm every bank change by phone with a known contact before paying.","where":"Accounts payable"},{"ref":"F-03","title":"Three quotes missing on two large orders","severity":"minor","detail":"Policy asks for three quotes above 2 lakh rupees. Two orders had one."},{"ref":"F-04","title":"Approval emails are not filed with the order","severity":"note","detail":"Approvals exist but are hard to find. Attach them to the order record."}]'></bef-audit-report>
+```
+
+## Audit timeline (audit-timeline)
+Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box.
+```html
+<bef-audit-timeline class="w-full max-w-xl" :entries='[{"id":"1","actor":"Meera Iyer","action":"updated","target":"Salary structure, Engineering","at":"~now-30m","ip":"10.0.4.21","changes":[{"field":"Basic","from":"₹60,000","to":"₹64,000"},{"field":"HRA","from":"₹24,000","to":"₹25,600"},{"field":"Approved by","from":"Pending","to":"Kabir Shah"}]},{"id":"2","actor":"Unknown","action":"login","target":"Admin console, 3rd wrong password","at":"~now-72m","ip":"203.0.113.9","status":"failed"},{"id":"3","actor":"Isha Nair","action":"created","target":"Employee EMP-0412","at":"~now-3h","ip":"10.0.4.18","changes":[{"field":"Name","to":"Ananya Kulkarni"},{"field":"Department","to":"Engineering"}]},{"id":"4","actor":"Meera Iyer","action":"viewed","target":"Payroll, October","at":"~now-5h","ip":"10.0.4.21"},{"id":"5","actor":"Kabir Shah","action":"exported","target":"Payroll report, September","at":"~now-20h","ip":"10.0.7.5"},{"id":"6","actor":"Rohan Das","action":"deleted","target":"Draft offer letter v1","at":"~now-30h","ip":"10.0.4.33"},{"id":"7","actor":"Aarav Mehta","action":"updated","target":"Leave policy 2026","at":"~now-2d","ip":"10.0.4.2","changes":[{"field":"Carry-forward cap","from":"10 days","to":"12 days"}]}]'></bef-audit-timeline>
 ```
 
 ## Autocomplete (autocomplete)
@@ -329,6 +371,12 @@ Status pill with semantic colors and an optional dot.
   <bef-badge variant="danger" dot>Rejected</bef-badge>
   <bef-badge variant="info"><bef-check-icon></bef-check-icon> Verified</bef-badge>
 </div>
+```
+
+## Balance sheet (balance-sheet)
+Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances.
+```html
+<bef-balance-sheet organization="Kiran Foods Pvt Ltd" title="Balance sheet" period="As at 30 September 2026" number="FS-BS-Q2" generated="8 Oct 2026" :assets='[{"title":"Current assets","lines":[{"label":"Cash and bank","amount":6200000},{"label":"Receivables","amount":4100000},{"label":"Inventory","amount":3850000}]},{"title":"Fixed assets","lines":[{"label":"Plant and machinery","amount":9400000},{"label":"Vehicles","amount":2100000},{"label":"Less depreciation","amount":-3300000}]}]' :liabilities='[{"title":"Current liabilities","lines":[{"label":"Payables","amount":3600000},{"label":"GST payable","amount":520000}]},{"title":"Long-term liabilities","lines":[{"label":"Term loan","amount":6000000}]}]' :equity='[{"title":"Owners equity","lines":[{"label":"Share capital","amount":5000000},{"label":"Retained earnings","amount":7230000}]}]'></bef-balance-sheet>
 ```
 
 ## Banner (banner)
@@ -529,6 +577,12 @@ Trail of parent pages.
 <bef-breadcrumb :items='[{"label":"People","href":"#"},{"label":"Employees","href":"#"},{"label":"Aarav Mehta"}]'></bef-breadcrumb>
 ```
 
+## Budget bars (budget-bars)
+Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar.
+```html
+<bef-budget-bars class="w-[36rem] max-w-full" :items='[{"label":"Space booking","spent":70000,"budget":3650000},{"label":"Stall design","spent":10000,"budget":111000},{"label":"Local travel","spent":100000,"budget":111000},{"label":"Banner design","spent":112000,"budget":111000},{"label":"Gifting","spent":170000,"budget":111000},{"label":"Machine transportation","spent":111111,"budget":10000},{"label":"Travel","spent":10000000,"budget":111000}]'></bef-budget-bars>
+```
+
 ## Bullet chart (bullet-chart)
 A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll.
 ```html
@@ -638,6 +692,12 @@ Scroll-snap slides with arrows and animated dots.
 A select with a column per level for nested choices like country, state, city. Keyboard friendly; gives the full path.
 ```html
 <bef-cascader :options='[{"value":"in","label":"India","children":[{"value":"mh","label":"Maharashtra","children":[{"value":"mum","label":"Mumbai"},{"value":"pun","label":"Pune"},{"value":"nag","label":"Nagpur"}]},{"value":"ka","label":"Karnataka","children":[{"value":"blr","label":"Bengaluru"},{"value":"mys","label":"Mysuru"}]},{"value":"dl","label":"Delhi","children":[{"value":"ndl","label":"New Delhi"}]}]},{"value":"us","label":"United States","children":[{"value":"ca","label":"California","children":[{"value":"sf","label":"San Francisco"},{"value":"la","label":"Los Angeles"}]},{"value":"ny","label":"New York","children":[{"value":"nyc","label":"New York City"}]}]},{"value":"sg","label":"Singapore"}]' :value='["in","mh","pun"]' placeholder="Country / state / city" emit="change"></bef-cascader>
+```
+
+## Challenge tracker (challenge-tracker)
+A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo.
+```html
+<bef-challenge-tracker title="No-spend month" :days='["kept","kept","kept","kept","missed","kept","kept","kept","kept","kept","kept","kept","kept","kept","kept","kept",null,null,null,null,null,null,null,null,null,null,null,null,null,null]' :today="17" :saved-per-day="450"></bef-challenge-tracker>
 ```
 
 ## Changelog (changelog)
@@ -943,7 +1003,7 @@ Copies text and morphs to a check.
 ## Countdown (countdown)
 Live countdown with flipping digits.
 ```html
-<bef-countdown :to="1792262196495"></bef-countdown>
+<bef-countdown :to="1798312572061"></bef-countdown>
 ```
 
 ## Coupon input (coupon-input)
@@ -1149,6 +1209,22 @@ Label and value pairs for a details panel, in one to three columns, optionally w
 <bef-description-list class="w-full max-w-xl" :columns="2" bordered :items='[{"label":"Customer","value":"Northwind Traders"},{"label":"Status","value":"<bef-badge variant=\"success\" dot>Active</bef-badge>"},{"label":"Plan","value":"Business, yearly"},{"label":"Renews on","value":"14 Jan 2027"},{"label":"Billing email","value":"accounts@northwind.in"},{"label":"GSTIN","value":"29ABCDE1234F1Z5"},{"label":"Notes","value":"Wants invoices sent to two people, reminder 7 days before renewal.","wide":true}]'></bef-description-list>
 ```
 
+## Desk kit (desk-kit)
+Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial.
+```html
+<div class="grid w-full max-w-3xl gap-3">
+  <bef-desk-header title="Good morning" summary="Demo figures"></bef-desk-header>
+  <div class="grid gap-3 sm:grid-cols-2">
+    <bef-stat-tile hero label="Orders this week" value="248" note="31 more than last week" :trend="[21,28,25,34,31,44,41]"></bef-stat-tile>
+    <bef-stat-tile label="Returns" value="9" note="3 waiting for pickup" :trend="[4,2,3,1,2,2,1]"></bef-stat-tile>
+  </div>
+  <div class="grid items-center gap-3 sm:grid-cols-[1fr_auto]">
+    <bef-capsule-bars label="Orders by day" :data='[{"label":"Mon","value":31,"pending":false},{"label":"Tue","value":28,"pending":false},{"label":"Wed","value":40,"pending":false},{"label":"Thu","value":34,"pending":false},{"label":"Fri","value":52,"pending":false},{"label":"Sat","value":41,"pending":false},{"label":"Sun","value":0,"pending":true}]' :highlight="4"></bef-capsule-bars>
+    <bef-tick-dial :value="72" label="of target" display="72%"></bef-tick-dial>
+  </div>
+</div>
+```
+
 ## Dialog and Sheet (dialog)
 Centered modal and edge-docked sheet on Radix Dialog.
 ```html
@@ -1332,12 +1408,18 @@ Test questions run against several models or prompt versions side by side: pass 
 ## Event calendar (event-calendar)
 Month view with events on their days, multi-day spans, +n more overflow, locale-aware names and RTL arrows.
 ```html
-<bef-event-calendar class="w-full" :events='[{"id":"1","title":"Sprint planning","start":"~2026-10-02T18:30:00.000Z","tone":"primary"},{"id":"2","title":"Diwali break","start":"~2026-10-08T18:30:00.000Z","end":"~now-3d","tone":"warning"},{"id":"3","title":"Payroll run","start":"~now+4h","tone":"success"},{"id":"4","title":"Design review","start":"~now+4h","tone":"primary"},{"id":"5","title":"Offsite","start":"~now+4h","end":"~now+28h","tone":"muted"},{"id":"6","title":"1:1 with Meera","start":"~now+4h","tone":"primary"},{"id":"7","title":"Audit deadline","start":"~2026-10-23T18:30:00.000Z","tone":"destructive"}]' :week-starts-on="1" id="g1"></bef-event-calendar>
+<bef-event-calendar class="w-full" :events='[{"id":"1","title":"Sprint planning","start":"~2026-12-02T18:30:00.000Z","tone":"primary"},{"id":"2","title":"Diwali break","start":"~2026-12-08T18:30:00.000Z","end":"~2026-12-11T18:30:00.000Z","tone":"warning"},{"id":"3","title":"Payroll run","start":"~2026-12-14T18:30:00.000Z","tone":"success"},{"id":"4","title":"Design review","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"5","title":"Offsite","start":"~2026-12-14T18:30:00.000Z","end":"~2026-12-15T18:30:00.000Z","tone":"muted"},{"id":"6","title":"1:1 with Meera","start":"~2026-12-14T18:30:00.000Z","tone":"primary"},{"id":"7","title":"Audit deadline","start":"~now+3h","tone":"destructive"}]' :week-starts-on="1" id="g1"></bef-event-calendar>
 <script type="module">
 document.getElementById("g1").props = {
   onEventClick: (e) => befui.toast.info(e.title),
 };
 </script>
+```
+
+## Expense report (expense-report)
+Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category.
+```html
+<bef-expense-report organization="Kiran Foods Pvt Ltd" title="Expense claim" period="Pune trip, 12 to 14 October 2026" number="EXP-0412" generated="16 Oct 2026" :employee='{"name":"Rohan Desai","id":"KF-0231","department":"Sales"}' :advance="5000" :lines='[{"date":"12 Oct","category":"Travel","description":"Train, Mumbai to Pune","amount":1450},{"date":"12 Oct","category":"Hotel","description":"Two nights, Hotel Sapphire","amount":6800},{"date":"13 Oct","category":"Meals","description":"Client dinner, four people","amount":3200},{"date":"13 Oct","category":"Local travel","description":"Cabs, three rides","amount":1180,"receipt":false},{"date":"14 Oct","category":"Travel","description":"Train, Pune to Mumbai","amount":1450}]'></bef-expense-report>
 ```
 
 ## Floating action button (fab)
@@ -1378,6 +1460,12 @@ document.getElementById("g2").props = {
 Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled.
 ```html
 <bef-feature-flag-table class="w-[44rem] max-w-full" :flags='[{"key":"new-checkout","name":"New checkout","description":"One-page checkout","enabled":true,"rollout":25,"environments":["Production","Staging"],"owner":"Payments"},{"key":"ai-search","name":"AI search","description":"Semantic results","enabled":true,"rollout":100,"environments":["Staging"],"owner":"Search"},{"key":"dark-mode","name":"Dark mode","enabled":false,"rollout":0,"environments":["Production"],"owner":"Design"},{"key":"bulk-export","name":"Bulk export","description":"CSV of everything","enabled":true,"rollout":50,"environments":["Production"],"owner":"Data"}]' emit="change"></bef-feature-flag-table>
+```
+
+## Feedback report (feedback-report)
+Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary.
+```html
+<bef-feedback-report organization="Kiran Foods Pvt Ltd" title="Customer feedback report" period="October 2026" number="CF-2026-10" generated="3 Nov 2026" :ratings="[64,98,210,612,1043]" :previous-average="4.18" :nps="46" :themes='[{"theme":"Freshness and taste","mentions":482,"rating":4.7,"quote":"The groundnut oil smells like it was pressed this week."},{"theme":"Delivery time","mentions":391,"rating":3.4,"quote":"Good product but it came three days after the promised date."},{"theme":"Packaging","mentions":204,"rating":3.9},{"theme":"Customer support","mentions":118,"rating":2.8,"quote":"Nobody replied to my refund email for a week."}]' summary="Product quality is the reason people rate us highly. Delivery speed and support replies are the two themes pulling the average down, and both are fixable."></bef-feedback-report>
 ```
 
 ## File manager (file-manager)
@@ -1488,6 +1576,16 @@ Field, operator and value rows that all must match, like the Notion or Linear fi
 </script>
 ```
 
+## Floating shell (floating-shell)
+Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer.
+```html
+<bef-floating-shell class="max-w-4xl overflow-hidden rounded-xl border" :brand='{"name":"Northwind","tagline":"Workspace","mark":"<bef-home-icon></bef-home-icon>"}' value="overview" :groups='[{"label":"Menu","items":[{"id":"overview","label":"Overview","icon":"<bef-grid-icon></bef-grid-icon>"},{"id":"people","label":"People","icon":"<bef-users-icon></bef-users-icon>","badge":3},{"id":"money","label":"Money","icon":"<bef-wallet-icon></bef-wallet-icon>"}]}]' emit="change">
+  <bef-glass-panel title="Your page goes here" note="Showing overview">
+    <p class="text-sm text-muted-foreground">Put your cards and tables inside the frame.</p>
+  </bef-glass-panel>
+</bef-floating-shell>
+```
+
 ## Forecast chart (forecast-chart)
 Solid line for what happened, dashed line inside a shaded band for what is expected. The band is the likely range.
 ```html
@@ -1567,7 +1665,7 @@ Conversion funnel with a bar per stage and the step-to-step rate.
 ## Gantt chart (gantt)
 Schedule view with a bar per task, progress fill, weekend shading and a today line.
 ```html
-<bef-gantt :tasks='[{"id":"1","name":"Discovery","owner":"Isha Nair","start":"2026-10-04","end":"2026-10-10","progress":100,"tone":"success"},{"id":"2","name":"Design system","owner":"Diya Rao","start":"2026-10-08","end":"2026-10-17","progress":70,"tone":"info"},{"id":"3","name":"Backend APIs","owner":"Rohan Das","start":"2026-10-11","end":"2026-10-23","progress":40},{"id":"4","name":"Frontend build","owner":"Aarav Mehta","start":"2026-10-15","end":"2026-10-28","progress":10},{"id":"5","name":"QA and fixes","owner":"Vikram Joshi","start":"2026-10-24","end":"2026-11-01","progress":0,"tone":"warning"},{"id":"6","name":"Launch","owner":"Meera Iyer","start":"2026-11-02","end":"2026-11-04","progress":0,"tone":"danger"}]'></bef-gantt>
+<bef-gantt :tasks='[{"id":"1","name":"Discovery","owner":"Isha Nair","start":"2026-12-13","end":"2026-12-19","progress":100,"tone":"success"},{"id":"2","name":"Design system","owner":"Diya Rao","start":"2026-12-17","end":"2026-12-26","progress":70,"tone":"info"},{"id":"3","name":"Backend APIs","owner":"Rohan Das","start":"2026-12-20","end":"2027-01-01","progress":40},{"id":"4","name":"Frontend build","owner":"Aarav Mehta","start":"2026-12-24","end":"2027-01-06","progress":10},{"id":"5","name":"QA and fixes","owner":"Vikram Joshi","start":"2027-01-02","end":"2027-01-10","progress":0,"tone":"warning"},{"id":"6","name":"Launch","owner":"Meera Iyer","start":"2027-01-11","end":"2027-01-13","progress":0,"tone":"danger"}]'></bef-gantt>
 ```
 
 ## Gauge (gauge)
@@ -1596,6 +1694,12 @@ document.getElementById("g1").props = {
 </script>
 ```
 
+## Health vitals (health-vitals)
+Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter.
+```html
+<bef-health-vitals :heart-rate="[64,66,63,70,78,74,69,65,62,64,71,68,63]" updated-at="Demo readings, last at 09:40" :readings='[{"label":"Blood oxygen","value":"98","unit":"%"},{"label":"Blood pressure","value":"118/76","unit":"mmHg"},{"label":"Sleep","value":"6h 30m","note":"Last night"},{"label":"Steps","value":"2,140","note":"Goal 6,000"}]' :water="5" emit="water-change"></bef-health-vitals>
+```
+
 ## Heat calendar (heat-calendar)
 One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select.
 ```html
@@ -1611,6 +1715,28 @@ document.getElementById("g1").props = {
 Contribution-style grid for daily activity. Cells pop in column by column.
 ```html
 <bef-heatmap :values="[0,11,0,6,4,5,7,0,3,6,11,9,0,11,9,5,11,5,7,3,9,0,7,5,0,3,5,0,0,5,11,8,3,5,0,0,11,11,5,9,7,11,0,2,8,9,3,6,0,0,3,0,9,6,4,10,0,2,3,0,0,0,9,0,0,0,7,2,4,0,0,6,0,0,0,7,0,8,0,0,8,5,0,0,0,4,5,4,5,11,9,0,6,8,9,9,11,0,0,5,3,11,0,0,0,10,4,6,8,11,2,7,0,0,5,5,5,10,0,11,3,9,11,0,0,8,0,2,11,3,5,9,9,0,6,9,0,9,9,0,0,9,9,10,0,8,10,11,7,5,10,0,0,8,0,10,11,6,3,3,10,0,0,6,0,5,8,8,0,8,0,8,10,9,0,7,0,4,11,4,11,0]" unit="check-ins"></bef-heatmap>
+```
+
+## Hierarchy (hierarchy)
+Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.
+```html
+<bef-hierarchy class="w-[26rem] max-w-full" aria-label="Departments" :nodes='[{"id":"co","label":"Northwind Retail","description":"Meera Iyer, CEO","icon":"<bef-building-icon></bef-building-icon>","value":3,"children":[{"id":"eng","label":"Engineering","description":"Aarav Mehta","icon":"<bef-layers-icon></bef-layers-icon>","value":2,"children":[{"id":"platform","label":"Platform","description":"Rohan Das","value":4,"children":[{"id":"infra","label":"Infrastructure","value":6},{"id":"security","label":"Security","value":3}]},{"id":"mobile","label":"Mobile apps","description":"Diya Rao","value":9},{"id":"qa","label":"Quality","value":5}]},{"id":"ops","label":"Operations","description":"Kabir Shah","icon":"<bef-briefcase-icon></bef-briefcase-icon>","value":4,"children":[{"id":"warehouse","label":"Warehouse","value":22},{"id":"support","label":"Customer support","value":14}]},{"id":"people","label":"People","description":"Isha Nair","icon":"<bef-users-icon></bef-users-icon>","value":6},{"id":"finance","label":"Finance","description":"Nikhil Patil","icon":"<bef-wallet-icon></bef-wallet-icon>","value":7}]}]' selected="security" :default-expanded="2" searchable search-placeholder="Search departments" value-label="people" emit="select"></bef-hierarchy>
+<script type="module">
+  const tree = document.querySelector('bef-hierarchy');
+  const nodes = JSON.parse(tree.getAttribute(':nodes'));
+  const find = (list, id) => list.reduce((hit, n) => hit ?? (n.id === id ? n : find(n.children ?? [], id)), undefined);
+  // actions returns markup, so clicks are caught on the tree
+  tree.props = { actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
+  tree.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-add]')?.dataset.add;
+    if (!id) return;
+    const parent = find(nodes, id);
+    const child = { id: `${id}-${(parent.children?.length ?? 0) + 1}`, label: 'New sub-department', value: 0 };
+    parent.children = [...(parent.children ?? []), child];
+    tree.setAttribute(':nodes', JSON.stringify(nodes));
+    tree.setAttribute(':selected', JSON.stringify(child.id));
+  });
+</script>
 ```
 
 ## Histogram chart (histogram-chart)
@@ -1675,6 +1801,32 @@ Lightbox with arrows, click to zoom and keyboard control.
 <bef-image-viewer :images='[{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22300%22%20r%3D%22190%22%20fill%3D%22%234338ca%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22420%22%20width%3D%22520%22%20height%3D%22220%22%20rx%3D%2224%22%20fill%3D%22%234338ca%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20fill%3D%22%234338ca%22%3EOffice%20floor%20plan%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Office floor plan"},{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23fce7f3%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22300%22%20r%3D%22190%22%20fill%3D%22%23be185d%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22420%22%20width%3D%22520%22%20height%3D%22220%22%20rx%3D%2224%22%20fill%3D%22%23be185d%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20fill%3D%22%23be185d%22%3EBrand%20moodboard%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Brand moodboard"},{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23dcfce7%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22300%22%20r%3D%22190%22%20fill%3D%22%2315803d%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22420%22%20width%3D%22520%22%20height%3D%22220%22%20rx%3D%2224%22%20fill%3D%22%2315803d%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20fill%3D%22%2315803d%22%3EEvent%20photos%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Event photos"},{"src":"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%23fef3c7%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22300%22%20r%3D%22190%22%20fill%3D%22%23b45309%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22420%22%20width%3D%22520%22%20height%3D%22220%22%20rx%3D%2224%22%20fill%3D%22%23b45309%22%20opacity%3D%22.55%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2256%22%20fill%3D%22%23b45309%22%3EProduct%20shots%3C%2Ftext%3E%3C%2Fsvg%3E","alt":"Product shots"}]' emit="index-change"></bef-image-viewer>
 ```
 
+## Incident report (incident-report)
+Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners.
+```html
+<bef-incident-report organization="Kiran Foods Pvt Ltd" title="Checkout returned errors" period="12 November 2026" number="INC-218" generated="14 Nov 2026" severity="SEV2" :facts='[{"label":"Duration","value":"45 minutes"},{"label":"Detected by","value":"Error rate alert"},{"label":"Incident lead","value":"Imran Shaikh"}]' impact="About 8% of card payments failed between 14:02 and 14:47 UTC. No orders were lost; most customers retried and paid." cause="A config change lowered the database connection pool limit. Under evening traffic the pool ran out and requests timed out. The change was reviewed but the limit was not part of the review checklist." :timeline='[{"time":"14:02","text":"Error rate alert fires and the on-call engineer is paged."},{"time":"14:11","text":"Last deploy rolled back. Errors continue."},{"time":"14:19","text":"Pool exhaustion found in the database metrics."},{"time":"14:47","text":"Pool limit restored and errors return to normal."}]' :actions='[{"action":"Add pool limits to the config review checklist","owner":"Imran Shaikh","due":"20 Nov","done":true},{"action":"Alert on pool usage above 80%","owner":"Meera Joshi","due":"27 Nov"},{"action":"Load test checkout at twice evening peak","owner":"Rohan Desai","due":"4 Dec"}]'></bef-incident-report>
+```
+
+## Income statement (income-statement)
+Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets.
+```html
+<bef-income-statement organization="Kiran Foods Pvt Ltd" title="Income statement" period="Quarter ended 30 September 2026" number="FS-Q2" generated="8 Oct 2026" previous-label="Last quarter" :income='[{"title":"Sales","lines":[{"label":"Retail","amount":9200000,"previous":8400000},{"label":"Wholesale","amount":5100000,"previous":5300000}]},{"title":"Other income","lines":[{"label":"Interest","amount":140000,"previous":120000}]}]' :expenses='[{"title":"Cost of goods","lines":[{"label":"Raw material","amount":7300000,"previous":6900000},{"label":"Packaging","amount":820000,"previous":790000}]},{"title":"Operating","lines":[{"label":"Salaries","amount":3100000,"previous":3000000},{"label":"Rent and utilities","amount":640000,"previous":640000},{"label":"Marketing","amount":910000,"previous":540000}]}]' notes="Marketing was up because of the festival campaign. Wholesale fell after two distributors paused orders."></bef-income-statement>
+```
+
+## India map (india-map)
+India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state.
+```html
+<div class="grid w-full gap-4">
+  <bef-segmented value="bar" :options='[{"value":"bar","label":"Bars"},{"value":"pin","label":"Pins"}]' class="justify-self-start" emit="value-change"></bef-segmented>
+  <bef-india-map :data='[{"id":"M1","label":"M1 (Maharashtra + Goa)","value":19280},{"id":"South","value":34210},{"id":"Delhi","value":11380},{"id":"Gujarat","value":8240},{"id":"Uttar Pradesh","value":7610},{"id":"West Bengal","value":4120},{"id":"Rajasthan","value":3560},{"id":"Punjab","value":2480},{"id":"Assam","value":1390}]' :groups='{"M1":["Maharashtra","Goa"],"South":["Karnataka","Tamil Nadu","Kerala","Telangana","Andhra Pradesh"]}' marker="bar" id="g1"></bef-india-map>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  format: (n) => `${n.toLocaleString("en-IN")} orders`,
+};
+</script>
+```
+
 ## Inline edit (inline-edit)
 Text that becomes a field on click. Enter saves, Escape cancels.
 ```html
@@ -1728,6 +1880,12 @@ Text input and textarea with icon, trailing slot, and invalid state.
 </div>
 ```
 
+## Inspection report (inspection-report)
+Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check.
+```html
+<bef-inspection-report title="Monthly fire and safety inspection" number="FS-2026-11" site="Kiran Foods warehouse, Bhiwandi, Unit 3" date="14 November 2026" inspector="Imran Shaikh" :sections='[{"title":"Fire safety","items":[{"check":"Extinguishers in date and sealed","result":"pass"},{"check":"Exit routes clear","result":"fail","note":"Pallets stacked in front of the east exit."},{"check":"Alarm test completed","result":"pass"},{"check":"Sprinkler valves open","result":"na"}]},{"title":"Electrical","items":[{"check":"Panels closed and labelled","result":"pass"},{"check":"No exposed or taped cables","result":"fail","note":"Taped extension lead near the packing bench."},{"check":"Earthing test within 12 months","result":"pass"}]},{"title":"Storage","items":[{"check":"Racks within load rating","result":"pass"},{"check":"Stacks no higher than 1.8 m","result":"pass"},{"check":"Chemicals kept apart from food stock","result":"pass"}]},{"title":"People","items":[{"check":"First aid box stocked","result":"pass"},{"check":"Drill held this quarter","result":"pass"}]}]'></bef-inspection-report>
+```
+
 ## Invoice (invoice)
 Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines.
 ```html
@@ -1773,6 +1931,12 @@ A row of headline numbers sharing one border with dividers between them, with ch
 Environment variables or headers as key and value rows: values hidden until shown, duplicate keys flagged, and paste a .env file to fill many rows.
 ```html
 <bef-kv-editor class="w-[38rem] max-w-full" :pairs='[{"key":"DATABASE_URL","value":"postgres://app:s3cret@db.acme.co/prod"},{"key":"STRIPE_KEY","value":"sk_live_51Hxyz"},{"key":"LOG_LEVEL","value":"info"}]' emit="change"></bef-kv-editor>
+```
+
+## Lab report (lab-report)
+Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range.
+```html
+<bef-lab-report lab="Sahyadri Diagnostics" :patient='{"name":"Meera Joshi","age":"34 years","sex":"Female","id":"SD-558210"}' :sample='{"collected":"14 Nov 2026, 07:40","reported":"14 Nov 2026, 13:15","doctor":"Dr. A. Kulkarni","type":"Blood"}' :results='[{"group":"Complete blood count","name":"Haemoglobin","value":10.8,"unit":"g/dL","low":12,"high":15.5},{"group":"Complete blood count","name":"White cells","value":7.2,"unit":"10³/µL","low":4,"high":11},{"group":"Complete blood count","name":"Platelets","value":268,"unit":"10³/µL","low":150,"high":410},{"group":"Lipid profile","name":"Total cholesterol","value":214,"unit":"mg/dL","low":125,"high":200},{"group":"Lipid profile","name":"HDL","value":52,"unit":"mg/dL","low":40,"high":60},{"group":"Thyroid","name":"TSH","value":2.4,"unit":"mIU/L","low":0.4,"high":4}]' note="Results are for the sample received. Please read them with your doctor along with symptoms and history."></bef-lab-report>
 ```
 
 ## Label and Field (label)
@@ -1913,6 +2077,22 @@ Terminal-style log pane: coloured levels with counts as filters, search with mar
 <bef-log-viewer class="w-[44rem] max-w-full" :lines='[{"time":"10:42:01","level":"info","source":"api","message":"Server listening on :8080"},{"time":"10:42:03","level":"debug","source":"db","message":"Pool opened with 10 connections"},{"time":"10:42:09","level":"info","source":"api","message":"GET /orders 200 42ms"},{"time":"10:42:11","level":"warn","source":"cache","message":"Redis latency 310ms, above the 200ms budget"},{"time":"10:42:14","level":"info","source":"api","message":"POST /orders 201 118ms"},{"time":"10:42:20","level":"error","source":"payments","message":"Charge failed for order 4471: card_declined"},{"time":"10:42:20","level":"warn","source":"payments","message":"Retrying charge in 30s (attempt 2 of 3)"},{"time":"10:42:31","level":"info","source":"api","message":"GET /orders/4471 200 31ms"},{"time":"10:42:50","level":"debug","source":"queue","message":"Worker picked job email.receipt"},{"time":"10:42:51","level":"error","source":"mailer","message":"SMTP timeout after 5000ms"},{"time":"10:43:02","level":"info","source":"api","message":"GET /health 200 2ms"}]' :height="260"></bef-log-viewer>
 ```
 
+## Login pass (login-pass)
+A full sign-in screen with an entry pass that fills in from the email and gets stamped. Domain typo hint, Caps Lock warning, loading, refused and signed-in states.
+```html
+<bef-login-pass class="min-h-[36rem] max-w-4xl overflow-hidden rounded-xl border" id="g1"></bef-login-pass>
+<script type="module">
+document.getElementById("g1").props = {
+  onForgotPassword: () => {
+      },
+  onSignIn: async ({ password }) => {
+        await new Promise((r) => setTimeout(r, 900));
+        if (password.length < 8) throw new Error("That email and password do not match. For this demo, use 8 or more characters.");
+      },
+};
+</script>
+```
+
 ## Lollipop chart (lollipop-chart)
 A bar chart as a thin stick with a dot on the end, sorted largest first. Lighter than bars when there are many items.
 ```html
@@ -1994,7 +2174,16 @@ document.getElementById("g1").props = {
 ## Media player (media-player)
 Video or audio player with themed controls: play, seek, time, mute and fullscreen.
 ```html
-<bef-media-player class="w-96 max-w-full" type="audio" title="Morning chime" src="blob:nodedata:127c014e-5b01-4bc8-a491-fc2f527326db"></bef-media-player>
+<bef-media-player class="w-96 max-w-full" type="audio" title="Morning chime" src=""></bef-media-player>
+<script type="module">
+  // a few seconds of a soft tone made in the page, so the demo needs no file: use your own mp3 or mp4 URL in src
+  const rate = 8000, n = 12 * rate, buf = new DataView(new ArrayBuffer(44 + n * 2));
+  const text = (at, s) => [...s].forEach((c, i) => buf.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); buf.setUint32(4, 36 + n * 2, true); text(8, 'WAVEfmt '); buf.setUint32(16, 16, true); buf.setUint16(20, 1, true); buf.setUint16(22, 1, true);
+  buf.setUint32(24, rate, true); buf.setUint32(28, rate * 2, true); buf.setUint16(32, 2, true); buf.setUint16(34, 16, true); text(36, 'data'); buf.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) buf.setInt16(44 + i * 2, Math.sin((2 * Math.PI * (330 + 110 * Math.floor(i / rate / 3)) * i) / rate) * 3000, true);
+  document.querySelector('bef-media-player').setAttribute('src', URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })));
+</script>
 ```
 
 ## Mention input (mention-input)
@@ -2156,15 +2345,15 @@ Counts up to a value with easing once it scrolls into view.
 ```html
 <div class="grid grid-cols-3 gap-10 text-center">
   <div>
-    <bef-number-ticker :value="14820" prefix="" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="14820" prefix="" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Employees onboarded</p>
   </div>
   <div>
-    <bef-number-ticker :value="98.6" suffix="%" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="98.6" suffix="%" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Payroll accuracy</p>
   </div>
   <div>
-    <bef-number-ticker :value="4.2" prefix="₹" suffix="Cr" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
+    <bef-number-ticker count-up :value="4.2" prefix="₹" suffix="Cr" :decimals="1" class="text-4xl font-semibold tracking-tight"></bef-number-ticker>
     <p class="mt-1 text-sm text-muted-foreground">Revenue</p>
   </div>
 </div>
@@ -2197,6 +2386,22 @@ Getting-started card with a progress bar, tick-off items, short help text and ac
 </script>
 ```
 
+## Order pipeline table (order-pipeline-table)
+Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions.
+```html
+<bef-order-pipeline-table class="w-[60rem] max-w-full" :stages='["Quote","Negotiation","Terms approval","Contract","Delivery"]' :orders='[{"id":"1","ref":"#130","customer":"Rahul Verma","customerNote":"Verma Textiles","value":"₹75,91,000","valueNote":"12 items · Net 30","stage":3,"daysInStage":2,"owner":"Vivek Joshi","due":"In 6 days","dueTone":"ok"},{"id":"2","ref":"#125","customer":"Ravi Negi","customerNote":"Negi Agro","value":"₹82,18,000","valueNote":"4 items · Advance","stage":5,"owner":"Priyanka Shah","due":"Delivered","dueTone":"ok"},{"id":"3","ref":"#126","customer":"Meera Chatterjee","customerNote":"Chatterjee Pharma","value":"₹2,19,29,000","valueNote":"30 items · Net 45","stage":2,"daysInStage":7,"owner":"Amit Verma","due":"In 2 days","dueTone":"soon"},{"id":"4","ref":"#135","customer":"Priya Iyer","customerNote":"Iyer Foods","value":"₹1,65,73,000","valueNote":"8 items · Net 30","stage":1,"daysInStage":1,"owner":"Neha Gupta","due":"In 12 days","dueTone":"ok"},{"id":"5","ref":"#116","customer":"Sneha Kapoor","customerNote":"Kapoor Steel","value":"₹8,60,00,000","valueNote":"64 items · Net 60","stage":2,"daysInStage":14,"owner":"Aditya Rao","due":"3 days late","dueTone":"late"}]' id="g1"></bef-order-pipeline-table>
+<script type="module">
+document.getElementById("g1").props = {
+  onView: () => {
+      },
+  onEdit: () => {
+      },
+  onDelete: () => {
+      },
+};
+</script>
+```
+
 ## Order summary (order-summary)
 Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button.
 ```html
@@ -2223,6 +2428,32 @@ Delivery progress as steps joined by a line that fills up to the current one. Ho
 <bef-order-tracker class="w-[40rem] max-w-full" :current="2" :steps='[{"label":"Ordered","time":"10 Oct, 9:12 am"},{"label":"Packed","time":"10 Oct, 6:40 pm"},{"label":"Shipped","description":"Pune hub","time":"11 Oct, 8:05 am"},{"label":"Out for delivery"},{"label":"Delivered"}]'></bef-order-tracker>
 ```
 
+## Orderlane kanban (orderlane-kanban)
+Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library.
+```html
+<div class="rounded-xl bg-slate-50 py-3 font-sans text-slate-800">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-3 px-4">
+    <bef-segmented value="kanban" :options='[{"value":"kanban","label":"Kanban"},{"value":"table","label":"Table"}]' emit="value-change"></bef-segmented>
+    <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox"/>Hide empty columns</label>
+  </div>
+  <div class="py-24 text-center text-slate-500">Loading leads...</div>
+  <bef-dialog :open="false" emit="open-change">
+    <bef-dialog-content>
+      <bef-dialog-header>
+        <bef-dialog-title>Attachment required</bef-dialog-title>
+        <bef-dialog-description>Moving to  needs at least one attachment.</bef-dialog-description>
+      </bef-dialog-header>
+      <input type="file" multiple="" aria-label="Attachments" class="text-sm"/>
+      <div class="flex justify-end gap-2">
+        <bef-button variant="outline">Cancel</bef-button>
+        <bef-button disabled>Move</bef-button>
+      </div>
+    </bef-dialog-content>
+  </bef-dialog>
+  <bef-dialog :open="false" emit="open-change"><bef-dialog-content></bef-dialog-content></bef-dialog>
+</div>
+```
+
 ## Org chart (org-chart)
 Reporting tree with connector lines and collapsible teams.
 ```html
@@ -2245,7 +2476,7 @@ document.getElementById("g1").props = {
 Code boxes with paste, backspace, arrow keys and autofill. Digits land as you type, ripple while the code is checked, turn green on success and shake on error.
 ```html
 <div class="grid justify-items-center gap-3">
-  <bef-otp-input value="" :invalid="false" emit="change"></bef-otp-input>
+  <bef-otp-input value="" :invalid="false" :success="false" :verifying="false" emit="change"></bef-otp-input>
   <p class="text-xs text-muted-foreground">Try 123456, or paste any code.</p>
 </div>
 <script type="module">
@@ -2284,6 +2515,15 @@ Page buttons with ellipsis for long ranges.
 <bef-pagination :page="5" :page-count="12" emit="page-change"></bef-pagination>
 ```
 
+## Paint grid (paint-grid)
+A weekly plan you paint by dragging: opening hours, heating or on-call cover. Pick a level, drag across the cells, or use arrows and Space.
+```html
+<div class="grid w-full max-w-3xl gap-3">
+  <bef-paint-grid label="Support desk cover by hour" :rows='["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]' :cols='["00:00","01:00","02:00","03:00","04:00","05:00","06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00"]' :levels='[{"label":"Closed"},{"label":"One agent"},{"label":"Full team"}]' :value="[[0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]" emit="change"></bef-paint-grid>
+  <bef-button size="sm" variant="outline" class="justify-self-start">Copy Monday to weekdays</bef-button>
+</div>
+```
+
 ## Parallel coordinates (parallel-coordinates)
 One vertical axis per measure and one line per item crossing each at its value. Compare many measures at once; hover to isolate a line.
 ```html
@@ -2310,6 +2550,18 @@ Causes sorted by size as bars plus a running-total line with an 80% mark. Shows 
 Show and hide toggle with an optional strength meter.
 ```html
 <bef-password-input meter class="w-72" placeholder="Choose a password" value="" emit="change"></bef-password-input>
+```
+
+## Payroll summary (payroll-summary)
+Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department.
+```html
+<bef-payroll-summary organization="Kiran Foods Pvt Ltd" title="Payroll summary" period="October 2026" number="PAY-2026-10" generated="28 Oct 2026" note="Salaries are paid on 31 October by bank transfer." :rows='[{"name":"Meera Joshi","department":"Accounts","basic":52000,"allowances":14000,"deductions":9800},{"name":"Rohan Desai","department":"Sales","basic":38000,"allowances":12000,"deductions":6400},{"name":"Anita Rao","department":"Sales","basic":61000,"allowances":17000,"deductions":12100},{"name":"Imran Shaikh","department":"Dispatch","basic":31000,"allowances":8000,"deductions":4700},{"name":"Kavita Nair","department":"Warehouse","basic":27000,"allowances":6500,"deductions":3900}]'></bef-payroll-summary>
+```
+
+## Performance review (performance-review)
+Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve.
+```html
+<bef-performance-review organization="Kiran Foods Pvt Ltd" title="Performance review" period="April to September 2026" number="PR-H1-0231" generated="5 Oct 2026" :employee='{"name":"Rohan Desai","role":"Sales executive","manager":"Anita Rao","tenure":"2 years 4 months"}' outcome="Meets expectations" :goals='[{"goal":"Grow West region revenue by 15%","rating":4,"comment":"Reached 18%, mostly from two new wholesale accounts."},{"goal":"Keep customer complaints under 2% of orders","rating":3,"comment":"Averaged 2.1%. September was the only month over."},{"goal":"Update the CRM within a day of every call","rating":2,"comment":"Done for about half of calls. This made handovers harder."}]' :competencies='[{"name":"Communication","rating":4},{"name":"Ownership","rating":4},{"name":"Planning","rating":3},{"name":"Teamwork","rating":3}]' :strengths='["Builds trust quickly with new buyers","Takes on hard accounts without being asked"]' :improvements='["Keep CRM notes current","Plan the week on Monday, not Wednesday"]' :next='["Open three new retail accounts in the South","CRM updated daily, checked monthly"]'></bef-performance-review>
 ```
 
 ## Permission matrix (permission-matrix)
@@ -2446,6 +2698,12 @@ Thin progress bar with four tones.
   <bef-progress :value="42" tone="warning" aria-label="Storage used"></bef-progress>
   <bef-progress :value="15" tone="danger" aria-label="Battery left"></bef-progress>
 </div>
+```
+
+## Project status report (project-status-report)
+Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps.
+```html
+<bef-project-status-report organization="Kiran Foods Pvt Ltd" title="Online store rebuild" period="Week 7, 9 to 15 November 2026" number="PSR-07" generated="16 Nov 2026" health="at risk" summary="Catalogue and checkout are done. Payments are late because the gateway sandbox access took three weeks. We expect to recover two of those weeks if the mobile work starts on Monday." :milestones='[{"name":"Catalogue import","due":"28 Oct","state":"done"},{"name":"Checkout flow","due":"8 Nov","state":"done"},{"name":"Payment gateway","due":"15 Nov","state":"off track"},{"name":"Mobile app beta","due":"6 Dec","state":"at risk"},{"name":"Launch","due":"20 Dec","state":"on track"}]' :budget='{"spent":3420000,"total":4500000}' :risks='[{"risk":"Gateway approval takes longer than a week","level":"high","owner":"Anita Rao","plan":"Escalated to the bank relationship manager"},{"risk":"One mobile developer on leave in December","level":"medium","owner":"Imran Shaikh"}]' :next='["Finish payment integration and test refunds","Start mobile beta build","Freeze the catalogue on 1 December"]'></bef-project-status-report>
 ```
 
 ## Prompt input (prompt-input)
@@ -2600,25 +2858,62 @@ Star rating with hover preview. Read-only when no handler is given.
 <ul class="w-72 divide-y rounded-xl border bg-card text-sm">
   <li class="flex justify-between px-4 py-2.5">
     <span>Leave approved</span>
-    <bef-relative-time :date="1791988571925" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798038947680" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Payslip generated</span>
-    <bef-relative-time :date="1791987756925" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798038132680" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Review submitted</span>
-    <bef-relative-time :date="1791970596925" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798020972680" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Joined the team</span>
-    <bef-relative-time :date="1791729396925" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1797779772680" class="text-muted-foreground"></bef-relative-time>
   </li>
   <li class="flex justify-between px-4 py-2.5">
     <span>Offer expires</span>
-    <bef-relative-time :date="1792161396925" class="text-muted-foreground"></bef-relative-time>
+    <bef-relative-time :date="1798211772680" class="text-muted-foreground"></bef-relative-time>
   </li>
 </ul>
+```
+
+## Report card (report-card)
+School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note.
+```html
+<bef-report-card school="Saraswati Vidyalaya" year="2026 to 2027" :student='{"name":"Aarav Kulkarni","class":"8 B","roll":"14"}' :terms='["Term 1","Term 2"]' :attendance='{"present":168,"total":178}' :subjects='[{"name":"Mathematics","scores":[92,96]},{"name":"Science","scores":[84,88],"remark":"Strong in experiments. Write conclusions in full sentences."},{"name":"English","scores":[71,78]},{"name":"Hindi","scores":[66,62]},{"name":"Social studies","scores":[58,49],"remark":"Needs to revise maps and dates before tests."}]' teacher-note="Aarav is curious and helps others in class. A little more reading at home will lift languages and social studies."></bef-report-card>
+```
+
+## Report view (report-view)
+The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer.
+```html
+<bef-report-view organization="Kiran Foods Pvt Ltd" title="Orders by channel" period="October 2026" number="RPT-10" generated="2 Nov 2026" footer="3 channels" :stats='[{"label":"Orders","value":"4,500","hint":"+6% vs September","tone":"good"},{"label":"Returns","value":82,"tone":"warn"},{"label":"Cancelled","value":31}]'>
+  <bef-report-section flush title="By channel">
+    <bef-table>
+      <bef-table-header>
+        <bef-table-row class="hover:bg-transparent">
+          <bef-table-head class="h-8 px-5 text-[11px]">Channel</bef-table-head>
+          <bef-table-head class="h-8 px-5 text-end text-[11px]">Orders</bef-table-head>
+        </bef-table-row>
+      </bef-table-header>
+      <bef-table-body>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Website</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">2,310</bef-table-cell>
+        </bef-table-row>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Marketplace</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">1,540</bef-table-cell>
+        </bef-table-row>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Phone</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">650</bef-table-cell>
+        </bef-table-row>
+      </bef-table-body>
+    </bef-table>
+  </bef-report-section>
+</bef-report-view>
 ```
 
 ## Resizable panels (resizable-panels)
@@ -2633,6 +2928,12 @@ Table whose columns resize by dragging the header edge or with the arrow keys. S
 <bef-resizable-table class="w-[38rem] max-w-full" :columns='[{"key":"name","header":"Employee","width":180},{"key":"role","header":"Role","width":160},{"key":"city","header":"City","width":130},{"key":"salary","header":"CTC","width":110,"align":"right"}]' :rows='[{"name":"Aarav Mehta","role":"Senior Engineer","city":"Bengaluru","salary":"₹32.0L"},{"name":"Diya Nair","role":"Product Designer","city":"Mumbai","salary":"₹24.5L"},{"name":"Kabir Rao","role":"Engineering Manager","city":"Hyderabad","salary":"₹48.0L"},{"name":"Meera Iyer","role":"People Partner","city":"Pune","salary":"₹19.0L"}]'></bef-resizable-table>
 ```
 
+## Return calculator (return-calculator)
+Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes.
+```html
+<bef-return-calculator></bef-return-calculator>
+```
+
 ## Reveal (reveal)
 Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each.
 ```html
@@ -2643,7 +2944,39 @@ Scroll-in fade-up wrapper, a group that brings cards in one after another, and a
     <bef-reveal :delay="120" class="rounded-lg border bg-card p-4 text-sm font-medium">2. Onboard</bef-reveal>
     <bef-reveal :delay="240" class="rounded-lg border bg-card p-4 text-sm font-medium">3. Pay</bef-reveal>
   </div>
+  <bef-reveal-group class="grid grid-cols-3 gap-3">
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">6</p>
+      <p class="text-xs text-muted-foreground">Open roles</p>
+    </div>
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">14</p>
+      <p class="text-xs text-muted-foreground">In interview</p>
+    </div>
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">3</p>
+      <p class="text-xs text-muted-foreground">Offers out</p>
+    </div>
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">9</p>
+      <p class="text-xs text-muted-foreground">Joined</p>
+    </div>
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">4</p>
+      <p class="text-xs text-muted-foreground">On leave</p>
+    </div>
+    <div class="rounded-lg border bg-card p-3">
+      <p class="text-2xl font-semibold tabular-nums">1</p>
+      <p class="text-xs text-muted-foreground">Leaving</p>
+    </div>
+  </bef-reveal-group>
 </div>
+```
+
+## Review inbox (review-inbox)
+Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends.
+```html
+<bef-review-inbox class="max-w-3xl" :reviews='[{"id":"1","author":"Meera Nair","rating":2,"title":"Arrived a day late","body":"The fitting was good, but nobody told me the visit had moved to the next day. I had taken the morning off.","date":"24 Nov"},{"id":"2","author":"Rohan Das","rating":5,"title":"Clean and quick","body":"Finished in two hours and cleared up afterwards. Would book again.","date":"23 Nov"},{"id":"3","author":"Sana Sheikh","rating":4,"title":"Good work, hard to reach","body":"Happy with the result. It took three calls to confirm the time.","date":"21 Nov"},{"id":"4","author":"Vikram Rao","rating":5,"title":"Fair price","body":"The final bill matched the quote exactly.","date":"18 Nov","reply":"Thank you, Vikram. We quote the full job so there are no surprises."}]'></bef-review-inbox>
 ```
 
 ## Rich text editor (rich-text-editor)
@@ -2682,6 +3015,12 @@ document.getElementById("g1").props = {
   format: (n) => `₹${n}L`,
 };
 </script>
+```
+
+## Sales report (sales-report)
+Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary.
+```html
+<bef-sales-report organization="Kiran Foods Pvt Ltd" title="Monthly sales report" period="1 to 31 October 2026" number="SR-2026-10" generated="2 Nov 2026" :breakdown='[{"name":"West","orders":1840,"revenue":4820000},{"name":"South","orders":1260,"revenue":3150000},{"name":"North","orders":980,"revenue":2410000},{"name":"East","orders":420,"revenue":960000}]' :top-products='[{"name":"Cold-pressed groundnut oil, 1 L","orders":1120,"revenue":2240000},{"name":"Stone-ground atta, 5 kg","orders":960,"revenue":1680000},{"name":"Jaggery cubes, 500 g","orders":730,"revenue":880000}]' summary="Revenue grew in the West and South. The East region is small but its orders per customer are the highest of the four. Oil and atta together made up 38% of revenue."></bef-sales-report>
 ```
 
 ## Sankey chart (sankey-chart)
@@ -2945,6 +3284,94 @@ Keyboard cheat sheet that opens on ? and shows grouped shortcuts as keycaps.
 </script>
 ```
 
+## Docs sidebar (sidebar-docs)
+Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags.
+```html
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-docs :sections='[{"title":"Getting started","items":[{"id":"intro","label":"Introduction"},{"id":"install","label":"Installation"},{"id":"quick","label":"Quick start","tag":"New"}]},{"title":"Guides","items":[{"id":"auth","label":"Authentication","children":[{"id":"auth-keys","label":"API keys"},{"id":"auth-oauth","label":"OAuth"}]},{"id":"webhooks","label":"Webhooks","tag":"Beta"},{"id":"errors","label":"Errors"}]},{"title":"Reference","items":[{"id":"api","label":"REST API"},{"id":"sdk","label":"SDKs"}]}]' value="auth-keys" emit="change"></bef-sidebar-docs>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">auth keys</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+```
+
+## Sidebar rail (sidebar-rail)
+Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user.
+```html
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-rail :items='[{"id":"home","label":"Home","icon":"<bef-home-icon></bef-home-icon>"},{"id":"inbox","label":"Inbox","icon":"<bef-inbox-icon></bef-inbox-icon>","badge":4},{"id":"files","label":"Files","icon":"<bef-folder-icon></bef-folder-icon>"},{"id":"calendar","label":"Calendar","icon":"<bef-calendar-icon></bef-calendar-icon>"},{"id":"alerts","label":"Alerts","icon":"<bef-bell-icon></bef-bell-icon>","badge":12}]' value="home" :header='"<span class=\"grid size-9 place-items-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground\">B</span>"' :footer='"<bef-avatar name=\"Meera Iyer\" size=\"sm\"></bef-avatar>"' emit="change"></bef-sidebar-rail>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">home</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+```
+
+## Settings sidebar (sidebar-settings)
+Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item.
+```html
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-settings :groups='[{"label":"Account","items":[{"id":"profile","label":"Profile"},{"id":"security","label":"Password and security"},{"id":"notifications","label":"Notifications"}]},{"label":"Workspace","items":[{"id":"general","label":"General"},{"id":"members","label":"Members and roles"},{"id":"billing","label":"Billing"},{"id":"integrations","label":"Integrations"}]},{"label":"Danger zone","items":[{"id":"delete","label":"Delete workspace","danger":true}]}]' value="profile" emit="change"></bef-sidebar-settings>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">profile</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+```
+
+## Sidebar with panel (sidebar-split)
+An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas.
+```html
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-split :sections='[{"id":"projects","label":"Projects","icon":"<bef-folder-icon></bef-folder-icon>","links":[{"id":"all","label":"All projects","count":24},{"id":"mine","label":"Assigned to me","count":6},{"id":"archived","label":"Archived"}]},{"id":"people","label":"People","icon":"<bef-users-icon></bef-users-icon>","links":[{"id":"directory","label":"Directory","count":128},{"id":"teams","label":"Teams","count":9},{"id":"invites","label":"Pending invites","count":3}]},{"id":"billing","label":"Billing","icon":"<bef-credit-card-icon></bef-credit-card-icon>","links":[{"id":"plan","label":"Plan"},{"id":"invoices","label":"Invoices"},{"id":"methods","label":"Payment methods"}]}]' section="projects" link="all" :footer='"<bef-avatar name=\"Meera Iyer\" size=\"sm\"></bef-avatar>"'></bef-sidebar-split>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">all</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+```
+
+## Workspace sidebar (sidebar-workspace)
+The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom.
+```html
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-workspace :header='"<bef-org-switcher :orgs=&#39;[{\"id\":\"a\",\"name\":\"Aureole\",\"plan\":\"Team\"},{\"id\":\"b\",\"name\":\"Beforth\",\"plan\":\"Free\"}]&#39; value=\"a\" emit=\"change\"></bef-org-switcher>"' :groups='[{"id":"main","label":"Workspace","items":[{"id":"home","label":"Home","icon":"<bef-home-icon></bef-home-icon>"},{"id":"inbox","label":"Inbox","icon":"<bef-inbox-icon></bef-inbox-icon>","count":3},{"id":"calendar","label":"Calendar","icon":"<bef-calendar-icon></bef-calendar-icon>"}]},{"id":"fav","label":"Favorites","items":[{"id":"roadmap","label":"Q4 roadmap","icon":"<bef-star-icon></bef-star-icon>"},{"id":"handbook","label":"Team handbook","icon":"<bef-file-text-icon></bef-file-text-icon>"}]},{"id":"projects","label":"Projects","items":[{"id":"website","label":"Website relaunch","icon":"<bef-folder-icon></bef-folder-icon>","count":8},{"id":"mobile","label":"Mobile app","icon":"<bef-folder-icon></bef-folder-icon>"},{"id":"hr","label":"HR portal","icon":"<bef-folder-icon></bef-folder-icon>","count":2}]}]' value="home" :user='{"name":"Meera Iyer","email":"meera@aureole.in"}' emit="change" id="g1"></bef-sidebar-workspace>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">home</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  onSearch: () => {
+  },
+  onSettings: () => {
+  },
+};
+</script>
+```
+
 ## Sidebar (sidebar)
 Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile.
 ```html
@@ -3062,6 +3489,12 @@ document.getElementById("g1").props = {
 </script>
 ```
 
+## Smart home tiles (smart-home-tiles)
+Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked.
+```html
+<bef-smart-home-tiles :devices='[{"id":"l","name":"Ceiling lights","room":"Kitchen","on":true,"level":{"value":80,"min":5,"max":100,"unit":"%","label":"brightness"}},{"id":"f","name":"Fridge","room":"Kitchen","on":true,"level":{"value":3,"min":1,"max":8,"unit":"°C","label":"temperature"}},{"id":"a","name":"Air conditioner","room":"Bedroom","on":false,"level":{"value":24,"min":16,"max":30,"unit":"°C","label":"temperature"}},{"id":"d","name":"Door camera","room":"Entrance","on":true},{"id":"p","name":"Garden pump","room":"Entrance","on":false,"offline":true}]' emit="change"></bef-smart-home-tiles>
+```
+
 ## Sortable list (sortable-list)
 Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library.
 ```html
@@ -3166,6 +3599,12 @@ Card with a glow and border highlight that follow the cursor.
 </div>
 ```
 
+## Sprint report (sprint-report)
+Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped.
+```html
+<bef-sprint-report team="Storefront" sprint="S24" dates="2 to 13 Nov 2026" goal="Customers can pay with UPI and see the order status without refreshing." :committed="42" :days="10" :remaining="[42,42,39,36,36,30,27,21,15,9,6]" :velocity="[34,38,31,40]" :done='[{"title":"UPI payment option","points":13},{"title":"Order status page","points":8},{"title":"Retry failed payments","points":8},{"title":"Fix cart badge count","points":2},{"title":"Tidy checkout copy","points":5}]' :spilled='[{"title":"Refund request form","points":4,"reason":"Waiting on finance for the refund rules."},{"title":"Push notifications","points":2,"reason":"Needs the mobile team; started late."}]'></bef-sprint-report>
+```
+
 ## Stacked bar chart (stacked-bar-chart)
 Bars split into colored segments that grow in on scroll, with a hover breakdown and legend. Sessions by device, revenue by plan.
 ```html
@@ -3225,6 +3664,12 @@ Horizontal steps for multi-step forms and onboarding.
 </script>
 ```
 
+## Stock report (stock-report)
+Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder.
+```html
+<bef-stock-report organization="Kiran Foods Pvt Ltd" title="Stock report" period="As of 31 October 2026" number="INV-2026-10" generated="1 Nov 2026" :items='[{"sku":"OIL-GN-1L","name":"Groundnut oil, 1 L","onHand":640,"reorderAt":300,"unitCost":180},{"sku":"ATA-SG-5K","name":"Stone-ground atta, 5 kg","onHand":210,"reorderAt":250,"unitCost":240},{"sku":"JAG-CB-500","name":"Jaggery cubes, 500 g","onHand":0,"reorderAt":120,"unitCost":65},{"sku":"GHE-DS-500","name":"Desi ghee, 500 ml","onHand":380,"reorderAt":150,"unitCost":410}]'></bef-stock-report>
+```
+
 ## Stopwatch (stopwatch)
 Start, pause, lap and reset, down to hundredths of a second.
 ```html
@@ -3255,6 +3700,12 @@ Text that arrives word by word, each word fading up out of a soft blur, with a c
     fresh.setAttribute('data-bef-fresh', '');
   });
 </script>
+```
+
+## Stretch nav (stretch-nav)
+A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up.
+```html
+<bef-stretch-nav value="overview" :items='[{"id":"overview","label":"Overview"},{"id":"pipeline","label":"Pipeline"},{"id":"activity","label":"Activity"},{"id":"team","label":"Team"},{"id":"reports","label":"Reports"}]' emit="change"></bef-stretch-nav>
 ```
 
 ## Sunburst chart (sunburst-chart)
@@ -3568,6 +4019,12 @@ Dark terminal window with prompt lines and output. Optional typing animation.
 </script>
 ```
 
+## Test report (test-report)
+Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location.
+```html
+<bef-test-report organization="Kiran Foods Pvt Ltd" title="Test run report" period="Release 2.4.0, 15 November 2026" number="RUN-8812" generated="15 Nov 2026" :facts='[{"label":"Branch","value":"release/2.4"},{"label":"Commit","value":"a41f9c2"},{"label":"Environment","value":"staging"}]' :suites='[{"name":"Catalogue","passed":142,"failed":0,"duration":38},{"name":"Checkout","passed":96,"failed":2,"skipped":3,"duration":121},{"name":"Payments","passed":71,"failed":1,"duration":84},{"name":"Accounts and login","passed":118,"failed":0,"skipped":1,"duration":52}]' :failures='[{"test":"Checkout applies coupon after address change","message":"Expected total 1,180 but received 1,310","where":"checkout/coupon.spec.ts:64"},{"test":"Checkout keeps cart across sign-in","message":"Cart was empty after redirect","where":"checkout/cart.spec.ts:112"},{"test":"Payments retry after a gateway timeout","message":"Timed out after 5000 ms waiting for a second attempt","where":"payments/retry.spec.ts:31"}]'></bef-test-report>
+```
+
 ## Testimonial card (testimonial-card)
 Customer quote with avatar, role and optional star rating.
 ```html
@@ -3631,6 +4088,12 @@ document.getElementById("g1").props = {
   onDone: () => befui.toast.success("Time is up"),
 };
 </script>
+```
+
+## Timesheet report (timesheet-report)
+Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours.
+```html
+<bef-timesheet-report organization="Kiran Foods Pvt Ltd" title="Weekly timesheet" period="9 to 13 November 2026" number="TS-4521" generated="14 Nov 2026" :employee='{"name":"Meera Joshi","role":"Senior accountant"}' :days='["Mon","Tue","Wed","Thu","Fri"]' :expected="40" :rows='[{"project":"Month-end close","hours":[4,5,6,3,0],"billable":false},{"project":"Client audit support","hours":[3,2,2,4,5],"billable":true},{"project":"GST filing","hours":[0,1,0,1,3],"billable":true},{"project":"Team meetings","hours":[1,1,1,1,1]}]'></bef-timesheet-report>
 ```
 
 ## Timezone picker (timezone-picker)
@@ -3852,10 +4315,6 @@ document.getElementById("g1").props = {
 Nested expandable list with animated open and close.
 ```html
 <bef-tree-view class="w-64 rounded-lg border p-2" :nodes='[{"id":"co","label":"Acme Inc","children":[{"id":"eng","label":"Engineering","children":[{"id":"a","label":"Aarav Mehta"},{"id":"b","label":"Isha Rao"}]},{"id":"des","label":"Design","children":[{"id":"c","label":"Kabir Shah"}]},{"id":"ceo","label":"Leadership"}]}]' selected="a" emit="select"></bef-tree-view>
-<script type="module">
-  const tree = document.querySelector('bef-tree-view');
-  tree.addEventListener('bef:select', (e) => tree.setAttribute('selected', e.detail.id));
-</script>
 ```
 
 ## Treemap (treemap)
@@ -3873,6 +4332,12 @@ document.getElementById("g1").props = {
 Types, holds and deletes phrases in a loop. Static for reduced motion.
 ```html
 <p class="text-2xl font-semibold tracking-tight">Built for <bef-typewriter class="text-primary" :phrases='["HR teams","finance leads","people managers","growing startups"]'></bef-typewriter></p>
+```
+
+## Update progress (update-progress)
+App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button.
+```html
+<bef-update-progress name="Serop" version="v2.15.1" :steps='["fetch","apply","reopen"]' :step="0" :value="0" message="Connecting to GitHub"></bef-update-progress>
 ```
 
 ## Uptime bar (uptime-bar)
@@ -3992,8 +4457,8 @@ document.getElementById("g1").props = {
 Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day.
 ```html
 <div class="grid w-[26rem] max-w-full gap-3">
-  <bef-week-strip ~value="now" :marks='{"2026-10-13":1,"2026-10-14":2,"2026-10-15":3,"2026-10-17":true}' emit="change"></bef-week-strip>
-  <p class="text-center text-xs text-muted-foreground">Selected: Wed Oct 14 2026</p>
+  <bef-week-strip ~value="now" :marks='{"2026-12-22":1,"2026-12-23":2,"2026-12-24":3,"2026-12-26":true}' emit="change"></bef-week-strip>
+  <p class="text-center text-xs text-muted-foreground">Selected: Wed Dec 23 2026</p>
 </div>
 ```
 
@@ -4007,6 +4472,23 @@ Words sized by how often they appear, biggest in the middle. Words grow in; hove
 Cities with live local time, a day or night icon and the hour difference from you.
 ```html
 <bef-world-clock class="w-80" :zones='[{"city":"Mumbai","timeZone":"Asia/Kolkata"},{"city":"London","timeZone":"Europe/London"},{"city":"San Francisco","timeZone":"America/Los_Angeles"},{"city":"Singapore","timeZone":"Asia/Singapore"},{"city":"Sydney","timeZone":"Australia/Sydney"}]'></bef-world-clock>
+```
+
+## World map (world-map)
+Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country.
+```html
+<div class="grid w-full gap-4">
+  <div class="flex flex-wrap gap-2">
+    <bef-segmented value="flat" :options='[{"value":"flat","label":"Map"},{"value":"globe","label":"Globe"}]' emit="value-change"></bef-segmented>
+    <bef-segmented value="bar" :options='[{"value":"bar","label":"Bars"},{"value":"pin","label":"Pins"}]' emit="value-change"></bef-segmented>
+  </div>
+  <bef-world-map :data='[{"id":"India","value":1240},{"id":"United States of America","value":980},{"id":"Brazil","value":410},{"id":"Germany","value":360},{"id":"United Kingdom","value":330},{"id":"Nigeria","value":190},{"id":"Australia","value":170},{"id":"Japan","value":260},{"id":"Canada","value":220},{"id":"South Africa","value":120},{"id":"Indonesia","value":150}]' projection="flat" marker="bar" id="g1"></bef-world-map>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  format: (n) => `${n.toLocaleString("en-IN")} users`,
+};
+</script>
 ```
 
 ## Year heatmap (year-heatmap)

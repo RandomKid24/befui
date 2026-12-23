@@ -1,1 +1,145 @@
-{}
+{
+ "ai-chat": [
+  "dropped onSubmit (uses n, setValue, setMessages, setThinking, timers, setStreaming)",
+  "dropped onStop (uses timers, setThinking, setStreaming, setMessages)",
+  "dropped onSuggestion (uses send)"
+ ],
+ "ai-message": [
+  "dropped onFeedback (uses native, code)"
+ ],
+ "alert-dialog": [
+  "dropped onClick (uses setOpen)"
+ ],
+ "approval-flow": [
+  "dropped onDecide (uses setSteps)"
+ ],
+ "attachment": [
+  "dropped onRemove (uses setFiles, f)",
+  "dropped onRemove (uses setFiles, f)"
+ ],
+ "bottom-sheet": [
+  "dropped onClick (uses setOpen)"
+ ],
+ "challenge-tracker": [
+  "dropped onCheckIn (uses setDays)"
+ ],
+ "chat": [
+  "dropped onSend (uses setMessages, setTyping)"
+ ],
+ "combobox": [
+  "dropped onCreate (uses setPeople, setWatchers)"
+ ],
+ "command": [
+  "dropped onClick (uses setOpen)",
+  "dropped onSelect (uses setOpen)",
+  "dropped onSelect (uses setOpen)",
+  "dropped onSelect (uses setOpen)"
+ ],
+ "comment-thread": [
+  "dropped onReply (uses setComments)"
+ ],
+ "coupon-input": [
+  "dropped onApply (uses setApplied)",
+  "dropped onRemove (uses setApplied)"
+ ],
+ "credit-card": [
+  "dropped onFocus (uses setBack)",
+  "dropped onFocus (uses setBack)",
+  "dropped onFocus (uses setBack)",
+  "dropped onFocus (uses setBack)"
+ ],
+ "file-manager": [
+  "dropped onNavigate (uses setTrail, trail)",
+  "dropped onOpen (uses setTrail, trail)"
+ ],
+ "hierarchy": [
+  "MANUAL actions uses add"
+ ],
+ "live-chart": [
+  "dropped onClick (uses setPaused, paused)"
+ ],
+ "loader": [
+  "dropped onClick (uses setLoading)"
+ ],
+ "onboarding-checklist": [
+  "dropped onToggle (uses setItems)"
+ ],
+ "order-summary": [
+  "dropped onApply (uses setCode)",
+  "dropped onRemove (uses setCode)"
+ ],
+ "orderlane-kanban": [
+  "dropped onClick (uses setPending)",
+  "dropped onClick (uses pending, commit, setPending)"
+ ],
+ "otp-input": [
+  "dropped onComplete (uses setChecking, timer, setOk, setBad, setV)"
+ ],
+ "paint-grid": [
+  "dropped onClick (uses setPlan)"
+ ],
+ "product-card": [
+  "dropped onAdd (uses p)",
+  "dropped onAdd (uses p)",
+  "dropped onAdd (uses p)"
+ ],
+ "prompt-input": [
+  "dropped onSubmit (uses setValue, setStreaming, timer)",
+  "dropped onStop (uses timer, setStreaming)"
+ ],
+ "prompt-suggestions": [
+  "dropped onSelect (uses setPicked)",
+  "dropped onSelect (uses setPicked)"
+ ],
+ "pull-to-refresh": [
+  "dropped onRefresh (uses setItems)"
+ ],
+ "review-inbox": [
+  "dropped onReply (uses setReviews)"
+ ],
+ "saved-views": [
+  "dropped onSelect (uses native, code)",
+  "dropped onSave (uses setViews, views, setActive)",
+  "dropped onDelete (uses setViews, views, active, setActive)"
+ ],
+ "shortcuts-dialog": [
+  "dropped onClick (uses setOpen)"
+ ],
+ "sidebar": [
+  "dropped onClick (uses setPage, p)",
+  "dropped onClick (uses setPage, p)",
+  "dropped onClick (uses setPage, p)",
+  "MANUAL items uses setPage, setSub, l",
+  "dropped onClick (uses setPage, p)",
+  "dropped onClick (uses setPage, p)",
+  "dropped onClick (uses setPage, p)"
+ ],
+ "sidebar-split": [
+  "dropped onSection (uses setSection, setLink)",
+  "dropped onLink (uses native, code)"
+ ],
+ "stepper": [
+  "dropped onClick (uses setCurrent)",
+  "dropped onClick (uses setCurrent)"
+ ],
+ "streaming-text": [
+  "dropped onClick (uses setRun)"
+ ],
+ "swipe-actions": [
+  "MANUAL actions uses m",
+  "MANUAL actions uses m",
+  "MANUAL actions uses m"
+ ],
+ "terminal": [
+  "dropped onClick (uses setRun, run)"
+ ],
+ "tour": [
+  "dropped onClick (uses setOpen)"
+ ],
+ "update-progress": [
+  "dropped onHide (uses setShown)"
+ ],
+ "voice-wave": [
+  "dropped onClick (uses setOn, on)"
+ ]
+}

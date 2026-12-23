@@ -1,0 +1,21 @@
+<div class="rounded-xl bg-slate-50 py-3 font-sans text-slate-800">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-3 px-4">
+    <bef-segmented value="kanban" :options='[{"value":"kanban","label":"Kanban"},{"value":"table","label":"Table"}]' emit="value-change"></bef-segmented>
+    <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox"/>Hide empty columns</label>
+  </div>
+  <div class="py-24 text-center text-slate-500">Loading leads...</div>
+  <bef-dialog :open="false" emit="open-change">
+    <bef-dialog-content>
+      <bef-dialog-header>
+        <bef-dialog-title>Attachment required</bef-dialog-title>
+        <bef-dialog-description>Moving to  needs at least one attachment.</bef-dialog-description>
+      </bef-dialog-header>
+      <input type="file" multiple="" aria-label="Attachments" class="text-sm"/>
+      <div class="flex justify-end gap-2">
+        <bef-button variant="outline">Cancel</bef-button>
+        <bef-button disabled>Move</bef-button>
+      </div>
+    </bef-dialog-content>
+  </bef-dialog>
+  <bef-dialog :open="false" emit="open-change"><bef-dialog-content></bef-dialog-content></bef-dialog>
+</div>

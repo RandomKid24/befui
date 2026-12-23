@@ -5,6 +5,23 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.28.0 - 2026-12-23
+
+Hierarchy, and HTML and Flutter brought up to date
+
+- **Added:** Hierarchy: any parent and child data as a vertical tree, such as departments and sub-departments, locations, categories or accounts. Lines join each child to its parent, the way to the selected item is lit up, numbers add up the tree, and it has search, row actions, full keyboard control and right-to-left. For React, HTML and Flutter. (Hierarchy)
+- **Added:** HTML: 45 more components have a ready HTML example, so every component except Motion hooks (hooks only) now has one.
+- **Changed:** HTML: the first download is 24 KB smaller, and a selected tree item is written back to the tag by itself, so trees need no script. (Tree view)
+- **Changed:** Flutter: widgets that animate without end (spinner, loaders, skeleton, shimmer, thinking, voice wave, marquee, status dot, streaming text) no longer make the rest of the screen redraw on every frame.
+- **Changed:** Home page: families are a list with their components running beside it, a new section shows one component as React, HTML and Flutter, and it is shorter to scroll.
+- **Fixed:** Flutter: the skeleton stands still, and stops using power, when the phone asks for less motion.
+- **Fixed:** HTML: the media player example plays its sound again. (Media player)
+
+```bash
+npx github:RandomKid24/befui add hierarchy tree-view media-player --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.27.0 - 2026-12-11
 
 Order pipeline table

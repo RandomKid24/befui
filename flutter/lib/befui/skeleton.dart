@@ -25,7 +25,17 @@ class _BefSkeletonState extends State<BefSkeleton> with SingleTickerProviderStat
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1500),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (befReduceMotion(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -37,22 +47,24 @@ class _BefSkeletonState extends State<BefSkeleton> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final c = context.bef;
     final still = befReduceMotion(context);
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => Container(
-        width: widget.circle ? widget.height : widget.width,
-        height: widget.height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(widget.circle ? BefRadius.full : widget.radius),
-          gradient: still
-              ? null
-              : LinearGradient(
-                  begin: Alignment(-3 + _c.value * 4, 0),
-                  end: Alignment(-1 + _c.value * 4, 0),
-                  colors: [c.secondary, c.muted, c.secondary],
-                  stops: const [0.25, 0.5, 0.75],
-                ),
-          color: still ? c.secondary : null,
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) => Container(
+          width: widget.circle ? widget.height : widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.circle ? BefRadius.full : widget.radius),
+            gradient: still
+                ? null
+                : LinearGradient(
+                    begin: Alignment(-3 + _c.value * 4, 0),
+                    end: Alignment(-1 + _c.value * 4, 0),
+                    colors: [c.secondary, c.muted, c.secondary],
+                    stops: const [0.25, 0.5, 0.75],
+                  ),
+            color: still ? c.secondary : null,
+          ),
         ),
       ),
     );

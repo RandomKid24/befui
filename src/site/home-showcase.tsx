@@ -7,7 +7,7 @@ import { Link } from './router';
 import { highlight } from './code';
 
 const CMD = 'npx github:RandomKid24/befui add ';
-const TOUR = ['date-picker', 'area-chart', 'otp-input', 'stat-card', 'tag-input', 'gauge', 'stepper', 'prompt-input'];
+const TOUR = ['area-chart', 'hierarchy', 'date-picker', 'otp-input', 'stat-card', 'tag-input', 'gauge', 'stepper', 'prompt-input'];
 const STEP = 5200; // ms each component stays on stage before the next one runs
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 

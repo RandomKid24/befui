@@ -54,9 +54,11 @@ class _BefLoaderState extends State<BefLoader> with SingleTickerProviderStateMix
       child: SizedBox(
         width: px,
         height: px,
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (context, _) => CustomPaint(painter: _LoaderPainter(widget.variant, color, _c.value)),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) => CustomPaint(painter: _LoaderPainter(widget.variant, color, _c.value)),
+          ),
         ),
       ),
     );
@@ -176,47 +178,49 @@ class _BefBarLoaderState extends State<BefBarLoader> with SingleTickerProviderSt
     return Semantics(
       label: 'Loading',
       value: widget.value == null ? null : '${widget.value!.round()}%',
-      child: Container(
-        height: 4,
-        width: double.infinity,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: c.primary.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(BefRadius.full),
-        ),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final w = box.maxWidth;
-            if (widget.value != null) {
-              return Align(
-                alignment: Alignment.centerLeft,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  width: w * widget.value!.clamp(0, 100) / 100,
-                  decoration: BoxDecoration(
-                    color: c.primary,
-                    borderRadius: BorderRadius.circular(BefRadius.full),
-                  ),
-                ),
-              );
-            }
-            return AnimatedBuilder(
-              animation: _c,
-              builder: (context, _) => Transform.translate(
-                offset: Offset(-w * 0.4 + _c.value * w * 1.4, 0),
-                child: Align(
+      child: RepaintBoundary(
+        child: Container(
+          height: 4,
+          width: double.infinity,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: c.primary.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(BefRadius.full),
+          ),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth;
+              if (widget.value != null) {
+                return Align(
                   alignment: Alignment.centerLeft,
-                  child: Container(
-                    width: w * 0.4,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    width: w * widget.value!.clamp(0, 100) / 100,
                     decoration: BoxDecoration(
                       color: c.primary,
                       borderRadius: BorderRadius.circular(BefRadius.full),
                     ),
                   ),
+                );
+              }
+              return AnimatedBuilder(
+                animation: _c,
+                builder: (context, _) => Transform.translate(
+                  offset: Offset(-w * 0.4 + _c.value * w * 1.4, 0),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: w * 0.4,
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        borderRadius: BorderRadius.circular(BefRadius.full),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

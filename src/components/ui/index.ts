@@ -162,3 +162,4 @@ export * from './desk-kit';
 export * from './motion-hooks';
 export * from './paint-grid';
 export * from './budget-bars';
+export * from './hierarchy';

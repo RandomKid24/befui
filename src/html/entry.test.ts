@@ -32,6 +32,16 @@ describe('html custom elements', () => {
   });
 });
 
+describe('selecting a node', () => {
+  it('writes the id back, so a tree works without a script', async () => {
+    const b = await mount(`<bef-hierarchy emit="select" :nodes='[{"id":"a","label":"Sales","children":[{"id":"b","label":"Field sales"}]}]'></bef-hierarchy>`);
+    const row = () => b.querySelector('[data-node=b]')!;
+    (row() as HTMLElement).click();
+    await waitFor(() => expect(row()).toHaveAttribute('aria-selected', 'true'));
+    expect(b.querySelector('bef-hierarchy')).toHaveAttribute(':selected', '"b"');
+  });
+});
+
 describe('slots and html in json props', () => {
   it('slot="x" becomes prop x', async () => {
     const b = await mount('<bef-banner><bef-button slot="action">Undo</bef-button>Saved</bef-banner>');

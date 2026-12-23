@@ -65,16 +65,18 @@ class _BefStatusDotState extends State<BefStatusDot> with SingleTickerProviderSt
             alignment: Alignment.center,
             children: [
               if (widget.pulse && !befReduceMotion(context))
-                AnimatedBuilder(
-                  animation: _c,
-                  builder: (context, _) => Opacity(
-                    opacity: 0.6 * (1 - _c.value),
-                    child: Transform.scale(
-                      scale: 1 + _c.value,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                RepaintBoundary(
+                  child: AnimatedBuilder(
+                    animation: _c,
+                    builder: (context, _) => Opacity(
+                      opacity: 0.6 * (1 - _c.value),
+                      child: Transform.scale(
+                        scale: 1 + _c.value,
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                        ),
                       ),
                     ),
                   ),

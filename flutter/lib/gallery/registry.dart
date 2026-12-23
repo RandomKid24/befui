@@ -43,6 +43,7 @@ import '../examples/error_state.dart' as e_error_state;
 import '../examples/fab.dart' as e_fab;
 import '../examples/funnel_chart.dart' as e_funnel_chart;
 import '../examples/gauge.dart' as e_gauge;
+import '../examples/hierarchy.dart' as e_hierarchy;
 import '../examples/image_viewer.dart' as e_image_viewer;
 import '../examples/inline_edit.dart' as e_inline_edit;
 import '../examples/input.dart' as e_input;
@@ -419,6 +420,13 @@ final List<GalleryEntry> entries = [
     e_gauge.example,
   ),
   GalleryEntry(
+    'hierarchy',
+    'Hierarchy',
+    'Data',
+    'Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control.',
+    e_hierarchy.example,
+  ),
+  GalleryEntry(
     'image-viewer',
     'Image viewer',
     'Overlays',
@@ -450,7 +458,7 @@ final List<GalleryEntry> entries = [
     'kanban',
     'Kanban board',
     'Data',
-    'Columns of draggable cards. Drag with the mouse or move a focused card with Alt and the arrow keys. Controlled, no drag library.',
+    'Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library.',
     e_kanban.example,
   ),
   GalleryEntry(
@@ -562,7 +570,7 @@ final List<GalleryEntry> entries = [
     'otp-input',
     'OTP input',
     'Inputs',
-    'Code boxes with paste, backspace, arrow keys, autofill and a shake on error.',
+    'Code boxes with paste, backspace, arrow keys and autofill. Digits land as you type, ripple while the code is checked, turn green on success and shake on error.',
     e_otp_input.example,
   ),
   GalleryEntry(
@@ -733,7 +741,7 @@ final List<GalleryEntry> entries = [
     'sortable-list',
     'Sortable list',
     'Display',
-    'Reorder rows by dragging, or with arrow keys on the grip. Controlled, no drag library.',
+    'Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library.',
     e_sortable_list.example,
   ),
   GalleryEntry(
@@ -832,7 +840,7 @@ final List<GalleryEntry> entries = [
     'theme-toggle',
     'Theme toggle',
     'Inputs',
-    'Icon button that flips light and dark mode and remembers the choice. Also exports a useTheme hook.',
+    'Icon button that flips light and dark mode with a circular reveal and remembers the choice. Also exports a useTheme hook.',
     e_theme_toggle.example,
   ),
   GalleryEntry(

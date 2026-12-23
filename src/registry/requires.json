@@ -375,6 +375,10 @@
     "charts"
   ],
   "heatmap": [],
+  "hierarchy": [
+    "icons",
+    "input"
+  ],
   "histogram-chart": [
     "area-chart",
     "charts"

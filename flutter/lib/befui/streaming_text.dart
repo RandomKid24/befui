@@ -114,13 +114,15 @@ class _BefStreamingTextState extends State<BefStreamingText> with SingleTickerPr
               if (widget.caret && !done)
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
-                  child: FadeTransition(
-                    opacity: _blink,
-                    child: Container(
-                      width: 2,
-                      height: (style.fontSize ?? 14) + 2,
-                      margin: const EdgeInsets.only(left: 2),
-                      color: c.primary,
+                  child: RepaintBoundary(
+                    child: FadeTransition(
+                      opacity: _blink,
+                      child: Container(
+                        width: 2,
+                        height: (style.fontSize ?? 14) + 2,
+                        margin: const EdgeInsets.only(left: 2),
+                        color: c.primary,
+                      ),
                     ),
                   ),
                 ),

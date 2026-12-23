@@ -1,17 +1,16 @@
 import * as React from 'react';
 import { Accordion } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { CodeBlock } from '@/components/ui/code-block';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ArrowRightIcon } from '@/components/ui/icons';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { blocks, components } from '@/registry';
-import { examples as flutterExamples } from './flutter-docs';
-import { demos as htmlDemos } from './html-docs';
+import { CodeBlock } from './code';
+import { FlutterShot } from './flutter-docs';
+import { demos as htmlDemos, HtmlLive } from './html-docs';
 import { Link } from './router';
-import { flutterSlugs, hasFlutter, hasHtml } from './platform-lists';
-import { Dim, SheetHead } from './sheet';
+import { flutterSlugs, htmlSlugs } from './platform-lists';
+import { Dim, SheetHead, title } from './sheet';
 
 const h2 = 'font-display text-3xl font-bold leading-[1.05] tracking-[-0.025em] sm:text-4xl';
 const lede = 'font-display mt-3 max-w-xl text-pretty text-lg text-muted-foreground';
@@ -19,109 +18,90 @@ const wrap = 'mx-auto max-w-[88rem] px-4 sm:px-6';
 
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-/** Text of an async source, with a status so the panel can say what happened. */
-function useText(load: (() => Promise<string>) | undefined, key: string) {
-  const [state, setState] = React.useState<{ key: string; text: string; failed: boolean }>({ key: '', text: '', failed: false });
-  React.useEffect(() => {
-    let live = true;
-    if (!load) return;
-    load().then((text) => live && setState({ key, text, failed: false })).catch(() => live && setState({ key, text: '', failed: true }));
-    return () => { live = false; };
-  }, [load, key]);
-  const ready = state.key === key;
-  return { text: ready ? state.text : '', loading: !!load && !ready, failed: ready && state.failed };
-}
+// ---- One component, three platforms ----------------------------------------------------------------------------
 
-// ---- Open the file ---------------------------------------------------------------------------------------------
+const REACT = `const [id, setId] = React.useState('security');
 
-const PICKS = ['button', 'input', 'combobox', 'date-picker', 'data-table', 'dialog', 'tabs', 'area-chart'];
-type View = 'file' | 'react' | 'html' | 'flutter';
+<Hierarchy
+  nodes={departments}
+  selected={id}
+  onSelect={(node) => setId(node.id)}
+  searchable
+  valueLabel="people"
+/>`;
+const HTML = `<bef-hierarchy
+  :nodes='[{ "id": "co", "label": "Northwind Retail", "children": [...] }]'
+  selected="security"
+  emit="select"
+  searchable
+  value-label="people"
+></bef-hierarchy>`;
+const DART = `String id = 'security';
+
+BefHierarchy(
+  nodes: departments,
+  selected: id,
+  onSelect: (node, path) => setState(() => id = node.id),
+  searchable: true,
+  valueLabel: 'people',
+)`;
 
 /**
- * The claim "one file, and it is yours" shown as the thing itself: the source the CLI copies, what else it pulls in,
- * and the same component as React usage, an HTML tag and a Flutter widget.
+ * The same component as React, as a plain HTML tag and as a Flutter widget. Nothing here is a mock-up: the HTML stage
+ * runs the <bef-*> tag, and the phone shows what Flutter drew.
  */
-export function OpenTheFile() {
-  const picks = PICKS.map((s) => components.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
-  const [slug, setSlug] = React.useState(picks[0]!.slug);
-  const [view, setView] = React.useState<View>('file');
-  const entry = picks.find((p) => p.slug === slug)!;
-  const snake = slug.replace(/-/g, '_');
-  const html = hasHtml(slug) ? htmlDemos[`/src/html/demos/${slug}.html`] : undefined;
-  const flutter = hasFlutter(slug) ? flutterExamples[`/flutter/lib/examples/${snake}.dart`] : undefined;
-  const available: Record<View, boolean> = { file: true, react: true, html: !!html, flutter: !!flutter };
-  const current = available[view] ? view : 'file';
-
-  const loader = { file: entry.loadSource, react: entry.loadDemoSource, html, flutter }[current];
-  const { text, loading, failed } = useText(loader, `${slug}:${current}`);
-  const fileText = useText(entry.loadSource, `${slug}:file`);
-  const lines = fileText.text ? fileText.text.replace(/\n$/, '').split('\n').length : 0;
-  const title = { file: `src/components/ui/${slug}.tsx`, react: `usage in your app`, html: `${slug}.html`, flutter: `${snake}.dart` }[current];
-
+export function Platforms() {
+  const [on, setOn] = React.useState<'react' | 'html' | 'flutter'>('react');
+  const shown = React.useDeferredValue(on);
+  const [html, setHtml] = React.useState('');
+  const entry = components.find((c) => c.slug === 'hierarchy')!;
+  React.useEffect(() => {
+    let live = true;
+    if (on === 'html' && !html) htmlDemos['/src/html/demos/hierarchy.html']?.().then((t) => live && setHtml(t));
+    return () => { live = false; };
+  }, [on, html]);
+  const rows = [
+    { id: 'react', name: 'React', count: `${components.length} components`, note: 'One file in your project, with its types.', code: <CodeBlock code={REACT} />, to: '/components/hierarchy' },
+    { id: 'html', name: 'HTML', count: `${htmlSlugs.length} components`, note: 'One script and one stylesheet. Works with htmx, Rails, Django or a plain page.', code: <CodeBlock code={HTML} html />, to: '/html/hierarchy' },
+    { id: 'flutter', name: 'Flutter', count: `${flutterSlugs.length} widgets`, note: 'One Dart file per widget, for Android and iOS. No package to depend on.', code: <CodeBlock code={DART} dart />, to: '/flutter/hierarchy' },
+  ] as const;
+  const loading = <Skeleton className="h-[28rem] w-full max-w-md" aria-label="Loading the example" />;
   return (
-    <section className={`${wrap} border-t py-20`} aria-labelledby="open-file">
-      <SheetHead n={4} tag={`ui/${slug}.tsx`} />
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div>
-          <h2 id="open-file" className={h2}>Open the file you would own</h2>
-          <p className={lede}>
-            Add a component with the CLI and it lands in your project as plain source. Below is that file for real, what else it pulls in, and the same
-            component as React, an HTML tag and a Flutter widget.
-          </p>
-          <ul className="mt-8 border-t">
-            {picks.map((p) => (
-              <li key={p.slug}>
+    <section className={`${wrap} py-24`} aria-labelledby="platforms">
+      <SheetHead n={5} tag="ui/hierarchy.tsx, hierarchy.dart, <bef-hierarchy>" />
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 id="platforms" className={title}>One tree,<br />three platforms.</h2>
+        <p className="font-display max-w-md text-pretty text-lg text-muted-foreground">Departments and their sub-departments, the numbers added up. The same component, props and look wherever your app runs.</p>
+      </div>
+      <div className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
+        <ul className="min-w-0 border-t">
+          {rows.map((r) => (
+            <li key={r.id} className="border-b">
+              <h3>
                 <button
-                  type="button"
-                  aria-current={p.slug === slug}
-                  onClick={() => setSlug(p.slug)}
-                  className="relative flex w-full items-baseline justify-between gap-4 border-b py-2.5 text-start text-sm text-muted-foreground outline-none transition-[color,padding] duration-(--dur-fast) before:absolute before:start-0 before:top-1/2 before:h-4 before:w-0.5 before:-translate-y-1/2 before:bg-primary before:opacity-0 before:transition-opacity hover:text-foreground focus-visible:bg-muted aria-[current=true]:ps-3 aria-[current=true]:font-semibold aria-[current=true]:text-foreground aria-[current=true]:before:opacity-100"
+                  type="button" aria-expanded={on === r.id} aria-controls={`platform-${r.id}`} onClick={() => setOn(r.id)}
+                  className="flex w-full items-baseline justify-between gap-4 py-4 text-start outline-none transition-colors duration-(--dur-fast) hover:text-primary focus-visible:bg-secondary/60 aria-expanded:text-primary"
                 >
-                  <span>{p.name}</span>
-                  <span className="font-mono text-xs font-normal text-muted-foreground">{p.slug}</span>
+                  <span className="font-display text-3xl font-bold tracking-[-0.03em]">{r.name}</span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">{r.count}</span>
                 </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="min-w-0">
-          <Tabs value={current} onValueChange={(v) => setView(v as View)}>
-            <TabsList aria-label={`${entry.name} in each form`}>
-              <TabsTrigger value="file">The file</TabsTrigger>
-              <TabsTrigger value="react">React usage</TabsTrigger>
-              <TabsTrigger value="html" disabled={!available.html} title={available.html ? undefined : 'No HTML tag for this one yet'}>HTML tag</TabsTrigger>
-              <TabsTrigger value="flutter" disabled={!available.flutter} title={available.flutter ? undefined : 'No Flutter widget for this one yet'}>Flutter</TabsTrigger>
-            </TabsList>
-          </Tabs>
-          <div className="mt-4 min-h-[26rem]" aria-live="polite">
-            {failed ? (
-              <p className="py-10 text-sm text-muted-foreground">
-                This file could not be loaded. <Link to={`/components/${slug}`} className="font-medium text-foreground underline underline-offset-4">Open the {entry.name} page</Link> to read it there.
-              </p>
-            ) : loading ? (
-              <Skeleton className="h-[26rem] w-full" aria-label={`Loading ${title}`} />
-            ) : (
-              <CodeBlock code={text} title={title} lineNumbers maxHeight={420} />
-            )}
-          </div>
-          <dl className="mt-5 border-t font-mono text-[12px]" aria-label={`What adding ${entry.name} puts in your project`}>
-            {([
-              ['file', `src/components/ui/${slug}.tsx`],
-              ['lines', lines > 0 ? String(lines) : '...'],
-              ['also adds', entry.requires.length > 0 ? list(entry.requires) : 'no other library files'],
-              ['npm', entry.deps.length > 0 ? list(entry.deps) : 'no extra packages'],
-            ] as const).map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 border-b py-2">
-                <dt className="text-muted-foreground">{k}</dt>
-                <dd className="min-w-0 break-words">{v}</dd>
+              </h3>
+              <div id={`platform-${r.id}`} className="grid transition-[grid-template-rows] duration-(--dur-base) ease-out" style={{ gridTemplateRows: on === r.id ? '1fr' : '0fr' }}>
+                <div className="min-h-0 overflow-hidden" inert={on !== r.id}>
+                  <p className="pb-3 text-[15px] text-muted-foreground">{r.note}</p>
+                  {r.code}
+                  <p className="pb-6 pt-3 text-[13px]"><Link to={r.to} className="font-medium underline underline-offset-4">Full example in {r.name}</Link></p>
+                </div>
               </div>
-            ))}
-          </dl>
-          <div className="mt-4 flex w-fit items-center gap-2 rounded-md border bg-background py-1 pl-3.5 pr-1">
-            <code className="font-mono text-[13px] text-muted-foreground"><span className="text-primary">$</span> npx github:RandomKid24/befui add {slug}</code>
-            <CopyButton value={`npx github:RandomKid24/befui add ${slug}`} className="size-7" />
-          </div>
+            </li>
+          ))}
+        </ul>
+        <div className={`grid min-w-0 grid-cols-[minmax(0,1fr)] content-start lg:min-h-[41rem] justify-items-center transition-opacity duration-(--dur-base) ${shown === on ? '' : 'opacity-50'}`} aria-busy={shown !== on}>
+          <React.Suspense fallback={loading}>
+            {shown === 'react' && <div className="try-in w-full max-w-lg"><entry.Demo /></div>}
+            {shown === 'html' && (html ? <div className="try-in w-full"><HtmlLive html={html} /></div> : loading)}
+            {shown === 'flutter' && <FlutterShot slug="hierarchy" width={310} className="try-in" />}
+          </React.Suspense>
         </div>
       </div>
     </section>
@@ -174,7 +154,7 @@ export function BlocksViewer() {
       <div className={`${wrap} py-24`}>
         <SheetHead n={4} tag="src/blocks/" dark />
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="blocks" className="font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">{blocks.length} whole<br />screens.</h2>
+          <h2 id="blocks" className={title}>{blocks.length} whole<br />screens.</h2>
           <p className="font-display max-w-md text-pretty text-lg text-white/70">Pick one and it runs here, built only from the components above, with mock data you swap for your own API.</p>
         </div>
         <ul className="mt-12 flex gap-x-7 overflow-x-auto border-b border-white/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Screens">
@@ -257,9 +237,9 @@ export function Agents() {
 export function Faq() {
   return (
     <section className={`${wrap} py-24`} aria-labelledby="faq">
-      <SheetHead n={6} tag="questions" />
+      <SheetHead n={7} tag="questions" />
       <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
-        <h2 id="faq" className="font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]">Questions</h2>
+        <h2 id="faq" className={title}>Questions</h2>
         <Accordion
           defaultOpen={['own']}
           items={[
@@ -284,12 +264,12 @@ export function Close() {
     ['components', components.length],
     ['whole screens', blocks.length],
     ['flutter widgets', flutterSlugs.length],
-    ['sheet', '07 of 07'],
+    ['sheet', '08 of 08'],
   ];
   return (
     <section className="ink relative overflow-hidden bg-background text-foreground" aria-labelledby="close">
       <div className={`${wrap} relative pb-24 pt-20`}>
-        <SheetHead n={7} tag="your project" />
+        <SheetHead n={8} tag="your project" />
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-end">
           <div className="min-w-0">
             <h2 id="close" className="font-display text-[clamp(3.25rem,10vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.05em]">Start with<br />one <span className="text-(--ink-accent)">file</span></h2>

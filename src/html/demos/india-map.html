@@ -1,0 +1,9 @@
+<div class="grid w-full gap-4">
+  <bef-segmented value="bar" :options='[{"value":"bar","label":"Bars"},{"value":"pin","label":"Pins"}]' class="justify-self-start" emit="value-change"></bef-segmented>
+  <bef-india-map :data='[{"id":"M1","label":"M1 (Maharashtra + Goa)","value":19280},{"id":"South","value":34210},{"id":"Delhi","value":11380},{"id":"Gujarat","value":8240},{"id":"Uttar Pradesh","value":7610},{"id":"West Bengal","value":4120},{"id":"Rajasthan","value":3560},{"id":"Punjab","value":2480},{"id":"Assam","value":1390}]' :groups='{"M1":["Maharashtra","Goa"],"South":["Karnataka","Tamil Nadu","Kerala","Telangana","Andhra Pradesh"]}' marker="bar" id="g1"></bef-india-map>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  format: (n) => `${n.toLocaleString("en-IN")} orders`,
+};
+</script>

@@ -90,12 +90,18 @@ Widget screen(
                       Container(
                         height: 52,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.border))),
+                        decoration: BoxDecoration(
+                          border: Border(bottom: BorderSide(color: c.border)),
+                        ),
                         child: Row(
                           children: [
                             BefIcon(BefIcons.chevronLeft, size: 22, color: c.foreground),
                             Expanded(
-                              child: Text(entry.name, textAlign: TextAlign.center, style: BefText.style(context, size: 16, weight: FontWeight.w600)),
+                              child: Text(
+                                entry.name,
+                                textAlign: TextAlign.center,
+                                style: BefText.style(context, size: 16, weight: FontWeight.w600),
+                              ),
                             ),
                             const SizedBox(width: 22),
                           ],

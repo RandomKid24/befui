@@ -63,17 +63,19 @@ class _BefMarqueeState extends State<BefMarquee> with SingleTickerProviderStateM
           ),
       ],
     );
-    return ShaderMask(
-      shaderCallback: (r) => const LinearGradient(
-        colors: [Colors.transparent, Colors.black, Colors.black, Colors.transparent],
-        stops: [0, 0.12, 0.88, 1],
-      ).createShader(r),
-      blendMode: BlendMode.dstIn,
-      child: SingleChildScrollView(
-        controller: _scroll,
-        scrollDirection: Axis.horizontal,
-        physics: const NeverScrollableScrollPhysics(),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [copy(), copy(), copy()]),
+    return RepaintBoundary(
+      child: ShaderMask(
+        shaderCallback: (r) => const LinearGradient(
+          colors: [Colors.transparent, Colors.black, Colors.black, Colors.transparent],
+          stops: [0, 0.12, 0.88, 1],
+        ).createShader(r),
+        blendMode: BlendMode.dstIn,
+        child: SingleChildScrollView(
+          controller: _scroll,
+          scrollDirection: Axis.horizontal,
+          physics: const NeverScrollableScrollPhysics(),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [copy(), copy(), copy()]),
+        ),
       ),
     );
   }

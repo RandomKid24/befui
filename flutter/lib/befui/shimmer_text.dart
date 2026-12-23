@@ -38,22 +38,24 @@ class _BefShimmerTextState extends State<BefShimmerText> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final c = context.bef;
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => ShaderMask(
-        blendMode: BlendMode.srcIn,
-        shaderCallback: (r) {
-          final x = -1 + 3 * _c.value; // sweeps from left of the text to right of it
-          return LinearGradient(
-            begin: Alignment(x - 1, 0),
-            end: Alignment(x + 1, 0),
-            colors: [c.mutedForeground, c.foreground, c.mutedForeground],
-            stops: const [0.4, 0.5, 0.6],
-          ).createShader(r);
-        },
-        child: Text(
-          widget.text,
-          style: (widget.style ?? BefText.style(context)).copyWith(color: Colors.white),
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) => ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (r) {
+            final x = -1 + 3 * _c.value; // sweeps from left of the text to right of it
+            return LinearGradient(
+              begin: Alignment(x - 1, 0),
+              end: Alignment(x + 1, 0),
+              colors: [c.mutedForeground, c.foreground, c.mutedForeground],
+              stops: const [0.4, 0.5, 0.6],
+            ).createShader(r);
+          },
+          child: Text(
+            widget.text,
+            style: (widget.style ?? BefText.style(context)).copyWith(color: Colors.white),
+          ),
         ),
       ),
     );

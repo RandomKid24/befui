@@ -1,0 +1,17 @@
+<bef-hierarchy class="w-[26rem] max-w-full" aria-label="Departments" :nodes='[{"id":"co","label":"Northwind Retail","description":"Meera Iyer, CEO","icon":"<bef-building-icon></bef-building-icon>","value":3,"children":[{"id":"eng","label":"Engineering","description":"Aarav Mehta","icon":"<bef-layers-icon></bef-layers-icon>","value":2,"children":[{"id":"platform","label":"Platform","description":"Rohan Das","value":4,"children":[{"id":"infra","label":"Infrastructure","value":6},{"id":"security","label":"Security","value":3}]},{"id":"mobile","label":"Mobile apps","description":"Diya Rao","value":9},{"id":"qa","label":"Quality","value":5}]},{"id":"ops","label":"Operations","description":"Kabir Shah","icon":"<bef-briefcase-icon></bef-briefcase-icon>","value":4,"children":[{"id":"warehouse","label":"Warehouse","value":22},{"id":"support","label":"Customer support","value":14}]},{"id":"people","label":"People","description":"Isha Nair","icon":"<bef-users-icon></bef-users-icon>","value":6},{"id":"finance","label":"Finance","description":"Nikhil Patil","icon":"<bef-wallet-icon></bef-wallet-icon>","value":7}]}]' selected="security" :default-expanded="2" searchable search-placeholder="Search departments" value-label="people" emit="select"></bef-hierarchy>
+<script type="module">
+  const tree = document.querySelector('bef-hierarchy');
+  const nodes = JSON.parse(tree.getAttribute(':nodes'));
+  const find = (list, id) => list.reduce((hit, n) => hit ?? (n.id === id ? n : find(n.children ?? [], id)), undefined);
+  // actions returns markup, so clicks are caught on the tree
+  tree.props = { actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
+  tree.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-add]')?.dataset.add;
+    if (!id) return;
+    const parent = find(nodes, id);
+    const child = { id: `${id}-${(parent.children?.length ?? 0) + 1}`, label: 'New sub-department', value: 0 };
+    parent.children = [...(parent.children ?? []), child];
+    tree.setAttribute(':nodes', JSON.stringify(nodes));
+    tree.setAttribute(':selected', JSON.stringify(child.id));
+  });
+</script>

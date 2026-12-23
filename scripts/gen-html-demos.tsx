@@ -13,7 +13,7 @@ import { buildScript } from './gen/script';
 (globalThis as unknown as Record<string, unknown>).__Fragment = React.Fragment;
 
 const manifest = buildManifest() as Record<string, [string, string]>;
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync('src/examples').map((f) => f.replace(/\.tsx$/, '')).sort();
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync('src/examples').map((f) => f.replace(/\.tsx$/, '')).filter((s) => s !== 'motion-hooks').sort(); // hooks only, so there is no tag to show
 fs.mkdirSync('src/html/demos', { recursive: true });
 const report: Record<string, string[]> = {};
 for (const slug of slugs) {

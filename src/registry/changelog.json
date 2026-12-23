@@ -1,5 +1,53 @@
 [
   {
+    "version": "1.28.0",
+    "date": "2026-12-23",
+    "title": "Hierarchy, and HTML and Flutter brought up to date",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Hierarchy: any parent and child data as a vertical tree, such as departments and sub-departments, locations, categories or accounts. Lines join each child to its parent, the way to the selected item is lit up, numbers add up the tree, and it has search, row actions, full keyboard control and right-to-left. For React, HTML and Flutter.",
+        "slugs": [
+          "hierarchy"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "HTML: 45 more components have a ready HTML example, so every component except Motion hooks (hooks only) now has one.",
+        "slugs": []
+      },
+      {
+        "kind": "changed",
+        "text": "HTML: the first download is 24 KB smaller, and a selected tree item is written back to the tag by itself, so trees need no script.",
+        "slugs": [
+          "tree-view"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "Flutter: widgets that animate without end (spinner, loaders, skeleton, shimmer, thinking, voice wave, marquee, status dot, streaming text) no longer make the rest of the screen redraw on every frame.",
+        "slugs": []
+      },
+      {
+        "kind": "changed",
+        "text": "Home page: families are a list with their components running beside it, a new section shows one component as React, HTML and Flutter, and it is shorter to scroll.",
+        "slugs": []
+      },
+      {
+        "kind": "fixed",
+        "text": "Flutter: the skeleton stands still, and stops using power, when the phone asks for less motion.",
+        "slugs": []
+      },
+      {
+        "kind": "fixed",
+        "text": "HTML: the media player example plays its sound again.",
+        "slugs": [
+          "media-player"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.27.0",
     "date": "2026-12-11",
     "title": "Order pipeline table",

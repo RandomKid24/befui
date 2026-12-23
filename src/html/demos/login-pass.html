@@ -1,0 +1,11 @@
+<bef-login-pass class="min-h-[36rem] max-w-4xl overflow-hidden rounded-xl border" id="g1"></bef-login-pass>
+<script type="module">
+document.getElementById("g1").props = {
+  onForgotPassword: () => {
+      },
+  onSignIn: async ({ password }) => {
+        await new Promise((r) => setTimeout(r, 900));
+        if (password.length < 8) throw new Error("That email and password do not match. For this demo, use 8 or more characters.");
+      },
+};
+</script>

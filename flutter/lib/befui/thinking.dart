@@ -60,40 +60,46 @@ class _BefThinkingState extends State<BefThinking> with SingleTickerProviderStat
     final c = context.bef;
     final text = widget.done ? 'Thought${widget.took == null ? '' : ' for ${widget.took}'}' : widget.label;
     final style = BefText.style(context, weight: FontWeight.w500, color: Colors.white);
-    final head = AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!widget.done) ...[
-            for (var i = 0; i < 3; i++)
-              Container(
-                width: 6,
-                height: 6,
-                margin: EdgeInsets.only(
-                  right: 4,
-                  bottom: 4 * (0.5 - (((_c.value * 3 - i) % 3) / 3 - 0.5).abs()).clamp(0, 1) * 2,
+    final head = RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!widget.done) ...[
+              for (var i = 0; i < 3; i++)
+                // moved with a transform, so the row is not laid out again on every frame
+                Transform.translate(
+                  offset: Offset(
+                    0,
+                    -4 * (0.5 - (((_c.value * 3 - i) % 3) / 3 - 0.5).abs()).clamp(0, 1).toDouble(),
+                  ),
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    margin: const EdgeInsets.only(right: 4),
+                    decoration: BoxDecoration(color: c.primary, shape: BoxShape.circle),
+                  ),
                 ),
-                decoration: BoxDecoration(color: c.primary, shape: BoxShape.circle),
-              ),
-            const SizedBox(width: 4),
+              const SizedBox(width: 4),
+            ],
+            widget.done
+                ? Text(text, style: BefText.style(context, color: c.mutedForeground))
+                : ShaderMask(
+                    blendMode: BlendMode.srcIn,
+                    shaderCallback: (r) {
+                      final x = -1 + 3 * _c.value;
+                      return LinearGradient(
+                        begin: Alignment(x - 1, 0),
+                        end: Alignment(x + 1, 0),
+                        colors: [c.mutedForeground, c.foreground, c.mutedForeground],
+                        stops: const [0.4, 0.5, 0.6],
+                      ).createShader(r);
+                    },
+                    child: Text(text, style: style),
+                  ),
           ],
-          widget.done
-              ? Text(text, style: BefText.style(context, color: c.mutedForeground))
-              : ShaderMask(
-                  blendMode: BlendMode.srcIn,
-                  shaderCallback: (r) {
-                    final x = -1 + 3 * _c.value;
-                    return LinearGradient(
-                      begin: Alignment(x - 1, 0),
-                      end: Alignment(x + 1, 0),
-                      colors: [c.mutedForeground, c.foreground, c.mutedForeground],
-                      stops: const [0.4, 0.5, 0.6],
-                    ).createShader(r);
-                  },
-                  child: Text(text, style: style),
-                ),
-        ],
+        ),
       ),
     );
     final steps = widget.steps;

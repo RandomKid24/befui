@@ -1,0 +1,26 @@
+<bef-report-view organization="Kiran Foods Pvt Ltd" title="Orders by channel" period="October 2026" number="RPT-10" generated="2 Nov 2026" footer="3 channels" :stats='[{"label":"Orders","value":"4,500","hint":"+6% vs September","tone":"good"},{"label":"Returns","value":82,"tone":"warn"},{"label":"Cancelled","value":31}]'>
+  <bef-report-section flush title="By channel">
+    <bef-table>
+      <bef-table-header>
+        <bef-table-row class="hover:bg-transparent">
+          <bef-table-head class="h-8 px-5 text-[11px]">Channel</bef-table-head>
+          <bef-table-head class="h-8 px-5 text-end text-[11px]">Orders</bef-table-head>
+        </bef-table-row>
+      </bef-table-header>
+      <bef-table-body>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Website</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">2,310</bef-table-cell>
+        </bef-table-row>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Marketplace</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">1,540</bef-table-cell>
+        </bef-table-row>
+        <bef-table-row>
+          <bef-table-cell class="px-5 py-2.5">Phone</bef-table-cell>
+          <bef-table-cell class="px-5 py-2.5 text-end tabular-nums">650</bef-table-cell>
+        </bef-table-row>
+      </bef-table-body>
+    </bef-table>
+  </bef-report-section>
+</bef-report-view>

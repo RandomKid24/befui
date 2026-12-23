@@ -1,0 +1,16 @@
+<script type="module">
+  const tree = document.querySelector('bef-hierarchy');
+  const nodes = JSON.parse(tree.getAttribute(':nodes'));
+  const find = (list, id) => list.reduce((hit, n) => hit ?? (n.id === id ? n : find(n.children ?? [], id)), undefined);
+  // actions returns markup, so clicks are caught on the tree
+  tree.props = { actions: (n) => `<bef-button size="icon-sm" variant="ghost" class="size-7" aria-label="Add a sub-department to ${n.label}" data-add="${n.id}"><bef-plus-icon class="size-3.5"></bef-plus-icon></bef-button>` };
+  tree.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-add]')?.dataset.add;
+    if (!id) return;
+    const parent = find(nodes, id);
+    const child = { id: `${id}-${(parent.children?.length ?? 0) + 1}`, label: 'New sub-department', value: 0 };
+    parent.children = [...(parent.children ?? []), child];
+    tree.setAttribute(':nodes', JSON.stringify(nodes));
+    tree.setAttribute(':selected', JSON.stringify(child.id));
+  });
+</script>

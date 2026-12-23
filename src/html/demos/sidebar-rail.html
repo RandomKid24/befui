@@ -1,0 +1,11 @@
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-rail :items='[{"id":"home","label":"Home","icon":"<bef-home-icon></bef-home-icon>"},{"id":"inbox","label":"Inbox","icon":"<bef-inbox-icon></bef-inbox-icon>","badge":4},{"id":"files","label":"Files","icon":"<bef-folder-icon></bef-folder-icon>"},{"id":"calendar","label":"Calendar","icon":"<bef-calendar-icon></bef-calendar-icon>"},{"id":"alerts","label":"Alerts","icon":"<bef-bell-icon></bef-bell-icon>","badge":12}]' value="home" :header='"<span class=\"grid size-9 place-items-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground\">B</span>"' :footer='"<bef-avatar name=\"Meera Iyer\" size=\"sm\"></bef-avatar>"' emit="change"></bef-sidebar-rail>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">home</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>

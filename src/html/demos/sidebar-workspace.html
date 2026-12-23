@@ -1,0 +1,19 @@
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-workspace :header='"<bef-org-switcher :orgs=&#39;[{\"id\":\"a\",\"name\":\"Aureole\",\"plan\":\"Team\"},{\"id\":\"b\",\"name\":\"Beforth\",\"plan\":\"Free\"}]&#39; value=\"a\" emit=\"change\"></bef-org-switcher>"' :groups='[{"id":"main","label":"Workspace","items":[{"id":"home","label":"Home","icon":"<bef-home-icon></bef-home-icon>"},{"id":"inbox","label":"Inbox","icon":"<bef-inbox-icon></bef-inbox-icon>","count":3},{"id":"calendar","label":"Calendar","icon":"<bef-calendar-icon></bef-calendar-icon>"}]},{"id":"fav","label":"Favorites","items":[{"id":"roadmap","label":"Q4 roadmap","icon":"<bef-star-icon></bef-star-icon>"},{"id":"handbook","label":"Team handbook","icon":"<bef-file-text-icon></bef-file-text-icon>"}]},{"id":"projects","label":"Projects","items":[{"id":"website","label":"Website relaunch","icon":"<bef-folder-icon></bef-folder-icon>","count":8},{"id":"mobile","label":"Mobile app","icon":"<bef-folder-icon></bef-folder-icon>"},{"id":"hr","label":"HR portal","icon":"<bef-folder-icon></bef-folder-icon>","count":2}]}]' value="home" :user='{"name":"Meera Iyer","email":"meera@aureole.in"}' emit="change" id="g1"></bef-sidebar-workspace>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">home</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  onSearch: () => {
+  },
+  onSettings: () => {
+  },
+};
+</script>

@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **316 React components**, **269 with an HTML tag** (`<bef-*>`), **121 Flutter widgets**, and **42 page blocks**.
+Every befui component and block. **317 React components**, **315 with an HTML tag** (`<bef-*>`), **122 Flutter widgets**, and **42 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -10,7 +10,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `app-shell` | Sidebar, topbar and scrolling content area, plus a page header. | ✓ |  |
-| `floating-shell` | Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer. |  |  |
+| `floating-shell` | Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer. | ✓ |  |
 | `landing-sections` | Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar. | ✓ |  |
 | `motion-hooks` | The shared motion behind boards, lists and menus: items slide to their new places, a dragged item lifts and follows a mouse or finger, and one highlight stretches to the chosen item. |  |  |
 | `resizable-panels` | Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts. | ✓ |  |
@@ -34,13 +34,13 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `org-switcher` | The workspace dropdown at the top of a sidebar: current workspace and plan, a menu to switch, and a Create workspace row. | ✓ |  |
 | `pagination` | Page buttons with ellipsis for long ranges. | ✓ | ✓ |
 | `scroll-progress` | Thin bar that fills as you scroll the page or a container. | ✓ |  |
-| `sidebar-docs` | Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags. |  |  |
-| `sidebar-rail` | Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user. |  |  |
-| `sidebar-settings` | Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item. |  |  |
-| `sidebar-split` | An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas. |  |  |
-| `sidebar-workspace` | The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom. |  |  |
+| `sidebar-docs` | Navigation for docs and help sites: section titles, links, nested pages on a guide line, a bar on the current page and small New or Beta tags. | ✓ |  |
+| `sidebar-rail` | Narrow icon-only column for apps with a few big areas. Labels in a tooltip, an active bar, unread badges and a footer slot for the user. | ✓ |  |
+| `sidebar-settings` | Plain text menu beside a settings page: group headings, one line per page, current page filled, and a red danger item. | ✓ |  |
+| `sidebar-split` | An icon rail that picks the area and a wider panel listing the pages of that area with counts. For apps with many pages under a few areas. | ✓ |  |
+| `sidebar-workspace` | The everyday app sidebar: workspace switcher on top, search button, collapsible groups with counts, and the user with settings at the bottom. | ✓ |  |
 | `stepper` | Horizontal steps for multi-step forms and onboarding. | ✓ | ✓ |
-| `stretch-nav` | A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up. |  |  |
+| `stretch-nav` | A row of views with one highlight that stretches from the old item to the new one: the front edge leaves first and the back edge catches up. | ✓ |  |
 | `table-of-contents` | On this page list that highlights the section currently in view. | ✓ |  |
 | `tabs` | Underline or pill tabs on Radix Tabs. | ✓ | ✓ |
 | `tree-view` | Nested expandable list with animated open and close. | ✓ | ✓ |
@@ -80,12 +80,12 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `input-group` | One field with text, icons or buttons attached at the start or end, like https:// or .com. | ✓ | ✓ |
 | `kv-editor` | Environment variables or headers as key and value rows: values hidden until shown, duplicate keys flagged, and paste a .env file to fill many rows. | ✓ |  |
 | `label` | Label with required marker, plus Field for label, control and hint or error. | ✓ | ✓ |
-| `login-pass` | A full sign-in screen with an entry pass that fills in from the email and gets stamped. Domain typo hint, Caps Lock warning, loading, refused and signed-in states. |  |  |
+| `login-pass` | A full sign-in screen with an entry pass that fills in from the email and gets stamped. Domain typo hint, Caps Lock warning, loading, refused and signed-in states. | ✓ |  |
 | `mention-input` | Textarea that suggests people when you type @. Arrow keys and Enter pick. | ✓ |  |
 | `notification-preferences` | Grid of events by channel (email, push, SMS, in-app) with a switch per cell and a switch per channel. | ✓ | ✓ |
 | `number-stepper` | Number field with plus and minus buttons and arrow keys. | ✓ | ✓ |
 | `otp-input` | Code boxes with paste, backspace, arrow keys and autofill. Digits land as you type, ripple while the code is checked, turn green on success and shake on error. | ✓ | ✓ |
-| `paint-grid` | A weekly plan you paint by dragging: opening hours, heating or on-call cover. Pick a level, drag across the cells, or use arrows and Space. |  |  |
+| `paint-grid` | A weekly plan you paint by dragging: opening hours, heating or on-call cover. Pick a level, drag across the cells, or use arrows and Space. | ✓ |  |
 | `password-input` | Show and hide toggle with an optional strength meter. | ✓ | ✓ |
 | `phone-input` | Phone field with a country picker. Groups digits as you type and hands back the E.164 number and whether it is complete. | ✓ | ✓ |
 | `radio-group` | Native radios as selectable cards with descriptions. | ✓ | ✓ |
@@ -117,16 +117,16 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `accordion` | Collapsible sections with a smooth height animation. Single or multiple open. | ✓ | ✓ |
 | `activity-feed` | Who did what and when, grouped under Today and Yesterday, with live relative times and an optional quoted detail. | ✓ | ✓ |
 | `approval-flow` | Chain of approvers with decisions, comments and times. The current approver gets Approve and Reject buttons. | ✓ |  |
-| `attendance-report` | Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals. |  |  |
-| `audit-report` | Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first. |  |  |
+| `attendance-report` | Attendance report screen: headline attendance, absences and hours, then a table with present, absent, late, leave and attendance percent per person, with totals. | ✓ |  |
+| `audit-report` | Audit report: scope, overall opinion, a count of findings by severity, then each finding with reference, evidence and recommendation, worst first. | ✓ |  |
 | `avatar` | Image with initials fallback in a stable color. Five sizes, circle or square, presence dot (online, away, busy, offline), a stacked group with hover names, and UserInfo for avatar plus name and subtitle. | ✓ | ✓ |
 | `badge` | Status pill with semantic colors and an optional dot. | ✓ | ✓ |
-| `balance-sheet` | Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances. |  |  |
+| `balance-sheet` | Balance sheet as a statement table: totals of assets, liabilities and equity up top, then each section with subtotals and a check that it balances. | ✓ |  |
 | `border-beam` | A light beam that circles the border. For pricing cards and featured content. | ✓ |  |
 | `brand-icons` | Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists. | ✓ |  |
 | `card` | Bordered surface with header, content and footer parts. | ✓ | ✓ |
 | `carousel` | Scroll-snap slides with arrows and animated dots. | ✓ | ✓ |
-| `challenge-tracker` | A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo. |  |  |
+| `challenge-tracker` | A day-by-day challenge such as a no-spend month: numbered day grid, current and best streak, money saved and a check-in with undo. | ✓ |  |
 | `changelog` | Release notes: version and date on the left, tagged New, Improved, Fixed or Removed changes on the right. | ✓ |  |
 | `chat` | Message bubbles with avatars, timestamps, a typing indicator and a composer. Enter sends. | ✓ | ✓ |
 | `code-block` | Code with a title, optional line numbers and a copy button. No highlighter dependency. | ✓ | ✓ |
@@ -137,53 +137,53 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `description-list` | Label and value pairs for a details panel, in one to three columns, optionally with dividers. | ✓ | ✓ |
 | `diff-viewer` | Before and after text as a unified diff: red removed lines, green added lines, line numbers, and unchanged stretches folded. | ✓ |  |
 | `empty-state` | Dashed placeholder with icon, text and an action. | ✓ | ✓ |
-| `expense-report` | Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category. |  |  |
-| `feedback-report` | Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary. |  |  |
+| `expense-report` | Employee expense claim: total, amount payable and missing receipts up top, then itemised lines with a receipt flag and totals by category. | ✓ |  |
+| `feedback-report` | Customer feedback report: average rating with change, star distribution, NPS, themes with mentions and a quote, and a summary. | ✓ |  |
 | `format` | formatCurrency, formatCompact, formatPercent, formatBytes, formatDuration and a signed Currency component. Indian rupees by default. | ✓ |  |
 | `image-gallery` | Masonry grid of images of different heights with a hover zoom and caption. onSelect gives the index. | ✓ |  |
-| `incident-report` | Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners. |  |  |
-| `income-statement` | Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets. |  |  |
-| `inspection-report` | Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check. |  |  |
+| `incident-report` | Post-incident report: severity, key facts, impact, root cause, timeline and follow-up actions with owners. | ✓ |  |
+| `income-statement` | Profit and loss report: income and expense sections, totals and net profit, with a last-period column and percent change. Negatives in brackets. | ✓ |  |
+| `inspection-report` | Inspection report: result and counts up top, then a table per area with a pass, fail or N/A mark and note for each check. | ✓ |  |
 | `invoice` | Printable invoice with number, status, from and bill-to, line items, tax and total computed from the lines. | ✓ |  |
 | `json-tree` | Collapsible JSON viewer with colour-coded values, counts on closed branches, expand and collapse all, and copy path or copy JSON. | ✓ |  |
 | `kbd` | Keyboard key hint. | ✓ |  |
-| `lab-report` | Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range. |  |  |
+| `lab-report` | Laboratory results where every row draws its reference range as a track with the value as a marker, so high and low results show at a glance. Flags worked out from the range. | ✓ |  |
 | `markdown` | Renders Markdown text as styled elements with no HTML injection: headings, bold, italic, code, code blocks, lists, quotes and safe links. For AI answers and notes. | ✓ |  |
 | `marquee` | Endless logo or tag scroll with edge fade. Pauses on hover. | ✓ | ✓ |
 | `media-player` | Video or audio player with themed controls: play, seek, time, mute and fullscreen. | ✓ |  |
 | `onboarding-checklist` | Getting-started card with a progress bar, tick-off items, short help text and actions. Collapsible. | ✓ | ✓ |
 | `order-summary` | Cart lines with subtotal, discount, shipping, tax and total computed for you. Slots for a coupon field and a checkout button. | ✓ | ✓ |
-| `payroll-summary` | Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department. |  |  |
-| `performance-review` | Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve. |  |  |
+| `payroll-summary` | Payroll summary screen: gross, deductions and net up top, then basic, allowances, gross, deductions and net pay per person with totals and net pay by department. | ✓ |  |
+| `performance-review` | Performance review: overall score and employee facts up top, goals scored 1 to 5 with comments, competency scores, strengths and areas to improve. | ✓ |  |
 | `pricing-card` | Plan card whose price counts to the new value. The highlighted plan gets a travelling border beam. | ✓ | ✓ |
 | `pricing-comparison` | The feature grid under a pricing page: plans across the top, features down the side, checks and short text in the cells. | ✓ |  |
 | `product-card` | Product tile with image, rating, price with strike-through, discount tag, wishlist heart and Add button. Also exports Price. | ✓ | ✓ |
 | `profile-card` | Person card with banner, avatar, role, stats and an actions slot. | ✓ | ✓ |
-| `project-status-report` | Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps. |  |  |
+| `project-status-report` | Project status report: health, milestones done, budget used and open risks up top, then a milestone table, budget bar, risks with owners and next steps. | ✓ |  |
 | `rating-breakdown` | Review summary: big average, stars and a bar per star level. Rows can act as filters. Bars fill in on scroll. | ✓ | ✓ |
-| `report-card` | School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note. |  |  |
-| `report-view` | The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer. |  |  |
+| `report-card` | School report card screen: student, overall grade and attendance up top, then a marks table per term with average and letter grade per subject, and a teacher note. | ✓ |  |
+| `report-view` | The frame the befui reports share: a toolbar with title, period and print button, a strip of headline numbers, sections of full-width tables, and a footer. | ✓ |  |
 | `reveal` | Scroll-in fade-up wrapper, a group that brings cards in one after another, and a blur-in headline. One IntersectionObserver each. | ✓ |  |
-| `review-inbox` | Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends. |  |  |
-| `sales-report` | Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary. |  |  |
+| `review-inbox` | Customer reviews to answer: To reply and Replied lists beside the chosen review and its reply box. Drafts survive switching and failed sends. | ✓ |  |
+| `sales-report` | Sales report screen: revenue, orders and average order up top, a breakdown table with each share of revenue, top products and a summary. | ✓ |  |
 | `separator` | Horizontal or vertical divider. | ✓ | ✓ |
 | `shimmer-text` | Text with a light sweep passing over it. | ✓ | ✓ |
-| `smart-home-tiles` | Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked. |  |  |
+| `smart-home-tiles` | Devices filtered by room, each with a switch and an optional level slider. Offline devices are locked. | ✓ |  |
 | `sortable-list` | Reorder rows by dragging with a mouse or finger, or with the arrow keys on the grip. Rows slide into place. No drag library. | ✓ | ✓ |
 | `spotlight-card` | Card with a glow and border highlight that follow the cursor. | ✓ |  |
-| `sprint-report` | Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped. |  |  |
+| `sprint-report` | Sprint report built around a burndown chart with an ideal line, plus committed, completed and spilled points, a velocity strip, and what shipped and slipped. | ✓ |  |
 | `status-dot` | Small status light with an optional pulse and label. | ✓ | ✓ |
 | `status-page` | A public status page: an all-systems banner worked out from each service, 90-day uptime bars and incident history with updates. | ✓ |  |
-| `stock-report` | Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder. |  |  |
+| `stock-report` | Inventory report: on hand against reorder level, value per item, Low and Out flags and a list of what to reorder. | ✓ |  |
 | `swipe-actions` | List row you swipe left to reveal action buttons. Touch, mouse drag and keyboard. | ✓ | ✓ |
 | `table` | Dense table parts with hover rows, a selected state, footer and caption. | ✓ | ✓ |
 | `tag-manager` | Create, rename, recolor and delete labels, with usage counts. | ✓ |  |
 | `terminal` | Dark terminal window with prompt lines and output. Optional typing animation. | ✓ |  |
-| `test-report` | Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. |  |  |
+| `test-report` | Test run report: pass rate and verdict, build facts, a table per suite with a pass bar, and each failure with its message and location. | ✓ |  |
 | `testimonial-card` | Customer quote with avatar, role and optional star rating. | ✓ | ✓ |
 | `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
-| `timesheet-report` | Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. |  |  |
+| `timesheet-report` | Timesheet report: total and billable hours up top, then hours per project per day with row and column totals and a shortfall against expected hours. | ✓ |  |
 | `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
 | `usage-meter` | Plan usage rows for a billing page: used of limit, percent, blue to amber to red as it fills, overage spelled out, unlimited rows. | ✓ |  |
 | `version-log` | Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter. | ✓ |  |
@@ -210,21 +210,21 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tool-call` | A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand. | ✓ | ✓ |
 | `voice-wave` | Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle. | ✓ | ✓ |
 
-## Data (94, 15 on Flutter)
+## Data (95, 16 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `area-chart` | Smooth gradient areas, stacked or overlapping, that wipe in on scroll. Hover for a readout across series. | ✓ |  |
 | `audit-log` | Every event on one row: time, who, action, what (with before and after values), result and IP. Search, an action filter and a failed count on top. | ✓ |  |
-| `audit-log-detail` | List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field. |  |  |
-| `audit-log-pro` | The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export. |  |  |
-| `audit-log-terminal` | Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red. |  |  |
-| `audit-record-history` | The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time. |  |  |
-| `audit-timeline` | Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box. |  |  |
+| `audit-log-detail` | List of events on the left and the selected event on the right: who, when, IP, result and a before and after table for every field. | ✓ |  |
+| `audit-log-pro` | The audit log for daily use: search, filter by who, action, result and time, click a row for before and after values, paging and CSV export. | ✓ |  |
+| `audit-log-terminal` | Audit log as plain monospace lines like tail -f: time, tick, who, action, target and changes on one line, with a date line per day and failed lines in red. | ✓ |  |
+| `audit-record-history` | The History panel for one record: who changed which field from what to what, newest first, with a field picker to follow one value over time. | ✓ |  |
+| `audit-timeline` | Audit log as a vertical timeline under Today, Yesterday and date headings, each event a sentence with its before and after values in a small box. | ✓ |  |
 | `bar-list` | Ranked list with a bar behind each row: top pages, products, sources, countries. | ✓ | ✓ |
 | `bar-race` | Bars that re-sort and grow as time moves, frame by frame, with play and a scrubber. Shows who overtakes whom. | ✓ |  |
 | `box-plot-chart` | Spread per group: box for the middle half, median line, whiskers and outlier dots. Boxes open from the median; hover for the five numbers. | ✓ |  |
-| `budget-bars` | Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar. |  |  |
+| `budget-bars` | Spent against budget, one animated bar per line: blue while fine, amber when close, full red once over. A pill says it in words, the spent amount counts up, and what is left or over sits under the bar. | ✓ |  |
 | `bullet-chart` | A KPI against its target in one thin row, with shaded bands for poor, ok and good. The bar slides in on scroll. | ✓ |  |
 | `bump-chart` | Rank over time as smooth lines that swap places. Lines draw in one by one; hover a line or name to follow it. | ✓ |  |
 | `butterfly-chart` | Two bar sets back to back around shared rows, like a population pyramid. Bars grow outward from the middle. | ✓ |  |
@@ -237,7 +237,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `comparison-table` | Plans across the top, features down the side, a check, dash or text in each cell. For pricing pages. | ✓ |  |
 | `countdown` | Live countdown with flipping digits. | ✓ | ✓ |
 | `data-table` | Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions. | ✓ |  |
-| `desk-kit` | Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial. |  |  |
+| `desk-kit` | Dashboard pieces: a page greeting that draws its accent rule, headline tiles with a filled hero and trend line, rounded bars with a labelled highlight, and a tick dial. | ✓ |  |
 | `dumbbell-chart` | Change per item as two dots joined by a line: before and after, plan and actual. Green when good, red when bad. | ✓ |  |
 | `feature-flag-table` | Flags with a switch, key, environments and a rollout slider (percent of users) that dims while off. Searchable, controlled. | ✓ |  |
 | `file-manager` | Folder browser with breadcrumb, list and grid views, selection and double-click or Enter to open. | ✓ |  |
@@ -247,11 +247,12 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `gantt` | Schedule view with a bar per task, progress fill, weekend shading and a today line. | ✓ |  |
 | `gauge` | Half-circle meter with a needle that swings to the value. | ✓ | ✓ |
 | `half-donut-chart` | A semicircle split into parts with a total under the arch. Half the height of a donut, so it fits dashboard cards. | ✓ |  |
-| `health-vitals` | Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter. |  |  |
+| `health-vitals` | Heart rate drawn from your readings with low and high, a list of other measurements, and a water counter. | ✓ |  |
 | `heat-calendar` | One month as a calendar grid, every day tinted by its value. Hover a day for its number; click to select. | ✓ |  |
 | `heatmap` | Contribution-style grid for daily activity. Cells pop in column by column. | ✓ |  |
+| `hierarchy` | Vertical tree for any parent and child data: departments and sub-departments, locations, categories, accounts. Joining lines, the way to the selected item lit up, numbers that add up the tree, search, row actions and full keyboard control. | ✓ | ✓ |
 | `histogram-chart` | Counts how many values fall in each range from raw data, with a smooth curve over the bars. Bars rise in turn. | ✓ |  |
-| `india-map` | India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state. |  |  |
+| `india-map` | India by state and union territory, with a 3D bar or pin standing on every state in your data. Zoom and pan it; click a name in the list to highlight a state. | ✓ |  |
 | `kanban` | Columns of cards you drag with a mouse or finger: the card lifts, a space opens where it will land and the rest slide aside. Alt and the arrow keys move a focused card. No drag library. | ✓ | ✓ |
 | `kpi-strip` | A row of headline numbers sharing one border with dividers between them, with change arrows. The strip at the top of a dashboard. | ✓ |  |
 | `leaderboard` | Ranked people or teams with avatars, score bars, gold, silver and bronze badges and place changes. Sorted for you; bars fill in on scroll. | ✓ | ✓ |
@@ -263,8 +264,8 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `matrix-heatmap` | Rows by columns shaded by value: traffic by hour and weekday, cohort retention. Cells fade in as a wave; hover lights up the row and column. | ✓ |  |
 | `network-graph` | Dots joined by lines for services, people or links. Settled layout (no jitter); hover lights up neighbours, click selects. | ✓ |  |
 | `number-ticker` | Counts up to a value with easing once it scrolls into view. | ✓ | ✓ |
-| `order-pipeline-table` | Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions. |  |  |
-| `orderlane-kanban` | Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library. |  |  |
+| `order-pipeline-table` | Orders in a pipeline, one row each: customer with avatar, value with a note, a segmented stage bar with the current stage named and a stalled-days warning, owner, due date and hover actions. | ✓ |  |
+| `orderlane-kanban` | Kanban in three levels: collapsible status groups, fixed-width status columns and cards you drag between them. Edge auto-scroll, locked cards, a + on each column and a hook for gating a move on an attachment. Controlled, no drag library. | ✓ |  |
 | `org-chart` | Reporting tree with connector lines and collapsible teams. | ✓ |  |
 | `outcome-bar` | One thick rounded bar split green and red in proportion (won vs lost), a pale piece for what is still open, a big conversion number above and the counts under each part. | ✓ |  |
 | `pace-chart` | Burn-up for a monthly target: running total, the straight line you should be on, a dashed projection to month end, the target line and an ahead or behind pace chip. | ✓ |  |
@@ -281,7 +282,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `radial-line-chart` | A line chart bent into a circle for things that repeat: 24 hours, 12 months. A smooth closed shape grows from the middle. | ✓ |  |
 | `range-gauge` | Speedometer in coloured bands (poor, fair, good) with a needle that swings to the value and a big number. | ✓ |  |
 | `resizable-table` | Table whose columns resize by dragging the header edge or with the arrow keys. Scrolls sideways when wider than the card. | ✓ |  |
-| `return-calculator` | Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes. |  |  |
+| `return-calculator` | Rental property sliders with net and gross yield, yearly and monthly income, and a bar showing where the rent goes. | ✓ |  |
 | `ridgeline-chart` | One smooth curve per row, overlapping like mountain ridges on a shared scale. Ridges rise in turn; hover one to bring it forward. | ✓ |  |
 | `ring-chart` | Concentric progress rings, one per measure against its own goal (move, exercise, stand). Rings sweep in on scroll. | ✓ |  |
 | `roadmap-timeline` | A light roadmap: one bar per item along a month axis, coloured by group, with progress inside and a line for today. | ✓ |  |
@@ -306,7 +307,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `waterfall-chart` | How a start number becomes an end number: green adds, red subtracts, blue totals. Bars drop in one after another with connector lines. | ✓ |  |
 | `webhook-log` | Recent webhook deliveries with status, time and duration. Open one for request and response bodies; failed ones can be resent. | ✓ |  |
 | `word-cloud` | Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters. | ✓ |  |
-| `world-map` | Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country. |  |  |
+| `world-map` | Countries on a flat map or a draggable globe, with a 3D bar or pin standing on every country in your data. Zoom, pan and spin it; click a name in the list to highlight a country. | ✓ |  |
 | `year-heatmap` | A whole year as small squares, one per day, columns are weeks (the GitHub contributions graph), tinted in five steps by value. | ✓ |  |
 
 ## Feedback (14, 9 on Flutter)
@@ -326,7 +327,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `skeleton` | Shimmering placeholder for content that is loading. | ✓ | ✓ |
 | `spinner` | Tiny CSS spinner that inherits text color. | ✓ | ✓ |
 | `toast` | Call toast.success() from anywhere. No provider needed. | ✓ | ✓ |
-| `update-progress` | App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button. |  |  |
+| `update-progress` | App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button. | ✓ |  |
 
 ## Overlays (15, 7 on Flutter)
 

@@ -1,0 +1,11 @@
+<div class="grid w-full max-w-3xl gap-3">
+  <bef-desk-header title="Good morning" summary="Demo figures"></bef-desk-header>
+  <div class="grid gap-3 sm:grid-cols-2">
+    <bef-stat-tile hero label="Orders this week" value="248" note="31 more than last week" :trend="[21,28,25,34,31,44,41]"></bef-stat-tile>
+    <bef-stat-tile label="Returns" value="9" note="3 waiting for pickup" :trend="[4,2,3,1,2,2,1]"></bef-stat-tile>
+  </div>
+  <div class="grid items-center gap-3 sm:grid-cols-[1fr_auto]">
+    <bef-capsule-bars label="Orders by day" :data='[{"label":"Mon","value":31,"pending":false},{"label":"Tue","value":28,"pending":false},{"label":"Wed","value":40,"pending":false},{"label":"Thu","value":34,"pending":false},{"label":"Fri","value":52,"pending":false},{"label":"Sat","value":41,"pending":false},{"label":"Sun","value":0,"pending":true}]' :highlight="4"></bef-capsule-bars>
+    <bef-tick-dial :value="72" label="of target" display="72%"></bef-tick-dial>
+  </div>
+</div>

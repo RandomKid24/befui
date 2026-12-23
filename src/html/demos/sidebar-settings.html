@@ -1,0 +1,11 @@
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-settings :groups='[{"label":"Account","items":[{"id":"profile","label":"Profile"},{"id":"security","label":"Password and security"},{"id":"notifications","label":"Notifications"}]},{"label":"Workspace","items":[{"id":"general","label":"General"},{"id":"members","label":"Members and roles"},{"id":"billing","label":"Billing"},{"id":"integrations","label":"Integrations"}]},{"label":"Danger zone","items":[{"id":"delete","label":"Delete workspace","danger":true}]}]' value="profile" emit="change"></bef-sidebar-settings>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">profile</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>

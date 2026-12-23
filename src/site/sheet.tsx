@@ -1,5 +1,8 @@
 import * as React from 'react';
 
+/** The one size every home page section title uses. */
+export const title = 'font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.92] tracking-[-0.045em]';
+
 /** The strip over each home page section: sheet number, the file or folder the section is about, and a rule. */
 export function SheetHead({ n, tag, dark }: { n: number; tag: string; dark?: boolean }) {
   return (

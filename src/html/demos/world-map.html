@@ -1,0 +1,12 @@
+<div class="grid w-full gap-4">
+  <div class="flex flex-wrap gap-2">
+    <bef-segmented value="flat" :options='[{"value":"flat","label":"Map"},{"value":"globe","label":"Globe"}]' emit="value-change"></bef-segmented>
+    <bef-segmented value="bar" :options='[{"value":"bar","label":"Bars"},{"value":"pin","label":"Pins"}]' emit="value-change"></bef-segmented>
+  </div>
+  <bef-world-map :data='[{"id":"India","value":1240},{"id":"United States of America","value":980},{"id":"Brazil","value":410},{"id":"Germany","value":360},{"id":"United Kingdom","value":330},{"id":"Nigeria","value":190},{"id":"Australia","value":170},{"id":"Japan","value":260},{"id":"Canada","value":220},{"id":"South Africa","value":120},{"id":"Indonesia","value":150}]' projection="flat" marker="bar" id="g1"></bef-world-map>
+</div>
+<script type="module">
+document.getElementById("g1").props = {
+  format: (n) => `${n.toLocaleString("en-IN")} users`,
+};
+</script>

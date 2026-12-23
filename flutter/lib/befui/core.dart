@@ -131,7 +131,9 @@ class _BefSpinState extends State<BefSpin> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => RotationTransition(turns: _c, child: widget.child);
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: RotationTransition(turns: _c, child: widget.child),
+  );
 }
 
 /// Colour with an opacity, the `bg-primary/90` of the CSS.

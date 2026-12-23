@@ -1,0 +1,11 @@
+<div class="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+  <bef-sidebar-split :sections='[{"id":"projects","label":"Projects","icon":"<bef-folder-icon></bef-folder-icon>","links":[{"id":"all","label":"All projects","count":24},{"id":"mine","label":"Assigned to me","count":6},{"id":"archived","label":"Archived"}]},{"id":"people","label":"People","icon":"<bef-users-icon></bef-users-icon>","links":[{"id":"directory","label":"Directory","count":128},{"id":"teams","label":"Teams","count":9},{"id":"invites","label":"Pending invites","count":3}]},{"id":"billing","label":"Billing","icon":"<bef-credit-card-icon></bef-credit-card-icon>","links":[{"id":"plan","label":"Plan"},{"id":"invoices","label":"Invoices"},{"id":"methods","label":"Payment methods"}]}]' section="projects" link="all" :footer='"<bef-avatar name=\"Meera Iyer\" size=\"sm\"></bef-avatar>"'></bef-sidebar-split>
+  <div class="flex-1 p-6">
+    <h3 class="text-lg font-semibold capitalize">all</h3>
+    <div class="mt-4 grid gap-2">
+      <div class="h-3 w-3/4 rounded bg-muted"></div>
+      <div class="h-3 w-1/2 rounded bg-muted"></div>
+      <div class="h-24 rounded-lg bg-muted/60"></div>
+    </div>
+  </div>
+</div>
