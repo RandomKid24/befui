@@ -64,7 +64,7 @@ Built: all six screens and all seven components from the storyboard. Components 
 
 Evidence, 23 December 2026:
 - 608 web tests and 292 Flutter tests pass. Each dashboard has a test for its rule, and axe finds nothing.
-- Contrast and target size measured in a real browser, light and dark, 1440 wide: no failures. The first run found 18; the soft button was one of them (4.48 to 1), fixed at its source.
+- Contrast and target size measured in a real browser, light and dark, 1440 wide: no failures. The first run found 22; the soft button was one of them (4.48 to 1), fixed at its source.
 - Frames read at 1440 in light and dark, and at 390 in light.
 - QR codes: 43 from the web encoder (four levels, up to 480 bytes, Hindi text) and one from Flutter read back with the scanner built into macOS.
 - The seven HTML demos were used in a browser, not only loaded.
