@@ -1,0 +1,78 @@
+# How we design befui
+
+How we think before, during and after making a component or a dashboard, and what we learned on the way.
+Exact values (colours, sizes, timings) are in [`DESIGN.md`](../DESIGN.md). The story of each round is in [`docs/briefs/befui.md`](briefs/befui.md).
+
+Last updated: 24 December 2026, version 1.40.0.
+
+## 1. Before building
+
+Answer these first. If one has no answer, do not build yet.
+
+1. **Who uses it, and for what?** Name the person and the job in one sentence.
+2. **Do we already have it?** Search the components first. A new variant beats a new component.
+3. **What is the one main thing on it?** It gets the most space. Everything else is quieter.
+4. **For a dashboard: what is the shape?** Say it in one sentence, like "the menu is a wheel". If the answer is "a sidebar and cards", start over.
+5. **Does the shape do work?** It should hold rows, records or numbers people use. If removing it loses nothing, it is decoration.
+
+For dashboards: **make one, show it, and build more only if it is liked.**
+
+## 2. While building
+
+- **Colour:** theme variables only, one blue accent. Status colour always comes with a word or an icon.
+- **Type:** Onest for text, JetBrains Mono for code. Nothing else.
+- **Motion:** shows what changed. Stops when the user asks for less motion.
+- **Words:** plain and short. A button says what it does.
+- **Every state:** empty, loading, error, disabled, very long text, far too many rows.
+- **Everyone:** keyboard, screen reader, dark mode, phone, right to left.
+- **Data:** comes in from outside, and every change is handed back to the app. Figures on a screen always agree with each other.
+- **Code:** one file you can copy, few settings, no new package unless there is no other way.
+
+## 3. Before it is done
+
+- [ ] Looked at in a browser: desktop and phone, light and dark
+- [ ] Tried with no data and with far too much
+- [ ] Used with the keyboard only
+- [ ] Accessibility check has no violations
+- [ ] The rule behind it has a test
+- [ ] Type check, all tests and the build pass
+- [ ] Its picture shows the right layout
+- [ ] Nothing on the site or in the README names something that is gone
+- [ ] Live page opened after publishing, without errors
+
+## 4. What works and what does not
+
+| Works | Example |
+|---|---|
+| A strong shape that holds real work | Order wheel, People shelf |
+| A screen that looks like the thing it is about | Kitchen pass, Box office |
+| A menu that belongs to the page | Sales home, Office desk |
+| Soft cards of different sizes with small, well-drawn charts | Analytics dashboard |
+
+| Does not work | What was removed |
+|---|---|
+| Many screens on one shared frame | the six daily work screens |
+| Unusual subjects that need explaining | turbine check, train loader, tower section |
+| Plain sidebar and cards | people overview, task desk, team pulse |
+| A screen that is mostly one number or one bar | goal flood, revenue studio |
+
+The reasons in the second table are our reading. The screens were removed by name, mostly without a reason given. Do not bring them back.
+
+## 5. Where we fall short
+
+- Not tried on a real phone or with a real screen reader.
+- New layouts exist in React only. Our own rule says HTML and Flutter should match.
+- CRM desk and Project overview still have the plain sidebar and cards look.
+
+## 6. What changed here
+
+Newest first. One line for each lesson, with the version it came from.
+
+- **1.40.0, 24 December 2026:** a giant number is not enough, the shape has to hold work. After removing screens, check the pages and texts that showed them. Show one design before making several.
+- **1.39.0, 24 December 2026:** name the shape in one sentence before building.
+- **1.38.0, 24 December 2026:** fewer and better. 26 dashboards removed.
+- **1.37.0, 24 December 2026:** the frame itself has to be different, not only the cards in it.
+
+## Keeping this up to date
+
+Update this file in the same commit when a design is liked, rejected or removed, when a rule changes, or when a gap in section 5 is closed. Add a line to section 6 and change the date at the top. Change old lines that are no longer true, do not only add new ones.

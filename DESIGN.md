@@ -1,6 +1,6 @@
 # Design
 
-How befui looks and why. Read this before adding a component, a variant or a page, so it matches the rest.
+How befui looks and why. Read this before adding a component, a variant or a page, so it matches the rest. How we decide what to build, and what we learned so far, is in [`docs/how-we-design.md`](docs/how-we-design.md).
 
 ## Principles
 
