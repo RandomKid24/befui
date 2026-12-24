@@ -884,6 +884,7 @@
     "button",
     "entry-lines",
     "format",
+    "icons",
     "input",
     "select"
   ],
@@ -1004,7 +1005,9 @@
     "badge",
     "icons"
   ],
-  "order-summary": [],
+  "order-summary": [
+    "icons"
+  ],
   "order-tracker": [
     "icons"
   ],
@@ -1297,7 +1300,8 @@
   "stock-count": [
     "barcode-scan",
     "button",
-    "format"
+    "format",
+    "icons"
   ],
   "stock-report": [
     "report-view"

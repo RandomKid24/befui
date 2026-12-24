@@ -23,9 +23,9 @@ export function ModelPicker({ models, value, onValueChange, className }: { model
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label={`Model: ${current.name}`} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 data-[state=open]:bg-secondary', className)}>
+        <button type="button" aria-label={`Model: ${current.name}`} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full border border-input bg-background px-3 text-[13px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/40 data-[state=open]:bg-secondary', className)}>
           {current.name}
-          <ChevronsUpDownIcon className="size-3.5" />
+          <ChevronsUpDownIcon className="size-3.5 text-muted-foreground" />
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 p-1.5">

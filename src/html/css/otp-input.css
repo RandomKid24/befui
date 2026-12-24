@@ -239,6 +239,7 @@ transform\] {
   }
 }
 
+.focus\:ring-ring:focus,
 .focus\:ring-ring\/15:focus {
   --tw-ring-color: var(--ring);
 }

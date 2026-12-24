@@ -934,34 +934,45 @@ Takes HTML attributes.
 ### Example
 
 ```tsx
-import { BellIcon, HomeIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/components/ui/icons';
+import { BellIcon, PackageIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/components/ui/icons';
 import { AppContent, AppShell, PageHeader, Topbar } from '@/components/ui/app-shell';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { KpiStrip } from '@/components/ui/kpi-strip';
 import { Kbd } from '@/components/ui/kbd';
-import { Sidebar, SidebarContent, SidebarHeader, SidebarItem } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarItem } from '@/components/ui/sidebar';
+
+const orders = [['Harbour House', '12 office chairs', '₹45,360', 'To send'], ['Orbit Labs', '2 teak tables', '₹57,000', 'Late'], ['Lumen Studio', '24 cushions', '₹8,160', 'Sent'], ['Juniper Hotel', '40 desk lamps', '₹96,000', 'To send'], ['Mint Cafe', '6 bar stools', '₹21,600', 'Sent']];
 
 /** Minimal frame. See the Admin shell block for a full one. */
 export default function AppShellDemo() {
   return (
-    <div className="h-[420px] overflow-hidden rounded-xl border text-left">
+    <div className="h-[420px] overflow-hidden rounded-xl border text-start">
       <AppShell className="h-full" sidebar={
         <Sidebar>
           <SidebarHeader><span className="text-sm font-semibold">My app</span></SidebarHeader>
           <SidebarContent>
-            <SidebarItem icon={<HomeIcon />} label="Home" active />
-            <SidebarItem icon={<UsersIcon />} label="Team" />
-            <SidebarItem icon={<SettingsIcon />} label="Settings" />
+            <SidebarGroup>
+              <SidebarItem icon={<PackageIcon />} label="Orders" active />
+              <SidebarItem icon={<UsersIcon />} label="Team" />
+              <SidebarItem icon={<SettingsIcon />} label="Settings" />
+            </SidebarGroup>
           </SidebarContent>
         </Sidebar>
       }>
         <Topbar>
-          <button className="ml-2 hidden h-8 w-56 items-center gap-2 rounded-md border bg-muted/60 px-2.5 text-[13px] text-muted-foreground sm:flex"><SearchIcon className="size-3.5" /> Search <Kbd className="ml-auto">/</Kbd></button>
-          <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Notifications"><BellIcon /></Button>
+          <button className="ms-2 hidden h-8 w-56 items-center gap-2 rounded-md border bg-muted/60 px-2.5 text-[13px] text-muted-foreground sm:flex"><SearchIcon className="size-3.5" /> Search <Kbd className="ms-auto">/</Kbd></button>
+          <Button variant="ghost" size="icon-sm" className="ms-auto" aria-label="Notifications"><BellIcon /></Button>
         </Topbar>
         <AppContent>
-          <PageHeader title="Home" description="Content scrolls here, the sidebar and topbar stay put." actions={<Button size="sm">New</Button>} />
-          <Card className="p-5 text-[13px] text-muted-foreground">Your page goes here.</Card>
+          <PageHeader title="Orders" description="This part scrolls, the sidebar and the bar stay." actions={<Button size="sm">New order</Button>} />
+          <KpiStrip items={[{ label: 'This week', value: '₹4.8L', delta: 12 }, { label: 'To send', value: 18 }, { label: 'Late', value: 2, hint: 'since Monday' }]} />
+          <Card className="mt-4 divide-y text-[13px]">
+            {orders.map(([who, what, amount, state]) => (
+              <div key={who} className="flex items-center gap-4 px-5 py-3"><span className="min-w-0 flex-1"><b className="block truncate font-medium">{who}</b><span className="block truncate text-muted-foreground">{what}</span></span><Badge variant={state === 'Late' ? 'danger' : state === 'Sent' ? 'success' : 'default'}>{state}</Badge><span className="w-20 text-end tabular-nums">{amount}</span></div>
+            ))}
+          </Card>
         </AppContent>
       </AppShell>
     </div>
@@ -1186,15 +1197,32 @@ The side panel next to a chat where something the AI made lives: a document, a p
 ```tsx
 import { ArtifactPanel } from '@/components/ui/artifact-panel';
 
-const code = `export function Greeting({ name }: { name: string }) {
-  return <h1 className="text-2xl font-semibold">Hello, {name}</h1>;
+const slip = [['Basic pay', '₹62,000'], ['House rent', '₹24,800'], ['Travel', '₹3,200'], ['Tax', '−₹8,450']];
+const code = `export function Payslip({ name, month, rows, total }) {
+  return (
+    <section>
+      <p>{month}</p>
+      <h1>{name}</h1>
+      <dl>
+        {rows.map(([label, amount]) => (
+          <div key={label}><dt>{label}</dt><dd>{amount}</dd></div>
+        ))}
+      </dl>
+      <strong>{total}</strong>
+    </section>
+  );
 }
 `;
 
 export default function ArtifactPanelDemo() {
   return (
-    <ArtifactPanel className="h-80" title="Greeting component" language="tsx" filename="greeting.tsx" code={code}>
-      <h1 className="text-2xl font-semibold">Hello, Aarav</h1>
+    <ArtifactPanel className="h-[26rem] w-full max-w-xl" title="Payslip" language="tsx" filename="payslip.tsx" code={code}>
+      <section className="mx-auto max-w-sm text-sm">
+        <p className="text-muted-foreground">December 2026</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Aarav Mehta</h1>
+        <dl className="mt-4 divide-y border-y">{slip.map(([label, amount]) => <div key={label} className="flex justify-between py-2.5"><dt className="text-muted-foreground">{label}</dt><dd className="tabular-nums">{amount}</dd></div>)}</dl>
+        <p className="mt-3 flex items-baseline justify-between font-medium">You get <span className="text-2xl font-semibold tabular-nums">₹81,550</span></p>
+      </section>
     </ArtifactPanel>
   );
 }
@@ -2700,11 +2728,21 @@ import * as React from 'react';
 import { BellIcon, HomeIcon, SearchIcon, UserIcon } from '@/components/ui/icons';
 import { BottomNav } from '@/components/ui/bottom-nav';
 
+const pages: Record<string, [string, [string, string][]]> = {
+  home: ['Good morning', [['Stand up', '10:00, everyone'], ['Leave balance', '11 days left'], ['December payslip', 'Ready since yesterday'], ['Kabir Shah', 'Away until 30 December']]],
+  search: ['People', [['Aarav Mehta', 'Engineering, Pune'], ['Diya Rao', 'Design, Mumbai'], ['Isha Nair', 'Finance, Pune'], ['Kabir Shah', 'Sales, Bengaluru']]],
+  alerts: ['Alerts', [['Leave approved', '2 January, by Meera'], ['New policy', 'Please read it by Friday'], ['Sign in', 'From a new phone, today']]],
+  profile: ['Meera Iyer', [['Job', 'Head of People'], ['Office', 'Pune, 3rd floor'], ['Phone', '98200 14410']]],
+};
+
 export default function BottomNavDemo() {
-  const [tab, setTab] = React.useState('home');
+  const [tab, setTab] = React.useState('home'), [title, rows] = pages[tab]!;
   return (
-    <div className="grid h-64 w-72 grid-rows-[1fr_auto] overflow-hidden rounded-[1.75rem] border-4 border-foreground/80 bg-background">
-      <div className="grid place-items-center text-sm font-medium capitalize text-muted-foreground">{tab}</div>
+    <div className="grid h-64 w-72 grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-[1.75rem] border-4 border-foreground/80 bg-background">
+      <div className="overflow-auto px-5 py-4">
+        <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+        <ul className="mt-3 divide-y text-[13px]">{rows.map(([name, note]) => <li key={name} className="py-2.5"><b className="block truncate font-medium">{name}</b><span className="block truncate text-muted-foreground">{note}</span></li>)}</ul>
+      </div>
       <BottomNav
         value={tab}
         onValueChange={setTab}
@@ -7718,7 +7756,7 @@ npx github:RandomKid24/befui add entry-lines
 ```
 
 ```tsx
-import { EntryText, EntryNumber, EntryLines } from '@/components/ui/entry-lines';
+import { EntryText, EntryNumber, EntryLines, entryCell } from '@/components/ui/entry-lines';
 ```
 
 The file lands in `src/components/ui/entry-lines.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md).
@@ -7733,11 +7771,12 @@ A text field for one cell. With `options` the browser suggests from a list.
 Also takes <input> attributes.
 
 #### EntryNumber
-A number field for one cell: empty for 0, keeps what you type until you leave it, takes 1,250.50 with the commas.
+A number field for one cell. Shows 3,85,000 and takes it back with or without the commas. Empty for 0, with a grey 0 in its place.
 
 - `value` (required): `number`
 - `onValueChange` (required): `(n: number) => void`
 - `max`: `number`
+- `locale`: `string`, default `'en-IN'`
 
 Also takes <input> attributes without value, max.
 
@@ -7763,6 +7802,10 @@ interface EntryColumn<T> {
   end?: boolean;
   /** Takes the whole width of the small form on a phone. The first column always does. */
   wide?: boolean;
+  /** Worked out, not typed: the cell gets a quiet background. */
+  fixed?: boolean;
+  /** Stands under the column in a last row, such as a total. */
+  foot?: React.ReactNode;
   /** Draw the field. Spread `field` on it, so it has a name for screen readers. */
   cell: (line: T, set: (patch: Partial<T>) => void, field: { 'aria-label': string }) => React.ReactNode;
 }
@@ -7780,20 +7823,17 @@ const blank = () => ({ id: crypto.randomUUID(), item: '', qty: 1, rate: 0 });
 
 /** A purchase order. Press Enter after the rate and a new line is ready. */
 export default function EntryLinesDemo() {
-  const [lines, setLines] = React.useState([{ id: 'a', item: 'Teak plank, 6 ft', qty: 40, rate: 1850 }, { id: 'b', item: 'Drawer slides', qty: 200, rate: 95 }]);
+  const [lines, setLines] = React.useState([{ id: 'a', item: 'Teak plank, 6 ft', qty: 40, rate: 1850 }, { id: 'b', item: 'Drawer slides', qty: 200, rate: 95 }, { id: 'c', item: 'Steel legs, set', qty: 12, rate: 2400 }]);
   return (
-    <div className="w-full max-w-2xl">
-      <EntryLines
-        label="What to order" lines={lines} onLinesChange={setLines} blank={blank}
-        columns={[
-          { key: 'item', label: 'Item', width: 'minmax(8rem, 1fr)', cell: (l, set, field) => <EntryText {...field} value={l.item} options={items} onChange={(e) => set({ item: e.target.value })} /> },
-          { key: 'qty', label: 'Quantity', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.qty} onValueChange={(qty) => set({ qty })} /> },
-          { key: 'rate', label: 'Rate', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.rate} onValueChange={(rate) => set({ rate })} /> },
-          { key: 'amount', label: 'Amount', width: '7rem', end: true, cell: (l) => <span className="block px-2 py-2 text-sm tabular-nums">{formatCurrency(l.qty * l.rate)}</span> },
-        ]}
-      />
-      <p className="mt-3 text-end text-sm">Total <b className="ms-2 text-lg font-semibold tabular-nums">{formatCurrency(lines.reduce((a, l) => a + l.qty * l.rate, 0))}</b></p>
-    </div>
+    <EntryLines
+      label="What to order" lines={lines} onLinesChange={setLines} blank={blank}
+      columns={[
+        { key: 'item', label: 'Item', width: 'minmax(8rem, 1fr)', foot: 'Total', cell: (l, set, field) => <EntryText {...field} value={l.item} options={items} placeholder="Choose an item" onChange={(e) => set({ item: e.target.value })} /> },
+        { key: 'qty', label: 'Quantity', width: '7rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.qty} onValueChange={(qty) => set({ qty })} /> },
+        { key: 'rate', label: 'Rate', width: '8rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.rate} onValueChange={(rate) => set({ rate })} /> },
+        { key: 'amount', label: 'Amount', width: '9rem', end: true, fixed: true, foot: formatCurrency(lines.reduce((a, l) => a + l.qty * l.rate, 0)), cell: (l) => <span className="block py-2 text-sm tabular-nums @2xl/lines:px-2.5">{formatCurrency(l.qty * l.rate)}</span> },
+      ]}
+    />
   );
 }
 ```
@@ -8161,19 +8201,22 @@ import { toast } from '@/components/ui/toast';
 import { Fab } from '@/components/ui/fab';
 import { EditIcon, FileIcon, PlusIcon, UsersIcon } from '@/components/ui/icons';
 
+const notes = [['Hiring plan', 'Two designers, one for Pune'], ['Office move', 'Boxes arrive on 4 January'], ['Laptop list', '9 to replace this year'], ['Offsite', 'Ask Diya about the dates']];
+
+/** Press the round button for more choices. The wide one does one thing. */
 export default function FabDemo() {
   return (
-    <div className="relative h-72 w-full max-w-sm overflow-hidden rounded-xl border bg-muted/40">
-      <p className="p-4 text-xs text-muted-foreground">Click the button for a speed dial. The second button is the extended form.</p>
+    <div className="relative h-[21rem] w-full max-w-sm overflow-hidden rounded-xl border bg-card">
+      <ul className="divide-y text-[13px]">{notes.map(([title, note]) => <li key={title} className="px-4 py-3"><b className="block font-medium">{title}</b><span className="text-muted-foreground">{note}</span></li>)}</ul>
       <Fab
-        className="absolute bottom-4 right-4"
+        className="absolute bottom-4 end-4"
         actions={[
           { label: 'New employee', icon: <UsersIcon />, onClick: () => toast.info('New employee') },
           { label: 'New document', icon: <FileIcon />, onClick: () => toast.info('New document') },
           { label: 'Quick note', icon: <EditIcon />, onClick: () => toast.info('Quick note') },
         ]}
       />
-      <Fab className="absolute bottom-4 left-4" icon={<PlusIcon />} label="Compose" onClick={() => toast.success('Compose')} />
+      <Fab className="absolute bottom-4 start-4" icon={<PlusIcon />} label="Compose" onClick={() => toast.success('Compose')} />
     </div>
   );
 }
@@ -8718,6 +8761,7 @@ interface FilterRule {
 
 ```tsx
 import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { FilterBuilder, matchesFilters, type FilterRule } from '@/components/ui/filter-builder';
 
 const people = [
@@ -8729,13 +8773,17 @@ export default function FilterBuilderDemo() {
   const [rules, setRules] = React.useState<FilterRule[]>([{ field: 'team', op: 'is', value: 'Engineering' }]);
   const rows = people.filter((p) => matchesFilters(p, rules));
   return (
-    <div className="grid w-[40rem] max-w-full gap-4">
+    <div className="grid w-full max-w-2xl gap-4">
       <FilterBuilder
         rules={rules}
         onChange={setRules}
         fields={[{ key: 'name', label: 'Name' }, { key: 'team', label: 'Team', type: 'select', options: ['Engineering', 'Design', 'Sales', 'People'] }, { key: 'age', label: 'Age', type: 'number' }]}
       />
-      <p className="text-sm text-muted-foreground">{rows.length} of {people.length}: {rows.map((r) => r.name).join(', ') || 'no matches'}</p>
+      <div className="overflow-hidden rounded-lg border bg-card text-sm">
+        <p role="status" className="border-b bg-secondary/60 px-4 py-2.5 text-xs font-medium text-muted-foreground">{rows.length} of {people.length} people</p>
+        <ul className="divide-y">{rows.map((r) => <li key={r.name} className="flex items-center gap-3 px-4 py-2.5"><Avatar name={r.name} /><span className="flex-1 font-medium">{r.name}</span><span className="w-28 text-muted-foreground">{r.team}</span><span className="tabular-nums text-muted-foreground">{r.age}</span></li>)}</ul>
+        {!rows.length && <p className="px-4 py-6 text-center text-muted-foreground">Nobody matches. Remove a filter.</p>}
+      </div>
     </div>
   );
 }
@@ -8808,20 +8856,34 @@ interface FloatingNavItem { id: string; label: string; icon: React.ReactNode; ba
 
 ```tsx
 import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { FloatingShell, GlassPanel } from '@/components/ui/floating-shell';
 import { GridIcon, HomeIcon, UsersIcon, WalletIcon } from '@/components/ui/icons';
+import { KpiStrip } from '@/components/ui/kpi-strip';
+
+const kpis = [{ label: 'Orders today', value: 48, delta: 9 }, { label: 'To collect', value: '₹3.2L', delta: -4, inverse: true }, { label: 'People here', value: '21 of 26' }];
+const views: Record<string, [string, string, [string, string, string][]]> = {
+  overview: ['Newest orders', 'Since this morning', [['Harbour House', '12 office chairs', '₹45,360'], ['Orbit Labs', '2 teak tables', '₹57,000'], ['Lumen Studio', '24 cushions', '₹8,160'], ['Juniper Hotel', '40 desk lamps', '₹96,000']]],
+  people: ['People', 'Who is away today', [['Kabir Shah', 'Holiday until 30 December', '3 days'], ['Leela Iyer', 'Ill', 'Today'], ['Tom Dsouza', 'Course in Mumbai', '2 days']]],
+  money: ['Money', 'Bills that are due', [['Orbit Labs', 'Due since 18 December', '₹1,10,000'], ['Mint Cafe', 'Due today', '₹21,600'], ['Quayside Hotel', 'Due on 2 January', '₹86,000']]],
+};
 
 export default function FloatingShellDemo() {
-  const [view, setView] = React.useState('overview');
+  const [view, setView] = React.useState('overview'), [title, note, rows] = views[view]!;
   return (
     <FloatingShell
-      className="max-w-4xl overflow-hidden rounded-xl border"
+      className="overflow-hidden rounded-xl border"
       brand={{ name: 'Northwind', tagline: 'Workspace', mark: <HomeIcon /> }}
       value={view}
       onChange={setView}
       groups={[{ label: 'Menu', items: [{ id: 'overview', label: 'Overview', icon: <GridIcon /> }, { id: 'people', label: 'People', icon: <UsersIcon />, badge: 3 }, { id: 'money', label: 'Money', icon: <WalletIcon /> }] }]}
     >
-      <GlassPanel title="Your page goes here" note={`Showing ${view}`}><p className="text-sm text-muted-foreground">Put your cards and tables inside the frame.</p></GlassPanel>
+      <KpiStrip className="mb-4" items={kpis} />
+      <GlassPanel title={title} note={note}>
+        <ul className="divide-y divide-foreground/10 text-[13px]">
+          {rows.map(([name, text, end]) => <li key={name} className="flex items-center gap-3 py-3"><Avatar name={name} /><span className="min-w-0 flex-1"><b className="block truncate font-medium">{name}</b><span className="block truncate text-muted-foreground">{text}</span></span><span className="font-medium tabular-nums">{end}</span></li>)}
+        </ul>
+      </GlassPanel>
     </FloatingShell>
   );
 }
@@ -9124,6 +9186,7 @@ interface WizardStep {
 import * as React from 'react';
 import { FormWizard } from '@/components/ui/form-wizard';
 import { Input } from '@/components/ui/input';
+import { Field } from '@/components/ui/label';
 import { toast } from '@/components/ui/toast';
 
 /** Three steps. The first will not let you on until the name is filled in. */
@@ -9136,8 +9199,8 @@ export default function FormWizardDemo() {
       finishLabel="Create account"
       onFinish={() => toast.success('Account created', name)}
       steps={[
-        { title: 'You', description: 'Who are you', validate: () => (name.trim() ? true : 'Enter your name to continue.'), content: <Input aria-label="Name" placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} /> },
-        { title: 'Contact', description: 'How to reach you', content: <Input aria-label="Email" type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} /> },
+        { title: 'You', description: 'Who are you', validate: () => (name.trim() ? true : 'Enter your name to continue.'), content: <Field label="Full name" hint="As it stands on your papers."><Input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></Field> },
+        { title: 'Contact', description: 'How to reach you', content: <Field label="Work email" hint="We send the link to sign in here."><Input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} /></Field> },
         { title: 'Review', content: <p className="text-sm text-muted-foreground">Creating an account for <b className="text-foreground">{name || '…'}</b>{email ? <> ({email})</> : null}.</p> },
       ]}
     />
@@ -10733,6 +10796,7 @@ Text that turns into a field when clicked. Enter or blur saves, Escape cancels.
 - `value` (required): `string`
 - `onSave` (required): `(v: string) => void`
 - `placeholder`: `string`, default `'Click to edit'`
+- `label`: `string`. What it is, for screen readers, such as "Project name"
 - `className`: `string`
 
 ### Example
@@ -10742,8 +10806,17 @@ import * as React from 'react';
 import { InlineEdit } from '@/components/ui/inline-edit';
 
 export default function InlineEditDemo() {
-  const [name, setName] = React.useState('Q4 hiring plan');
-  return <div className="w-64"><InlineEdit value={name} onSave={setName} /></div>;
+  const [plan, setPlan] = React.useState({ Name: 'Q4 hiring plan', Owner: 'Diya Rao', Budget: '₹18,00,000', Note: '' });
+  return (
+    <dl className="w-full max-w-md divide-y rounded-lg border bg-card">
+      {Object.entries(plan).map(([label, value]) => (
+        <div key={label} className="flex items-center gap-4 px-4 py-2">
+          <dt className="w-20 shrink-0 text-[13px] text-muted-foreground">{label}</dt>
+          <dd className="min-w-0 flex-1"><InlineEdit label={label} value={value} placeholder="Add a note" onSave={(v) => setPlan({ ...plan, [label]: v })} /></dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 ```
 
@@ -11022,7 +11095,7 @@ npx github:RandomKid24/befui add invoice-entry
 import { GST_STATES, InvoiceEntry, checkGstin, lineTotal, gstTotals, invoiceProblem } from '@/components/ui/invoice-entry';
 ```
 
-The file lands in `src/components/ui/invoice-entry.tsx`. It comes with: [amount-words](https://befui.vercel.app/r/amount-words.md), [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [input](https://befui.vercel.app/r/input.md), [select](https://befui.vercel.app/r/select.md).
+The file lands in `src/components/ui/invoice-entry.tsx`. It comes with: [amount-words](https://befui.vercel.app/r/amount-words.md), [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [input](https://befui.vercel.app/r/input.md), [select](https://befui.vercel.app/r/select.md).
 
 ### Props
 
@@ -12816,6 +12889,7 @@ interface Mentionable {
 
 ```tsx
 import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { MentionInput } from '@/components/ui/mention-input';
 
 const people = [
@@ -12827,9 +12901,10 @@ const people = [
 ];
 
 export default function MentionInputDemo() {
-  const [text, setText] = React.useState('Looping in @');
+  const [text, setText] = React.useState('I can, together with @');
   return (
-    <div className="w-full max-w-sm pb-48">
+    <div className="w-full max-w-md pb-40">
+      <div className="mb-4 flex gap-3 text-sm"><Avatar name="Meera Iyer" /><p><b className="font-medium">Meera Iyer</b> <span className="text-xs text-muted-foreground">10 minutes ago</span><br />Who can check the new offer letter before it goes out?</p></div>
       <MentionInput value={text} onChange={setText} people={people} />
       <p className="mt-2 px-1 text-xs text-muted-foreground">Type @ then a name. Arrow keys and Enter pick.</p>
     </div>
@@ -12939,8 +13014,8 @@ export default function MenubarDemo() {
   const [grid, setGrid] = React.useState(true);
   const [autosave, setAutosave] = React.useState(false);
   return (
-    <div className="flex min-h-64 w-full justify-center">
-      <Menubar>
+    <div className="w-full overflow-hidden rounded-xl border bg-card">
+      <Menubar className="rounded-none border-0 border-b">
         <MenubarMenu>
           <MenubarTrigger>File</MenubarTrigger>
           <MenubarContent>
@@ -12967,6 +13042,9 @@ export default function MenubarDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
+      <div className={`min-h-72 px-8 py-7 text-sm leading-relaxed ${grid ? 'bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:24px_24px]' : ''}`}>
+        <div className="max-w-lg rounded-lg border bg-background p-6 shadow-sm"><h3 className="text-xl font-semibold tracking-tight">Office move</h3><p className="mt-2 text-muted-foreground">We move on 4 January. Pack your desk by Friday, label every box with your name and the new floor, and take your laptop home.</p></div>
+      </div>
     </div>
   );
 }
@@ -13086,6 +13164,8 @@ interface Model {
 
 ```tsx
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { ArrowUpIcon } from '@/components/ui/icons';
 import { ModelPicker, type Model } from '@/components/ui/model-picker';
 
 const models: Model[] = [
@@ -13097,9 +13177,9 @@ const models: Model[] = [
 export default function ModelPickerDemo() {
   const [id, setId] = React.useState('balanced');
   return (
-    <div className="flex items-center gap-3">
-      <ModelPicker models={models} value={id} onValueChange={setId} />
-      <span className="text-xs text-muted-foreground">Selected: {id}</span>
+    <div className="w-full max-w-md rounded-xl border border-input bg-card p-3 shadow-sm">
+      <textarea aria-label="Message" rows={2} placeholder="Ask about leave, pay or a policy" className="w-full resize-none bg-transparent px-1 text-sm outline-none placeholder:text-muted-foreground" />
+      <div className="flex items-center justify-between"><ModelPicker models={models} value={id} onValueChange={setId} /><Button size="icon-sm" aria-label="Send"><ArrowUpIcon /></Button></div>
     </div>
   );
 }
@@ -13230,7 +13310,11 @@ export default function NavbarDemo() {
         ]}
         actions={<><Button variant="ghost" size="sm">Sign in</Button><Button size="sm">Get started</Button></>}
       />
-      <div className="grid h-24 place-items-center text-xs text-muted-foreground">Narrow the window to see the menu button.</div>
+      <div className="grid gap-3 border-t bg-muted/40 px-6 py-12 sm:px-10">
+        <h3 className="max-w-md text-3xl font-semibold tracking-tight text-balance">Payroll that is done before lunch</h3>
+        <p className="max-w-md text-sm text-muted-foreground">Hours, leave and tax come together by themselves. You check one page and press pay.</p>
+        <div className="mt-2 flex gap-2"><Button>Try it for 30 days</Button><Button variant="outline">See the prices</Button></div>
+      </div>
     </div>
   );
 }
@@ -13332,8 +13416,9 @@ const products = [
 
 export default function NavigationMenuDemo() {
   return (
-    <div className="min-h-72 w-full">
-      <div className="flex justify-center">
+    <div className="w-full rounded-xl border bg-card">
+      <div className="relative z-10 flex items-center gap-4 border-b px-4 py-2">
+        <b className="font-semibold tracking-tight">Northwind</b>
         <NavigationMenu>
           <NavigationMenuList>
             <NavigationMenuItem>
@@ -13366,6 +13451,10 @@ export default function NavigationMenuDemo() {
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
+      </div>
+      <div className="grid min-h-60 content-center gap-3 px-8 py-10">
+        <h3 className="max-w-sm text-3xl font-semibold tracking-tight text-balance">See what sells, and why</h3>
+        <p className="max-w-sm text-sm text-muted-foreground">Connect your shop and get one page with the numbers that matter this week.</p>
       </div>
     </div>
   );
@@ -14054,7 +14143,7 @@ npx github:RandomKid24/befui add order-summary
 import { OrderSummary } from '@/components/ui/order-summary';
 ```
 
-The file lands in `src/components/ui/order-summary.tsx`.
+The file lands in `src/components/ui/order-summary.tsx`. It comes with: [icons](https://befui.vercel.app/r/icons.md).
 
 ### Props
 
@@ -16325,13 +16414,22 @@ Bar for a value from 0 to 100. Pass `aria-label` (or label it with `aria-labelle
 ```tsx
 import { Progress } from '@/components/ui/progress';
 
+const bars = [
+  { label: 'Uploading photos', value: 64, note: '64%' },
+  { label: 'Tasks done', value: 88, note: '22 of 25', tone: 'success' },
+  { label: 'Storage', value: 82, note: '82 of 100 GB', tone: 'warning' },
+  { label: 'Battery', value: 15, note: '15% left', tone: 'danger' },
+] as const;
+
 export default function ProgressDemo() {
   return (
-    <div className="grid w-80 max-w-full gap-4">
-      <Progress value={64} aria-label="Upload progress" />
-      <Progress value={88} tone="success" aria-label="Tasks completed" />
-      <Progress value={42} tone="warning" aria-label="Storage used" />
-      <Progress value={15} tone="danger" aria-label="Battery left" />
+    <div className="grid w-full max-w-md gap-5">
+      {bars.map((b) => (
+        <div key={b.label} className="grid gap-2">
+          <p className="flex justify-between text-sm"><span className="font-medium">{b.label}</span><span className="text-muted-foreground tabular-nums">{b.note}</span></p>
+          <Progress value={b.value} tone={'tone' in b ? b.tone : undefined} aria-label={b.label} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -16632,20 +16730,21 @@ Scrolling area you pull down from the top to refresh (touch or mouse drag). `onR
 
 ```tsx
 import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 
 export default function PullToRefreshDemo() {
-  const [items, setItems] = React.useState(['Aarav punched in', 'Diya applied for leave', 'Payroll draft created']);
+  const [items, setItems] = React.useState([['Aarav Mehta', 'Came in at 09:12'], ['Diya Rao', 'Asked for leave on 2 January'], ['Isha Nair', 'Made the payroll draft'], ['Kabir Shah', 'Signed the Harbour House contract']]);
   const refresh = async () => {
     await new Promise((r) => setTimeout(r, 1200));
-    setItems((l) => [`New update at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`, ...l]);
+    setItems((l) => [['Rohan Das', `Came in at ${new Date().toLocaleTimeString('en-GB')}`], ...l]);
   };
   return (
     <div className="w-full max-w-xs">
       <PullToRefresh onRefresh={refresh} className="h-64 rounded-xl border bg-card">
-        <ul className="divide-y">{items.map((t, i) => <li key={t + i} className="px-4 py-3 text-[13px]">{t}</li>)}</ul>
+        <ul className="divide-y">{items.map(([name, note]) => <li key={name! + note} className="flex items-center gap-3 px-4 py-3 text-[13px]"><Avatar name={name!} /><span className="min-w-0"><b className="block truncate font-medium">{name}</b><span className="block truncate text-muted-foreground">{note}</span></span></li>)}</ul>
       </PullToRefresh>
-      <p className="mt-2 px-1 text-xs text-muted-foreground">Drag down from the top (touch or mouse).</p>
+      <p className="mt-2 px-1 text-xs text-muted-foreground">Drag down from the top (finger or mouse).</p>
     </div>
   );
 }
@@ -17621,15 +17720,25 @@ Three panels side by side for IDE and inbox layouts: a left and right panel you 
 ### Example
 
 ```tsx
+import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { ResizablePanels } from '@/components/ui/resizable-panels';
 
+const mails = [
+  { from: 'Aarav Mehta', about: 'Quarterly planning', at: '09:40', text: ['Hi Meera,', 'The plan for January is ready. Two teams still need a number for hiring, and I would like to settle that before the holidays.', 'Could we take half an hour on Monday?'], label: 'Planning', file: 'plan-q1.pdf, 420 KB' },
+  { from: 'Harbour House', about: 'Signed contract', at: '09:12', text: ['Hello,', 'The signed contract is attached. The first delivery can go out on 4 January, to the back entrance.', 'Thank you for the quick answer.'], label: 'Customers', file: 'contract.pdf, 1.2 MB' },
+  { from: 'Isha Nair', about: 'Payroll is ready', at: 'Mon', text: ['Hi Meera,', 'December is ready to check: 142 people, ₹86.4 lakh. Nothing unusual, three people changed their bank.'], label: 'Payroll', file: 'december.xlsx, 88 KB' },
+];
+
+/** Drag the lines between the panels, or press the arrows at the top to fold a side away. */
 export default function ResizablePanelsDemo() {
+  const [at, setAt] = React.useState(0), mail = mails[at]!;
   return (
     <ResizablePanels
-      className="w-[42rem] max-w-full"
-      left={<ul className="grid gap-1 text-sm">{['Inbox', 'Starred', 'Sent', 'Drafts', 'Archive'].map((x) => <li key={x} className="rounded-md px-2 py-1.5 hover:bg-secondary">{x}</li>)}</ul>}
-      center={<div className="text-sm"><p className="font-medium">Quarterly planning</p><p className="mt-1 text-muted-foreground">Drag the thin lines to resize the side panels, or use the arrow buttons to collapse them.</p></div>}
-      right={<div className="text-sm text-muted-foreground"><p className="font-medium text-foreground">Details</p><p className="mt-1">From: Aarav Mehta</p><p>Labels: Planning</p></div>}
+      className="w-full"
+      left={<ul className="grid gap-0.5 text-[13px]">{mails.map((m, i) => <li key={m.from}><button type="button" aria-current={i === at || undefined} onClick={() => setAt(i)} className="w-full rounded-md px-2.5 py-2 text-start outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-accent"><span className="flex justify-between gap-2"><b className="truncate font-medium">{m.from}</b><span className="text-xs text-muted-foreground">{m.at}</span></span><span className="block truncate text-muted-foreground">{m.about}</span></button></li>)}</ul>}
+      center={<article className="px-2 text-sm leading-relaxed"><h3 className="text-base font-semibold">{mail.about}</h3>{mail.text.map((p) => <p key={p} className="mt-3">{p}</p>)}</article>}
+      right={<dl className="grid gap-4 text-[13px]"><div><dt className="text-muted-foreground">From</dt><dd className="mt-1 flex items-center gap-2 font-medium"><Avatar name={mail.from} size="sm" />{mail.from}</dd></div><div><dt className="text-muted-foreground">Label</dt><dd className="font-medium">{mail.label}</dd></div><div><dt className="text-muted-foreground">Attached</dt><dd className="font-medium">{mail.file}</dd></div></dl>}
     />
   );
 }
@@ -19753,12 +19862,29 @@ interface DocsLink { id: string; label: string; /** Small tag such as New or Bet
 import * as React from 'react';
 import { SidebarDocs } from '@/components/ui/sidebar-docs';
 
-function Page({ title }: { title: string }) {
+// title, text, code
+const pages: Record<string, [string, string, string]> = {
+  intro: ['Introduction', 'Aureole gives your app people, teams and leave with one API.', 'GET https://api.aureole.example/v1'],
+  install: ['Installation', 'Add the package. It works in the browser and on a server.', 'npm install @aureole/sdk'],
+  quick: ['Quick start', 'Create a client, then ask for the people in your workspace.', "import { Aureole } from '@aureole/sdk';\n\nconst app = new Aureole(key);\nconst people = await app.people.list();"],
+  auth: ['Authentication', 'Use an API key for your own server, and OAuth when other people sign in.', 'Authorization: Bearer <key or token>'],
+  'auth-keys': ['API keys', 'Send your key with every request. Keep it on the server, never in a page that people open.', "curl https://api.aureole.example/v1/people \\\n  -H 'Authorization: Bearer sk_live_…'\n\n# 200 OK\n{ \"people\": [{ \"name\": \"Aarav Mehta\" }] }"],
+  'auth-oauth': ['OAuth', 'Send people to this address. They come back to you with a code.', 'https://aureole.example/oauth/authorize\n  ?client_id=…\n  &scope=people.read'],
+  webhooks: ['Webhooks', 'We call your address when something changes, and try again for a day if it does not answer.', '{ "event": "leave.approved", "person": "p_81" }'],
+  errors: ['Errors', 'Every error has a code you can check and a sentence you can show.', '{ "code": "not_found", "message": "No such person" }'],
+  api: ['REST API', 'All addresses, in the order you will need them.', 'GET   /people\nPOST  /people\nGET   /leave\nPATCH /leave/:id'],
+  sdk: ['SDKs', 'The same calls in the language you use.', 'npm install @aureole/sdk\npip install aureole\ngo get aureole.example/go'],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, text, code] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
-    </div>
+    <article className="min-w-80 flex-1 overflow-auto p-6 text-sm leading-relaxed">
+      <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+      <p className="mt-2 max-w-prose text-muted-foreground">{text}</p>
+      <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border bg-muted/60 p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring">{code}</pre>
+      <p className="mt-4 text-[13px] text-muted-foreground">Last changed on 12 December. Something missing? Write to us.</p>
+    </article>
   );
 }
 
@@ -19775,9 +19901,9 @@ const sections = [
 export default function SidebarDocsDemo() {
   const [v, setV] = React.useState('auth-keys');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[26rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarDocs sections={sections} value={v} onChange={setV} />
-      <Page title={v.replace('-', ' ')} />
+      <Page id={v} />
     </div>
   );
 }
@@ -19839,11 +19965,29 @@ import { SidebarRail } from '@/components/ui/sidebar-rail';
 import { Avatar } from '@/components/ui/avatar';
 import { BellIcon, CalendarIcon, FolderIcon, HomeIcon, InboxIcon } from '@/components/ui/icons';
 
-function Page({ title }: { title: string }) {
+// title, then rows of name, note and what stands at the end
+const pages: Record<string, [string, [string, string, string][]]> = {
+  home: ['Good to see you, Meera', [['Kabir Shah', 'Asked for leave, 28 to 30 December', '2 min'], ['Diya Rao', 'Sent the offer letter for approval', '1 h'], ['Rohan Das', 'Finished the onboarding list', '3 h'], ['Isha Nair', 'Changed the holiday calendar', 'Yesterday']]],
+  inbox: ['Inbox', [['Aarav Mehta', 'Can we move the review to Thursday?', '09:40'], ['Harbour House', 'Signed contract attached', '09:12'], ['Isha Nair', 'Payroll is ready to check', 'Mon'], ['Leela Iyer', 'New laptop request', 'Mon']]],
+  files: ['Files', [['Offer letters', '14 files', '2.1 MB'], ['Payslips 2026', '132 files', '18 MB'], ['Policies', '9 files', '4.6 MB']]],
+  calendar: ['Today', [['Stand up', 'Everyone, 15 minutes', '10:00'], ['Interview', 'Senior engineer, with Kabir', '11:30'], ['Payroll check', 'With Finance', '16:00']]],
+  alerts: ['Alerts', [['Badge reader', 'Front door has been offline since 08:10', '08:12'], ['Leave policy', 'Two people have not read it yet', 'Mon'], ['Contracts', 'Three end this month', '1 Dec']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, rows] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-0 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-4 divide-y rounded-lg border">
+        {rows.map(([name, note, end]) => (
+          <li key={name} className="flex items-center gap-3 px-4 py-2.5 text-[13px]">
+            <Avatar name={name} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-medium">{name}</span><span className="block truncate text-muted-foreground">{note}</span></span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{end}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -19859,9 +20003,9 @@ const items = [
 export default function SidebarRailDemo() {
   const [v, setV] = React.useState('home');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[26rem] w-full overflow-hidden rounded-xl border bg-background">
       <SidebarRail items={items} value={v} onChange={setV} header={<span className="grid size-9 place-items-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground">B</span>} footer={<Avatar name="Meera Iyer" size="sm" />} />
-      <Page title={v} />
+      <Page id={v} />
     </div>
   );
 }
@@ -19920,11 +20064,27 @@ interface SettingsGroup { label: string; items: { id: string; label: string; /**
 import * as React from 'react';
 import { SidebarSettings } from '@/components/ui/sidebar-settings';
 
-function Page({ title }: { title: string }) {
+// title, one line on it, then the settings: name, value
+const pages: Record<string, [string, string, [string, string][]]> = {
+  profile: ['Profile', 'What your team sees.', [['Full name', 'Meera Iyer'], ['Work email', 'meera@aureole.in'], ['Job', 'Head of People'], ['Time zone', 'Kolkata, GMT+5:30']]],
+  security: ['Password and security', 'Keep your account yours.', [['Password', 'Changed 3 months ago'], ['Two-step sign in', 'On, with an app'], ['Signed in on', 'MacBook, iPhone']]],
+  notifications: ['Notifications', 'What we may write to you about.', [['Leave requests', 'Email and phone'], ['Payslips', 'Email'], ['Weekly summary', 'Off']]],
+  general: ['General', 'For the whole workspace.', [['Workspace name', 'Aureole'], ['Address', 'aureole.example.com'], ['Week starts on', 'Monday']]],
+  members: ['Members and roles', 'Who can do what.', [['Owners', '2 people'], ['Admins', '5 people'], ['Members', '121 people']]],
+  billing: ['Billing', 'Your plan and what it costs.', [['Plan', 'Business, yearly'], ['Next bill', '14 January, ₹1,66,272'], ['Bills go to', 'accounts@aureole.in']]],
+  integrations: ['Integrations', 'Tools that are connected.', [['Google Workspace', 'Connected'], ['Slack', 'Connected'], ['Tally', 'Not connected']]],
+  delete: ['Delete workspace', 'This removes all 128 people and their files. It cannot be undone.', [['Last export', 'Never']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, about, settings] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-80 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <p className="mt-1 text-[13px] text-muted-foreground">{about}</p>
+      <ul className="mt-4 divide-y rounded-lg border text-[13px]">
+        {settings.map(([name, value]) => <li key={name} className="flex items-center gap-4 px-4 py-2.5"><span className="w-32 shrink-0 text-muted-foreground">{name}</span><span className="min-w-0 flex-1 truncate font-medium">{value}</span><button type="button" aria-label={`Change ${name.toLowerCase()}`} className="shrink-0 rounded font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">Change</button></li>)}
+      </ul>
     </div>
   );
 }
@@ -19938,9 +20098,9 @@ const groups = [
 export default function SidebarSettingsDemo() {
   const [v, setV] = React.useState('profile');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[28rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarSettings groups={groups} value={v} onChange={setV} />
-      <Page title={v} />
+      <Page id={v} />
     </div>
   );
 }
@@ -20008,11 +20168,33 @@ import { SidebarSplit } from '@/components/ui/sidebar-split';
 import { Avatar } from '@/components/ui/avatar';
 import { CreditCardIcon, FolderIcon, UsersIcon } from '@/components/ui/icons';
 
-function Page({ title }: { title: string }) {
+// title, then rows of name, note and what stands at the end
+const pages: Record<string, [string, [string, string, string][]]> = {
+  all: ['All projects', [['Website relaunch', 'Diya Rao, due 15 January', '64%'], ['HR portal', 'Aarav Mehta, due 30 January', '41%'], ['Mobile app', 'Rohan Das, in review', '90%'], ['Warehouse move', 'Kabir Shah, due 2 March', '12%']]],
+  mine: ['Assigned to me', [['HR portal', '4 tasks for you', '41%'], ['Warehouse move', '2 tasks for you', '12%']]],
+  archived: ['Archived', [['Office in Pune', 'Closed on 4 June', '100%'], ['New brand', 'Closed on 19 March', '100%']]],
+  directory: ['Directory', [['Aarav Mehta', 'Engineering, Pune', 'Lead'], ['Diya Rao', 'Design, Mumbai', 'Lead'], ['Kabir Shah', 'Sales, Bengaluru', ''], ['Leela Iyer', 'Support, Chennai', '']]],
+  teams: ['Teams', [['Engineering', 'Led by Aarav Mehta', '34 people'], ['Design', 'Led by Diya Rao', '9 people'], ['Sales', 'Led by Kabir Shah', '21 people']]],
+  invites: ['Pending invites', [['Zoya Ali', 'Sent by Meera Iyer', '2 days'], ['Joel Mathew', 'Sent by Meera Iyer', '3 days'], ['Tariq Aziz', 'Sent by Kabir Shah', '6 days']]],
+  plan: ['Plan', [['Business, yearly', 'Renews on 14 January', '₹1,299 a seat'], ['Seats', '128 of 150 in use', '22 free']]],
+  invoices: ['Invoices', [['December 2026', 'Paid on 2 December', '₹1,66,272'], ['November 2026', 'Paid on 2 November', '₹1,64,973'], ['October 2026', 'Paid on 2 October', '₹1,62,375']]],
+  methods: ['Payment methods', [['HDFC card', 'Ends in 4111, until 08/28', 'In use'], ['Bank transfer', 'For yearly bills', '']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, rows] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-80 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-4 divide-y rounded-lg border">
+        {rows.map(([name, note, end]) => (
+          <li key={name} className="flex items-center gap-3 px-4 py-2.5 text-[13px]">
+            <Avatar name={name} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-medium">{name}</span><span className="block truncate text-muted-foreground">{note}</span></span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{end}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -20027,9 +20209,9 @@ export default function SidebarSplitDemo() {
   const [section, setSection] = React.useState('projects');
   const [link, setLink] = React.useState('all');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[26rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarSplit sections={sections} section={section} onSection={(s) => { setSection(s); setLink(sections.find((x) => x.id === s)!.links[0].id); }} link={link} onLink={setLink} footer={<Avatar name="Meera Iyer" size="sm" />} />
-      <Page title={link} />
+      <Page id={link} />
     </div>
   );
 }
@@ -20092,14 +20274,36 @@ interface WorkspaceItem { id: string; label: string; icon?: React.ReactNode; /**
 ```tsx
 import * as React from 'react';
 import { SidebarWorkspace } from '@/components/ui/sidebar-workspace';
+import { Avatar } from '@/components/ui/avatar';
 import { OrgSwitcher } from '@/components/ui/org-switcher';
 import { CalendarIcon, FileTextIcon, FolderIcon, HomeIcon, InboxIcon, StarIcon } from '@/components/ui/icons';
 
-function Page({ title }: { title: string }) {
+// title, then rows of name, note and what stands at the end
+const pages: Record<string, [string, [string, string, string][]]> = {
+  home: ['Home', [['Website relaunch', '8 open tasks, due 15 January', '64%'], ['HR portal', '2 open tasks, due 30 January', '41%'], ['Mobile app', 'Waiting for the store review', '90%'], ['Team handbook', 'Diya Rao changed it', 'Today']]],
+  inbox: ['Inbox', [['Diya Rao', 'Is the new home page ready to read?', '10:24'], ['Kabir Shah', 'Shared the Q4 roadmap', '09:50'], ['Isha Nair', 'Asked you to review HR portal', 'Tue']]],
+  calendar: ['Today', [['Stand up', 'Everyone, 15 minutes', '10:00'], ['Design review', 'Website relaunch', '14:30'], ['Call with Harbour House', 'Contract for 2027', '17:00']]],
+  roadmap: ['Q4 roadmap', [['Search in every app', 'Rohan Das', 'Done'], ['Offline mode', 'Aarav Mehta', 'Now'], ['Shared calendars', 'Isha Nair', 'Next']]],
+  handbook: ['Team handbook', [['How we work', 'Changed by Diya Rao', 'Today'], ['Leave and holidays', 'Changed by Isha Nair', '12 Dec'], ['Travel', 'Changed by Kabir Shah', '3 Nov']]],
+  website: ['Website relaunch', [['Write the pricing page', 'Diya Rao', '18 Dec'], ['Move the blog', 'Rohan Das', '20 Dec'], ['Test on phones', 'Aarav Mehta', '4 Jan']]],
+  mobile: ['Mobile app', [['Store review', 'Sent on 21 December', 'Waiting'], ['Release notes', 'Diya Rao', 'Done']]],
+  hr: ['HR portal', [['Leave balance page', 'Aarav Mehta', '10 Jan'], ['Sign in with Google', 'Rohan Das', '14 Jan']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, rows] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-80 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-4 divide-y rounded-lg border">
+        {rows.map(([name, note, end]) => (
+          <li key={name} className="flex items-center gap-3 px-4 py-2.5 text-[13px]">
+            <Avatar name={name} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-medium">{name}</span><span className="block truncate text-muted-foreground">{note}</span></span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{end}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -20115,9 +20319,9 @@ export default function SidebarWorkspaceDemo() {
   const [v, setV] = React.useState('home');
   const [org, setOrg] = React.useState('a');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[26rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarWorkspace header={<OrgSwitcher orgs={orgs} value={org} onChange={setOrg} />} groups={groups} value={v} onChange={setV} onSearch={() => {}} user={{ name: 'Meera Iyer', email: 'meera@aureole.in' }} onSettings={() => {}} />
-      <Page title={v} />
+      <Page id={v} />
     </div>
   );
 }
@@ -20219,6 +20423,18 @@ import * as React from 'react';
 import { BarChartIcon, CalendarIcon, InboxIcon, LayoutDashboardIcon, MegaphoneIcon, SettingsIcon, UsersIcon } from '@/components/ui/icons';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { Avatar } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+
+// what each page lists: name, note, state
+const pages: Record<string, [string, string, string][]> = {
+  Dashboard: [['Kabir Shah', 'Leave, 28 to 30 December', 'Waiting'], ['Diya Rao', 'Offer letter for Zoya Ali', 'Waiting'], ['Rohan Das', 'Laptop, ₹1,45,000', 'Approved'], ['Isha Nair', 'Travel to Pune, 4 January', 'Approved'], ['Leela Iyer', 'Leave, 2 January', 'Approved']],
+  Inbox: [['Aarav Mehta', 'Can we move the review to Thursday?', 'New'], ['Isha Nair', 'Payroll is ready to check', 'New'], ['Kabir Shah', 'Thanks, that works', 'Read']],
+  Employees: [['Aarav Mehta', 'Engineering, Pune', 'Here'], ['Diya Rao', 'Design, Mumbai', 'Here'], ['Kabir Shah', 'Sales, Bengaluru', 'On leave'], ['Leela Iyer', 'Support, Chennai', 'Here']],
+  Leave: [['Kabir Shah', '3 days, 28 to 30 December', 'Waiting'], ['Leela Iyer', '1 day, 2 January', 'Approved'], ['Rohan Das', '5 days, 11 to 15 January', 'Approved']],
+  Campaigns: [['Winter hiring', '412 people opened it', 'Running'], ['Refer a friend', '38 names so far', 'Running'], ['Campus tour', 'Ended on 30 November', 'Done']],
+  Reports: [['Headcount', '142 people, 4 more than in November', 'Ready'], ['Payroll', 'December 2026', 'Ready'], ['Leave taken', 'This year', 'Ready']],
+  Settings: [['Working hours', '09:30 to 18:30', 'On'], ['Public holidays', '14 days in 2027', 'On'], ['Approve short leave by itself', 'Up to 1 day', 'Off']],
+};
 
 export default function SidebarDemo() {
   const [page, setPage] = React.useState('Dashboard');
@@ -20261,7 +20477,16 @@ export default function SidebarDemo() {
             <span className="text-sm font-medium">{page}{page === 'Leave' ? ` / ${sub}` : ''}</span>
             <Avatar name="Aarav Mehta" size="xs" className="ml-auto" />
           </div>
-          <p className="p-5 text-[13px] text-muted-foreground">Use the toggle to collapse the rail. Hover an icon to see its label. Below 1024px wide the sidebar becomes a slide-over.</p>
+          <ul className="divide-y overflow-auto text-[13px]">
+            {pages[page]!.map(([name, note, state]) => (
+              <li key={name} className="flex items-center gap-3 px-5 py-3.5">
+                <Avatar name={name} />
+                <span className="min-w-0 flex-1"><span className="block truncate font-medium">{name}</span><span className="block truncate text-muted-foreground">{note}</span></span>
+                <Badge variant={/Waiting|New|leave/.test(state) ? 'warning' : /Off|Read|Done/.test(state) ? 'outline' : 'success'}>{state}</Badge>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-auto border-t px-5 py-3 text-xs text-muted-foreground">Press the button at the top to fold the sidebar. Its names then show when you point at an icon.</p>
         </div>
       </div>
     </SidebarProvider>
@@ -21056,22 +21281,31 @@ Two panels with a draggable divider. Drag it, or focus it and use the arrow keys
 ### Example
 
 ```tsx
+import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
+import { FileIcon } from '@/components/ui/icons';
 import { SplitPane } from '@/components/ui/split-pane';
 
-const files = ['invoice-template.tsx', 'payroll-run.tsx', 'leave-policy.md', 'org-chart.json', 'holidays-2026.csv'];
+const files: Record<string, string> = {
+  'payroll-run.tsx': "import { employees } from './people';\nimport { tax } from './tax';\n\nexport function runPayroll(month: string) {\n  return employees.map((person) => {\n    const gross = person.salary / 12;\n    const off = tax(gross, month);\n    return { person, net: gross - off };\n  });\n}",
+  'tax.ts': "// what goes to the tax office each month\nexport function tax(gross: number, month: string) {\n  const year = gross * 12;\n  if (year <= 1200000) return 0;\n  return ((year - 1200000) * 0.15) / 12;\n}",
+  'leave-policy.md': '# Leave\n\n24 days a year, 12 of them can move to the next one.\nAsk two weeks ahead for more than three days.\nSick leave needs a note after the second day.',
+  'org-chart.json': '{\n  "name": "Meera Iyer",\n  "leads": [\n    { "name": "Aarav Mehta", "team": "Engineering" },\n    { "name": "Diya Rao", "team": "Design" }\n  ]\n}',
+  'holidays-2027.csv': 'day,name\n2027-01-26,Republic Day\n2027-03-22,Holi\n2027-08-15,Independence Day\n2027-10-02,Gandhi Jayanti\n2027-10-29,Diwali',
+};
 
+/** Drag the line between the two, or focus it and use the arrow keys. */
 export default function SplitPaneDemo() {
+  const [file, setFile] = React.useState('payroll-run.tsx');
   return (
-    <SplitPane className="h-72 w-full max-w-2xl" defaultSize={34} min={20} max={70}>
+    <SplitPane className="h-80 w-full" defaultSize={30} min={20} max={60}>
       {[
-        <ul key="a" className="p-2">
-          {files.map((f, i) => <li key={f} className={`rounded-md px-2.5 py-1.5 text-[13px] ${i === 1 ? 'bg-accent font-medium' : 'text-muted-foreground'}`}>{f}</li>)}
+        <ul key="files" className="grid grid-cols-1 gap-0.5 p-2">
+          {Object.keys(files).map((f) => <li key={f}><button type="button" aria-current={f === file || undefined} onClick={() => setFile(f)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-start text-[13px] text-muted-foreground outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-accent aria-[current]:font-medium aria-[current]:text-accent-foreground"><FileIcon className="size-3.5 shrink-0" /><span className="truncate">{f}</span></button></li>)}
         </ul>,
-        <div key="b" className="grid gap-3 p-5 text-[13px]">
-          <div className="flex items-center gap-2"><h3 className="text-sm font-semibold">payroll-run.tsx</h3><Badge variant="success" dot>Saved</Badge></div>
-          <p className="text-muted-foreground">Drag the divider, or focus it and use the arrow keys. Shift moves in bigger steps; Home and End jump to the limits.</p>
-          <pre className="rounded-lg bg-muted p-3 font-mono text-xs">{'export function runPayroll(month: string) {\n  return employees.map(pay);\n}'}</pre>
+        <div key="file" className="flex h-full flex-col">
+          <div className="flex items-center gap-2 border-b px-4 py-2.5"><h3 className="text-[13px] font-semibold">{file}</h3><Badge variant="success" dot className="ms-auto">Saved</Badge></div>
+          <pre tabIndex={0} className="flex-1 overflow-auto bg-muted/40 p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">{files[file]}</pre>
         </div>,
       ]}
     </SplitPane>
@@ -21613,7 +21847,7 @@ npx github:RandomKid24/befui add stock-count
 import { StockCount, stockChanges } from '@/components/ui/stock-count';
 ```
 
-The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-scan](https://befui.vercel.app/r/barcode-scan.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md).
+The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-scan](https://befui.vercel.app/r/barcode-scan.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md).
 
 ### Props
 
@@ -21621,6 +21855,7 @@ The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-s
 Count the shelf against the books. Type a count or scan the items one by one; where they differ it asks for a reason and shows what the difference is worth. `onSave` gets only the items that changed.
 
 - `items` (required): `readonly CountItem[]`
+- `defaultCounted`: `Record<string, Counted>`, default `{}`
 - `reasons`: `readonly string[]`, default `REASONS`
 - `scan`: `boolean`, default `true`
 - `onSave`: `(changes: StockChange[]) => void`
@@ -21631,9 +21866,9 @@ Count the shelf against the books. Type a count or scan the items one by one; wh
 ```ts
 interface CountItem { id: string; name: string; code?: string; place?: string; unit?: string; system: number; cost: number }
 
-interface StockChange { id: string; count: number; by: number; value: number; reason: string }
-
 interface Counted { count: number; reason?: string }
+
+interface StockChange { id: string; count: number; by: number; value: number; reason: string }
 ```
 
 ### Functions
@@ -21655,7 +21890,7 @@ const items = [
 ];
 
 export default function StockCountDemo() {
-  return <StockCount items={items} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
+  return <StockCount items={items} defaultCounted={{ 'ITM-40': { count: 34 }, 'ITM-41': { count: 25, reason: 'Damaged' } }} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
 }
 ```
 
@@ -22549,18 +22784,23 @@ interface TabsState { open: readonly string[]; active: string; beside?: string }
 
 ```tsx
 import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
 import { FileTextIcon, HomeIcon, UsersIcon } from '@/components/ui/icons';
 import { TabsShell, type TabPage, type TabsState } from '@/components/ui/tabs-shell';
 
-const people: Record<string, { name: string; about: string }> = { asha: { name: 'Asha Rao', about: 'Leads the Pune office' }, joel: { name: 'Joel Mathew', about: 'Looks after suppliers' }, zoya: { name: 'Zoya Ali', about: 'New since March' } };
+const people: Record<string, { name: string; about: string; facts: [string, string][] }> = {
+  asha: { name: 'Asha Rao', about: 'Leads the Pune office', facts: [['Phone', '98200 14410'], ['Works', 'Monday to Friday'], ['Here since', 'June 2019'], ['Leave left', '11 days'], ['Reports to', 'Meera Iyer']] },
+  joel: { name: 'Joel Mathew', about: 'Looks after suppliers', facts: [['Phone', '98200 27731'], ['Works', 'Monday to Saturday'], ['Here since', 'May 2021'], ['Leave left', '4 days'], ['Reports to', 'Asha Rao']] },
+  zoya: { name: 'Zoya Ali', about: 'New since March', facts: [['Phone', '98200 60254'], ['Works', 'Tuesday to Saturday'], ['Here since', 'March 2026'], ['Leave left', '9 days'], ['Reports to', 'Asha Rao']] },
+};
 const body = 'p-6 text-sm', link = 'rounded font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring';
 
 // `go` opens a page, `beside` opens it next to this one
 function page(id: string): TabPage | undefined {
-  if (id === 'home') return { label: 'Home', icon: <HomeIcon />, body: (_go, beside) => <div className={body}><h1 className="mb-3 text-xl font-semibold tracking-tight">Team</h1><ul className="grid justify-items-start gap-2">{Object.entries(people).map(([k, p]) => <li key={k}><button type="button" className={link} onClick={() => beside(k)}>{p.name}</button></li>)}</ul></div> };
+  if (id === 'home') return { label: 'Home', icon: <HomeIcon />, body: (_go, beside) => <div className={body}><h1 className="mb-3 text-xl font-semibold tracking-tight">Team</h1><ul className="divide-y rounded-xl border">{Object.entries(people).map(([k, p]) => <li key={k} className="flex items-center gap-3 px-4 py-3"><Avatar name={p.name} /><span className="min-w-0"><button type="button" className={link} onClick={() => beside(k)}>{p.name}</button><span className="block truncate text-[13px] text-muted-foreground">{p.about}</span></span></li>)}</ul></div> };
   if (id === 'notes') return { label: 'Notes', icon: <FileTextIcon />, body: () => <div className={body}><h1 className="mb-3 text-xl font-semibold tracking-tight">Notes</h1><textarea aria-label="Notes" rows={5} placeholder="Type here, switch tabs, come back" className="w-full rounded-xl border bg-transparent p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div> };
   const p = people[id];
-  return p && { label: p.name, icon: <UsersIcon />, body: () => <div className={body}><h1 className="text-xl font-semibold tracking-tight">{p.name}</h1><p className="mt-1 text-muted-foreground">{p.about}</p></div> };
+  return p && { label: p.name, icon: <UsersIcon />, body: () => <div className={body}><h1 className="text-xl font-semibold tracking-tight">{p.name}</h1><p className="mt-1 text-muted-foreground">{p.about}</p><dl className="mt-4 divide-y rounded-xl border">{p.facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4 px-4 py-2.5"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl></div> };
 }
 
 export default function TabsShellDemo() {

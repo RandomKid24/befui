@@ -185,6 +185,9 @@
 .w-52 {
   width: calc(var(--spacing) * 52);
 }
+.w-full {
+  width: 100%;
+}
 .min-w-0 {
   min-width: 0;
 }

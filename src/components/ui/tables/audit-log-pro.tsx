@@ -10,7 +10,7 @@ import { auditStamp, auditTone, type AuditEntry } from '@/components/ui/audit-lo
 import { cn } from '@/lib/utils';
 
 const RANGES = { all: ['Any time', Infinity], '24h': ['Last 24 hours', 864e5], '7d': ['Last 7 days', 6048e5], '30d': ['Last 30 days', 2592e6] } as const;
-const sel = 'h-9 rounded-lg border bg-background px-2.5 text-[13px] capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring/40';
+const sel = 'h-9 rounded-lg border border-input bg-background px-2.5 text-[13px] capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring/40';
 
 const csv = (rows: AuditEntry[]) => [['time', 'who', 'action', 'target', 'result', 'ip', 'changes'], ...rows.map((e) => [new Date(e.at).toISOString(), e.actor, e.action, e.target, e.status ?? 'success', e.ip ?? '', (e.changes ?? []).map((c) => `${c.field}: ${c.from ?? ''} -> ${c.to ?? ''}`).join('; ')])]
   .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -50,7 +50,7 @@ export function AuditLogPro({ entries, pageSize = 10, className }: { entries: Au
         <select aria-label="Who" className={sel} value={f.who} onChange={(e) => set({ who: e.target.value })}><option value="">Everyone</option>{uniq('actor').map((a) => <option key={a}>{a}</option>)}</select>
         <select aria-label="Action" className={sel} value={f.action} onChange={(e) => set({ action: e.target.value })}><option value="">All actions</option>{uniq('action').map((a) => <option key={a}>{a}</option>)}</select>
         <select aria-label="Time" className={sel} value={f.range} onChange={(e) => set({ range: e.target.value as keyof typeof RANGES })}>{Object.entries(RANGES).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select>
-        <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-2.5 text-[13px]"><input type="checkbox" checked={f.failed} onChange={(e) => set({ failed: e.target.checked })} /> Failed only</label>
+        <label className="flex h-9 items-center gap-2 rounded-lg border border-input bg-background px-2.5 text-[13px]"><input type="checkbox" checked={f.failed} onChange={(e) => set({ failed: e.target.checked })} /> Failed only</label>
         {dirty && <Button variant="ghost" size="sm" onClick={() => set({ q: '', who: '', action: '', failed: false, range: 'all' })}>Clear</Button>}
         <Button variant="outline" size="sm" className="ml-auto" onClick={download} disabled={!rows.length}><DownloadIcon /> Export CSV</Button>
       </div>

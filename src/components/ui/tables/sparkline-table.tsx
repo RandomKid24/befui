@@ -20,14 +20,14 @@ export interface SparkRow {
  */
 export function SparklineTable({ rows, nameLabel = 'Metric', valueLabel = 'Now', higherIsBetter = true, className }: { rows: SparkRow[]; nameLabel?: string; valueLabel?: string; higherIsBetter?: boolean; className?: string }) {
   return (
-    <div className={cn('w-full overflow-x-auto', className)}>
+    <div className={cn('w-full overflow-x-auto rounded-lg border bg-card text-card-foreground', className)}>
       <table className="w-full text-[13px]">
         <thead>
-          <tr className="border-b text-left text-xs font-medium text-muted-foreground">
-            <th className="py-2 pr-3 font-medium">{nameLabel}</th>
-            <th className="px-3 py-2 text-right font-medium">{valueLabel}</th>
-            <th className="px-3 py-2 font-medium">Trend</th>
-            <th className="py-2 pl-3 text-right font-medium">Change</th>
+          <tr className="border-b bg-secondary/60 text-start text-xs font-medium text-muted-foreground">
+            <th className="px-4 py-2.5 text-start font-medium">{nameLabel}</th>
+            <th className="px-3 py-2.5 text-end font-medium">{valueLabel}</th>
+            <th className="px-3 py-2.5 text-start font-medium">Trend</th>
+            <th className="px-4 py-2.5 text-end font-medium">Change</th>
           </tr>
         </thead>
         <tbody>
@@ -37,10 +37,10 @@ export function SparklineTable({ rows, nameLabel = 'Metric', valueLabel = 'Now',
             const good = higherIsBetter ? delta >= 0 : delta <= 0;
             return (
               <tr key={r.name} className="border-b last:border-0 transition-colors hover:bg-muted/50">
-                <td className="py-3 pr-3 font-medium">{r.name}</td>
-                <td className="px-3 py-3 text-right tabular-nums">{r.value}</td>
+                <td className="px-4 py-3 font-medium">{r.name}</td>
+                <td className="px-3 py-3 text-end tabular-nums">{r.value}</td>
                 <td className="px-3 py-3"><div className="h-7 w-28"><Sparkline data={r.trend} className={good ? 'text-success' : 'text-destructive'} /></div></td>
-                <td className="py-3 pl-3 text-right">
+                <td className="px-4 py-3 text-end">
                   <span className={cn('inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums', good ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive')}>
                     {delta >= 0 ? <ArrowUpRightIcon className="size-3.5" /> : <ArrowDownRightIcon className="size-3.5" />}
                     {Math.abs(delta)}%

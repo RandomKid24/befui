@@ -49,7 +49,7 @@ export function AuditLog({ entries, className }: { entries: AuditEntry[]; classN
     <div className={cn('rounded-xl border bg-card', className)}>
       <div className="flex flex-wrap items-center gap-2 border-b p-3">
         <SearchInput value={q} onValueChange={setQ} placeholder="Search who, what, IP" className="min-w-48 flex-1" />
-        <select aria-label="Filter by action" value={action} onChange={(e) => setAction(e.target.value)} className="h-9 rounded-lg border bg-background px-3 text-[13px] capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
+        <select aria-label="Filter by action" value={action} onChange={(e) => setAction(e.target.value)} className="h-9 rounded-lg border border-input bg-background px-3 text-[13px] capitalize outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
           <option value="">All actions</option>
           {actions.map((a) => <option key={a} value={a}>{a}</option>)}
         </select>

@@ -56,7 +56,7 @@ export function Preview({ children, code, title, bleed, view, className }: { chi
         >
           {/* dir on the wrapper flips CSS; Radix components (menus, tabs, toggle groups) read their arrow-key direction from this provider instead. */}
           <DirectionProvider dir={rtl ? 'rtl' : 'ltr'}>
-            <div data-stage className={bleed ? 'w-full' : 'max-w-full'}>{children}</div>
+            <div data-stage className={bleed ? 'w-full' : 'max-w-full has-[>:only-child]:grid has-[>:only-child]:w-full has-[>:only-child]:grid-cols-[minmax(0,1fr)] has-[>:only-child]:justify-items-center'}>{children}</div>
           </DirectionProvider>
         </div>
       </div>

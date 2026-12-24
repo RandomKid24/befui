@@ -10,5 +10,5 @@ const items = [
 ];
 
 export default function StockCountDemo() {
-  return <StockCount items={items} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
+  return <StockCount items={items} defaultCounted={{ 'ITM-40': { count: 34 }, 'ITM-41': { count: 25, reason: 'Damaged' } }} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
 }

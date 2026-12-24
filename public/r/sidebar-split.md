@@ -52,11 +52,33 @@ import { SidebarSplit } from '@/components/ui/sidebar-split';
 import { Avatar } from '@/components/ui/avatar';
 import { CreditCardIcon, FolderIcon, UsersIcon } from '@/components/ui/icons';
 
-function Page({ title }: { title: string }) {
+// title, then rows of name, note and what stands at the end
+const pages: Record<string, [string, [string, string, string][]]> = {
+  all: ['All projects', [['Website relaunch', 'Diya Rao, due 15 January', '64%'], ['HR portal', 'Aarav Mehta, due 30 January', '41%'], ['Mobile app', 'Rohan Das, in review', '90%'], ['Warehouse move', 'Kabir Shah, due 2 March', '12%']]],
+  mine: ['Assigned to me', [['HR portal', '4 tasks for you', '41%'], ['Warehouse move', '2 tasks for you', '12%']]],
+  archived: ['Archived', [['Office in Pune', 'Closed on 4 June', '100%'], ['New brand', 'Closed on 19 March', '100%']]],
+  directory: ['Directory', [['Aarav Mehta', 'Engineering, Pune', 'Lead'], ['Diya Rao', 'Design, Mumbai', 'Lead'], ['Kabir Shah', 'Sales, Bengaluru', ''], ['Leela Iyer', 'Support, Chennai', '']]],
+  teams: ['Teams', [['Engineering', 'Led by Aarav Mehta', '34 people'], ['Design', 'Led by Diya Rao', '9 people'], ['Sales', 'Led by Kabir Shah', '21 people']]],
+  invites: ['Pending invites', [['Zoya Ali', 'Sent by Meera Iyer', '2 days'], ['Joel Mathew', 'Sent by Meera Iyer', '3 days'], ['Tariq Aziz', 'Sent by Kabir Shah', '6 days']]],
+  plan: ['Plan', [['Business, yearly', 'Renews on 14 January', '₹1,299 a seat'], ['Seats', '128 of 150 in use', '22 free']]],
+  invoices: ['Invoices', [['December 2026', 'Paid on 2 December', '₹1,66,272'], ['November 2026', 'Paid on 2 November', '₹1,64,973'], ['October 2026', 'Paid on 2 October', '₹1,62,375']]],
+  methods: ['Payment methods', [['HDFC card', 'Ends in 4111, until 08/28', 'In use'], ['Bank transfer', 'For yearly bills', '']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, rows] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-80 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <ul className="mt-4 divide-y rounded-lg border">
+        {rows.map(([name, note, end]) => (
+          <li key={name} className="flex items-center gap-3 px-4 py-2.5 text-[13px]">
+            <Avatar name={name} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-medium">{name}</span><span className="block truncate text-muted-foreground">{note}</span></span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{end}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -71,9 +93,9 @@ export default function SidebarSplitDemo() {
   const [section, setSection] = React.useState('projects');
   const [link, setLink] = React.useState('all');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[26rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarSplit sections={sections} section={section} onSection={(s) => { setSection(s); setLink(sections.find((x) => x.id === s)!.links[0].id); }} link={link} onLink={setLink} footer={<Avatar name="Meera Iyer" size="sm" />} />
-      <Page title={link} />
+      <Page id={link} />
     </div>
   );
 }

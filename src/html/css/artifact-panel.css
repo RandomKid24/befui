@@ -127,7 +127,8 @@
 .bg-card\/55 {
   background-color: var(--card);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .p-0\.5 {

@@ -15,7 +15,7 @@ npx github:RandomKid24/befui add entry-lines
 ```
 
 ```tsx
-import { EntryText, EntryNumber, EntryLines } from '@/components/ui/entry-lines';
+import { EntryText, EntryNumber, EntryLines, entryCell } from '@/components/ui/entry-lines';
 ```
 
 The file lands in `src/components/ui/entry-lines.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md).
@@ -30,11 +30,12 @@ A text field for one cell. With `options` the browser suggests from a list.
 Also takes <input> attributes.
 
 ### EntryNumber
-A number field for one cell: empty for 0, keeps what you type until you leave it, takes 1,250.50 with the commas.
+A number field for one cell. Shows 3,85,000 and takes it back with or without the commas. Empty for 0, with a grey 0 in its place.
 
 - `value` (required): `number`
 - `onValueChange` (required): `(n: number) => void`
 - `max`: `number`
+- `locale`: `string`, default `'en-IN'`
 
 Also takes <input> attributes without value, max.
 
@@ -60,6 +61,10 @@ interface EntryColumn<T> {
   end?: boolean;
   /** Takes the whole width of the small form on a phone. The first column always does. */
   wide?: boolean;
+  /** Worked out, not typed: the cell gets a quiet background. */
+  fixed?: boolean;
+  /** Stands under the column in a last row, such as a total. */
+  foot?: React.ReactNode;
   /** Draw the field. Spread `field` on it, so it has a name for screen readers. */
   cell: (line: T, set: (patch: Partial<T>) => void, field: { 'aria-label': string }) => React.ReactNode;
 }
@@ -77,20 +82,17 @@ const blank = () => ({ id: crypto.randomUUID(), item: '', qty: 1, rate: 0 });
 
 /** A purchase order. Press Enter after the rate and a new line is ready. */
 export default function EntryLinesDemo() {
-  const [lines, setLines] = React.useState([{ id: 'a', item: 'Teak plank, 6 ft', qty: 40, rate: 1850 }, { id: 'b', item: 'Drawer slides', qty: 200, rate: 95 }]);
+  const [lines, setLines] = React.useState([{ id: 'a', item: 'Teak plank, 6 ft', qty: 40, rate: 1850 }, { id: 'b', item: 'Drawer slides', qty: 200, rate: 95 }, { id: 'c', item: 'Steel legs, set', qty: 12, rate: 2400 }]);
   return (
-    <div className="w-full max-w-2xl">
-      <EntryLines
-        label="What to order" lines={lines} onLinesChange={setLines} blank={blank}
-        columns={[
-          { key: 'item', label: 'Item', width: 'minmax(8rem, 1fr)', cell: (l, set, field) => <EntryText {...field} value={l.item} options={items} onChange={(e) => set({ item: e.target.value })} /> },
-          { key: 'qty', label: 'Quantity', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.qty} onValueChange={(qty) => set({ qty })} /> },
-          { key: 'rate', label: 'Rate', width: '6rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.rate} onValueChange={(rate) => set({ rate })} /> },
-          { key: 'amount', label: 'Amount', width: '7rem', end: true, cell: (l) => <span className="block px-2 py-2 text-sm tabular-nums">{formatCurrency(l.qty * l.rate)}</span> },
-        ]}
-      />
-      <p className="mt-3 text-end text-sm">Total <b className="ms-2 text-lg font-semibold tabular-nums">{formatCurrency(lines.reduce((a, l) => a + l.qty * l.rate, 0))}</b></p>
-    </div>
+    <EntryLines
+      label="What to order" lines={lines} onLinesChange={setLines} blank={blank}
+      columns={[
+        { key: 'item', label: 'Item', width: 'minmax(8rem, 1fr)', foot: 'Total', cell: (l, set, field) => <EntryText {...field} value={l.item} options={items} placeholder="Choose an item" onChange={(e) => set({ item: e.target.value })} /> },
+        { key: 'qty', label: 'Quantity', width: '7rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.qty} onValueChange={(qty) => set({ qty })} /> },
+        { key: 'rate', label: 'Rate', width: '8rem', end: true, cell: (l, set, field) => <EntryNumber {...field} value={l.rate} onValueChange={(rate) => set({ rate })} /> },
+        { key: 'amount', label: 'Amount', width: '9rem', end: true, fixed: true, foot: formatCurrency(lines.reduce((a, l) => a + l.qty * l.rate, 0)), cell: (l) => <span className="block py-2 text-sm tabular-nums @2xl/lines:px-2.5">{formatCurrency(l.qty * l.rate)}</span> },
+      ]}
+    />
   );
 }
 ```

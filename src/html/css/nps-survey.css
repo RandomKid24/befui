@@ -8,7 +8,7 @@
   --dur-spring: .4s;
   --ease-spring: linear(0, .4 8%, .85 20%, 1.06 32%, 1.02 46%, 1 60%, 1);
   --font-weight-medium: 500;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
   --primary-foreground: #fff;
@@ -25,7 +25,7 @@
 
 .dark {
   --background: #0a0c10;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
   --primary-foreground: #0a0c10;

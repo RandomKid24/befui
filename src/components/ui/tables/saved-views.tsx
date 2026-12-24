@@ -33,7 +33,7 @@ export function SavedViews({ views, activeId, onSelect, onSave, onDelete, classN
           ))}
         </ul>
         <form onSubmit={save} className="mt-1.5 flex gap-1.5 border-t p-1.5 pt-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Save current as…" aria-label="View name" className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2.5 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Save current as…" aria-label="View name" className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-2.5 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
           <Button type="submit" size="sm" disabled={!name.trim()}>Save</Button>
         </form>
       </PopoverContent>

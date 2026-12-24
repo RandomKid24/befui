@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { ArrowUpIcon } from '@/components/ui/icons';
 import { ModelPicker, type Model } from '@/components/ui/model-picker';
 
 const models: Model[] = [
@@ -10,9 +12,9 @@ const models: Model[] = [
 export default function ModelPickerDemo() {
   const [id, setId] = React.useState('balanced');
   return (
-    <div className="flex items-center gap-3">
-      <ModelPicker models={models} value={id} onValueChange={setId} />
-      <span className="text-xs text-muted-foreground">Selected: {id}</span>
+    <div className="w-full max-w-md rounded-xl border border-input bg-card p-3 shadow-sm">
+      <textarea aria-label="Message" rows={2} placeholder="Ask about leave, pay or a policy" className="w-full resize-none bg-transparent px-1 text-sm outline-none placeholder:text-muted-foreground" />
+      <div className="flex items-center justify-between"><ModelPicker models={models} value={id} onValueChange={setId} /><Button size="icon-sm" aria-label="Send"><ArrowUpIcon /></Button></div>
     </div>
   );
 }

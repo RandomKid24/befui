@@ -9,11 +9,14 @@ export function InlineEdit({
   value,
   onSave,
   placeholder = 'Click to edit',
+  label,
   className,
 }: {
   value: string;
   onSave: (v: string) => void;
   placeholder?: string;
+  /** What it is, for screen readers, such as "Project name". */
+  label?: string;
   className?: string;
 }) {
   const [editing, setEditing] = React.useState(false);
@@ -28,6 +31,7 @@ export function InlineEdit({
     return (
       <input
         autoFocus
+        aria-label={label ?? placeholder}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={finish}
@@ -40,9 +44,9 @@ export function InlineEdit({
     );
   }
   return (
-    <button type="button" onClick={start} className={cn('group -mx-2 inline-flex h-8 max-w-full items-center gap-2 rounded-md px-2 text-left text-sm hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none', className)}>
-      <span className={cn('truncate', !value && 'text-muted-foreground')}>{value || placeholder}</span>
-      <EditIcon className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+    <button type="button" onClick={start} className={cn('group -mx-2 inline-flex h-8 max-w-full items-center gap-2 rounded-md px-2 text-start text-sm outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring', className)}>
+      <span className={cn('truncate underline decoration-muted-foreground/60 decoration-dotted underline-offset-4', !value && 'text-muted-foreground')}>{value || placeholder}</span>
+      <EditIcon className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
     </button>
   );
 }

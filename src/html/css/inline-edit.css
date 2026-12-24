@@ -82,8 +82,8 @@
 .px-2 {
   padding-inline: calc(var(--spacing) * 2);
 }
-.text-left {
-  text-align: left;
+.text-start {
+  text-align: start;
 }
 .text-sm {
   font-size: var(--text-sm);
@@ -93,8 +93,26 @@
 .text-muted-foreground\/30 {
   color: var(--muted-foreground);
 }
-.opacity-0 {
-  opacity: 0;
+.underline {
+  text-decoration-line: underline;
+}
+.decoration-muted-foreground\/60 {
+  -webkit-text-decoration-color: var(--muted-foreground);
+  text-decoration-color: var(--muted-foreground);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .decoration-muted-foreground\/60 {
+    -webkit-text-decoration-color: color-mix(in oklab,var(--muted-foreground) 60%,transparent);
+    text-decoration-color: color-mix(in oklab,var(--muted-foreground) 60%,transparent);
+  }
+}
+
+.decoration-dotted {
+  text-decoration-style: dotted;
+}
+.underline-offset-4 {
+  text-underline-offset: 4px;
 }
 .ring-3 {
   --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);
@@ -111,8 +129,8 @@
   }
 }
 
-.transition-opacity {
-  transition-property: opacity;
+.transition-colors {
+  transition-property: color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
   transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
   transition-duration: var(--tw-duration,var(--default-transition-duration));
 }
@@ -211,13 +229,13 @@
   }
 }
 
-.focus-visible\:bg-secondary:focus-visible,
-.focus-visible\:bg-secondary\/60:focus-visible {
-  background-color: var(--secondary);
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);
+  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
 }
-.focus-visible\:outline-none:focus-visible {
-  --tw-outline-style: none;
-  outline-style: none;
+.focus-visible\:ring-ring:focus-visible,
+.focus-visible\:ring-ring\/15:focus-visible {
+  --tw-ring-color: var(--ring);
 }
 .group-data-\[variant\=pill\]\:data-\[state\=active\]\:bg-background:is(:where(.group)[data-variant=pill] *)[data-state=active] {
   background-color: var(--background);

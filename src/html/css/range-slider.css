@@ -110,7 +110,8 @@
 .bg-primary {
   background-color: var(--primary);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .px-1\.5 {

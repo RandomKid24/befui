@@ -103,7 +103,7 @@ export function DataTable<T>({
       <div className="flex items-center gap-2">
         <div className="relative w-full max-w-xs">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder={filterPlaceholder} className="h-9 w-full rounded-md border bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
+          <input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder={filterPlaceholder} className="h-9 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
         </div>
         {toolbar}
         {selectable && bulkActions && selectedRows.length > 0 && (

@@ -14,8 +14,6 @@
   --success: #047857;
   --text-sm: .875rem;
   --text-sm--line-height: calc(1.25 / .875);
-  --text-xs: .75rem;
-  --text-xs--line-height: calc(1 / .75);
 }
 
 .dark {
@@ -113,9 +111,8 @@
   font-size: var(--text-sm);
   line-height: var(--tw-leading,var(--text-sm--line-height));
 }
-.text-xs {
-  font-size: var(--text-xs);
-  line-height: var(--tw-leading,var(--text-xs--line-height));
+.text-\[13px\] {
+  font-size: 13px;
 }
 .font-medium {
   --tw-font-weight: var(--font-weight-medium);

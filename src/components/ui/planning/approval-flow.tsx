@@ -49,7 +49,7 @@ export function ApprovalFlow({ steps, onDecide, className }: { steps: ApprovalSt
             {s.comment && <p className="mt-1.5 rounded-lg border bg-muted/40 px-3 py-2 text-[13px] text-muted-foreground">{s.comment}</p>}
             {onDecide && s.id === current && (
               <div className="mt-2 grid gap-2">
-                <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder="Add a comment (optional)" aria-label="Comment" className="w-full resize-none rounded-md border bg-background px-3 py-2 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
+                <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} placeholder="Add a comment (optional)" aria-label="Comment" className="w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
                 <div className="flex gap-2"><Button size="sm" onClick={() => decide(s.id, 'approved')}>Approve</Button><Button size="sm" variant="outline" onClick={() => decide(s.id, 'rejected')}>Reject</Button></div>
               </div>
             )}

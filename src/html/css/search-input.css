@@ -8,7 +8,7 @@
   --dur-spring: .4s;
   --ease-spring: linear(0, .4 8%, .85 20%, 1.06 32%, 1.02 46%, 1 60%, 1);
   --foreground: #0f172a;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --radius: .5rem;
@@ -22,7 +22,7 @@
 .dark {
   --background: #0a0c10;
   --foreground: #e6e9ef;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --secondary: #171b23;
@@ -128,8 +128,7 @@ box-shadow\] {
   --tw-outline-style: none;
   outline-style: none;
 }
-.placeholder\:text-muted-foreground::placeholder,
-.placeholder\:text-muted-foreground\/70::placeholder {
+.placeholder\:text-muted-foreground::placeholder {
   color: var(--muted-foreground);
 }
 

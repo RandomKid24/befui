@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.41.0",
+    "date": "2026-12-24",
+    "title": "Fields that look like fields",
+    "entries": [
+      { "kind": "changed", "text": "Entry lines, invoice entry and journal entry are a real sheet now: a frame, a tinted header, a line between columns, and the total under its own column. Numbers show their commas (3,85,000) and still take them back with or without.", "slugs": ["entry-lines", "invoice-entry", "journal-entry"] },
+      { "kind": "changed", "text": "Stock count has a frame, a progress bar, and one column that says what is different and why, instead of a blank one. Give it `defaultCounted` to go on from an earlier count.", "slugs": ["stock-count"] },
+      { "kind": "added", "text": "Entry lines: `foot` puts a total under a column, `fixed` marks a column that is worked out, and `entryCell` gives your own select or input the look of a cell.", "slugs": ["entry-lines"] },
+      { "kind": "changed", "text": "The border of every field is one step darker, in React, HTML and Flutter. In your own app, change `--input` to `#cbd5e1`, and to `#3b4456` in the dark theme.", "slugs": ["input", "select", "dropzone"] },
+      { "kind": "changed", "text": "Inline edit always shows its pencil and a dotted line, and takes a `label` for screen readers. Model picker, filter builder and sparkline table have a frame you can see.", "slugs": ["inline-edit", "model-picker", "filter-builder", "sparkline-table"] },
+      { "kind": "fixed", "text": "Funnel chart: the number fits in the narrowest bar and is readable in all of them. Order summary: a line without a photo shows an icon, not an empty box.", "slugs": ["funnel-chart", "order-summary"] },
+      { "kind": "fixed", "text": "About 75 previews on this site were drawn too narrow, most of all the charts and the sidebars. They now get the width they ask for, and 20 demos that were mostly blank show real content." }
+    ]
+  },
+  {
     "version": "1.40.0",
     "date": "2026-12-24",
     "title": "Five dashboards fewer",

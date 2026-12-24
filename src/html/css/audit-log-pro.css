@@ -11,6 +11,7 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --foreground: #0f172a;
+  --input: #cbd5e1;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --radius: .5rem;
@@ -27,6 +28,7 @@
   --card: #0f1218;
   --destructive: #f43f5e;
   --foreground: #e6e9ef;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --secondary: #171b23;
@@ -130,6 +132,9 @@
 .border-b {
   border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
+}
+.border-input {
+  border-color: var(--input);
 }
 .bg-background,
 .bg-background\/15 {

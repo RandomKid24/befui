@@ -52,11 +52,13 @@ describe('GST', () => {
     expect(screen.getByRole('status').textContent).toBe('Choose a customer');
     fireEvent.change(screen.getByLabelText('Customer'), { target: { value: 'Orbit' } });
     fireEvent.change(screen.getByLabelText('Item, line 1'), { target: { value: 'Chair' } });
-    expect(screen.getByText('IGST 18%')).toBeTruthy(); // the customer brought the state along
+    expect(screen.getByRole('columnheader', { name: 'IGST' })).toBeTruthy(); // the customer brought the state along
     const rate = screen.getByLabelText('Rate, line 1');
     fireEvent.keyDown(screen.getByLabelText('GST, line 1'), { key: 'Enter' }); // the last field: a new line
     expect(document.activeElement).toBe(screen.getByLabelText('Item, line 2'));
     fireEvent.change(rate, { target: { value: '1,250.50' } });
+    fireEvent.blur(rate);
+    expect((rate as HTMLInputElement).value).toBe('1,250.5'); // commas while nobody types
     fireEvent.click(screen.getByRole('button', { name: 'Save the bill' }));
     expect(onSave).toHaveBeenCalledTimes(1);
     expect(onSave.mock.calls[0]![0].lines).toHaveLength(1); // without the empty one

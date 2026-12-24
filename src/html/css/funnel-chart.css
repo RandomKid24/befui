@@ -39,6 +39,9 @@
 .w-full {
   width: 100%;
 }
+.min-w-fit {
+  min-width: fit-content;
+}
 .grid-cols-\[7rem_1fr_3\.5rem\] {
   grid-template-columns: 7rem 1fr 3.5rem;
 }
@@ -64,6 +67,9 @@
 }
 .bg-primary {
   background-color: var(--primary);
+}
+.px-2 {
+  padding-inline: calc(var(--spacing) * 2);
 }
 .text-center {
   text-align: center;

@@ -37,17 +37,30 @@
 .relative {
   position: relative;
 }
-.-top-0 {
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.end-0 {
+  inset-inline-end: calc(var(--spacing) * 0);
+}
+.top-0 {
   top: 0;
 }
-.-right-0 {
-  right: 0;
+.m-auto {
+  margin: auto;
 }
 .flex {
   display: flex;
 }
 .grid {
   display: grid;
+}
+.size-5 {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
 }
 .size-12 {
   width: calc(var(--spacing) * 12);
@@ -107,8 +120,8 @@
 .rounded-xl {
   border-radius: calc(var(--radius) + 6px);
 }
-.rounded-bl-md {
-  border-bottom-left-radius: var(--radius);
+.rounded-es-md {
+  border-end-start-radius: var(--radius);
 }
 .border {
   border-style: var(--tw-border-style);

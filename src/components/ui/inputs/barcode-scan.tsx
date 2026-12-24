@@ -97,7 +97,7 @@ export function BarcodeScan({ find, onScan, label = 'Scan or type a code', anywh
 
   return (
     <div className={cn('w-full', className)}>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-muted-foreground">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium">{label}</label>
       <div className="flex gap-2">
         <div className="min-w-0 flex-1"><Input id={id} value={text} leftIcon={<ScanIcon />} autoComplete="off" spellCheck={false} enterKeyHint="done" className="font-mono" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); take(text); } }} /></div>
         {canSee && <Button variant="outline" aria-pressed={camera} onClick={() => { setFail(''); setCamera(!camera); }}>{camera ? <XIcon /> : <CameraIcon />}{camera ? 'Close' : 'Camera'}</Button>}

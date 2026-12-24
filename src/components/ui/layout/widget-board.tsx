@@ -147,7 +147,7 @@ export function WidgetBoard({ widgets, value, onChange, editing = false, onEditi
   };
 
   return (
-    <div className={cn('@container/board', className)}>
+    <div className={cn('@container/board w-full', className)}>
       <p aria-live="polite" className="sr-only">{say}</p>
       <div ref={root} className={cn('relative grid grid-flow-dense grid-cols-2 gap-4 @2xl/board:auto-rows-[3.5rem] @2xl/board:grid-cols-6 @4xl/board:grid-cols-12', editing && 'min-h-40 select-none')}>
         {shown.map((p) => {

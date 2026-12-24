@@ -41,7 +41,7 @@ export function TagManager({ tags, onChange, usage = {}, className }: { tags: Ta
         <div className="flex gap-1" role="radiogroup" aria-label="New tag color">
           {keys.map((k) => <button key={k} type="button" role="radio" aria-checked={color === k} aria-label={k} onClick={() => setColor(k)} className={cn('size-5 rounded-full outline-none ring-offset-2 ring-offset-card transition-shadow focus-visible:ring-2 focus-visible:ring-ring', swatch[k], color === k && 'ring-2 ring-foreground/70')} />)}
         </div>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New tag" aria-label="New tag name" aria-invalid={!!name && dup(name)} className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2.5 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="New tag" aria-label="New tag name" aria-invalid={!!name && dup(name)} className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-2.5 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15" />
         <button type="submit" aria-label="Add tag" disabled={!name.trim() || dup(name)} className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-40"><PlusIcon className="size-4" /></button>
       </form>
       {!!name && dup(name) && <p className="-mt-1 text-xs text-destructive">A tag with that name exists.</p>}
@@ -50,7 +50,7 @@ export function TagManager({ tags, onChange, usage = {}, className }: { tags: Ta
           <li key={t.id} className="group flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-muted/60">
             <button type="button" aria-label={`Change color of ${t.name}`} onClick={() => patch(t.id, { color: keys[(keys.indexOf(t.color) + 1) % keys.length] })} className={cn('size-3.5 shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring', swatch[t.color])} />
             {editing === t.id ? (
-              <input autoFocus defaultValue={t.name} aria-label={`Rename ${t.name}`} onBlur={(e) => { const v = e.target.value.trim(); if (v && !dup(v, t.id)) patch(t.id, { name: v }); setEditing(null); }} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.currentTarget.value = t.name; e.currentTarget.blur(); } }} className="h-7 min-w-0 flex-1 rounded border bg-background px-2 text-[13px] outline-none focus-visible:border-ring" />
+              <input autoFocus defaultValue={t.name} aria-label={`Rename ${t.name}`} onBlur={(e) => { const v = e.target.value.trim(); if (v && !dup(v, t.id)) patch(t.id, { name: v }); setEditing(null); }} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.currentTarget.value = t.name; e.currentTarget.blur(); } }} className="h-7 min-w-0 flex-1 rounded border border-input bg-background px-2 text-[13px] outline-none focus-visible:border-ring" />
             ) : (
               <button type="button" onClick={() => setEditing(t.id)} className="flex min-w-0 flex-1 items-center rounded-full text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50"><span className={cn('truncate rounded-full px-2 py-0.5 text-xs font-medium', tagColors[t.color])}>{t.name}</span></button>
             )}

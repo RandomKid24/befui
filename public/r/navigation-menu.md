@@ -85,8 +85,9 @@ const products = [
 
 export default function NavigationMenuDemo() {
   return (
-    <div className="min-h-72 w-full">
-      <div className="flex justify-center">
+    <div className="w-full rounded-xl border bg-card">
+      <div className="relative z-10 flex items-center gap-4 border-b px-4 py-2">
+        <b className="font-semibold tracking-tight">Northwind</b>
         <NavigationMenu>
           <NavigationMenuList>
             <NavigationMenuItem>
@@ -119,6 +120,10 @@ export default function NavigationMenuDemo() {
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
+      </div>
+      <div className="grid min-h-60 content-center gap-3 px-8 py-10">
+        <h3 className="max-w-sm text-3xl font-semibold tracking-tight text-balance">See what sells, and why</h3>
+        <p className="max-w-sm text-sm text-muted-foreground">Connect your shop and get one page with the numbers that matter this week.</p>
       </div>
     </div>
   );

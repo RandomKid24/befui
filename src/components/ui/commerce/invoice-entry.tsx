@@ -3,8 +3,9 @@
 import * as React from 'react';
 import { AmountWords } from '@/components/ui/amount-words';
 import { Button } from '@/components/ui/button';
-import { EntryLines, EntryNumber, EntryText } from '@/components/ui/entry-lines';
+import { entryCell, EntryLines, EntryNumber, EntryText } from '@/components/ui/entry-lines';
 import { formatCurrency } from '@/components/ui/format';
+import { ChevronDownIcon } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ export const GST_STATES: Record<string, string> = { '01': 'Jammu and Kashmir', '
 const STATES = Object.values(GST_STATES).sort();
 const RATES = [0, 5, 12, 18, 28, 40];
 const paise = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = (n: number) => formatCurrency(n, { decimals: 2 });
 
 /** Whether a GSTIN is well formed and its last character, the check digit, is right; and the state it belongs to. It does not ask the GST portal. */
 export function checkGstin(gstin: string) {
@@ -54,7 +56,7 @@ export function invoiceProblem(v: GstInvoice) {
 }
 
 const blankLine = (): GstLine => ({ id: Math.random().toString(36).slice(2), item: '', hsn: '', qty: 1, unit: 'Nos', rate: 0, off: 0, gst: 18 });
-const Row = ({ label, value, className }: { label: React.ReactNode; value: number; className?: string }) => <div className={cn('flex justify-between gap-6', className)}><dt className="text-muted-foreground">{label}</dt><dd className="tabular-nums">{formatCurrency(value, { decimals: 2 })}</dd></div>;
+const Row = ({ label, value, className }: { label: React.ReactNode; value: number; className?: string }) => <div className={cn('flex justify-between gap-6', className)}><dt className="text-muted-foreground">{label}</dt><dd className="tabular-nums">{money(value)}</dd></div>;
 
 /**
  * Type a GST bill: pick a customer and the state follows from the GSTIN, pick an item and the HSN code, unit, rate and tax fill in.
@@ -72,7 +74,7 @@ export function InvoiceEntry({ state, items = [], customers = [], defaultValue, 
   const id = React.useId();
   const set = (patch: Partial<GstInvoice>) => setV((x) => ({ ...x, ...patch })), who = (patch: Partial<GstParty>) => set({ customer: { ...v.customer, ...patch } });
   const sum = gstTotals(v.lines, state, v.customer.state), problem = invoiceProblem(v), gstin = v.customer.gstin ? checkGstin(v.customer.gstin) : undefined;
-  const field = 'grid min-w-0 gap-1.5 text-xs font-medium text-muted-foreground [&_input]:text-foreground [&_input]:font-normal';
+  const field = 'grid min-w-0 gap-1.5 text-[13px] font-medium [&_input]:font-normal';
   return (
     <form
       className={cn('@container/bill w-full text-foreground', className)} noValidate
@@ -95,29 +97,37 @@ export function InvoiceEntry({ state, items = [], customers = [], defaultValue, 
       </div>
 
       <EntryLines
-        className="mt-8" label="What you sold" lines={v.lines} onLinesChange={(lines) => set({ lines })} blank={blankLine}
+        className="mt-5" label="What you sold" lines={v.lines} onLinesChange={(lines) => set({ lines })} blank={blankLine}
         columns={[
-          { key: 'item', label: 'Item', width: 'minmax(8.5rem, 1fr)', cell: (l, put, f) => <EntryText {...f} value={l.item} options={items.map((i) => i.name)} onChange={(e) => { const known = items.find((i) => i.name === e.target.value); put(known ? { item: known.name, hsn: known.hsn, unit: known.unit, rate: known.rate, gst: known.gst } : { item: e.target.value }); }} /> },
-          { key: 'hsn', label: 'HSN', width: 'minmax(4.25rem, 5.25rem)', cell: (l, put, f) => <EntryText {...f} value={l.hsn} inputMode="numeric" maxLength={8} aria-invalid={(tried && !!l.item && !/^\d{4}(\d{2}){0,2}$/.test(l.hsn)) || undefined} onChange={(e) => put({ hsn: e.target.value.replace(/\D/g, '') })} /> },
-          { key: 'qty', label: 'Quantity', width: 'minmax(5rem, 6rem)', end: true, cell: (l, put, f) => <span className="flex items-center"><EntryNumber {...f} value={l.qty} onValueChange={(qty) => put({ qty })} /><span className="w-8 shrink-0 text-start text-xs text-muted-foreground">{l.unit}</span></span> },
-          { key: 'rate', label: 'Rate', width: 'minmax(4.5rem, 6rem)', end: true, cell: (l, put, f) => <EntryNumber {...f} value={l.rate} onValueChange={(rate) => put({ rate })} /> },
-          { key: 'off', label: 'Less %', width: '3.5rem', end: true, cell: (l, put, f) => <EntryNumber {...f} max={100} value={l.off} onValueChange={(off) => put({ off })} /> },
-          { key: 'gst', label: 'GST', width: '4rem', end: true, cell: (l, put, f) => <select {...f} value={l.gst} onChange={(e) => put({ gst: Number(e.target.value) })} className="h-9 w-full rounded-md border border-transparent bg-transparent px-1 text-end text-sm tabular-nums outline-none hover:border-input focus:border-ring focus:ring-3 focus:ring-ring/15 @max-2xl/lines:border-input">{[...new Set([...RATES, l.gst])].sort((a, b) => a - b).map((r) => <option key={r} value={r} className="bg-background">{r}%</option>)}</select> },
-          { key: 'amount', label: 'Amount', width: 'minmax(6.25rem, 8rem)', end: true, cell: (l) => <span className="block px-2 py-2 text-sm font-medium tabular-nums">{formatCurrency(lineTotal(l), { decimals: 2 })}</span> },
+          { key: 'item', label: 'Item', width: 'minmax(7rem, 1fr)', cell: (l, put, f) => <EntryText {...f} value={l.item} placeholder="Choose an item" options={items.map((i) => i.name)} onChange={(e) => { const known = items.find((i) => i.name === e.target.value); put(known ? { item: known.name, hsn: known.hsn, unit: known.unit, rate: known.rate, gst: known.gst } : { item: e.target.value }); }} /> },
+          { key: 'hsn', label: 'HSN', width: 'minmax(4.75rem, 6rem)', cell: (l, put, f) => <EntryText {...f} value={l.hsn} inputMode="numeric" maxLength={8} placeholder="Code" aria-invalid={(tried && !!l.item && !/^\d{4}(\d{2}){0,2}$/.test(l.hsn)) || undefined} onChange={(e) => put({ hsn: e.target.value.replace(/\D/g, '') })} /> },
+          { key: 'qty', label: 'Quantity', width: 'minmax(5.5rem, 6.5rem)', end: true, cell: (l, put, f) => <span className="flex items-center @max-2xl/lines:gap-2"><EntryNumber {...f} value={l.qty} onValueChange={(qty) => put({ qty })} className="pe-1.5" /><span className="w-8 shrink-0 text-start text-xs text-muted-foreground">{l.unit}</span></span> },
+          { key: 'rate', label: 'Rate', width: 'minmax(5rem, 6.5rem)', end: true, cell: (l, put, f) => <EntryNumber {...f} value={l.rate} onValueChange={(rate) => put({ rate })} /> },
+          { key: 'off', label: 'Less %', width: '4.25rem', end: true, cell: (l, put, f) => <EntryNumber {...f} max={100} value={l.off} onValueChange={(off) => put({ off })} /> },
+          { key: 'gst', label: 'GST', width: '4.25rem', cell: (l, put, f) => <span className="relative block"><select {...f} value={l.gst} onChange={(e) => put({ gst: Number(e.target.value) })} className={cn(entryCell, 'appearance-none pe-7 tabular-nums')}>{[...new Set([...RATES, l.gst])].sort((a, b) => a - b).map((r) => <option key={r} value={r} className="bg-background">{r}%</option>)}</select><ChevronDownIcon className="pointer-events-none absolute end-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" /></span> },
+          { key: 'amount', label: 'Amount', width: 'minmax(6.5rem, 8rem)', end: true, fixed: true, cell: (l) => <span className="block py-2 text-sm font-medium tabular-nums @2xl/lines:px-2.5">{money(lineTotal(l))}</span> },
         ]}
       />
 
-      <div className="mt-8 grid items-start gap-8 @2xl/bill:grid-cols-[minmax(0,1fr)_20rem]">
-        <AmountWords value={sum.total} className="@max-2xl/bill:order-2" />
-        <div>
+      <div className="mt-4 grid overflow-hidden rounded-lg border border-input bg-card @2xl/bill:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="flex flex-col justify-between gap-6 p-4">
+          {sum.taxes.length ? (
+            <table className="w-full text-sm tabular-nums [&_td]:py-1.5 [&_td]:text-end [&_th]:text-start [&_th]:font-medium [&_thead_th]:pb-2 [&_thead_th]:text-xs [&_thead_th]:text-muted-foreground [&_thead_th:not(:first-child)]:text-end">
+              <thead><tr className="border-b"><th scope="col">GST</th><th scope="col">On</th>{sum.local ? <><th scope="col">CGST</th><th scope="col">SGST</th></> : <th scope="col">IGST</th>}</tr></thead>
+              <tbody>{sum.taxes.map((t) => <tr key={t.rate}><th scope="row">{t.rate}%</th><td>{money(t.on)}</td>{sum.local ? <><td>{money(t.cgst)}</td><td>{money(t.sgst)}</td></> : <td>{money(t.igst)}</td>}</tr>)}</tbody>
+            </table>
+          ) : <p className="text-sm text-muted-foreground">The tax for each rate shows here once a line has an amount.</p>}
+          <AmountWords value={sum.total} />
+        </div>
+        <div className="border-t bg-secondary/60 p-4 @2xl/bill:border-s @2xl/bill:border-t-0">
           <dl className="grid gap-2 text-sm">
             <Row label="Before tax" value={sum.taxable} />
-            {sum.taxes.map((t) => (sum.local ? <React.Fragment key={t.rate}><Row label={`CGST ${t.rate / 2}%`} value={t.cgst} /><Row label={`SGST ${t.rate / 2}%`} value={t.sgst} /></React.Fragment> : <Row key={t.rate} label={`IGST ${t.rate}%`} value={t.igst} />))}
+            <Row label="GST" value={sum.tax} />
             {sum.round !== 0 && <Row label="Rounding" value={sum.round} />}
-            <div className="mt-1 flex items-baseline justify-between gap-6 border-t pt-3"><dt className="font-medium">Total</dt><dd className="text-2xl font-semibold tracking-tight tabular-nums">{formatCurrency(sum.total)}</dd></div>
+            <div className="mt-1 flex items-baseline justify-between gap-6 border-t border-input pt-3"><dt className="font-medium">Total</dt><dd className="text-2xl font-semibold tracking-tight tabular-nums">{formatCurrency(sum.total)}</dd></div>
           </dl>
-          <Button type="submit" className="mt-5 w-full">{saveLabel}</Button>
-          <p role="status" className="mt-2 min-h-5 text-center text-xs text-destructive">{tried ? problem : ''}</p>
+          <Button type="submit" className="mt-4 w-full">{saveLabel}</Button>
+          <p role="status" className={cn('text-center text-xs text-destructive', tried && problem && 'mt-2')}>{tried ? problem : ''}</p>
         </div>
       </div>
     </form>

@@ -3,15 +3,16 @@
 /* Theme variables it reads (set them on :root, or .dark for dark mode) */
 :root {
   --background: #fff;
+  --card: #fff;
   --destructive: #e11d48;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
   --foreground: #0f172a;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted-foreground: #5b6b80;
   --radius: .5rem;
-  --ring: #3b82f6;
+  --secondary: #f1f5f9;
   --spacing: .25rem;
   --text-2xl: 1.5rem;
   --text-2xl--line-height: calc(2 / 1.5);
@@ -24,15 +25,32 @@
 
 .dark {
   --background: #0a0c10;
+  --card: #0f1218;
   --destructive: #f43f5e;
   --foreground: #e6e9ef;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted-foreground: #8b94a5;
+  --secondary: #171b23;
 }
 
 /* Utility rules */
 .\@container\/bill {
   container: bill/inline-size;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.end-2 {
+  inset-inline-end: calc(var(--spacing) * 2);
+}
+.top-1\/2 {
+  top: 50%;
 }
 .mt-1 {
   margin-top: var(--spacing);
@@ -40,11 +58,11 @@
 .mt-2 {
   margin-top: calc(var(--spacing) * 2);
 }
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
 .mt-5 {
   margin-top: calc(var(--spacing) * 5);
-}
-.mt-8 {
-  margin-top: calc(var(--spacing) * 8);
 }
 .block {
   display: block;
@@ -55,11 +73,9 @@
 .grid {
   display: grid;
 }
-.h-9 {
-  height: calc(var(--spacing) * 9);
-}
-.min-h-5 {
-  min-height: calc(var(--spacing) * 5);
+.size-3\.5 {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
 }
 .w-8 {
   width: calc(var(--spacing) * 8);
@@ -73,14 +89,23 @@
 .shrink-0 {
   flex-shrink: 0;
 }
+.-translate-y-1\/2 {
+  --tw-translate-y: -50% ;
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+}
+.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.flex-col {
+  flex-direction: column;
+}
 .items-baseline {
   align-items: baseline;
 }
 .items-center {
   align-items: center;
-}
-.items-start {
-  align-items: flex-start;
 }
 .justify-between {
   justify-content: space-between;
@@ -97,11 +122,11 @@
 .gap-6 {
   gap: calc(var(--spacing) * 6);
 }
-.gap-8 {
-  gap: calc(var(--spacing) * 8);
+.overflow-hidden {
+  overflow: hidden;
 }
-.rounded-md {
-  border-radius: var(--radius);
+.rounded-lg {
+  border-radius: calc(var(--radius) + 2px);
 }
 .border {
   border-style: var(--tw-border-style);
@@ -111,33 +136,49 @@
   border-top-style: var(--tw-border-style);
   border-top-width: 1px;
 }
-.border-transparent {
-  border-color: #0000;
+.border-b {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+.border-input {
+  border-color: var(--input);
 }
 .bg-background,
 .bg-background\/15 {
   background-color: var(--background);
 }
-.bg-transparent {
-  background-color: #0000;
+.bg-card,
+.bg-card\/55 {
+  background-color: var(--card);
 }
-.px-1 {
-  padding-inline: var(--spacing);
+.bg-secondary,
+.bg-secondary\/60 {
+  background-color: var(--secondary);
 }
-.px-2 {
-  padding-inline: calc(var(--spacing) * 2);
+
+@supports (color:color-mix(in lab,red,red)) {
+  .bg-secondary\/60 {
+    background-color: color-mix(in oklab,var(--secondary) 60%,transparent);
+  }
+}
+
+.p-4 {
+  padding: calc(var(--spacing) * 4);
 }
 .py-2 {
   padding-block: calc(var(--spacing) * 2);
+}
+.pe-1\.5 {
+  padding-inline-end: calc(var(--spacing) * 1.5);
+}
+.pe-7 {
+  padding-inline-end: calc(var(--spacing) * 7);
 }
 .pt-3 {
   padding-top: calc(var(--spacing) * 3);
 }
 .text-center {
   text-align: center;
-}
-.text-end {
-  text-align: end;
 }
 .text-start {
   text-align: start;
@@ -153,6 +194,9 @@
 .text-xs {
   font-size: var(--text-xs);
   line-height: var(--tw-leading,var(--text-xs--line-height));
+}
+.text-\[13px\] {
+  font-size: 13px;
 }
 .font-medium {
   --tw-font-weight: var(--font-weight-medium);
@@ -195,42 +239,47 @@
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
 }
-.outline-none {
-  --tw-outline-style: none;
-  outline-style: none;
-}
-
-@media (hover:hover) {
-  .hover\:border-input:hover {
-    border-color: var(--input);
-  }
-}
-
-.focus\:border-ring:focus {
-  border-color: var(--ring);
-}
-.focus\:ring-3:focus {
-  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);
-  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
-}
-.focus\:ring-ring\/15:focus {
-  --tw-ring-color: var(--ring);
-}
-
-@supports (color:color-mix(in lab,red,red)) {
-  .focus\:ring-ring\/15:focus {
-    --tw-ring-color: color-mix(in oklab, var(--ring) 15%, transparent);
-  }
-}
-
 .\[\&_input\]\:font-normal input {
   --tw-font-weight: var(--font-weight-normal);
   font-weight: var(--font-weight-normal);
 }
-.\[\&_input\]\:text-foreground input {
-  color: var(--foreground);
+.\[\&_td\]\:py-1\.5 td {
+  padding-block: calc(var(--spacing) * 1.5);
+}
+.\[\&_td\]\:text-end td {
+  text-align: end;
+}
+.\[\&_th\]\:text-start th {
+  text-align: start;
+}
+.\[\&_th\]\:font-medium th {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.\[\&_thead_th\]\:pb-2 thead th {
+  padding-bottom: calc(var(--spacing) * 2);
+}
+.\[\&_thead_th\]\:text-xs thead th {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading,var(--text-xs--line-height));
+}
+.\[\&_thead_th\]\:text-muted-foreground thead th {
+  color: var(--muted-foreground);
+}
+.\[\&_thead_th\:not\(\:first-child\)\]\:text-end thead th:not(:first-child) {
+  text-align: end;
 }
 
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -259,42 +308,4 @@
 @property --tw-numeric-fraction {
   syntax: "*";
   inherits: false;
-}
-@property --tw-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-ring-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-ring-inset {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-offset-width {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-ring-offset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
 }

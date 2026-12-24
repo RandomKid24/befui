@@ -8,7 +8,7 @@
   --destructive: #e11d48;
   --dur-medium: .5s;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
   --primary-foreground: #fff;
@@ -19,7 +19,7 @@
 .dark {
   --background: #0a0c10;
   --destructive: #f43f5e;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
   --primary-foreground: #0a0c10;

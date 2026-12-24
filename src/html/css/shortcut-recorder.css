@@ -6,7 +6,7 @@
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --foreground: #0f172a;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
   --radius: .5rem;
@@ -22,7 +22,7 @@
 .dark {
   --background: #0a0c10;
   --foreground: #e6e9ef;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
   --secondary: #171b23;

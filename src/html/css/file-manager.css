@@ -157,7 +157,8 @@
 .bg-muted {
   background-color: var(--muted);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .p-3 {

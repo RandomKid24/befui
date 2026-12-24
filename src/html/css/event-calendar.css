@@ -172,7 +172,8 @@
   }
 }
 
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .bg-success\/15 {

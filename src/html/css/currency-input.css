@@ -6,7 +6,7 @@
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --destructive: #e11d48;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted-foreground: #5b6b80;
   --radius: .5rem;
   --ring: #3b82f6;
@@ -18,7 +18,7 @@
 .dark {
   --background: #0a0c10;
   --destructive: #f43f5e;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted-foreground: #8b94a5;
 }
 
@@ -92,8 +92,7 @@ box-shadow\] {
   --tw-outline-style: none;
   outline-style: none;
 }
-.placeholder\:text-muted-foreground::placeholder,
-.placeholder\:text-muted-foreground\/70::placeholder {
+.placeholder\:text-muted-foreground::placeholder {
   color: var(--muted-foreground);
 }
 

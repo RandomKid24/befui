@@ -10,7 +10,7 @@
   --dur-fast: .15s;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
@@ -26,7 +26,7 @@
 
 .dark {
   --card: #0f1218;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;

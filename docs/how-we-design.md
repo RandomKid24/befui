@@ -3,7 +3,7 @@
 How we think before, during and after making a component or a dashboard, and what we learned on the way.
 Exact values (colours, sizes, timings) are in [`DESIGN.md`](../DESIGN.md). The story of each round is in [`docs/briefs/befui.md`](briefs/befui.md).
 
-Last updated: 24 December 2026, version 1.40.0.
+Last updated: 24 December 2026, version 1.41.0.
 
 ## 1. Before building
 
@@ -25,6 +25,8 @@ For dashboards: **make one, show it, and build more only if it is liked.**
 - **Motion:** shows what changed. Stops when the user asks for less motion.
 - **Words:** plain and short. A button says what it does.
 - **Every state:** empty, loading, error, disabled, very long text, far too many rows.
+- **Fields:** anything you can type in looks like it before you touch it. A border you can see, a grey example in the empty ones, commas in the numbers. A table you type in has a frame, a tinted header, a line between columns and its total under the column.
+- **Demo:** real content, never grey blocks or "your page goes here". Pressing something in it changes something.
 - **Everyone:** keyboard, screen reader, dark mode, phone, right to left.
 - **Data:** comes in from outside, and every change is handed back to the app. Figures on a screen always agree with each other.
 - **Code:** one file you can copy, few settings, no new package unless there is no other way.
@@ -37,6 +39,8 @@ For dashboards: **make one, show it, and build more only if it is liked.**
 - [ ] Accessibility check has no violations
 - [ ] The rule behind it has a test
 - [ ] Type check, all tests and the build pass
+- [ ] Looked at without touching it: is it clear what can be typed in and pressed, and is nothing blank without a reason?
+- [ ] Its demo gets the width it asks for (measured, not guessed)
 - [ ] Its picture shows the right layout
 - [ ] Nothing on the site or in the README names something that is gone
 - [ ] Live page opened after publishing, without errors
@@ -56,6 +60,7 @@ For dashboards: **make one, show it, and build more only if it is liked.**
 | Unusual subjects that need explaining | turbine check, train loader, tower section |
 | Plain sidebar and cards | people overview, task desk, team pulse |
 | A screen that is mostly one number or one bar | goal flood, revenue studio |
+| Rows of fields without boxes, so a form looks like loose text | the first invoice and journal entry, redone in 1.41.0 |
 
 **Used too often.** Counted by eye in the pictures of all 17 dashboards on 24 December 2026. A new screen uses none of these unless the job needs it:
 
@@ -83,6 +88,7 @@ The reasons in the table of removed screens are our reading. The screens were re
 
 Newest first. One line for each lesson, with the version it came from.
 
+- **1.41.0, 24 December 2026:** quiet is not empty. We took "separate with lines and space, not boxes" too far and fields stopped looking like fields. Also look at the page a component is shown on: a mistake in the preview drew about 75 demos too narrow, and nobody had measured it.
 - **After 1.40.0, 24 December 2026:** a new frame is not enough when the colour, the charts and the title inside it are the same as before. Compare with all the others before building.
 - **1.40.0, 24 December 2026:** a giant number is not enough, the shape has to hold work. After removing screens, check the pages and texts that showed them. Show one design before making several.
 - **1.39.0, 24 December 2026:** name the shape in one sentence before building.

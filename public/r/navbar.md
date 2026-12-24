@@ -60,7 +60,11 @@ export default function NavbarDemo() {
         ]}
         actions={<><Button variant="ghost" size="sm">Sign in</Button><Button size="sm">Get started</Button></>}
       />
-      <div className="grid h-24 place-items-center text-xs text-muted-foreground">Narrow the window to see the menu button.</div>
+      <div className="grid gap-3 border-t bg-muted/40 px-6 py-12 sm:px-10">
+        <h3 className="max-w-md text-3xl font-semibold tracking-tight text-balance">Payroll that is done before lunch</h3>
+        <p className="max-w-md text-sm text-muted-foreground">Hours, leave and tax come together by themselves. You check one page and press pay.</p>
+        <div className="mt-2 flex gap-2"><Button>Try it for 30 days</Button><Button variant="outline">See the prices</Button></div>
+      </div>
     </div>
   );
 }

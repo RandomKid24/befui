@@ -356,7 +356,8 @@
   }
 }
 
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .bg-transparent {
@@ -582,8 +583,7 @@ var\(--sheet\)_var\(--r\)\)\] {
 .group-focus-visible\/split\:bg-primary:is(:where(.group\/split):focus-visible *) {
   background-color: var(--primary);
 }
-.placeholder\:text-muted-foreground::placeholder,
-.placeholder\:text-muted-foreground\/70::placeholder {
+.placeholder\:text-muted-foreground::placeholder {
   color: var(--muted-foreground);
 }
 .before\:absolute:before {

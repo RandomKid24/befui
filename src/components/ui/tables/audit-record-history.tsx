@@ -19,7 +19,7 @@ export function AuditRecordHistory({ entries, title = 'History', className }: { 
       <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <h3 className="text-sm font-semibold">{title} <span className="font-normal text-muted-foreground">· {rows.length}</span></h3>
         {fields.length > 0 && (
-          <select aria-label="Show changes to" value={field} onChange={(e) => setField(e.target.value)} className="h-8 rounded-lg border bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
+          <select aria-label="Show changes to" value={field} onChange={(e) => setField(e.target.value)} className="h-8 rounded-lg border border-input bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
             <option value="">All fields</option>
             {fields.map((f) => <option key={f}>{f}</option>)}
           </select>

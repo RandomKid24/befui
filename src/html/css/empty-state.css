@@ -63,7 +63,8 @@
   --tw-border-style: dashed;
   border-style: dashed;
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .px-6 {

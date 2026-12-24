@@ -35,22 +35,31 @@ Two panels with a draggable divider. Drag it, or focus it and use the arrow keys
 ## Example
 
 ```tsx
+import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
+import { FileIcon } from '@/components/ui/icons';
 import { SplitPane } from '@/components/ui/split-pane';
 
-const files = ['invoice-template.tsx', 'payroll-run.tsx', 'leave-policy.md', 'org-chart.json', 'holidays-2026.csv'];
+const files: Record<string, string> = {
+  'payroll-run.tsx': "import { employees } from './people';\nimport { tax } from './tax';\n\nexport function runPayroll(month: string) {\n  return employees.map((person) => {\n    const gross = person.salary / 12;\n    const off = tax(gross, month);\n    return { person, net: gross - off };\n  });\n}",
+  'tax.ts': "// what goes to the tax office each month\nexport function tax(gross: number, month: string) {\n  const year = gross * 12;\n  if (year <= 1200000) return 0;\n  return ((year - 1200000) * 0.15) / 12;\n}",
+  'leave-policy.md': '# Leave\n\n24 days a year, 12 of them can move to the next one.\nAsk two weeks ahead for more than three days.\nSick leave needs a note after the second day.',
+  'org-chart.json': '{\n  "name": "Meera Iyer",\n  "leads": [\n    { "name": "Aarav Mehta", "team": "Engineering" },\n    { "name": "Diya Rao", "team": "Design" }\n  ]\n}',
+  'holidays-2027.csv': 'day,name\n2027-01-26,Republic Day\n2027-03-22,Holi\n2027-08-15,Independence Day\n2027-10-02,Gandhi Jayanti\n2027-10-29,Diwali',
+};
 
+/** Drag the line between the two, or focus it and use the arrow keys. */
 export default function SplitPaneDemo() {
+  const [file, setFile] = React.useState('payroll-run.tsx');
   return (
-    <SplitPane className="h-72 w-full max-w-2xl" defaultSize={34} min={20} max={70}>
+    <SplitPane className="h-80 w-full" defaultSize={30} min={20} max={60}>
       {[
-        <ul key="a" className="p-2">
-          {files.map((f, i) => <li key={f} className={`rounded-md px-2.5 py-1.5 text-[13px] ${i === 1 ? 'bg-accent font-medium' : 'text-muted-foreground'}`}>{f}</li>)}
+        <ul key="files" className="grid grid-cols-1 gap-0.5 p-2">
+          {Object.keys(files).map((f) => <li key={f}><button type="button" aria-current={f === file || undefined} onClick={() => setFile(f)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-start text-[13px] text-muted-foreground outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-accent aria-[current]:font-medium aria-[current]:text-accent-foreground"><FileIcon className="size-3.5 shrink-0" /><span className="truncate">{f}</span></button></li>)}
         </ul>,
-        <div key="b" className="grid gap-3 p-5 text-[13px]">
-          <div className="flex items-center gap-2"><h3 className="text-sm font-semibold">payroll-run.tsx</h3><Badge variant="success" dot>Saved</Badge></div>
-          <p className="text-muted-foreground">Drag the divider, or focus it and use the arrow keys. Shift moves in bigger steps; Home and End jump to the limits.</p>
-          <pre className="rounded-lg bg-muted p-3 font-mono text-xs">{'export function runPayroll(month: string) {\n  return employees.map(pay);\n}'}</pre>
+        <div key="file" className="flex h-full flex-col">
+          <div className="flex items-center gap-2 border-b px-4 py-2.5"><h3 className="text-[13px] font-semibold">{file}</h3><Badge variant="success" dot className="ms-auto">Saved</Badge></div>
+          <pre tabIndex={0} className="flex-1 overflow-auto bg-muted/40 p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">{files[file]}</pre>
         </div>,
       ]}
     </SplitPane>

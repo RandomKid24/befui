@@ -95,7 +95,8 @@
 .bg-foreground\/5 {
   background-color: var(--foreground);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .px-2 {

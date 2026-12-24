@@ -5,6 +5,23 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.41.0 - 2026-12-24
+
+Fields that look like fields
+
+- **Changed:** Entry lines, invoice entry and journal entry are a real sheet now: a frame, a tinted header, a line between columns, and the total under its own column. Numbers show their commas (3,85,000) and still take them back with or without. (Entry lines, GST invoice entry, Journal entry)
+- **Changed:** Stock count has a frame, a progress bar, and one column that says what is different and why, instead of a blank one. Give it `defaultCounted` to go on from an earlier count. (Stock count)
+- **Added:** Entry lines: `foot` puts a total under a column, `fixed` marks a column that is worked out, and `entryCell` gives your own select or input the look of a cell. (Entry lines)
+- **Changed:** The border of every field is one step darker, in React, HTML and Flutter. In your own app, change `--input` to `#cbd5e1`, and to `#3b4456` in the dark theme. (Input, Select, Dropzone)
+- **Changed:** Inline edit always shows its pencil and a dotted line, and takes a `label` for screen readers. Model picker, filter builder and sparkline table have a frame you can see. (Inline edit, Model picker, Filter builder, Sparkline table)
+- **Fixed:** Funnel chart: the number fits in the narrowest bar and is readable in all of them. Order summary: a line without a photo shows an icon, not an empty box. (Funnel chart, Order summary)
+- **Fixed:** About 75 previews on this site were drawn too narrow, most of all the charts and the sidebars. They now get the width they ask for, and 20 demos that were mostly blank show real content.
+
+```bash
+npx github:RandomKid24/befui add entry-lines invoice-entry journal-entry stock-count input select dropzone inline-edit model-picker filter-builder sparkline-table funnel-chart order-summary --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.40.0 - 2026-12-24
 
 Five dashboards fewer

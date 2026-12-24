@@ -43,11 +43,27 @@ interface SettingsGroup { label: string; items: { id: string; label: string; /**
 import * as React from 'react';
 import { SidebarSettings } from '@/components/ui/sidebar-settings';
 
-function Page({ title }: { title: string }) {
+// title, one line on it, then the settings: name, value
+const pages: Record<string, [string, string, [string, string][]]> = {
+  profile: ['Profile', 'What your team sees.', [['Full name', 'Meera Iyer'], ['Work email', 'meera@aureole.in'], ['Job', 'Head of People'], ['Time zone', 'Kolkata, GMT+5:30']]],
+  security: ['Password and security', 'Keep your account yours.', [['Password', 'Changed 3 months ago'], ['Two-step sign in', 'On, with an app'], ['Signed in on', 'MacBook, iPhone']]],
+  notifications: ['Notifications', 'What we may write to you about.', [['Leave requests', 'Email and phone'], ['Payslips', 'Email'], ['Weekly summary', 'Off']]],
+  general: ['General', 'For the whole workspace.', [['Workspace name', 'Aureole'], ['Address', 'aureole.example.com'], ['Week starts on', 'Monday']]],
+  members: ['Members and roles', 'Who can do what.', [['Owners', '2 people'], ['Admins', '5 people'], ['Members', '121 people']]],
+  billing: ['Billing', 'Your plan and what it costs.', [['Plan', 'Business, yearly'], ['Next bill', '14 January, ₹1,66,272'], ['Bills go to', 'accounts@aureole.in']]],
+  integrations: ['Integrations', 'Tools that are connected.', [['Google Workspace', 'Connected'], ['Slack', 'Connected'], ['Tally', 'Not connected']]],
+  delete: ['Delete workspace', 'This removes all 128 people and their files. It cannot be undone.', [['Last export', 'Never']]],
+};
+
+function Page({ id }: { id: string }) {
+  const [title, about, settings] = pages[id]!;
   return (
-    <div className="flex-1 p-6">
-      <h3 className="text-lg font-semibold capitalize">{title}</h3>
-      <div className="mt-4 grid gap-2"><div className="h-3 w-3/4 rounded bg-muted" /><div className="h-3 w-1/2 rounded bg-muted" /><div className="h-24 rounded-lg bg-muted/60" /></div>
+    <div className="min-w-80 flex-1 overflow-auto p-6">
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <p className="mt-1 text-[13px] text-muted-foreground">{about}</p>
+      <ul className="mt-4 divide-y rounded-lg border text-[13px]">
+        {settings.map(([name, value]) => <li key={name} className="flex items-center gap-4 px-4 py-2.5"><span className="w-32 shrink-0 text-muted-foreground">{name}</span><span className="min-w-0 flex-1 truncate font-medium">{value}</span><button type="button" aria-label={`Change ${name.toLowerCase()}`} className="shrink-0 rounded font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">Change</button></li>)}
+      </ul>
     </div>
   );
 }
@@ -61,9 +77,9 @@ const groups = [
 export default function SidebarSettingsDemo() {
   const [v, setV] = React.useState('profile');
   return (
-    <div className="flex h-[26rem] w-full max-w-3xl overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-[28rem] w-full overflow-x-auto overflow-y-hidden rounded-xl border bg-background">
       <SidebarSettings groups={groups} value={v} onChange={setV} />
-      <Page title={v} />
+      <Page id={v} />
     </div>
   );
 }

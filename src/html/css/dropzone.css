@@ -12,6 +12,7 @@
   --ease-spring: linear(0, .4 8%, .85 20%, 1.06 32%, 1.02 46%, 1 60%, 1);
   --font-weight-medium: 500;
   --foreground: #0f172a;
+  --input: #cbd5e1;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
@@ -31,6 +32,7 @@
   --card: #0f1218;
   --destructive: #f43f5e;
   --foreground: #e6e9ef;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
@@ -127,6 +129,9 @@
   --tw-border-style: dashed;
   border-style: dashed;
 }
+.border-input {
+  border-color: var(--input);
+}
 .border-primary,
 .border-primary\/30 {
   border-color: var(--primary);
@@ -142,7 +147,8 @@
 .bg-primary {
   background-color: var(--primary);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .p-0\.5 {

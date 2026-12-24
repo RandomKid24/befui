@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { PackageIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 
 export interface OrderLine {
@@ -52,8 +53,8 @@ export function OrderSummary({
         {lines.map((l) => (
           <li key={l.id} className="flex items-center gap-3">
             <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
-              {l.image && <img src={l.image} alt="" className="size-full object-cover" />}
-              <span className="absolute -right-0 -top-0 grid min-w-4 place-items-center rounded-bl-md bg-foreground px-1 text-[10px] font-semibold text-background">{l.qty}</span>
+              {l.image ? <img src={l.image} alt="" className="size-full object-cover" /> : <PackageIcon className="absolute inset-0 m-auto size-5 text-muted-foreground" />}
+              <span className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-es-md bg-foreground px-1 text-[10px] font-semibold text-background">{l.qty}</span>
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium">{l.name}</p>

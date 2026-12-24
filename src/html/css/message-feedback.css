@@ -12,7 +12,7 @@
   --elev-1: 0 1px 2px #0f172a0a, 0 1px 1px #0f172a08;
   --font-weight-medium: 500;
   --foreground: #0f172a;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
   --primary: #2563eb;
@@ -33,7 +33,7 @@
   --card: #0f1218;
   --elev-1: 0 1px 2px #0006, inset 0 1px 0 #ffffff0a;
   --foreground: #e6e9ef;
-  --input: #272d3a;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
@@ -260,8 +260,7 @@
 .group-data-\[variant\=underline\]\:pb-2\.5:is(:where(.group)[data-variant=underline] *) {
   padding-bottom: calc(var(--spacing) * 2.5);
 }
-.placeholder\:text-muted-foreground::placeholder,
-.placeholder\:text-muted-foreground\/70::placeholder {
+.placeholder\:text-muted-foreground::placeholder {
   color: var(--muted-foreground);
 }
 

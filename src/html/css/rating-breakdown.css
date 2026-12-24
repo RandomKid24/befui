@@ -107,7 +107,8 @@
 .rounded-md {
   border-radius: var(--radius);
 }
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .bg-warning,

@@ -29,7 +29,7 @@ export function SidebarWorkspace({ header, groups, value, onChange, onSearch, us
     <nav aria-label="Workspace" className={cn('flex w-64 shrink-0 flex-col border-r bg-card', className)}>
       {header && <div className="p-3 pb-0">{header}</div>}
       {onSearch && (
-        <button type="button" onClick={onSearch} className="mx-3 mt-3 flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-[13px] text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50">
+        <button type="button" onClick={onSearch} className="mx-3 mt-3 flex h-9 items-center gap-2 rounded-lg border border-input bg-background px-3 text-[13px] text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50">
           <SearchIcon className="size-4" /> Search <Kbd className="ml-auto">⌘K</Kbd>
         </button>
       )}

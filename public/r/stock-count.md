@@ -18,7 +18,7 @@ npx github:RandomKid24/befui add stock-count
 import { StockCount, stockChanges } from '@/components/ui/stock-count';
 ```
 
-The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-scan](https://befui.vercel.app/r/barcode-scan.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md).
+The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-scan](https://befui.vercel.app/r/barcode-scan.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md).
 
 ## Props
 
@@ -26,6 +26,7 @@ The file lands in `src/components/ui/stock-count.tsx`. It comes with: [barcode-s
 Count the shelf against the books. Type a count or scan the items one by one; where they differ it asks for a reason and shows what the difference is worth. `onSave` gets only the items that changed.
 
 - `items` (required): `readonly CountItem[]`
+- `defaultCounted`: `Record<string, Counted>`, default `{}`
 - `reasons`: `readonly string[]`, default `REASONS`
 - `scan`: `boolean`, default `true`
 - `onSave`: `(changes: StockChange[]) => void`
@@ -36,9 +37,9 @@ Count the shelf against the books. Type a count or scan the items one by one; wh
 ```ts
 interface CountItem { id: string; name: string; code?: string; place?: string; unit?: string; system: number; cost: number }
 
-interface StockChange { id: string; count: number; by: number; value: number; reason: string }
-
 interface Counted { count: number; reason?: string }
+
+interface StockChange { id: string; count: number; by: number; value: number; reason: string }
 ```
 
 ## Functions
@@ -60,7 +61,7 @@ const items = [
 ];
 
 export default function StockCountDemo() {
-  return <StockCount items={items} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
+  return <StockCount items={items} defaultCounted={{ 'ITM-40': { count: 34 }, 'ITM-41': { count: 25, reason: 'Damaged' } }} onSave={(changes) => toast.success(`${changes.length} items changed`)} />;
 }
 ```
 

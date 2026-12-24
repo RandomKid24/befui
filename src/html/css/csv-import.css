@@ -5,8 +5,13 @@
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --font-weight-medium: 500;
+  --input: #cbd5e1;
   --radius: .5rem;
   --spacing: .25rem;
+}
+
+.dark {
+  --input: #3b4456;
 }
 
 /* Utility rules */
@@ -45,6 +50,9 @@
 .border-dashed {
   --tw-border-style: dashed;
   border-style: dashed;
+}
+.border-input {
+  border-color: var(--input);
 }
 .border-transparent {
   border-color: #0000;

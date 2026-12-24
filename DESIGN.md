@@ -4,7 +4,7 @@ How befui looks and why. Read this before adding a component, a variant or a pag
 
 ## Principles
 
-1. **Quiet by default.** Hairline borders, small shadows, one accent colour. A screen built from befui should look calm; the content is the loudest thing on it.
+1. **Quiet by default.** Hairline borders, small shadows, one accent colour. A screen built from befui should look calm; the content is the loudest thing on it. Quiet is not empty: a field looks like a field, and a table you type in has a frame, a tinted header and a line between its columns.
 2. **One variable rebrands everything.** Every colour is a CSS variable. Change `--primary` and links, focus rings, active states, charts and buttons follow, in light and dark. Components never hard-code a colour, except a few on purpose (brand logos, code highlighting, the `brutal` button).
 3. **Motion explains, it does not decorate.** Things move to show cause and effect: a panel opening, a number counting to its value, a toast arriving. Everything stops for `prefers-reduced-motion`. Nothing loops without a reason (loaders, live data).
 4. **Real states, not just the happy path.** Every input has invalid, disabled and loading. Every list has empty and error.
@@ -24,7 +24,8 @@ Tokens live in `src/index.css` (`:root` for light, `.dark` for dark). Eleven rea
 | `--secondary` | `#f1f5f9` | `#171b23` | quiet fills, hover |
 | `--muted` / `--muted-foreground` | `#f8fafc` / `#5b6b80` | `#11141b` / `#8b94a5` | backgrounds and secondary text |
 | `--accent` | `#eff6ff` | `#14213d` | selected rows, soft highlights |
-| `--border` / `--input` | `#e2e8f0` | `#1f2430` / `#272d3a` | hairlines and field borders |
+| `--border` | `#e2e8f0` | `#1f2430` | hairlines, cards, dividers |
+| `--input` | `#cbd5e1` | `#3b4456` | the edge of anything you can type in, choose from or drop a file on; one step darker than a hairline |
 | `--ring` | `#3b82f6` | `#3b82f6` | focus ring |
 | `--destructive` / `--success` / `--warning` / `--info` | rose, emerald, amber, blue | brighter | status |
 
@@ -54,7 +55,7 @@ Onest for text and headings, JetBrains Mono for code and keys. The scale follows
 ## Shape and space
 
 - **Radius:** `--radius` is 8px. Small is 6, large 10, cards and dialogs 14, pills fully round. Inputs, buttons and menus are 8.
-- **Borders:** 1px, `--border`. Focus is a 2px `--ring` at 40–50% opacity, never removed.
+- **Borders:** 1px, `--border`. Fields, and tables you type in, use `--input`. Focus is a 2px `--ring` at 40–50% opacity, never removed.
 - **Shadow:** `sm` for cards at rest, `md` for hover and popovers. Dark mode leans on borders more than shadows.
 - **Density:** controls are 36px tall (32 small, 40 large); touch targets on mobile are at least 40.
 - **Spacing:** a 4px grid. Cards pad 20, dense lists 12–16, page gutters 16 on mobile and 24+ on desktop.

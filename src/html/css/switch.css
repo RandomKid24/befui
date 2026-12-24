@@ -7,7 +7,7 @@
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --destructive: #e11d48;
   --dur-spring: .4s;
-  --input: #e2e8f0;
+  --input: #cbd5e1;
   --press: .97;
   --primary: #2563eb;
   --ring: #3b82f6;
@@ -16,7 +16,7 @@
 
 .dark {
   --destructive: #f43f5e;
-  --input: #272d3a;
+  --input: #3b4456;
   --primary: #3b82f6;
 }
 

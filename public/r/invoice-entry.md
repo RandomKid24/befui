@@ -18,7 +18,7 @@ npx github:RandomKid24/befui add invoice-entry
 import { GST_STATES, InvoiceEntry, checkGstin, lineTotal, gstTotals, invoiceProblem } from '@/components/ui/invoice-entry';
 ```
 
-The file lands in `src/components/ui/invoice-entry.tsx`. It comes with: [amount-words](https://befui.vercel.app/r/amount-words.md), [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [input](https://befui.vercel.app/r/input.md), [select](https://befui.vercel.app/r/select.md).
+The file lands in `src/components/ui/invoice-entry.tsx`. It comes with: [amount-words](https://befui.vercel.app/r/amount-words.md), [button](https://befui.vercel.app/r/button.md), [entry-lines](https://befui.vercel.app/r/entry-lines.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [input](https://befui.vercel.app/r/input.md), [select](https://befui.vercel.app/r/select.md).
 
 ## Props
 

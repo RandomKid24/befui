@@ -24,7 +24,7 @@ for (const slug of slugs) {
   }
   for (const mode of ['light', 'dark']) {
     await page.evaluate((d) => document.documentElement.classList.toggle('dark', d), mode === 'dark');
-    await page.waitForTimeout(350); // charts and counters settle
+    await page.waitForTimeout(700); // charts and counters settle
     const png = `public/thumbs/${slug.replace(':', '-')}-${mode}.png`;
     await page.screenshot({ path: png });
     execFileSync('cwebp', ['-quiet', '-q', '55', ...(screen ? ['-resize', '1020', '0'] : []), png, '-o', png.replace('.png', '.webp')]);

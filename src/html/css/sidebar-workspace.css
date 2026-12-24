@@ -8,6 +8,7 @@
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
   --font-weight-medium: 500;
   --foreground: #0f172a;
+  --input: #cbd5e1;
   --leading-tight: 1.25;
   --muted: #f8fafc;
   --muted-foreground: #5b6b80;
@@ -25,6 +26,7 @@
   --background: #0a0c10;
   --card: #0f1218;
   --foreground: #e6e9ef;
+  --input: #3b4456;
   --muted: #11141b;
   --muted-foreground: #8b94a5;
   --primary: #3b82f6;
@@ -136,6 +138,9 @@
   border-right-style: var(--tw-border-style);
   border-right-width: 1px;
 }
+.border-input {
+  border-color: var(--input);
+}
 .bg-background,
 .bg-background\/15 {
   background-color: var(--background);
@@ -154,7 +159,8 @@
   }
 }
 
-.bg-secondary {
+.bg-secondary,
+.bg-secondary\/60 {
   background-color: var(--secondary);
 }
 .p-3 {

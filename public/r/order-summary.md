@@ -18,7 +18,7 @@ npx github:RandomKid24/befui add order-summary
 import { OrderSummary } from '@/components/ui/order-summary';
 ```
 
-The file lands in `src/components/ui/order-summary.tsx`.
+The file lands in `src/components/ui/order-summary.tsx`. It comes with: [icons](https://befui.vercel.app/r/icons.md).
 
 ## Props
 

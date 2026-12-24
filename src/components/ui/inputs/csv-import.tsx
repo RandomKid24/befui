@@ -151,7 +151,7 @@ export function CsvImport({ fields, onImport, noun = 'rows', maxRows = 5000, sam
               onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
               onDrop={(e) => { e.preventDefault(); setOver(false); void read(e.dataTransfer.files[0]); }}
               onPaste={(e) => { const t = e.clipboardData.getData('text/plain'); if (t.includes('\n')) { e.preventDefault(); load('Pasted cells', t); } }}
-              className={cn('grid justify-items-center gap-3 rounded-lg border border-dashed px-4 py-9 text-center transition-colors duration-(--dur-fast)', over && 'border-primary bg-accent')}
+              className={cn('grid justify-items-center gap-3 rounded-lg border border-dashed border-input px-4 py-9 text-center transition-colors duration-(--dur-fast)', over && 'border-primary bg-accent')}
             >
               <FileSpreadsheetIcon className="size-6 text-muted-foreground" />
               {h(`Drop a CSV file of ${noun}`, 'Or click here and paste cells copied from a spreadsheet. The first row must hold the headings.')}

@@ -41,7 +41,7 @@ export function ImageUpload({ files, onFilesChange, max = 6, maxSizeMB = 5, clas
             onDragOver={(e) => { e.preventDefault(); setOver(true); }}
             onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-            className={cn('grid aspect-square place-items-center gap-1 rounded-lg border border-dashed text-xs text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring/40', over && 'border-primary bg-accent')}
+            className={cn('grid aspect-square place-items-center gap-1 rounded-lg border border-dashed border-input text-xs text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring/40', over && 'border-primary bg-accent')}
           >
             <span className="grid place-items-center gap-1">{files.length ? <PlusIcon className="size-5" /> : <ImageIcon className="size-5" />}{files.length ? 'Add' : 'Add images'}</span>
           </button>
