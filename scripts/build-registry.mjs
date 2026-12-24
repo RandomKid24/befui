@@ -120,6 +120,10 @@ if (existsSync(FL)) {
 
 // The docs site lists "copy these files" and what a screen is built with from real imports, not hand-kept metadata (they drifted: 29 components were missing icons).
 writeFileSync('src/registry/requires.json', JSON.stringify(Object.fromEntries(docs.map((d) => [d.name, d.requires]).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
+// The "New" ones on the docs site, newest first. A component is as new as the oldest release that lists it under "added" (the hand-kept list missed seven).
+const born = new Map();
+releases.forEach((r, i) => r.entries.forEach((e) => e.kind === 'added' && e.slugs?.forEach((s) => info[`ui/${s}`] && born.set(s, i))));
+writeFileSync('src/registry/newest.json', JSON.stringify([...born].sort((a, b) => a[1] - b[1]).slice(0, 25).map(([s]) => s)) + '\n');
 // The props tables of the docs site, loaded when a component page opens. Screens are not in it.
 writeFileSync('src/registry/props.json', JSON.stringify(Object.fromEntries(docs.filter((d) => d.kind === 'ui').map((d) => [d.name, d.props]))));
 writeFileSync(`${out}/index.json`, JSON.stringify(items));

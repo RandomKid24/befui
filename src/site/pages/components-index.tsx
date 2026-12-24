@@ -3,18 +3,15 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SearchIcon } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
-import { GROUPS, NEW_SLUGS, categories, components, type Category, type Entry } from '@/registry';
+import { GROUPS, categories, components, newest, type Category, type Entry } from '@/registry';
 import { ComponentsNav } from '@/site/shell/layout';
 import { ComponentCard, NotFound, h1 } from './parts';
 
 const Grid = ({ list }: { list: readonly Entry[] }) => <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 xl:grid-cols-4">{list.map((c) => <li key={c.slug}><ComponentCard c={c} /></li>)}</ul>;
 
-const order = [...NEW_SLUGS];
-const fresh = components.filter((c) => c.isNew).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)).slice(0, 4);
-
-/** Every component, or every one of a group. Nothing is left out or one click further: what you see is what there is. */
+/** Every component, or every one of a group, the newest at the top. Nothing is left out or one click further: what you see is what there is. */
 function Catalogue({ k }: { k?: Category }) {
-  const from = k ? components.filter((c) => c.category === k) : components;
+  const from = k ? [...newest, ...components.filter((c) => !c.isNew)].filter((c) => c.category === k) : components;
   const [q, setQ] = React.useState('');
   const term = React.useDeferredValue(q.trim().toLowerCase()); // typing stays instant, the list catches up a beat later
   const rank = (c: Entry) => (c.name.toLowerCase().startsWith(term) ? 0 : c.name.toLowerCase().includes(term) ? 1 : 2); // the name counts before the description
@@ -40,7 +37,7 @@ function Catalogue({ k }: { k?: Category }) {
         <EmptyState className="mt-6" icon={<SearchIcon />} title={`Nothing called "${q.trim()}"`} description="Try a shorter or a different word." action={<Button variant="outline" size="sm" onClick={() => setQ('')}>Clear the search</Button>} />
       ) : k || term ? <div className="mt-3"><Grid list={shown} /></div> : (
         <div>
-          {section('New', fresh.map((c) => ({ ...c, isNew: false })))}
+          {section('New', newest.slice(0, 8).map((c) => ({ ...c, isNew: false })))}
           {categories.map((c) => section(c, shown.filter((x) => x.category === c), GROUPS[c].about))}
         </div>
       )}

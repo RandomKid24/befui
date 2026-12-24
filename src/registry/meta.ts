@@ -1,5 +1,5 @@
 /** The groups on the site, in order. Each is also a folder: src/components/ui/<group>, src/examples/<group> and src/registry/components/<group>.ts.
-    `picks` are the ones the home page and the components page show first. */
+    `picks` are the ones the home page shows first. */
 export const GROUPS = {
   Layout: { about: 'Page frames, panels and sidebars that hold everything else.', picks: ['split-pane', 'resizable-panels', 'sidebar', 'settings-layout', 'app-shell'] },
   Navigation: { about: 'Ways to move: tabs, menus, breadcrumbs, steppers, trees.', picks: ['tabs', 'stepper', 'breadcrumb', 'pagination', 'menubar', 'table-of-contents'] },
@@ -49,6 +49,3 @@ export interface ScreenMeta {
   module: string;
   description: string;
 }
-
-/** Slugs shown as "New", newest first. Trim this list when a release is no longer recent. */
-export const NEW_SLUGS = new Set(['work-screen', 'invoice-entry', 'journal-entry', 'entry-lines', 'stock-count', 'barcode-scan', 'amount-words', 'print-sheet', 'floating-stage', 'annotated-figure', 'seat-map', 'editable-grid', 'csv-import', 'shift-roster', 'histogram-range', 'qr-code', 'tree-select', 'hierarchy', 'report-view', 'update-progress', 'lab-report', 'report-card', 'sprint-report', 'inspection-report', 'audit-report', 'test-report', 'timesheet-report', 'feedback-report', 'performance-review', 'payroll-summary', 'expense-report', 'project-status-report', 'incident-report', 'balance-sheet', 'sales-report', 'income-statement', 'attendance-report', 'stock-report', 'markdown', 'log-viewer', 'kv-editor', 'nps-survey', 'shortcut-recorder', 'duration-input', 'cron-builder', 'json-tree', 'feature-flag-table', 'token-usage-chart', 'org-switcher', 'year-heatmap', 'timezone-picker', 'autosize-textarea', 'transfer-list', 'cascader', 'file-tree', 'parallel-coordinates', 'network-graph', 'swimlane-timeline', 'bar-race', 'agent-trace', 'citation-popover', 'message-feedback', 'eval-table', 'artifact-panel', 'api-key-manager', 'webhook-log', 'team-invite', 'status-page', 'usage-meter']);

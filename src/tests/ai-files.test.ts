@@ -11,6 +11,14 @@ interface Api { name: string; extends?: string[]; props: Prop[]; types?: { name:
 const read = (slug: string): Api[] => componentProps(readFileSync(uiFiles().get(slug)!, 'utf8'), slug);
 const prop = (api: Api[], component: string, name: string) => api.find((c) => c.name === component)?.props.find((p) => p.name === name);
 
+it('the "New" list starts with the last release that added a component, so it cannot go stale', () => {
+  const json = (f: string) => JSON.parse(readFileSync(`src/registry/${f}.json`, 'utf8'));
+  const releases: { entries: { kind: string; slugs?: string[] }[] }[] = json('changelog');
+  const added = releases.map((r) => r.entries.filter((e) => e.kind === 'added').flatMap((e) => e.slugs ?? []).filter((s) => uiFiles().has(s)));
+  const firstTime = added.map((slugs, i) => slugs.filter((s) => !added.slice(i + 1).flat().includes(s))).find((slugs) => slugs.length)!;
+  expect(json('newest').slice(0, firstTime.length)).toEqual(firstTime);
+});
+
 describe('props from source', () => {
   it('lists cva variants with their values and defaults, and names the element behind the rest', () => {
     const api = read('button');
