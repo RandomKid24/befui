@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { GithubIcon } from '@/components/ui/brand-icons';
-import { BarChartIcon, BefMark, BellIcon, BlocksIcon, CalendarIcon, CreditCardIcon, FileTextIcon, ChevronRightIcon, ClockIcon, CodeIcon, EditIcon, ImageIcon, LayersIcon, TableIcon, ListIcon, BookIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
+import { ArrowLeftIcon, BarChartIcon, BefMark, BlocksIcon, ClockIcon, CodeIcon, LayersIcon, BookIcon, ComponentsIcon, MenuIcon, MoonIcon, PaletteIcon, PhoneIcon, TypeIcon, SearchIcon, SparkleIcon, SunIcon, ZapIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
@@ -78,23 +78,6 @@ const isDocs = (path: string) => DOCS.some((g) => g.links.some(([to]) => path ==
 /** Which header link is lit for an address. A component's HTML and Flutter pages belong to Components. */
 export const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' ? '/ai' : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
 
-const GROUP_ICONS = {
-  Layout: BlocksIcon,
-  Inputs: EditIcon,
-  Display: ImageIcon,
-  Tables: TableIcon,
-  Charts: BarChartIcon,
-  Planning: CalendarIcon,
-  Reports: FileTextIcon,
-  Commerce: CreditCardIcon,
-  Feedback: BellIcon,
-  Overlays: LayersIcon,
-  Navigation: ListIcon,
-  Time: ClockIcon,
-  AI: SparkleIcon,
-  Motion: ZapIcon,
-} as const;
-
 export const sideLink = (on: boolean) => cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground');
 
 function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
@@ -115,63 +98,45 @@ function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }
   );
 }
 
-/** The components by group. Only the group you are in starts open; search is Ctrl K, so there is no second search box here. */
-export function ComponentsNav({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
-  const platform = /^\/(html|flutter)\//.exec(path)?.[1] as 'html' | 'flutter' | undefined;
-  const groups = React.useMemo(() => {
-    const have = platform && new Set(platformList(platform).map((c) => c.slug));
-    return categories.map((title) => ({ title, items: components.filter((c) => c.category === title && (!have || have.has(c.slug))) })).filter((g) => g.items.length);
-  }, [platform]);
-  const base = platform ? `/${platform}` : '/components';
+/**
+ * One level at a time. On the list it is the groups; on a component it is the parts of its group, with the way back on top.
+ * `row` is the same choice of groups as a line you swipe, for the list on a phone.
+ */
+export function ComponentsNav({ path, row, onNavigate }: { path: string; row?: boolean; onNavigate?: () => void }) {
   const [, part, slug] = path.split('/');
-  const current = part === 'groups' ? categories.find((c) => c.toLowerCase() === slug) : components.find((c) => c.slug === slug)?.category;
-  const [open, setOpen] = React.useState<Record<string, boolean>>(() => ({ [current ?? '']: true }));
   const root = React.useRef<HTMLElement>(null);
-  React.useEffect(() => { if (current) setOpen((o) => (o[current] ? o : { ...o, [current]: true })); }, [current]);
-  // Keep the current link visible by scrolling only the sidebar. scrollIntoView would also move the page.
+  // Keep the current link in view by scrolling only the menu. scrollIntoView would also move the page.
   React.useEffect(() => {
-    const t = setTimeout(() => {
-      const el = root.current?.querySelector<HTMLElement>('[aria-current="page"]');
-      const box = root.current?.closest('aside');
-      if (!el || !box) return;
-      const e = el.getBoundingClientRect();
-      const b = box.getBoundingClientRect();
-      if (e.top < b.top + 40 || e.bottom > b.bottom - 40) box.scrollTo({ top: box.scrollTop + e.top - b.top - b.height / 2 + e.height / 2 });
-    }, 320);
-    return () => clearTimeout(t);
-  }, [path]);
+    const el = root.current?.querySelector<HTMLElement>('[aria-current="page"]'), box = row ? root.current : root.current?.closest('aside');
+    if (!el || !box) return;
+    const e = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (row) box.scrollTo({ left: box.scrollLeft + e.left - b.left - b.width / 2 + e.width / 2 });
+    else if (e.top < b.top + 80 || e.bottom > b.bottom - 40) box.scrollTo({ top: box.scrollTop + e.top - b.top - b.height / 2 + e.height / 2 });
+  }, [path, row]);
 
+  if (part === 'components' && !slug || part === 'groups') {
+    const link = (to: string, label: string, count: number) => (
+      <Link key={to} to={to} onClick={onNavigate} aria-current={path === to ? 'page' : undefined} className={cn(sideLink(path === to), row ? 'shrink-0 border aria-[current]:border-primary/30' : 'justify-between')}>{label}<span className="text-xs tabular-nums">{count}</span></Link>
+    );
+    return (
+      <nav ref={root} aria-label="Groups" className={row ? '-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden' : 'grid gap-px'}>
+        {link('/components', 'All', components.length)}
+        {categories.map((k) => link(`/groups/${k.toLowerCase()}`, k, components.filter((c) => c.category === k).length))}
+      </nav>
+    );
+  }
+  const group = components.find((c) => c.slug === slug)?.category;
+  if (!group) return <nav aria-label="Components"><Link to="/components" onClick={onNavigate} className={sideLink(false)}><ArrowLeftIcon /> All components</Link></nav>;
+  const have = part === 'html' || part === 'flutter' ? new Set(platformList(part).map((c) => c.slug)) : undefined;
   return (
     <nav ref={root} aria-label="Components" className="grid gap-px">
-      <Link to="/components" onClick={onNavigate} aria-current={path === '/components' ? 'page' : undefined} className={cn(sideLink(path === '/components'), 'mb-3')}>
-        <ComponentsIcon className={path === '/components' ? 'text-primary' : 'text-muted-foreground'} /> All components
-      </Link>
-      <p className="mb-1.5 px-2.5 text-xs font-medium text-muted-foreground">{platform ? `Groups, ${platform === 'html' ? 'HTML' : 'Flutter'}` : 'Groups'}</p>
-      {groups.map(({ title, items }) => {
-        const Icon = GROUP_ICONS[title];
-        const on = !!open[title];
-        return (
-          <div key={title}>
-            <button type="button" aria-expanded={on} onClick={() => setOpen((o) => ({ ...o, [title]: !on }))} className={cn('group w-full text-left', sideLink(false), title === current && 'font-medium text-foreground')}>
-              <Icon className={title === current ? 'text-primary' : 'text-muted-foreground'} />
-              <span className="flex-1">{title}</span>
-              <span className="text-xs tabular-nums text-muted-foreground">{items.length}</span>
-              <ChevronRightIcon className={cn('size-3.5 text-muted-foreground transition-transform duration-(--dur-base)', on && 'rotate-90')} />
-            </button>
-            {on && (
-              <div className="mb-2 ml-[1.1rem] mt-0.5 grid gap-px border-l pl-2.5">
-                {!platform && <Link to={`/groups/${title.toLowerCase()}`} onClick={onNavigate} aria-current={part === 'groups' && title === current ? 'page' : undefined} className={sideLink(part === 'groups' && title === current)}>Overview</Link>}
-                {items.map((c) => (
-                  <Link key={c.slug} to={`${base}/${c.slug}`} onClick={onNavigate} aria-current={c.slug === slug ? 'page' : undefined} className={sideLink(c.slug === slug)}>
-                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                    {c.isNew && !platform && <span className="size-1.5 shrink-0 rounded-full bg-primary"><span className="sr-only">New</span></span>}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
+      <Link to="/components" onClick={onNavigate} className={cn(sideLink(false), 'mb-4 lg:sticky lg:-top-6 lg:z-10 lg:-mt-6 lg:mb-2 lg:rounded-none lg:bg-background lg:pt-7.5 lg:hover:bg-background')}><ArrowLeftIcon /> All components</Link>
+      <Link to={`/groups/${group.toLowerCase()}`} onClick={onNavigate} className="mb-1 w-fit rounded px-2.5 text-sm font-semibold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/40">{group}</Link>
+      {components.filter((c) => c.category === group && (!have || have.has(c.slug))).map((c) => (
+        <Link key={c.slug} to={`/${part}/${c.slug}`} onClick={onNavigate} aria-current={c.slug === slug ? 'page' : undefined} className={cn(sideLink(c.slug === slug), 'justify-between')}>
+          <span className="truncate">{c.name}</span>{c.isNew && !have && <span className="text-xs text-primary">New</span>}
+        </Link>
+      ))}
     </nav>
   );
 }

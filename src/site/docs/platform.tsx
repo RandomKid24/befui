@@ -2,13 +2,16 @@ import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/ui/icons';
+import { Kbd } from '@/components/ui/kbd';
+import { Tooltip } from '@/components/ui/tooltip';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { components, item, useItem } from '@/registry';
 import { useMounted } from '@/site/shell/client';
 import { cn } from '@/lib/utils';
 import { CodeBlock, Command } from './code';
-import { PrevNext, h1, h2 } from '@/site/pages/parts';
-import { Link } from '@/site/shell/router';
+import { h1, h2 } from '@/site/pages/parts';
+import { Link, go } from '@/site/shell/router';
 import { FlutterShot, snake } from './flutter-docs';
 import { hasFlutter, hasHtml, platformList } from './platform-lists';
 import { HtmlLive, styles, useText } from './html-docs';
@@ -28,18 +31,51 @@ function warm(id: Platform, slug: string) {
 
 const PLATFORMS: [Platform, string, string][] = [['react', 'React', '/components'], ['html', 'HTML', '/html'], ['flutter', 'Flutter', '/flutter']];
 
-/** The top of every component page, the same on all three platforms: where you are, the name, what it is, and the platform switch. */
+/** Previous and next, with the [ and ] keys, so you can flip through components without going back to the list. */
+function Flip({ slug, list, base }: { slug: string; list: readonly { slug: string; name: string }[]; base: string }) {
+  const at = list.findIndex((x) => x.slug === slug);
+  const around = list[at - 1];
+  const after = list[at + 1];
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      const to = e.key === '[' ? around : e.key === ']' ? after : undefined;
+      if (to) go(`${base}/${to.slug}`);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [around, after, base]);
+  const arrow = (to: typeof around, dir: 'Previous' | 'Next', key: string) =>
+    to ? (
+      <Tooltip content={<span>{dir}: {to.name} <Kbd>{key}</Kbd></span>}>
+        <Link to={`${base}/${to.slug}`} aria-label={`${dir} component, ${to.name}`} className="grid size-8 place-items-center rounded-md border text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50">{dir === 'Previous' ? <ArrowLeftIcon className="size-4 rtl:rotate-180" /> : <ArrowRightIcon className="size-4 rtl:rotate-180" />}</Link>
+      </Tooltip>
+    ) : <span className="size-8" aria-hidden />;
+  return (
+    <div className="flex shrink-0 items-center gap-1 pt-1">
+      {arrow(around, 'Previous', '[')}
+      {arrow(after, 'Next', ']')}
+    </div>
+  );
+}
+
+/** The top of every component page, the same on all three platforms: the name, what it is, the platform switch, and how to get it. */
 export function ComponentHead({ slug, active, about, children }: { slug: string; active: Platform; about?: string; children?: React.ReactNode }) {
   const c = components.find((x) => x.slug === slug)!;
   const has = { react: true, html: hasHtml(slug), flutter: hasFlutter(slug) };
+  const tabs = PLATFORMS.filter(([id]) => has[id]);
   return (
     <header>
-      <Breadcrumb className="mb-3" items={[{ label: 'Components', href: '/components' }, { label: c.category, href: `/groups/${c.category.toLowerCase()}` }]} />
-      <h1 className={h1}>{c.name}{c.isNew && <Badge variant="primary" className="ml-3 align-middle">New</Badge>}</h1>
+      <Breadcrumb className="mb-3 lg:hidden" items={[{ label: 'Components', href: '/components' }, { label: c.category, href: `/groups/${c.category.toLowerCase()}` }]} />
+      <div className="flex items-start justify-between gap-4">
+        <h1 className={h1}>{c.name}{c.isNew && <Badge variant="primary" className="ms-3 align-middle">New</Badge>}</h1>
+        <Flip slug={slug} list={active === 'react' ? components : platformList(active)} base={PLATFORMS.find(([id]) => id === active)![2]} />
+      </div>
       <p className="mt-3 max-w-2xl text-muted-foreground">{about || c.description}</p>
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b">
-        <nav aria-label="Platform" className="flex gap-6">
-          {PLATFORMS.filter(([id]) => has[id]).map(([id, label, base]) => (
+      {tabs.length > 1 && (
+        <nav aria-label="Platform" className="mt-6 flex gap-6 border-b">
+          {tabs.map(([id, label, base]) => (
             <Link
               key={id} to={`${base}/${slug}`} aria-current={id === active ? 'page' : undefined}
               onPointerEnter={() => warm(id, slug)} onTouchStart={() => warm(id, slug)} onFocus={() => warm(id, slug)}
@@ -49,8 +85,8 @@ export function ComponentHead({ slug, active, about, children }: { slug: string;
             </Link>
           ))}
         </nav>
-        {children && <div className="flex items-center gap-1.5 pb-2">{children}</div>}
-      </div>
+      )}
+      {children && <div className="mt-5 flex flex-wrap items-center gap-2 [&>:first-child]:min-w-0 [&>:first-child]:flex-1 [&>:first-child]:basis-72">{children}</div>}
     </header>
   );
 }
@@ -130,19 +166,14 @@ export function FlutterComponentPage({ slug }: { slug: string }) {
   if (!c || !hasFlutter(slug)) return <NotFoundPlatform name="Flutter" />;
   const code = flutter?.example, source = flutter?.files[0]?.content ?? '';
   const info = source ? parseProps(source) : null;
-  const list = platformList('flutter');
   return (
     <article className="max-w-4xl">
-      <ComponentHead slug={slug} active="flutter" about={info?.doc} />
+      <ComponentHead slug={slug} active="flutter" about={info?.doc}><Command>{`npx github:RandomKid24/befui add ${slug} --flutter`}</Command></ComponentHead>
+      <p className="mt-3 text-[13px] text-muted-foreground">
+        Run it in the folder with your pubspec.yaml. New to befui on Flutter? <Link to="/flutter" className="font-medium text-primary hover:underline">Set the theme once</Link>, then every widget works.
+      </p>
 
       <FlutterPreview slug={slug} />
-
-      <h2 className={h2}>Install</h2>
-      <p className="mb-3 text-[13px] text-muted-foreground">In the folder with your pubspec.yaml. It also copies the theme, core and icon files this widget needs:</p>
-      <Command>{`npx github:RandomKid24/befui add ${slug} --flutter`}</Command>
-      <p className="mt-3 text-[13px] text-muted-foreground">
-        New to befui on Flutter? <Link to="/flutter" className="font-medium text-primary hover:underline">Set the theme once</Link>, then every widget works.
-      </p>
 
       <h2 className={h2}>Example</h2>
       <Tabs value={tab === 'example' && !code ? 'source' : tab} onValueChange={setTab} className="min-w-0">
@@ -181,7 +212,6 @@ export function FlutterComponentPage({ slug }: { slug: string }) {
           </div>
         </>
       )}
-      <PrevNext list={list} slug={slug} base="/flutter" />
     </article>
   );
 }
@@ -194,7 +224,6 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
   const css = useText(styles, `/src/html/css/${slug}.css`);
   if (!c || !hasHtml(slug)) return <NotFoundPlatform name="HTML" />;
   const tag = `bef-${slug}`;
-  const list = platformList('html');
   return (
     <article className="max-w-4xl">
       <ComponentHead slug={slug} active="html" />
@@ -227,7 +256,6 @@ export function HtmlComponentPage({ slug }: { slug: string }) {
           {css && <CodeBlock code={css} title={`${slug}.css`} maxHeight={460} />}
         </TabsContent>
       </Tabs>
-      <PrevNext list={list} slug={slug} base="/html" />
     </article>
   );
 }

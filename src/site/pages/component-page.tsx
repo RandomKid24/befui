@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { CheckIcon, EyeIcon, LightbulbIcon, SparkleIcon, TargetIcon, XCircleIcon } from '@/components/ui/icons';
-import { Kbd } from '@/components/ui/kbd';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip } from '@/components/ui/tooltip';
 import { components, useItem } from '@/registry';
 import guides from '@/registry/chart-guides.json';
@@ -11,37 +9,8 @@ import { CodeBlock, Command } from '@/site/docs/code';
 import { Gallery, hasGallery } from '@/site/docs/gallery';
 import { ComponentHead } from '@/site/docs/platform';
 import { Playground, hasPlayground } from '@/site/docs/playground';
-import { Link, go } from '@/site/shell/router';
-import { ComponentCard, LazyCode, LazyPreview, NotFound, PrevNext, h2 } from './parts';
-
-/** Previous and next, with the [ and ] keys, so you can flip through components without going back to the list. */
-function Flip({ slug }: { slug: string }) {
-  const at = components.findIndex((x) => x.slug === slug);
-  const around = components[at - 1];
-  const after = components[at + 1];
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.metaKey || e.ctrlKey || e.altKey || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-      const to = e.key === '[' ? around : e.key === ']' ? after : undefined;
-      if (to) go(`/components/${to.slug}`);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [around, after]);
-  const arrow = (to: typeof around, dir: 'Previous' | 'Next', key: string) =>
-    to ? (
-      <Tooltip content={<span>{dir}: {to.name} <Kbd>{key}</Kbd></span>}>
-        <Link to={`/components/${to.slug}`} aria-label={`${dir} component, ${to.name}`} className="grid size-8 place-items-center rounded-md border text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50">{dir === 'Previous' ? '←' : '→'}</Link>
-      </Tooltip>
-    ) : <span className="size-8" aria-hidden />;
-  return (
-    <div className="ms-1 flex items-center gap-1">
-      {arrow(around, 'Previous', '[')}
-      {arrow(after, 'Next', ']')}
-    </div>
-  );
-}
+import { Link } from '@/site/shell/router';
+import { ComponentCard, LazyCode, LazyPreview, NotFound, h2 } from './parts';
 
 /** The next few in the same category, as cards, so the end of a page leads somewhere. */
 function MoreInCategory({ slug }: { slug: string }) {
@@ -52,8 +21,8 @@ function MoreInCategory({ slug }: { slug: string }) {
   if (!more.length) return null;
   return (
     <section className="mt-14" aria-label={`More in ${c.category}`}>
-      <h2 className="mb-3 text-sm font-semibold">More in {c.category}</h2>
-      <div className="grid gap-3 sm:grid-cols-3">{more.map((x) => <ComponentCard key={x.slug} c={x} />)}</div>
+      <h2 className="mb-4 text-xl font-semibold tracking-tight">More in {c.category}</h2>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">{more.map((x) => <ComponentCard key={x.slug} c={x} />)}</div>
     </section>
   );
 }
@@ -61,12 +30,11 @@ function MoreInCategory({ slug }: { slug: string }) {
 /** Copies the component's own markdown page: what it is, props, install and an example. The same page AI tools read. */
 function CopyForAI({ slug }: { slug: string }) {
   const [state, setState] = React.useState<'idle' | 'busy' | 'done' | 'failed'>('idle');
-  const url = `${import.meta.env.BASE_URL}r/${slug}.md`;
   React.useEffect(() => setState('idle'), [slug]);
   const copy = async () => {
     setState('busy');
     try {
-      const r = await fetch(url);
+      const r = await fetch(`${import.meta.env.BASE_URL}r/${slug}.md`);
       if (!r.ok) throw new Error(String(r.status));
       await navigator.clipboard.writeText(await r.text());
       setState('done');
@@ -74,12 +42,11 @@ function CopyForAI({ slug }: { slug: string }) {
     setTimeout(() => setState('idle'), 2000);
   };
   return (
-    <>
-      <Button variant="outline" size="sm" onClick={copy} loading={state === 'busy'}>
+    <Tooltip content="This page as plain text, to paste into an AI tool">
+      <Button variant="outline" onClick={copy} loading={state === 'busy'}>
         {state === 'done' ? <CheckIcon /> : <SparkleIcon />} {state === 'done' ? 'Copied' : state === 'failed' ? 'Could not copy' : 'Copy for AI'}
       </Button>
-      <Tooltip content="This page as plain text, for AI tools"><Button asChild variant="ghost" size="sm"><a href={url} target="_blank" rel="noreferrer">.md</a></Button></Tooltip>
-    </>
+    </Tooltip>
   );
 }
 
@@ -154,10 +121,10 @@ export function ComponentPage({ slug }: { slug: string }) {
   const guide = (guides as Record<string, ChartGuide>)[slug];
   const packages = [...new Set(['clsx', 'tailwind-merge', 'class-variance-authority', ...c.deps])];
   const needs = c.requires.map((r) => (r === 'icons' ? { slug: 'icons', name: 'Icons', to: '/icons' } : { slug: r, name: components.find((x) => x.slug === r)!.name, to: `/components/${r}` }));
-  // one page, top to bottom, the same order for every component: see it, install it, its looks, its props, its source
+  // one page, top to bottom, the same order for every component: get it, see it, its looks, its props, its source
   return (
     <article className="max-w-4xl">
-      <ComponentHead slug={slug} active="react"><CopyForAI slug={slug} /><Flip slug={slug} /></ComponentHead>
+      <ComponentHead slug={slug} active="react"><Command>{`npx github:RandomKid24/befui add ${c.slug}`}</Command><CopyForAI slug={slug} /></ComponentHead>
 
       <div className="mt-6">
         <LazyPreview bleed={c.wide} title={`examples/${c.slug}.tsx`} load={c.loadDemoSource}>
@@ -167,42 +134,19 @@ export function ComponentPage({ slug }: { slug: string }) {
 
       {guide && <GuidePanel guide={guide} />}
 
-      <h2 className={h2}>Install</h2>
-      <Tabs defaultValue="cli">
-        <TabsList variant="pill">
-          <TabsTrigger value="cli">CLI</TabsTrigger>
-          <TabsTrigger value="manual">Copy by hand</TabsTrigger>
-        </TabsList>
-        <TabsContent value="cli" className="mt-3">
-          <p className="mb-3 text-[13px] text-muted-foreground">Installs the packages and adds any components this one needs.</p>
-          <Command>{`npx github:RandomKid24/befui add ${c.slug}`}</Command>
-        </TabsContent>
-        <TabsContent value="manual" className="mt-3">
-          <p className="mb-3 text-[13px] text-muted-foreground">Packages, skipping any you already have:</p>
-          <Command>{`npm i ${packages.join(' ')}`}</Command>
-          <p className="mb-1 mt-5 text-[13px] text-muted-foreground">
-            Then copy the file below to <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">src/{c.path}</code>
-            {needs.length > 0 && (
-              <>
-                , along with {needs.map((n, i) => (
-                  <React.Fragment key={n.slug}>{i > 0 && ', '}<Link to={n.to} className="font-medium text-primary hover:underline">{n.name}</Link></React.Fragment>
-                ))}
-              </>
-            )}
-            .
-          </p>
-        </TabsContent>
-      </Tabs>
-
       {hasGallery(slug) && <><h2 className={h2}>Variants</h2><Gallery slug={slug} /></>}
       {hasPlayground(slug) && <><h2 className={h2}>Try the props</h2><Playground slug={slug} /></>}
       <React.Suspense fallback={null}><Props slug={slug} /></React.Suspense>
 
       <h2 className={h2}>Source</h2>
+      <p className="mb-3 text-[13px] text-muted-foreground">
+        The command at the top does this for you. By hand: add these packages, then save the file below as <code className="rounded bg-secondary px-1 py-0.5 font-mono text-xs">src/{c.path}</code>
+        {needs.length > 0 && <>, along with {needs.map((n, i) => <React.Fragment key={n.slug}>{i > 0 && ', '}<Link to={n.to} className="font-medium text-primary hover:underline">{n.name}</Link></React.Fragment>)}</>}.
+      </p>
+      <div className="mb-3"><Command>{`npm i ${packages.join(' ')}`}</Command></div>
       <LazyCode load={c.loadSource} title={c.path} maxHeight={420} />
 
       <MoreInCategory slug={slug} />
-      <PrevNext list={components} slug={slug} base="/components" label={(x) => x.category} />
     </article>
   );
 }

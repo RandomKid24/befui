@@ -1,20 +1,19 @@
 import * as React from 'react';
 import { DirectionProvider } from '@radix-ui/react-direction';
-import { ExternalLinkIcon, MonitorIcon, MoonIcon, PhoneIcon, SunIcon, TabletIcon } from '@/components/ui/icons';
-import { Segmented } from '@/components/ui/segmented';
-import { Tooltip } from '@/components/ui/tooltip';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ChevronDownIcon, ExternalLinkIcon } from '@/components/ui/icons';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { useDark } from '@/site/shell/client';
 import { Link } from '@/site/shell/router';
 import { CodeBlock } from './code';
 
-const widths = { full: '100%', tablet: '768px', mobile: '390px' } as const;
+const widths = { full: ['Full width', '100%'], tablet: ['Tablet', '768px'], mobile: ['Phone', '390px'] } as const;
 type Width = keyof typeof widths;
 
-const tool = 'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 aria-pressed:bg-primary/10 aria-pressed:text-primary [&_svg]:size-4';
-
 /**
- * One frame for every page: the demo running, and the code that draws it straight underneath. No tabs, so nothing is hidden.
+ * One frame for every page: the demo running, with its code one tab away. How to look at it (width, theme, direction) is one menu.
  * `bleed` drops the dotted backdrop and padding for page-size screens; `view` adds a link to the screen on its own page.
  */
 export function Preview({ children, code, title, bleed, view, className }: { children: React.ReactNode; code: string; title: string; bleed?: boolean; view?: string; className?: string }) {
@@ -23,26 +22,25 @@ export function Preview({ children, code, title, bleed, view, className }: { chi
   const [rtl, setRtl] = React.useState(false);
   const dark = useDark() !== flip;
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border">
-      <div className="flex items-center justify-between gap-2 border-b bg-muted/40 py-1.5 pe-1.5 ps-4">
-        <span className="text-[13px] font-medium">Preview</span>
+    <Tabs defaultValue="preview" className="min-w-0 overflow-hidden rounded-xl border">
+      <div className="flex items-center justify-between gap-2 border-b bg-muted/40 p-1.5">
+        <TabsList variant="pill"><TabsTrigger value="preview">Preview</TabsTrigger><TabsTrigger value="code">Code</TabsTrigger></TabsList>
         <div className="flex items-center gap-1">
-          <Segmented<Width>
-            className="hidden sm:inline-flex"
-            value={width}
-            onValueChange={setWidth}
-            options={[
-              { value: 'full', label: <Tooltip content="Full width"><MonitorIcon aria-label="Full width" /></Tooltip> },
-              { value: 'tablet', label: <Tooltip content="Tablet, 768px"><TabletIcon aria-label="Tablet width" /></Tooltip> },
-              { value: 'mobile', label: <Tooltip content="Phone, 390px"><PhoneIcon aria-label="Phone width" /></Tooltip> },
-            ]}
-          />
-          <Tooltip content={dark ? 'See it in light' : 'See it in dark'}><button type="button" aria-label="Preview in the other theme" aria-pressed={flip} onClick={() => setFlip(!flip)} className={tool}>{dark ? <SunIcon /> : <MoonIcon />}</button></Tooltip>
-          <Tooltip content={rtl ? 'Back to left to right' : 'See it right to left'}><button type="button" aria-pressed={rtl} onClick={() => setRtl(!rtl)} className={tool}>RTL</button></Tooltip>
-          {view && <Link to={view} target="_blank" className={tool}><ExternalLinkIcon /> Full page</Link>}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild><Button variant="ghost" size="sm">{[width !== 'full' && widths[width][0], flip && (dark ? 'Dark' : 'Light'), rtl && 'Right to left'].filter(Boolean).join(', ') || 'View'}<ChevronDownIcon /></Button></DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48">
+              <div className="max-sm:hidden">
+                {(Object.keys(widths) as Width[]).map((w) => <DropdownMenuCheckboxItem key={w} checked={w === width} onCheckedChange={() => setWidth(w)}>{widths[w][0]}{w !== 'full' && <span className="ms-auto text-xs text-muted-foreground">{widths[w][1]}</span>}</DropdownMenuCheckboxItem>)}
+                <DropdownMenuSeparator />
+              </div>
+              <DropdownMenuCheckboxItem checked={flip} onCheckedChange={setFlip}>{dark === flip ? 'Dark' : 'Light'}</DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem checked={rtl} onCheckedChange={setRtl}>Right to left</DropdownMenuCheckboxItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {view && <Button asChild variant="ghost" size="sm"><Link to={view} target="_blank"><ExternalLinkIcon /> Full page</Link></Button>}
         </div>
       </div>
-      <div className={cn('transition-colors', width !== 'full' && 'bg-muted/60')}>
+      <TabsContent value="preview" forceMount className={cn('mt-0 transition-colors data-[state=inactive]:hidden', width !== 'full' && 'bg-muted/60')}>
         <div
           className={cn(
             'mx-auto bg-background text-foreground transition-[max-width] duration-(--dur-slow) ease-(--ease-out)',
@@ -51,7 +49,7 @@ export function Preview({ children, code, title, bleed, view, className }: { chi
             bleed ? 'bg-muted/40 p-3 sm:p-5' : 'flex min-h-64 items-center justify-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-6 sm:p-10',
             className,
           )}
-          style={{ maxWidth: widths[width] }}
+          style={{ maxWidth: widths[width][1] }}
           dir={rtl ? 'rtl' : undefined}
         >
           {/* dir on the wrapper flips CSS; Radix components (menus, tabs, toggle groups) read their arrow-key direction from this provider instead. */}
@@ -59,8 +57,8 @@ export function Preview({ children, code, title, bleed, view, className }: { chi
             <div data-stage className={bleed ? 'w-full' : 'max-w-full has-[>:only-child]:grid has-[>:only-child]:w-full has-[>:only-child]:grid-cols-[minmax(0,1fr)] has-[>:only-child]:justify-items-center'}>{children}</div>
           </DirectionProvider>
         </div>
-      </div>
-      <CodeBlock code={code} title={title} maxHeight={bleed ? 220 : 340} className="rounded-none border-0 border-t" />
-    </div>
+      </TabsContent>
+      <TabsContent value="code" className="mt-0"><CodeBlock code={code} title={title} maxHeight={560} className="rounded-none border-0" /></TabsContent>
+    </Tabs>
   );
 }

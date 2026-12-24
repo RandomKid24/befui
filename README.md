@@ -86,11 +86,11 @@ Orders, bills, stock and customers in tabs, fed by your own rows: `npx github:Ra
 
 Add one with `npx github:RandomKid24/befui add block:kitchen-pass`. [See them all](https://befui.vercel.app/dashboards).
 
-### Components, each on one page: preview, code, install, props, source
+### Components, each on one page: the command, the preview, its props and its source
 
 <img src="docs/images/components.png" alt="The list of components, by group" width="900"/>
 
-<img src="docs/images/buttons.png" alt="The button page, with its preview and the code under it" width="900"/>
+<img src="docs/images/buttons.png" alt="The button page: the command, the preview, and every variant under it" width="900"/>
 
 ### Real components you can poke at
 

@@ -27,6 +27,7 @@ For dashboards: **make one, show it, and build more only if it is liked.**
 - **Every state:** empty, loading, error, disabled, very long text, far too many rows.
 - **Fields:** anything you can type in looks like it before you touch it. A border you can see, a grey example in the empty ones, commas in the numbers. A table you type in has a frame, a tinted header, a line between columns and its total under the column.
 - **Demo:** real content, never grey blocks or "your page goes here". Pressing something in it changes something.
+- **Pages of the site:** one level at a time, one control for each job, and the thing people came for first. A list shows everything it has. Settings that few people touch share one menu.
 - **Everyone:** keyboard, screen reader, dark mode, phone, right to left.
 - **Data:** comes in from outside, and every change is handed back to the app. Figures on a screen always agree with each other.
 - **Code:** one file you can copy, few settings, no new package unless there is no other way.
@@ -88,6 +89,7 @@ The reasons in the table of removed screens are our reading. The screens were re
 
 Newest first. One line for each lesson, with the version it came from.
 
+- **After 1.41.0, 24 December 2026:** the component pages confused people. The list showed 64 of 340, the groups stood on the page twice, and the command came after a wall of code. We compared eight known libraries: name, preview, command, one plain menu. Ours now does the same.
 - **1.41.0, 24 December 2026:** quiet is not empty. We took "separate with lines and space, not boxes" too far and fields stopped looking like fields. Also look at the page a component is shown on: a mistake in the preview drew about 75 demos too narrow, and nobody had measured it.
 - **After 1.40.0, 24 December 2026:** a new frame is not enough when the colour, the charts and the title inside it are the same as before. Compare with all the others before building.
 - **1.40.0, 24 December 2026:** a giant number is not enough, the shape has to hold work. After removing screens, check the pages and texts that showed them. Show one design before making several.

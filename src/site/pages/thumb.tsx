@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { blocks, components, dashboards, type Entry } from '@/registry';
+import { cn } from '@/lib/utils';
 
 /**
  * One demo on a bare page, photographed by scripts/gen-thumbs.mjs for the index cards. Every demo is laid out on the same
@@ -43,13 +44,13 @@ function Fit({ c }: { c: Entry }) {
     const measure = setTimeout(() => {
       const drawn = Math.max(c.wide ? 680 : 0, ...[...el.children].map((k) => k.getBoundingClientRect().width));
       const across = Math.min((innerWidth - 40) / drawn, 1.6), down = (innerHeight - 40) / el.offsetHeight;
-      const s = Math.max(Math.min(across, down), across * 0.75); // a tall demo shows its top, large enough to read
+      const s = down < across * 0.75 ? across : Math.min(across, down); // nearly fits: all of it. Much taller: its top, as wide as the frame
       setFit({ s, tall: s > down });
     }, 320);
     return () => { clearTimeout(widen); clearTimeout(measure); };
   }, [c]);
   return (
-    <div ref={box} className="absolute left-1/2 top-1/2 grid w-[360px] grid-cols-1 justify-items-center [&>*]:max-w-full" style={{ ...(fit?.tall ? { top: 20, transformOrigin: 'top', transform: `translateX(-50%) scale(${fit.s})` } : { transform: `translate(-50%, -50%) scale(${fit?.s ?? 1})` }), opacity: fit ? 1 : 0 }} data-ready={fit ? '' : undefined}>
+    <div ref={box} className={cn('absolute left-1/2 top-1/2 grid w-[360px] grid-cols-1 justify-items-center [&>*]:max-w-full', c.wide && '[&>*]:w-full')} style={{ ...(fit?.tall ? { top: 20, transformOrigin: 'top', transform: `translateX(-50%) scale(${fit.s})` } : { transform: `translate(-50%, -50%) scale(${fit?.s ?? 1})` }), opacity: fit ? 1 : 0 }} data-ready={fit ? '' : undefined}>
       <c.Demo />
     </div>
   );
