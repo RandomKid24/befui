@@ -55,6 +55,23 @@ describe('befui diff', () => {
   });
 });
 
+describe('befui add next to files you already have', () => {
+  it('names the file that is too old for the new one', () => {
+    const p = project();
+    p.cli('add', 'format');
+    writeFileSync(p.file('components/ui/format.tsx'), readFileSync(p.file('components/ui/format.tsx'), 'utf8').replace('export const plural', 'const plural'));
+    const out = p.cli('add', 'block:store-day').stdout;
+    expect(out).toContain('Your format.tsx is older and has no plural.');
+    expect(out).toContain('befui add format --force');
+  });
+  it('has nothing to say when everything is new', () => {
+    const names = (JSON.parse(readFileSync(join(from, 'index.json'), 'utf8')) as { name: string }[]).map((i) => i.name);
+    const r = project().cli('add', ...names);
+    expect(r.status).toBe(0);
+    expect(r.stdout).not.toContain('is older');
+  });
+});
+
 describe('befui remove', () => {
   it('deletes the component file and leaves index.css and lib/utils.ts alone', () => {
     const p = project();

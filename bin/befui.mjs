@@ -120,6 +120,22 @@ function write(files) {
   return written;
 }
 
+/** Files you already have are kept. When a new one imports a name that yours does not export, say so here and not in the build. */
+function warnOlder(written) {
+  const lacks = new Map();
+  for (const file of written) {
+    for (const [, names, slug] of readFileSync(file, 'utf8').matchAll(/import \{([^}]+)\} from '@\/components\/ui\/([a-z0-9-]+)'/g)) {
+      const own = join(dir, 'components/ui', `${slug}.tsx`);
+      const text = existsSync(own) ? readFileSync(own, 'utf8') : 'export *';
+      if (text.includes('export *')) continue;
+      for (const n of names.split(',').map((x) => x.trim().replace(/^type\s+/, '').split(/\s/)[0]).filter(Boolean)) {
+        if (!new RegExp(`export (?:async )?(?:const|let|function|class|interface|type|enum) ${n}\\b|export (?:type )?\\{[^}]*\\b${n}\\b`).test(text)) lacks.set(slug, (lacks.get(slug) ?? new Set()).add(n));
+      }
+    }
+  }
+  for (const [slug, names] of lacks) console.log(`  Your ${slug}.tsx is older and has no ${[...names].join(', ')}. See what changed: befui diff ${slug}. Replace it: befui add ${slug} --force`);
+}
+
 function install(deps) {
   const have = existsSync('package.json') ? JSON.parse(readFileSync('package.json', 'utf8')) : {};
   const installed = { ...have.dependencies, ...have.devDependencies };
@@ -497,10 +513,12 @@ if (has('version') || cmd === 'version') {
   for (const item of seen.values()) item.deps.forEach((d) => deps.add(d));
   // starter files are only filled in where missing: --force is about components and must never replace your theme (index.css)
   if (!existsSync(join(dir, 'lib/utils.ts'))) write((await load('init')).files.filter((f) => !existsSync(join(dir, f.path))));
-  for (const item of seen.values()) { const w = write(item.files); if (w.length) ok(`${item.name} → ${w[0]}`); }
+  const added = [];
+  for (const item of seen.values()) { const w = write(item.files); added.push(...w); if (w.length) ok(`${item.name} → ${w[0]}`); }
   install(deps);
   await warnAnimations([...seen.values()]);
-  ok(`Done. ${seen.size} file${seen.size > 1 ? 's' : ''} added.`);
+  warnOlder(added);
+  ok(`Done. ${added.length} file${added.length === 1 ? '' : 's'} added.`);
 } else {
   console.log('Usage: befui <add|diff|remove|init|update|list|mcp> [names] [--flutter] [--dir src] [--from url-or-folder] [--force] [--no-install] [--theme name (init)]');
 }

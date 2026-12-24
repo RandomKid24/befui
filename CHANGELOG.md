@@ -5,6 +5,18 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.35.1 - 2026-12-24
+
+Adding to an app that has older files
+
+- **Fixed:** Store day builds in an app that already has the work screen of 1.34.0. The work screen no longer exports `saveCsv`. (Store day, Work screen)
+- **Changed:** `befui add` keeps the files you have, and now says when one of them is too old for what you added, with the command that shows the difference and the one that replaces it.
+
+```bash
+npx github:RandomKid24/befui add block:store-day work-screen --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.35.0 - 2026-12-24
 
 A shop's day on one clock

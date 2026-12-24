@@ -15,7 +15,7 @@ npx github:RandomKid24/befui add work-screen
 ```
 
 ```tsx
-import { WorkChart, WorkScreen, csvCell, saveCsv } from '@/components/ui/work-screen';
+import { WorkChart, WorkScreen, csvCell } from '@/components/ui/work-screen';
 ```
 
 The file lands in `src/components/ui/work-screen.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [drawer](https://befui.vercel.app/r/drawer.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [search-input](https://befui.vercel.app/r/search-input.md), [table](https://befui.vercel.app/r/table.md), [toast](https://befui.vercel.app/r/toast.md).
@@ -92,7 +92,6 @@ interface WorkNeed { name: string; view?: string; items: { id: string; title: st
 ## Functions
 
 - `csvCell(v: string | number)`: Safe for spreadsheets: quotes are doubled, and a cell cannot start a formula.
-- `saveCsv(name: string, rows: readonly (readonly (string | number)[])[])`: Downloads rows as a CSV file. The first row is the heading.
 
 ## Example
 

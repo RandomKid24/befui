@@ -11,7 +11,7 @@ import { printElement } from '@/components/ui/print-sheet';
 import { SearchInput } from '@/components/ui/search-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Toaster, toast } from '@/components/ui/toast';
-import { saveCsv } from '@/components/ui/work-screen';
+import { csvCell } from '@/components/ui/work-screen';
 import { cn } from '@/lib/utils';
 
 // Every time is in minutes after midnight (3:40 pm is 940), every amount is in rupees.
@@ -251,6 +251,11 @@ export default function StoreDay({ data: given, perPerson = 30, onDay, onAct }: 
     catch (e) { if ((e as Error).name !== 'AbortError') toast.error('Could not share it', 'Print it instead.'); }
   };
   const found = list ? total.seen.filter((b) => (!list.pay || b.pay === list.pay) && (!list.back || b.amount < 0) && (!list.item || b.items.some(([i]) => i === list.item)) && (!look.trim() || `${b.id} ${nameOf(b.shop)} ${b.amount}`.toLowerCase().includes(look.trim().toLowerCase()))).reverse() : [];
+  const save = () => {
+    const a = document.createElement('a'), rows = [['Bill', 'Shop', 'Time', 'Paid with', 'Amount'], ...found.map((b) => [b.id, nameOf(b.shop), clock(b.at), PAYS.find(([p]) => p === b.pay)![1], b.amount])];
+    a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }));
+    a.download = `bills-${day}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  };
   const show = (l: NonNullable<typeof list>) => { setLook(''); setList(l); };
   const go = (to: string) => { if (!given) setDemoOn(to); setBack(undefined); onDay?.(to); };
   const pickShop = (s: string) => { setShopId(s); setFind(''); setRowsShown(6); };
@@ -462,7 +467,7 @@ export default function StoreDay({ data: given, perPerson = 30, onDay, onAct }: 
       </div>
 
       <Drawer open={!!list} onOpenChange={(o) => !o && setList(undefined)} side="right" title={list?.title ?? ''} description={`${title}, until ${clock(at)}`}>
-        <div className="flex gap-2"><SearchInput value={look} onValueChange={setLook} placeholder="Bill, shop or amount" aria-label="Find a bill" className="flex-1" /><Button variant="ghost" size="icon" aria-label="Export" disabled={!found.length} onClick={() => saveCsv(`bills-${day}`, [['Bill', 'Shop', 'Time', 'Paid with', 'Amount'], ...found.map((b) => [b.id, nameOf(b.shop), clock(b.at), PAYS.find(([p]) => p === b.pay)![1], b.amount])])}><DownloadIcon /></Button></div>
+        <div className="flex gap-2"><SearchInput value={look} onValueChange={setLook} placeholder="Bill, shop or amount" aria-label="Find a bill" className="flex-1" /><Button variant="ghost" size="icon" aria-label="Export" disabled={!found.length} onClick={save}><DownloadIcon /></Button></div>
         <p className="mt-4 flex justify-between text-sm font-medium tabular-nums"><span>{plural(found.length, 'bill')}</span><span>{money(sum(found.map((b) => b.amount)))}</span></p>
         <ul className="mt-2 divide-y border-t text-sm tabular-nums">
           {found.slice(0, 100).map((b) => <li key={b.id} className="flex items-baseline justify-between gap-3 py-2.5"><span className="min-w-0"><span className="block font-medium">{b.id}</span><span className="block truncate text-xs text-muted-foreground">{clock(b.at)}, {nameOf(b.shop)}, {PAYS.find(([p]) => p === b.pay)![1]}</span></span><span className={cn('font-medium', b.amount < 0 && 'text-destructive')}>{money(b.amount)}</span></li>)}

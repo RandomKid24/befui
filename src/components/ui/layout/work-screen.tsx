@@ -60,12 +60,6 @@ const link = 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ri
 const roundUp = (n: number, whole: boolean) => { const p = 10 ** Math.floor(Math.log10(Math.max(n, 1))); return (whole ? [2, 4, 6, 8, 10] : [1, 1.5, 2, 3, 4, 5, 6, 8, 10]).map((m) => m * p).find((m) => m >= n)!; };
 /** Safe for spreadsheets: quotes are doubled, and a cell cannot start a formula. */
 export const csvCell = (v: string | number) => { const s = String(v); return `"${(typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
-/** Downloads rows as a CSV file. The first row is the heading. */
-export const saveCsv = (name: string, rows: readonly (readonly (string | number)[])[]) => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }));
-  a.download = `${name}.csv`; a.click(); URL.revokeObjectURL(a.href);
-};
 
 /** Columns you can pick, with the period before as a mark, or a running total with its target. */
 export function WorkChart({ view, picked, onPick }: { view: WorkView; picked?: string; onPick: (key?: string) => void }) {
@@ -151,7 +145,11 @@ export function WorkScreen({ title, tools, views, needs = [], file = '', onAct, 
   const pick = (key?: string) => { setGroup(key); setRowsShown(8); };
   const go = (to: string) => { setTab(to); pick(); setFind(''); setSort(first(views.find((v) => v.id === to) ?? view)); };
   const press = (a: WorkAct, key: string) => { setOpenId(undefined); toast.success(a.done); onAct?.(a.kind, key); };
-  const save = () => saveCsv([view.label.toLowerCase().replace(/ /g, '-'), file].filter(Boolean).join('-'), [['Number', view.heads[0], 'Details', ...view.heads.slice(1)], ...rows.map((r) => [r.id, r.name, r.more, r.when, r.state, r.n])]);
+  const save = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([[['Number', view.heads[0], 'Details', ...view.heads.slice(1)], ...rows.map((r) => [r.id, r.name, r.more, r.when, r.state, r.n])].map((l) => l.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv' }));
+    a.download = `${[view.label.toLowerCase().replace(/ /g, '-'), file].filter(Boolean).join('-')}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  };
   const onTabKey = (e: React.KeyboardEvent) => {
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!by) return;
