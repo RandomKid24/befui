@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-333 copy-paste React components, 389 hand-drawn icons and 72 full-page blocks.<br/>
+333 copy-paste React components, 389 hand-drawn icons and 73 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -334,7 +334,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (72)
+### Blocks (73)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -400,6 +400,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `block:sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
 | `block:sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
+| `block:store-day` | Daily work | The day of a chain of shops on one clock. Drag it back and every number is the one of that hour. The headline is the filter, shifts are pulled longer when the counter is short, shelves show when they run empty and which shop can help, and the day ends on a till receipt you count, print and share. |
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `block:task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `block:team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |

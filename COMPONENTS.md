@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **72 page blocks**.
+Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **73 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -409,7 +409,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
 
-## Blocks (72)
+## Blocks (73)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -475,6 +475,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
 | `sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
+| `store-day` | Daily work | The day of a chain of shops on one clock. Drag it back and every number is the one of that hour. The headline is the filter, shifts are pulled longer when the counter is short, shelves show when they run empty and which shop can help, and the day ends on a till receipt you count, print and share. |
 | `studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |

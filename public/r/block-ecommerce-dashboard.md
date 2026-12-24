@@ -6,7 +6,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/ecommerc
 
 ## When to use it
 
-- Shop. Others for this job: `block:checkout-page`, `block:invoice-page`.
+- Shop (online shop). Others for this job: `block:checkout-page`, `block:invoice-page`, `block:store-day` (start here for shops with a counter: the day, shifts, shelves, cash).
 
 ## Add it
 

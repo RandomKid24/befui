@@ -43,7 +43,7 @@ Renders an amount, tinted when `signed`: green for gains, red for losses, with a
 - `dayPlus(day: string, n: number)`
 - `dayGap(from: string, to: string)`
 - `formatDay(day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }, locale = 'en-GB')`: '2026-12-24' -> "24 Dec". Pass Intl options for more or less.
-- `plural(n: number, one: string, many = `${one}s`)`: 1, "bill" -> "1 bill"; 3, "bill" -> "3 bills".
+- `plural(n: number, one: string, many = `${one}s`)`: 1, "bill" -> "1 bill"; 1250, "bill" -> "1,250 bills".
 
 ## Example
 

@@ -41,8 +41,8 @@ export const dayGap = (from: string, to: string) => Math.round((Date.parse(to) -
 /** '2026-12-24' -> "24 Dec". Pass Intl options for more or less. */
 export const formatDay = (day: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }, locale = 'en-GB') => new Date(day).toLocaleDateString(locale, { timeZone: 'UTC', ...opts });
 
-/** 1, "bill" -> "1 bill"; 3, "bill" -> "3 bills". */
-export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** 1, "bill" -> "1 bill"; 1250, "bill" -> "1,250 bills". */
+export const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString('en-IN')} ${n === 1 ? one : many}`;
 
 /** Renders an amount, tinted when `signed`: green for gains, red for losses, with an explicit + sign. */
 export function Currency({ value, signed = false, className, ...opts }: { value: number; signed?: boolean; className?: string; currency?: string; locale?: string; compact?: boolean; decimals?: number }) {

@@ -134,3 +134,11 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Site:** prerendered pages with real addresses. On a slow line with a slow processor the home page shows its largest part after 1.3 s instead of 3.2 s, and a dashboard page no longer jumps while it loads.
 - **Learned:** a build that passes proves nothing about looks. Next.js apps built well and had no component styles since 1.33.0. Open the page.
 - **Gaps:** camera scanning was not tried on a real device; the new parts have no Flutter version; a print copy leaves out typed field values and canvas drawings.
+
+## Round of 24 December 2026, version 1.35.0
+- **Asked:** a practical dashboard, with unique touches.
+- **Decision:** store day, outside the shared frame, so it does not look like the five daily screens. One idea holds it together: the whole page has one clock. The curve, the shops, the people and the shelves share the same stretch of the day, and one line runs through all of them.
+- **Touches that do work:** the shop name in the headline is the filter; the line can be dragged back; the end of a shift can be pulled and the short hours clear; a shelf that runs empty names the shop that can spare some; the day ends on a till receipt that prints on 80 mm paper.
+- **Rules:** expected sales are the usual day times today's pace, with a tenth of a usual day mixed in so the first bills do not decide. Nobody is asked to work over ten hours. The past can be read, not changed.
+- **Checked:** 14 tests, with nothing and with sixty shops; axe in light, dark and at 390; no frame over 34 ms while dragging.
+- **Gaps:** opening hours are the same for all shops, and there is no Flutter version.

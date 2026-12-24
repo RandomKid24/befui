@@ -6,7 +6,7 @@ A whole screen, Shop. See it work: https://befui.vercel.app/blocks/checkout-page
 
 ## When to use it
 
-- Shop. Others for this job: `block:invoice-page`, `block:ecommerce-dashboard`.
+- Shop. Others for this job: `block:invoice-page`, `block:store-day` (start here for shops with a counter: the day, shifts, shelves, cash), `block:ecommerce-dashboard` (online shop).
 
 ## Add it
 

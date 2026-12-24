@@ -578,6 +578,19 @@
     "label",
     "password-input"
   ],
+  "block:store-day": [
+    "area-chart",
+    "button",
+    "currency-input",
+    "drawer",
+    "format",
+    "icons",
+    "print-sheet",
+    "search-input",
+    "select",
+    "toast",
+    "work-screen"
+  ],
   "block:studio-planner": [
     "avatar"
   ],

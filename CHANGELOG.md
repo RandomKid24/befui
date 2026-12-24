@@ -5,6 +5,19 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.35.0 - 2026-12-24
+
+A shop's day on one clock
+
+- **Added:** Store day, a dashboard for a chain of shops. Drag the clock back and every number on the page is the one of that hour. It says which shop needs one more person and who could stay, which item runs out and which shop can spare some, and ends on a till receipt to count, print and share. (Store day)
+- **Added:** The work screen exports `saveCsv`: it downloads rows as a file that is safe to open in a spreadsheet. (Work screen)
+- **Changed:** `plural` groups large numbers: 1,250 bills instead of 1250 bills. (Format helpers)
+
+```bash
+npx github:RandomKid24/befui add block:store-day work-screen format --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.34.0 - 2026-12-24
 
 A working ERP to start from
