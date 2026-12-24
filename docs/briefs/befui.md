@@ -142,3 +142,12 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Rules:** expected sales are the usual day times today's pace, with a tenth of a usual day mixed in so the first bills do not decide. Nobody is asked to work over ten hours. The past can be read, not changed.
 - **Checked:** 14 tests, with nothing and with sixty shops; axe in light, dark and at 390; no frame over 34 ms while dragging.
 - **Gaps:** opening hours are the same for all shops, and there is no Flutter version.
+
+## Round of 24 December 2026, version 1.36.0
+- **Asked:** something like the Shopeers analytics shot on Dribbble.
+- **Taken from it:** the calm app frame, soft round cards, small well-drawn charts, and above all the "Add widget" idea. **Not taken:** the name, figures, copy, promotional card and product photos. Our older analytics dashboard had copied the name and some figures; it is replaced, not joined by a second one.
+- **Decision:** the drag and drop in the shot became a real component, the widget board, so any app can let people arrange their own screen. The promotional card became the month's goal with what is needed each day; the orb became a field that answers from the data.
+- **Rules:** every figure comes from one list of orders. Weekdays are averages. Long periods show an average day per week, so a short first week is no dip. There is no comparison when the orders do not go back far enough. A customer is quiet only against their own habit.
+- **Colours:** three kinds of customer use blue, teal and orange, checked for colour blindness in light and dark, and each is labelled.
+- **Checked:** 12 tests, with no data, a broken saved layout and over ten thousand orders; axe in light, dark, at 390, while editing and with a customer open; dragging at 60 frames a second on a four times slower processor.
+- **Gaps:** below twelve columns only the height of a card can be pulled; there is no Flutter version; without `onAsk` the answers are simple rules, not an assistant.

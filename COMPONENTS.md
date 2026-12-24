@@ -1,11 +1,11 @@
 # Components
 
-Every befui component and block. **334 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **73 page blocks**.
+Every befui component and block. **335 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **73 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
 
-## Layout (9, 0 on Flutter)
+## Layout (10, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -17,6 +17,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `settings-layout` | Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right). | ✓ |  |
 | `sidebar` | Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile. | ✓ |  |
 | `split-pane` | Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical. | ✓ |  |
+| `widget-board` | A dashboard people arrange themselves: drag cards to a new place, pull a corner to resize, remove them, and add more from a tray that shows each widget live and small. Works with the arrow keys, and gives you the layout to save. |  |  |
 | `work-screen` | The frame behind the daily work dashboards: a few figures, each with a chart, a plain sentence and its rows, and beside them what waits for a decision. You pass figures and rows; it filters, sorts, searches, exports and opens a row. | ✓ |  |
 
 ## Navigation (22, 8 on Flutter)
@@ -447,7 +448,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
 | `accounts-overview` | Daily work | The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match. |
-| `analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
+| `analytics-dashboard` | Sales | The sales of a business on a board you arrange yourself: drag cards, pull them larger, remove them, and add more from a tray of live previews. Profit against the period before, who it comes from (press one and the whole board follows), the busiest day, customers who came back, best sellers with the days their stock lasts, and a field that answers questions from the same orders. |
 | `box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
 | `campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |

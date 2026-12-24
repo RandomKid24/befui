@@ -6,7 +6,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-da
 
 ## When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
 
 ## Add it
 

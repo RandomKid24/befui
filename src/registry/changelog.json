@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.36.0",
+    "date": "2026-12-24",
+    "title": "A dashboard you arrange yourself",
+    "entries": [
+      { "kind": "added", "text": "Widget board: drag cards to a new place, pull a corner to resize, remove them, and add more from a tray that shows every widget live and small. The arrow keys do the same, and you get the layout to save.", "slugs": ["widget-board"] },
+      { "kind": "changed", "text": "Analytics dashboard is new from the ground up. It takes your own orders, customers and products as `data`, works out every figure from them, and people arrange its 14 widgets themselves. Pressing a kind of customer narrows the whole board, a customer, product or order opens beside it, and typed questions are answered from the data or by your own assistant with `onAsk`.", "slugs": ["block:analytics-dashboard"] }
+    ]
+  },
+  {
     "version": "1.35.1",
     "date": "2026-12-24",
     "title": "Adding to an app that has older files",

@@ -45,9 +45,10 @@ export const TASKS = {
 
 /** Page to build, and the finished screens to start from. Same format; screens carry `block:`. */
 export const RECIPES = {
+  'Dashboard people customise, add widget, drag and drop cards': 'widget-board (the board and the tray, you bring the cards and save the layout); block:analytics-dashboard (a finished one)',
   'Admin app with a sidebar': 'block:admin-shell; block:top-nav-layout (no sidebar); app-shell',
   'A whole small ERP or business app': 'block:erp-starter (start here: sign in, overview, bills with a GST form and print, stock count, accounts, all on the same data, added with one command)',
-  'ERP or business home screen, company overview': 'block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows); work-screen (the same frame for any other job); block:analytics-dashboard; block:sales-dashboard; block:finance-dashboard; block:team-pulse',
+  'ERP or business home screen, company overview': 'block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows); work-screen (the same frame for any other job); block:analytics-dashboard (cards people arrange themselves, from a list of orders); block:sales-dashboard; block:finance-dashboard; block:team-pulse',
   'CRM': 'block:sales-overview (start here: deals by stage, calls, quotes); block:deal-radar (deals by closing date); block:revenue-studio (the funnel as the screen); block:lead-pipeline (inbox and stages); block:crm-desk; block:campaign-performance',
   'Stock, orders, delivery': 'block:orders-overview (start here: what runs out, what goes today); stock-count; barcode-scan; block:warehouse-floor (racks as a floor); block:order-trail (one order and its papers); block:control-tower (shipments on a map); block:train-loader (what may stand where)',
   'Shop': 'block:store-day (start here for shops with a counter: the day, shifts, shelves, cash); block:ecommerce-dashboard (online shop); block:checkout-page; block:invoice-page',

@@ -1,6 +1,6 @@
 # befui
 
-> 334 React components and 73 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 335 React components and 73 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## Set up a project once
 
@@ -25038,6 +25038,102 @@ Source: https://befui.vercel.app/r/week-strip.json (`files[0].content`).
 
 ---
 
+## Widget board (`widget-board`)
+
+> A dashboard people arrange themselves: drag cards to a new place, pull a corner to resize, remove them, and add more from a tray that shows each widget live and small. Works with the arrow keys, and gives you the layout to save.
+
+Group: Layout. See it work: https://befui.vercel.app/components/widget-board
+
+### When to use it
+
+- Dashboard people customise, add widget, drag and drop cards (the board and the tray, you bring the cards and save the layout). Others for this job: `block:analytics-dashboard` (a finished one).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add widget-board
+```
+
+```tsx
+import { WidgetBoard } from '@/components/ui/widget-board';
+```
+
+The file lands in `src/components/ui/widget-board.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [motion-hooks](https://befui.vercel.app/r/motion-hooks.md).
+
+### Props
+
+#### WidgetBoard
+A dashboard people arrange themselves. While `editing`, cards are dragged to a new place, pulled larger by the corner or removed, and a tray at the bottom shows the widgets that are not on the board yet, each one live and small. Everything works with the arrow keys too. Controlled: `value` is the layout, `onChange` gets the new one to save. A widget your code no longer has is skipped.
+
+- `widgets` (required): `readonly BoardWidget[]`
+- `value` (required): `readonly WidgetPlace[]`
+- `onChange` (required): `(next: WidgetPlace[]) => void`
+- `editing`: `boolean`, default `false`
+- `onEditingChange`: `(editing: boolean) => void`. Called by Done, and by the button on an empty board
+- `className`: `string`
+
+### Types
+
+```ts
+interface BoardWidget {
+  id: string;
+  title: string;
+  /** One line in the tray that says what it shows. */
+  about?: string;
+  /** Size to start with: `w` in twelfths of the board, `h` in rows of 4.5rem. */
+  w: number;
+  h: number;
+  minW?: number;
+  minH?: number;
+  /**
+   * The widget itself. It gets the whole cell, so give it `h-full`, and let long lists scroll inside it. Its cell is a container
+   * named `widget`, so `@md/widget:` follows its width.
+   */
+  body: React.ReactNode;
+}
+
+interface WidgetPlace { id: string; w: number; h: number }
+```
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { WidgetBoard, type BoardWidget, type WidgetPlace } from '@/components/ui/widget-board';
+
+const card = 'flex h-full flex-col rounded-[1.25rem] border bg-card p-4';
+const Figure = ({ name, value, more }: { name: string; value: string; more: string }) => <div className={card}><p className="text-sm text-muted-foreground">{name}</p><p className="mt-auto text-2xl font-semibold tabular-nums">{value}</p><p className="text-xs text-muted-foreground">{more}</p></div>;
+const Bars = ({ name, data }: { name: string; data: number[] }) => <div className={card}><p className="text-sm font-medium">{name}</p><div className="mt-3 flex min-h-16 flex-1 items-end gap-2">{data.map((v, i) => <span key={i} className={i === data.indexOf(Math.max(...data)) ? 'flex-1 rounded-md bg-primary' : 'flex-1 rounded-md bg-secondary'} style={{ height: `${v}%` }} />)}</div></div>;
+const List = ({ name, rows }: { name: string; rows: string[][] }) => <div className={card}><p className="text-sm font-medium">{name}</p><ul className="mt-2 divide-y text-[13px]">{rows.map(([a, b]) => <li key={a} className="flex justify-between py-2"><span>{a}</span><span className="tabular-nums text-muted-foreground">{b}</span></li>)}</ul></div>;
+
+// `w` is out of 12, `h` counts rows of 4.5rem
+const widgets: BoardWidget[] = [
+  { id: 'open', title: 'Open tickets', w: 4, h: 2, minW: 3, body: <Figure name="Open tickets" value="38" more="6 are older than a day" /> },
+  { id: 'reply', title: 'First reply', w: 4, h: 2, minW: 3, body: <Figure name="First reply" value="14 min" more="2 min faster than last week" /> },
+  { id: 'happy', title: 'Happy customers', about: 'Share of good ratings', w: 4, h: 2, minW: 3, body: <Figure name="Happy customers" value="94%" more="212 ratings" /> },
+  { id: 'week', title: 'Tickets by day', w: 7, h: 4, minH: 3, body: <Bars name="Tickets by day" data={[52, 88, 71, 64, 49, 22, 18]} /> },
+  { id: 'team', title: 'Who is on it', w: 5, h: 4, minW: 4, minH: 3, body: <List name="Who is on it" rows={[['Asha', '12'], ['Joel', '9'], ['Zoya', '8'], ['Nobody yet', '9']]} /> },
+  { id: 'hours', title: 'Busy hours', about: 'When tickets come in', w: 5, h: 3, body: <Bars name="Busy hours" data={[20, 45, 90, 70, 55, 80, 40, 15]} /> },
+  { id: 'topics', title: 'What it is about', about: 'Tickets by subject', w: 4, h: 4, minH: 3, body: <List name="What it is about" rows={[['Delivery', '16'], ['Refunds', '11'], ['Sign in', '7'], ['Other', '4']]} /> },
+];
+
+export default function WidgetBoardDemo() {
+  const [layout, setLayout] = React.useState<WidgetPlace[]>(widgets.slice(0, 5).map(({ id, w, h }) => ({ id, w, h })));
+  const [editing, setEditing] = React.useState(true);
+  return (
+    <div className="w-full">
+      <div className="mb-4 flex h-9 items-center justify-between"><p className="text-lg font-semibold tracking-tight">Support</p>{!editing && <Button size="sm" variant="outline" onClick={() => setEditing(true)}>Edit board</Button>}</div>
+      <WidgetBoard widgets={widgets} value={layout} onChange={setLayout} editing={editing} onEditingChange={setEditing} />
+    </div>
+  );
+}
+```
+
+Source: https://befui.vercel.app/r/widget-board.json (`files[0].content`).
+
+---
+
 ## Word cloud (`word-cloud`)
 
 > Words sized by how often they appear, biggest in the middle. Words grow in; hover to focus one, or make them clickable filters.
@@ -25105,7 +25201,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/work-screen
 
 ### When to use it
 
-- ERP or business home screen, company overview (the same frame for any other job). Others for this job: `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows).
+- ERP or business home screen, company overview (the same frame for any other job). Others for this job: `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows).
 
 ### Add it
 
@@ -25519,13 +25615,14 @@ Source: https://befui.vercel.app/r/block-accounts-overview.json (`files[0].conte
 
 ## Analytics dashboard (`block:analytics-dashboard`)
 
-> Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels.
+> The sales of a business on a board you arrange yourself: drag cards, pull them larger, remove them, and add more from a tray of live previews. Profit against the period before, who it comes from (press one and the whole board follows), the busiest day, customers who came back, best sellers with the days their stock lasts, and a field that answers questions from the same orders.
 
 A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytics-dashboard
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job).
+- Dashboard people customise, add widget, drag and drop cards (a finished one). Others for this job: `widget-board` (the board and the tray, you bring the cards and save the layout).
+- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job).
 
 ### Add it
 
@@ -25539,7 +25636,67 @@ import AnalyticsDashboard from '@/blocks/analytics-dashboard';
 <AnalyticsDashboard />
 ```
 
-The file lands in `src/blocks/analytics-dashboard.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+The file lands in `src/blocks/analytics-dashboard.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [date-picker](https://befui.vercel.app/r/date-picker.md), [drawer](https://befui.vercel.app/r/drawer.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [search-bar](https://befui.vercel.app/r/search-bar.md), [sidebar](https://befui.vercel.app/r/sidebar.md), [theme-toggle](https://befui.vercel.app/r/theme-toggle.md), [toast](https://befui.vercel.app/r/toast.md), [widget-board](https://befui.vercel.app/r/widget-board.md), [work-screen](https://befui.vercel.app/r/work-screen.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### AnalyticsDashboard
+The sales of a business on a board people arrange themselves. Pass your own `data`; every figure comes from the orders in it. The board is remembered in the browser. To keep it with the user instead, pass it as `board` and save what `onBoard` gives you.
+
+- `data`: `AnalyticsData`
+- `board`: `readonly WidgetPlace[]`
+- `onBoard`: `(board: WidgetPlace[]) => void`
+- `widgets`: `readonly BoardWidget[]`, default `[]`. Widgets of your own. They wait in the tray with the others
+- `onNavigate`: `(page: string) => void`. Called with 'orders', 'products', 'customers' or 'due' by the menu. Without it, the menu opens a list beside the board
+- `onAsk`: `(question: string) => Promise<string>`. Answers what people type. Without it, simple questions are answered from the data
+- `onAct`: `(act: AnalyticsAct) => void`
+- `className`: `string`, default `'h-[max(40rem,min(62rem,100dvh-2.5rem))] rounded-3xl border'`
+
+### Types
+
+```ts
+interface AnalyticsData {
+  name: string; user: string; today: string;
+  customers: readonly Customer[]; products: readonly Product[]; orders: readonly Order[];
+  /** Sales wanted this month, and the share of customers who should order more than once. */
+  goals: { month: number; again: number };
+}
+
+interface Customer { id: string; name: string; /** What sort of customer, such as Cafes or Hotels. The board can be narrowed to one. */ kind: string; phone?: string }
+
+interface Product { id: string; name: string; cost: number; stock: number; picture?: React.ReactNode }
+
+interface Order { id: string; /** Local time, '2026-03-14T10:24'. */ at: string; customer: string; items: readonly (readonly [product: string, qty: number, price: number])[]; /** Day it has to be paid by. Leave it out once it is paid. */ due?: string }
+
+interface WidgetPlace { id: string; w: number; h: number }
+
+interface BoardWidget {
+  id: string;
+  title: string;
+  /** One line in the tray that says what it shows. */
+  about?: string;
+  /** Size to start with: `w` in twelfths of the board, `h` in rows of 4.5rem. */
+  w: number;
+  h: number;
+  minW?: number;
+  minH?: number;
+  /**
+   * The widget itself. It gets the whole cell, so give it `h-full`, and let long lists scroll inside it. Its cell is a container
+   * named `widget`, so `@md/widget:` follows its width.
+   */
+  body: React.ReactNode;
+}
+
+type AnalyticsAct = { kind: 'remind'; customer: string; orders: string[] } | { kind: 'reorder'; product: string; qty: number };
+```
+
+### Functions
+
+- `orderValue(o: Order)`
+- `report(data: AnalyticsData, from: string, to: string, kind?: string)`: All figures from `from` to `to`, both included, for everybody or for one kind of customer.
+- `lasting(data: AnalyticsData)`: For each product, how many days the stock lasts at the pace of the last 30 days.
+- `quiet(data: AnalyticsData)`: Customers with a habit who are overdue by it: twice their usual wait, and at least two weeks. The largest come first.
+- `demoData(today: string): AnalyticsData`: A supplier of tableware with seven months of orders. Swap it for your own.
 
 Source: https://befui.vercel.app/r/block-analytics-dashboard.json (`files[0].content`).
 
@@ -25816,7 +25973,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/finance-
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`.
 
 ### Add it
 
@@ -26234,7 +26391,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/own
 
 ### When to use it
 
-- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
 
 ### Add it
 
@@ -26481,7 +26638,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-da
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
 
 ### Add it
 
@@ -26710,7 +26867,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pul
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`.
 
 ### Add it
 

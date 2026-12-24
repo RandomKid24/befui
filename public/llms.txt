@@ -1,6 +1,6 @@
 # befui
 
-> 334 React components and 73 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 335 React components and 73 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 990 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 1000 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -68,9 +68,10 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Start from a finished screen
 
+- Dashboard people customise, add widget, drag and drop cards: widget-board (the board and the tray, you bring the cards and save the layout), block:analytics-dashboard (a finished one)
 - Admin app with a sidebar: block:admin-shell, block:top-nav-layout (no sidebar), app-shell
 - A whole small ERP or business app: block:erp-starter (start here: sign in, overview, bills with a GST form and print, stock count, accounts, all on the same data, added with one command)
-- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), work-screen (the same frame for any other job), block:analytics-dashboard, block:sales-dashboard, block:finance-dashboard, block:team-pulse
+- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), work-screen (the same frame for any other job), block:analytics-dashboard (cards people arrange themselves, from a list of orders), block:sales-dashboard, block:finance-dashboard, block:team-pulse
 - CRM: block:sales-overview (start here: deals by stage, calls, quotes), block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
 - Stock, orders, delivery: block:orders-overview (start here: what runs out, what goes today), stock-count, barcode-scan, block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
 - Shop: block:store-day (start here for shops with a counter: the day, shifts, shelves, cash), block:ecommerce-dashboard (online shop), block:checkout-page, block:invoice-page
@@ -87,7 +88,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Reports list: block:reports-table, report-view
 - Errors: block:not-found-page, block:server-error-page, error-state
 
-## Components (334)
+## Components (335)
 
 ### Layout
 - [app-shell](https://befui.vercel.app/r/app-shell.md): Sidebar, topbar and scrolling content area, plus a page header
@@ -98,6 +99,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [settings-layout](https://befui.vercel.app/r/settings-layout.md): Settings page frame: vertical section list on the left
 - [sidebar](https://befui.vercel.app/r/sidebar.md): Collapsible nav with groups, nested links and badges
 - [split-pane](https://befui.vercel.app/r/split-pane.md): Two resizable panels with a draggable divider
+- [widget-board](https://befui.vercel.app/r/widget-board.md): A dashboard people arrange themselves: drag cards to a new place
 - [work-screen](https://befui.vercel.app/r/work-screen.md): The frame behind the daily work dashboards: a few figures
 
 ### Navigation
@@ -464,7 +466,7 @@ Whole work screens, each built around one job.
 - [block:store-day](https://befui.vercel.app/r/block-store-day.md): The day of a chain of shops on one clock
 
 ### Sales
-- [block:analytics-dashboard](https://befui.vercel.app/r/block-analytics-dashboard.md): Full app screen: grouped sidebar, date-range switch
+- [block:analytics-dashboard](https://befui.vercel.app/r/block-analytics-dashboard.md): The sales of a business on a board you arrange yourself: drag cards
 - [block:box-office](https://befui.vercel.app/r/block-box-office.md): One performance seen as its seats
 - [block:campaign-performance](https://befui.vercel.app/r/block-campaign-performance.md): Campaign overview: owner profile, goal tiles with gradient fills
 - [block:crm-desk](https://befui.vercel.app/r/block-crm-desk.md): A sales dashboard with a floating sidebar: totals, revenue

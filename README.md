@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-333 copy-paste React components, 389 hand-drawn icons and 73 full-page blocks.<br/>
+334 copy-paste React components, 389 hand-drawn icons and 73 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -219,12 +219,12 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (334)
+### Components (335)
 
 <details>
-<summary><b>Layout</b> (9)</summary>
+<summary><b>Layout</b> (10)</summary>
 
-`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `work-screen`
+`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `widget-board` · `work-screen`
 
 </details>
 
@@ -372,7 +372,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `block:user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
 | `block:accounts-overview` | Daily work | The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match. |
-| `block:analytics-dashboard` | Sales | Full app screen: grouped sidebar, date-range switch, four KPI tiles with change chips, an AI insight strip, a total-profit chart you can scrub, a most-active-day bar chart and customer and repeat-rate panels. |
+| `block:analytics-dashboard` | Sales | The sales of a business on a board you arrange yourself: drag cards, pull them larger, remove them, and add more from a tray of live previews. Profit against the period before, who it comes from (press one and the whole board follows), the busiest day, customers who came back, best sellers with the days their stock lasts, and a field that answers questions from the same orders. |
 | `block:box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `block:bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
 | `block:campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |

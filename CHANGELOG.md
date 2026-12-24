@@ -5,6 +5,18 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.36.0 - 2026-12-24
+
+A dashboard you arrange yourself
+
+- **Added:** Widget board: drag cards to a new place, pull a corner to resize, remove them, and add more from a tray that shows every widget live and small. The arrow keys do the same, and you get the layout to save. (Widget board)
+- **Changed:** Analytics dashboard is new from the ground up. It takes your own orders, customers and products as `data`, works out every figure from them, and people arrange its 14 widgets themselves. Pressing a kind of customer narrows the whole board, a customer, product or order opens beside it, and typed questions are answered from the data or by your own assistant with `onAsk`. (Analytics dashboard)
+
+```bash
+npx github:RandomKid24/befui add widget-board block:analytics-dashboard --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.35.1 - 2026-12-24
 
 Adding to an app that has older files

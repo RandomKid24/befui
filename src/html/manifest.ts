@@ -329,6 +329,7 @@ export const files: Record<string, string> = {
   "waterfall-chart": "WaterfallChart",
   "webhook-log": "WebhookLog",
   "week-strip": "WeekStrip",
+  "widget-board": "WidgetBoard",
   "word-cloud": "WordCloud",
   "work-screen": "WorkChart WorkScreen",
   "world-clock": "WorldClock",

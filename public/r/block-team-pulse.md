@@ -6,7 +6,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pul
 
 ## When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard`, `block:sales-dashboard`, `block:finance-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`.
 
 ## Add it
 

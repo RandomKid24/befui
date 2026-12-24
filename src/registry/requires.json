@@ -140,9 +140,16 @@
     "app-shell",
     "avatar",
     "button",
+    "date-picker",
+    "drawer",
+    "format",
     "icons",
-    "segmented",
-    "sidebar"
+    "search-bar",
+    "sidebar",
+    "theme-toggle",
+    "toast",
+    "widget-board",
+    "work-screen"
   ],
   "block:api-keys-page": [
     "badge",
@@ -1574,6 +1581,11 @@
   ],
   "week-strip": [
     "icons"
+  ],
+  "widget-board": [
+    "button",
+    "icons",
+    "motion-hooks"
   ],
   "word-cloud": [
     "charts"
