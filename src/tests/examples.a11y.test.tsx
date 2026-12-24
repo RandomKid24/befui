@@ -50,7 +50,7 @@ describe('examples', () => {
   it.skipIf(update)('baseline never holds a component or block added since 1.7.0', () => {
     const added = [
       'button-group', 'input-group', 'hover-card', 'toggle-group', 'navigation-menu', 'menubar', 'tour', 'brand-icons',
-      ...['otp-verify', 'onboarding-wizard', 'notifications-page', 'server-error-page', 'team-page', 'contact-page', 'kanban-board-page', 'chat-app', 'calendar-app', 'finance-dashboard'].map((b) => `block:${b}`),
+      ...['otp-verify', 'onboarding-wizard', 'notifications-page', 'server-error-page', 'team-page', 'contact-page', 'kanban-board-page', 'chat-app', 'calendar-app'].map((b) => `block:${b}`),
     ];
     expect(Object.keys(known).filter((slug) => added.includes(slug))).toEqual([]);
   });

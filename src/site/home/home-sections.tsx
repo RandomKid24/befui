@@ -170,7 +170,7 @@ export function Faq() {
 
 /** Three screens standing one behind the other. They fan open as the page ends. */
 export function Close() {
-  const fan = ['invoice-deck', 'revenue-studio', 'warehouse-floor'].filter((x) => dashboards.some((d) => d.slug === x));
+  const fan = ['sales-home', 'kitchen-pass', 'cash-ahead'].filter((x) => dashboards.some((d) => d.slug === x));
   return (
     <section className="close ink-band relative overflow-clip" aria-labelledby="close">
       <div className={`${wrap} grid gap-x-16 gap-y-16 py-28 lg:min-h-[44rem] lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-center`}>

@@ -60,7 +60,7 @@ describe('befui add next to files you already have', () => {
     const p = project();
     p.cli('add', 'format');
     writeFileSync(p.file('components/ui/format.tsx'), readFileSync(p.file('components/ui/format.tsx'), 'utf8').replace('export const plural', 'const plural'));
-    const out = p.cli('add', 'block:store-day').stdout;
+    const out = p.cli('add', 'block:office-desk').stdout;
     expect(out).toContain('Your format.tsx is older and has no plural.');
     expect(out).toContain('befui add format --force');
   });

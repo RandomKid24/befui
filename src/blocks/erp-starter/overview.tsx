@@ -21,34 +21,6 @@ export type Period = 'week' | 'month' | 'last' | 'quarter';
 const short = (n: number) => formatCurrency(n, { compact: true });
 const sum = (xs: readonly { amount: number }[]) => xs.reduce((a, x) => a + x.amount, 0);
 
-// Demo data: a furniture maker with three branches, June to today. Swap it for your own rows.
-const TODAY = '2026-12-24', START = '2026-06-22';
-const CUSTOMERS = ['Harbour House', 'Mint Cafe', 'Orbit Labs', 'Lotus School', 'Peak Dental', 'Delta Gym', 'Kite Studio', 'Sage Clinic', 'Fernway Homes', 'Cedar Hotels', 'Blue Door Rentals', 'Mango Books', 'Pearl Salon', 'Summit Coworking'];
-const BRANCHES = ['Pune', 'Mumbai', 'Nashik'];
-const DEMO: Books = (() => {
-  const invoices: Invoice[] = [], payments: Payment[] = [];
-  const all = between(START, TODAY);
-  for (let d = 0; d <= all; d++) {
-    const day = plus(START, d);
-    if (new Date(day).getUTCDay() === 0) continue;
-    for (let i = 0; i < 2 + ((d * 5) % 4); i++) {
-      const r = (d * 41 + i * 67 + d * i * 5) % 101, id = `INV-${2400 + invoices.length}`, customer = CUSTOMERS[(r + i) % 14]!, branch = BRANCHES[(r % 7) % 3]!;
-      const amount = 18_000 + r * 1_450 + (r % 13 === 0 ? 120_000 : 0), wait = [0, 15, 30][r % 3]!, slow = r % 19 === 3 && d > all - 70 && d < all - 8, half = r % 31 === 7 && d > all - 40;
-      const on = plus(day, slow ? 999 : Math.max(0, wait - 6 + (r % 8))), paid = on > TODAY ? 0 : half ? Math.round(amount / 2) : amount;
-      invoices.push({ id, customer, branch, day, due: plus(day, wait), amount, paid });
-      if (paid) payments.push({ id: `PAY-${900 + payments.length}`, invoice: id, customer, branch, day: on, way: ['UPI', 'Bank transfer', 'Cheque'][r % 3]!, amount: paid });
-    }
-  }
-  const orders = [[-2, 'Cedar Hotels', '24 bedside tables', 312_000], [-1, 'Pearl Salon', '6 salon chairs', 84_000], [0, 'Mint Cafe', '18 cafe chairs', 99_000], [0, 'Orbit Labs', '12 standing desks', 276_000], [0, 'Mango Books', '9 book shelves', 121_500], [1, 'Lotus School', '60 classroom chairs', 186_000], [2, 'Summit Coworking', '20 desks', 390_000], [2, 'Kite Studio', '4 drafting tables', 92_000], [4, 'Delta Gym', '10 benches', 65_000], [5, 'Fernway Homes', '3 wardrobes', 141_000], [7, 'Harbour House', '40 dining chairs', 220_000], [11, 'Blue Door Rentals', '15 sofa beds', 495_000]] as const;
-  const stock = [['Office chair, black', 34, 11, 5], ['Teak plank, 6 ft', 90, 8, 14], ['Drawer slides', 410, 62, 6], ['Foam block, 4 in', 28, 9, 7], ['Steel legs, set', 160, 14, 10], ['Wood glue, 5 kg', 22, 2, 4], ['Walnut veneer', 75, 4, 12], ['Desk lamp', 64, 3, 9], ['Cafe chair', 140, 6, 8], ['Bed frame, queen', 31, 1, 15], ['Fabric, grey', 520, 15, 10], ['Packing foam', 900, 24, 3]] as const;
-  return {
-    invoices, payments,
-    orders: orders.map(([n, customer, items, amount], i) => ({ id: `SO-${3310 + i}`, customer, branch: BRANCHES[i % 3]!, promised: plus(TODAY, n), items, amount })),
-    stock: stock.map(([item, left, perDay, wait], i) => ({ id: `ITM-${40 + i}`, item, branch: BRANCHES[i % 3]!, left, perDay, wait })),
-    approvals: [{ id: 'B-931', what: 'Foam and fabric', from: 'Foam Works', amount: 410_000 }, { id: 'B-932', what: 'Mall hoarding, January', from: 'City Media', amount: 240_000 }, { id: 'EXP-77', what: 'Travel to the Mumbai fair', from: 'Asha Kulkarni', amount: 18_400 }],
-  };
-})();
-
 /** The days a period covers, and the days it is compared with. "This month" is compared with the same days of last month. */
 export function periodOf(period: Period, today: string) {
   const first = `${today.slice(0, 8)}01`, lastEnd = plus(first, -1), lastFirst = `${lastEnd.slice(0, 8)}01`;
@@ -70,7 +42,7 @@ export function stockAdvice(s: Stock) {
  * The first screen an owner opens. Wants plain rows (invoices, payments, open orders, stock, approvals) and works everything else out.
  * `onAct` is called when something is approved, refused, reminded, sent or ordered; give back new `books` when it is saved.
  */
-export default function OwnerOverview({ books = DEMO, today = TODAY, target = 9_000_000, onAct }: { books?: Books; today?: string; /** Sales you want this month. 0 for none. */ target?: number; onAct?: (act: Act, id: string) => void }) {
+export default function OwnerOverview({ books, today, target = 9_000_000, onAct }: { books: Books; today: string; /** Sales you want this month. 0 for none. */ target?: number; onAct?: (act: Act, id: string) => void }) {
   const [branch, setBranch] = React.useState('all');
   const [period, setPeriod] = React.useState<Period>('month');
   const [did, setDid] = React.useState<Record<string, Act>>({});

@@ -18,7 +18,9 @@ export const published = (text) => text.replace(/from '@\/components\/ui\/([\w-]
 export const uiSources = () => Object.fromEntries([...uiFiles()].map(([slug, file]) => [slug, published(fs.readFileSync(file, 'utf8'))]));
 
 /** Whole screens, installed as `block:<slug>`: page blocks and dashboards. slug -> path. */
-export const screenFiles = () => new Map([...scan('src/blocks'), ...scan('src/dashboards')]);
+export const screenFiles = () => new Map([...scan('src/blocks'), ...scan('src/dashboards')].filter(([, file]) => file.split('/').length === 3));
+/** Parts that belong to one screen only: src/blocks/<slug>/<part>.tsx. They travel with it and are not listed. */
+export const screenParts = (slug) => [...scan('src/blocks')].map(([, file]) => file).filter((file) => file.startsWith(`src/blocks/${slug}/`));
 
 /** All registry entries as one text, for the scripts that read names and descriptions out of it. */
 export const registryText = () => ['src/registry/components', 'src/registry'].flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(`${d}/${f}`, 'utf8'))).join('\n');

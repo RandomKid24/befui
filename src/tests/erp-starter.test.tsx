@@ -46,8 +46,9 @@ it('starts with the sign-in page when nobody is signed in', () => {
   expect(nav(/^Overview/)).toHaveAttribute('aria-current', 'page');
 });
 
-it('one command brings the screens it is made of', () => {
-  const item = JSON.parse(readFileSync('public/r/block-erp-starter.json', 'utf8')) as { requires: string[]; files: { content: string }[] };
-  expect(item.requires).toEqual(expect.arrayContaining(['block:owner-overview', 'block:accounts-overview', 'invoice-entry']));
+it('one command brings the parts it is made of', () => {
+  const item = JSON.parse(readFileSync('public/r/block-erp-starter.json', 'utf8')) as { requires: string[]; files: { path: string; content: string }[] };
+  expect(item.files.map((f) => f.path)).toEqual(['blocks/erp-starter.tsx', 'blocks/erp-starter/accounts.tsx', 'blocks/erp-starter/overview.tsx']);
+  expect(item.requires).toEqual(expect.arrayContaining(['work-screen', 'invoice-entry']));
   expect(item.files[0]!.content).not.toContain('@/dashboards/');
 });

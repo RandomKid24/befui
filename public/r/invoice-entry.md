@@ -6,7 +6,7 @@ Group: Commerce. See it work: https://befui.vercel.app/components/invoice-entry
 
 ## When to use it
 
-- Money and accounts (GST bill). Others for this job: `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late).
+- Money and accounts (GST bill). Others for this job: `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:property-desk`.
 
 ## Add it
 

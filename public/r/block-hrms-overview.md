@@ -6,7 +6,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/hrms-ove
 
 ## When to use it
 
-- People and HR. Others for this job: `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure).
+- People and HR (start here). Others for this job: `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure).
 
 ## Add it
 

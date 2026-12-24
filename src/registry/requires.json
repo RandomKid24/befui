@@ -116,10 +116,6 @@
     "icons",
     "input"
   ],
-  "block:accounts-overview": [
-    "format",
-    "work-screen"
-  ],
   "block:admin-shell": [
     "app-shell",
     "avatar",
@@ -175,12 +171,6 @@
     "icons",
     "seat-map"
   ],
-  "block:bus-depot": [
-    "button",
-    "icons",
-    "segmented",
-    "slider"
-  ],
   "block:calendar-app": [
     "button",
     "dialog",
@@ -189,14 +179,6 @@
     "input",
     "label",
     "segmented"
-  ],
-  "block:campaign-performance": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
   ],
   "block:cash-ahead": [
     "avatar",
@@ -230,7 +212,6 @@
     "input",
     "label"
   ],
-  "block:control-tower": [],
   "block:crm-desk": [
     "avatar",
     "button",
@@ -242,23 +223,6 @@
     "kanban",
     "reveal",
     "toast"
-  ],
-  "block:deal-radar": [
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "segmented",
-    "toast"
-  ],
-  "block:ecommerce-dashboard": [
-    "app-shell",
-    "avatar",
-    "badge",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
   ],
   "block:employee-directory": [
     "avatar",
@@ -273,16 +237,10 @@
     "segmented",
     "table"
   ],
-  "block:energy-day": [
-    "button",
-    "slider"
-  ],
   "block:erp-starter": [
     "amount-words",
     "app-shell",
     "badge",
-    "block:accounts-overview",
-    "block:owner-overview",
     "button",
     "currency-input",
     "data-table",
@@ -292,19 +250,13 @@
     "invoice-entry",
     "print-sheet",
     "segmented",
+    "select",
     "sidebar",
     "stock-count",
     "theme-toggle",
     "toast",
-    "user-menu"
-  ],
-  "block:finance-dashboard": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
+    "user-menu",
+    "work-screen"
   ],
   "block:home-desk": [
     "button",
@@ -315,11 +267,6 @@
     "reveal",
     "smart-home-tiles",
     "toast"
-  ],
-  "block:hr-overview": [
-    "format",
-    "select",
-    "work-screen"
   ],
   "block:hrms-overview": [
     "app-shell",
@@ -334,19 +281,6 @@
     "empty-state",
     "icons",
     "search-input"
-  ],
-  "block:incident-room": [
-    "button",
-    "icons",
-    "input"
-  ],
-  "block:invoice-deck": [
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "segmented",
-    "toast"
   ],
   "block:invoice-page": [
     "button",
@@ -373,14 +307,6 @@
     "landing-sections",
     "navbar"
   ],
-  "block:lead-pipeline": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "sidebar",
-    "toast"
-  ],
   "block:leave-approvals": [
     "avatar",
     "badge",
@@ -403,9 +329,6 @@
     "label",
     "select",
     "toast"
-  ],
-  "block:ledger-ops": [
-    "avatar"
   ],
   "block:new-hire-form": [
     "button",
@@ -447,38 +370,11 @@
     "stepper",
     "switch"
   ],
-  "block:order-trail": [
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "number-stepper"
-  ],
-  "block:orders-overview": [
-    "format",
-    "icons",
-    "select",
-    "work-screen"
-  ],
   "block:otp-verify": [
     "button",
     "card",
     "icons",
     "otp-input"
-  ],
-  "block:owner-overview": [
-    "format",
-    "segmented",
-    "select",
-    "work-screen"
-  ],
-  "block:people-wall": [
-    "avatar",
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "toast"
   ],
   "block:pricing-page": [
     "accordion",
@@ -551,14 +447,6 @@
     "number-stepper",
     "select"
   ],
-  "block:sales-dashboard": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
-  ],
   "block:sales-home": [
     "avatar",
     "button",
@@ -567,11 +455,6 @@
     "icons",
     "theme-toggle",
     "toast"
-  ],
-  "block:sales-overview": [
-    "format",
-    "select",
-    "work-screen"
   ],
   "block:server-error-page": [
     "button",
@@ -612,19 +495,6 @@
     "label",
     "password-input"
   ],
-  "block:store-day": [
-    "area-chart",
-    "button",
-    "currency-input",
-    "drawer",
-    "format",
-    "icons",
-    "print-sheet",
-    "search-input",
-    "select",
-    "toast",
-    "work-screen"
-  ],
   "block:studio-planner": [
     "avatar"
   ],
@@ -660,21 +530,7 @@
     "toast",
     "user-menu"
   ],
-  "block:tower-section": [
-    "button",
-    "icons",
-    "range-slider",
-    "slider"
-  ],
   "block:trading-desk": [],
-  "block:train-loader": [
-    "button",
-    "icons"
-  ],
-  "block:turbine-check": [
-    "annotated-figure",
-    "button"
-  ],
   "block:user-management": [
     "avatar",
     "badge",
@@ -690,23 +546,6 @@
   ],
   "block:vitals-hub": [
     "icons"
-  ],
-  "block:ward-board": [
-    "button"
-  ],
-  "block:warehouse-floor": [
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "number-stepper",
-    "segmented",
-    "toast"
-  ],
-  "block:wealth-review": [
-    "button",
-    "segmented",
-    "slider"
   ],
   "block:wellbeing-desk": [
     "challenge-tracker",

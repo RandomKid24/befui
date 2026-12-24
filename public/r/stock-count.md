@@ -6,7 +6,7 @@ Group: Tables. See it work: https://befui.vercel.app/components/stock-count
 
 ## When to use it
 
-- Stock, orders, delivery. Others for this job: `barcode-scan`, `block:warehouse-floor` (racks as a floor), `block:order-trail` (one order and its papers), `block:control-tower` (shipments on a map), `block:train-loader` (what may stand where).
+- Stock, orders, delivery. Others for this job: `barcode-scan`, `stock-report`, `order-tracker`, `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item).
 
 ## Add it
 

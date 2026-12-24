@@ -2,7 +2,7 @@ import * as React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, expect, it, vi } from 'vitest';
-import OwnerOverview, { periodOf, stockAdvice, type Books } from '@/dashboards/owner-overview';
+import OwnerOverview, { periodOf, stockAdvice, type Books } from '@/blocks/erp-starter/overview';
 import { csvCell } from '@/components/ui/work-screen';
 
 const none: Books = { invoices: [], payments: [], orders: [], stock: [], approvals: [] };
@@ -77,7 +77,7 @@ describe('owner overview', () => {
   });
 
   it('has no accessibility violations', async () => {
-    const { container } = render(<OwnerOverview />);
+    const { container } = show();
     expect((await axe(container, { rules: { region: { enabled: false } } })).violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 140)}`)).toEqual([]);
   });
 });

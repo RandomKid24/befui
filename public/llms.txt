@@ -1,6 +1,6 @@
 # befui
 
-> 338 React components and 76 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 338 React components and 50 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 1020 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 980 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -71,16 +71,16 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Dashboard people customise, add widget, drag and drop cards: widget-board (the board and the tray, you bring the cards and save the layout), block:analytics-dashboard (a finished one)
 - App frame: sidebar, top bar and page: cutout-shell (dark sidebar, the page is cut out of the frame), block:sales-home (a finished screen on it), tabs-shell (records as tabs, two side by side, for ERP), block:office-desk (a finished screen on it), horizon-shell (no sidebar, a chart behind the top bar), block:cash-ahead (a finished screen on it), block:admin-shell (plain), block:top-nav-layout (plain, no sidebar), app-shell
 - A whole small ERP or business app: block:erp-starter (start here: sign in, overview, bills with a GST form and print, stock count, accounts, all on the same data, added with one command)
-- ERP or business home screen, company overview: block:owner-overview (start here: figures, chart, table and a list of decisions, from your own rows), block:office-desk (orders, bills, stock and customers in tabs), work-screen (the same frame for any other job), block:analytics-dashboard (cards people arrange themselves, from a list of orders), block:sales-dashboard, block:finance-dashboard, block:team-pulse
-- CRM: block:sales-overview (start here: deals by stage, calls, quotes), block:sales-home (one seller, one day), block:deal-radar (deals by closing date), block:revenue-studio (the funnel as the screen), block:lead-pipeline (inbox and stages), block:crm-desk, block:campaign-performance
-- Stock, orders, delivery: block:orders-overview (start here: what runs out, what goes today), stock-count, barcode-scan, block:warehouse-floor (racks as a floor), block:order-trail (one order and its papers), block:control-tower (shipments on a map), block:train-loader (what may stand where)
-- Shop: block:store-day (start here for shops with a counter: the day, shifts, shelves, cash), block:ecommerce-dashboard (online shop), block:checkout-page, block:invoice-page
-- Money and accounts: block:accounts-overview (start here: the bank balance ahead, bills, GST), block:cash-ahead (which payment can wait), invoice-entry (GST bill), journal-entry, amount-words, entry-lines (typing any list of lines), print-sheet, block:invoice-deck (who owes what, by days late), block:ledger-ops (invoices and costs), block:wealth-review, block:property-desk, block:trading-desk
-- People and HR: block:hr-overview (start here: who is away, leave, papers), block:people-wall (the whole team as tiles), block:hrms-overview, block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
+- ERP or business home screen, company overview: block:office-desk (start here: orders, bills, stock and customers in tabs, two side by side), block:cash-ahead (the bank balance ahead), work-screen (figures, charts, rows and decisions from your own data), block:analytics-dashboard (cards people arrange themselves, from a list of orders), block:team-pulse
+- CRM: block:sales-home (start here: one seller, one day, deals by stage), block:crm-desk (totals, pipeline and people), block:revenue-studio (the funnel as the screen), block:analytics-dashboard
+- Stock, orders, delivery: block:office-desk (start here: which order waits for which item), stock-count, barcode-scan, stock-report, order-tracker, order-pipeline-table
+- Shop: block:analytics-dashboard (start here: sales, customers, products), block:checkout-page, block:invoice-page, product-card
+- Money and accounts: block:cash-ahead (start here: the bank balance ahead, and which payment can wait), invoice-entry (GST bill), journal-entry, amount-words, entry-lines (typing any list of lines), print-sheet, block:property-desk, block:trading-desk
+- People and HR: block:hrms-overview (start here), block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
 - Projects and tasks: block:project-overview, block:task-desk, block:studio-planner (people by weeks), block:kanban-board-page, block:calendar-app
-- Live operations: block:incident-room (an outage played back), block:kitchen-pass, block:ward-board (beds on a plan), block:bus-depot, block:tower-section, block:turbine-check
+- Live operations: block:kitchen-pass (orders on a rail with a clock)
 - Bookings and seats: block:box-office, seat-map, event-calendar
-- Home and health: block:energy-day, block:home-desk, block:wellbeing-desk, block:vitals-hub
+- Home and health: block:home-desk, block:wellbeing-desk, block:vitals-hub
 - Users, roles, keys, billing: block:user-management, block:api-keys-page, block:billing-page, block:settings-page, block:profile-page, block:notifications-page, permission-matrix
 - Sign in and first run: block:sign-in, block:sign-up, block:otp-verify, block:reset-password, block:onboarding-wizard
 - Messages: block:inbox, block:chat-app, comment-thread
@@ -103,7 +103,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [split-pane](https://befui.vercel.app/r/split-pane.md): Two resizable panels with a draggable divider
 - [tabs-shell](https://befui.vercel.app/r/tabs-shell.md): An app frame for people with many records open
 - [widget-board](https://befui.vercel.app/r/widget-board.md): A dashboard people arrange themselves: drag cards to a new place
-- [work-screen](https://befui.vercel.app/r/work-screen.md): The frame behind the daily work dashboards: a few figures
+- [work-screen](https://befui.vercel.app/r/work-screen.md): A frame for the first screen of a working day: a few figures
 
 ### Navigation
 - [bottom-nav](https://befui.vercel.app/r/bottom-nav.md): Mobile tab bar with icons, labels, an active pill and count badges
@@ -456,40 +456,20 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tilt-card](https://befui.vercel.app/r/tilt-card.md): 3D card that tilts toward the cursor with a moving sheen
 - [typewriter](https://befui.vercel.app/r/typewriter.md): Types, holds and deletes phrases in a loop
 
-## Dashboards (45)
+## Dashboards (19)
 
 Whole work screens, each built around one job.
 
-### Daily work
-- [block:accounts-overview](https://befui.vercel.app/r/block-accounts-overview.md): The first screen for whoever keeps the books
-- [block:hr-overview](https://befui.vercel.app/r/block-hr-overview.md): The first screen for whoever looks after people
-- [block:orders-overview](https://befui.vercel.app/r/block-orders-overview.md): The first screen for whoever sends and buys
-- [block:owner-overview](https://befui.vercel.app/r/block-owner-overview.md): The first screen of an ERP
-- [block:sales-overview](https://befui.vercel.app/r/block-sales-overview.md): The first screen for whoever sells
-- [block:store-day](https://befui.vercel.app/r/block-store-day.md): The day of a chain of shops on one clock
-
 ### Sales
 - [block:analytics-dashboard](https://befui.vercel.app/r/block-analytics-dashboard.md): The sales of a business on a board you arrange yourself: drag cards
-- [block:box-office](https://befui.vercel.app/r/block-box-office.md): One performance seen as its seats
-- [block:campaign-performance](https://befui.vercel.app/r/block-campaign-performance.md): Campaign overview: owner profile, goal tiles with gradient fills
 - [block:crm-desk](https://befui.vercel.app/r/block-crm-desk.md): A sales dashboard with a floating sidebar: totals, revenue
-- [block:deal-radar](https://befui.vercel.app/r/block-deal-radar.md): Open deals circle today: the closer to the middle
-- [block:ecommerce-dashboard](https://befui.vercel.app/r/block-ecommerce-dashboard.md): Marketing-style dashboard: KPI tiles, a best-seller tile
-- [block:lead-pipeline](https://befui.vercel.app/r/block-lead-pipeline.md): CRM inbox: a searchable deal list
 - [block:revenue-studio](https://befui.vercel.app/r/block-revenue-studio.md): The sales funnel as five very large hatched bars
-- [block:sales-dashboard](https://befui.vercel.app/r/block-sales-dashboard.md): Revenue-first sales report: one large total with change chips
 
 ### Operations
-- [block:bus-depot](https://befui.vercel.app/r/block-bus-depot.md): A night in an electric bus depot
-- [block:control-tower](https://befui.vercel.app/r/block-control-tower.md): A logistics view where the map is the whole screen
-- [block:incident-room](https://befui.vercel.app/r/block-incident-room.md): An outage you can play back
+- [block:box-office](https://befui.vercel.app/r/block-box-office.md): One performance seen as its seats
 - [block:kitchen-pass](https://befui.vercel.app/r/block-kitchen-pass.md): A restaurant kitchen screen
-- [block:order-trail](https://befui.vercel.app/r/block-order-trail.md): One sales order as papers floating on a canvas: deliveries
-- [block:tower-section](https://befui.vercel.app/r/block-tower-section.md): An office tower cut open
-- [block:train-loader](https://befui.vercel.app/r/block-train-loader.md): A freight train from the side, to scale
-- [block:turbine-check](https://befui.vercel.app/r/block-turbine-check.md): A wind turbine cut open
-- [block:ward-board](https://befui.vercel.app/r/block-ward-board.md): A hospital ward as its floor plan
-- [block:warehouse-floor](https://befui.vercel.app/r/block-warehouse-floor.md): Stock as a 3D floor of racks that fills the screen
+- [block:property-desk](https://befui.vercel.app/r/block-property-desk.md): A property investor dashboard with a floating sidebar: portfolio value
+- [block:trading-desk](https://befui.vercel.app/r/block-trading-desk.md): A dense market terminal with a scrolling tape
 
 ### App layouts
 - [block:cash-ahead](https://befui.vercel.app/r/block-cash-ahead.md): No sidebar: the top of the page is the bank balance from edge to edge
@@ -497,22 +477,12 @@ Whole work screens, each built around one job.
 - [block:sales-home](https://befui.vercel.app/r/block-sales-home.md): A page cut out of a dark frame
 
 ### Home and health
-- [block:energy-day](https://befui.vercel.app/r/block-energy-day.md): A solar home drawn as a 24-hour clock
 - [block:home-desk](https://befui.vercel.app/r/block-home-desk.md): A smart home dashboard with a floating sidebar: devices by room
 - [block:vitals-hub](https://befui.vercel.app/r/block-vitals-hub.md): A personal health hub with no sidebar: soft floating tiles
 - [block:wellbeing-desk](https://befui.vercel.app/r/block-wellbeing-desk.md): A health dashboard with a floating top menu: heart rate, water
 
-### Money
-- [block:finance-dashboard](https://befui.vercel.app/r/block-finance-dashboard.md): Money overview: a balance card
-- [block:invoice-deck](https://befui.vercel.app/r/block-invoice-deck.md): Unpaid invoices stand one behind the other, the latest payers in front
-- [block:ledger-ops](https://befui.vercel.app/r/block-ledger-ops.md): A dense finance screen with top navigation: metric strips
-- [block:property-desk](https://befui.vercel.app/r/block-property-desk.md): A property investor dashboard with a floating sidebar: portfolio value
-- [block:trading-desk](https://befui.vercel.app/r/block-trading-desk.md): A dense market terminal with a scrolling tape
-- [block:wealth-review](https://befui.vercel.app/r/block-wealth-review.md): Savings as one hundred dots, one for each percent
-
 ### Teams
 - [block:hrms-overview](https://befui.vercel.app/r/block-hrms-overview.md): People dashboard: a planned-absences timeline with weekends hatched
-- [block:people-wall](https://befui.vercel.app/r/block-people-wall.md): Leave requests on a wall of solid colour
 - [block:project-overview](https://befui.vercel.app/r/block-project-overview.md): Task management screen: a filled total tile
 - [block:reorg-planner](https://befui.vercel.app/r/block-reorg-planner.md): Try out a new company structure before you announce it
 - [block:studio-planner](https://befui.vercel.app/r/block-studio-planner.md): A resource planner where the timeline is the interface

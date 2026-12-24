@@ -7,7 +7,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/sa
 ## When to use it
 
 - App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain).
-- CRM (one seller, one day). Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+- CRM (start here: one seller, one day, deals by stage). Others for this job: `block:crm-desk` (totals, pipeline and people), `block:revenue-studio` (the funnel as the screen), `block:analytics-dashboard`.
 
 ## Add it
 

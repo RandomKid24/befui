@@ -43,23 +43,6 @@ export function forecast(bank: number, list: readonly Move[], today: string, day
   return { line, low: line.reduce((a, d) => (d.balance < a.balance ? d : a)) };
 }
 
-// Demo data: a furniture maker at the end of December. Swap it for your own books.
-const TODAY = '2026-12-24';
-const DEMO: Accounts = (() => {
-  const day = (n: number) => plus(TODAY, n);
-  const owed = [['Cedar Hotels', -48, -18, 312_000, 20], ['Orbit Labs', -30, 0, 1_190_000, 6], ['Harbour House', -52, -37, 186_000, 30], ['Lotus School', -22, 8, 640_000, 5], ['Mint Cafe', -12, 3, 99_000, 0], ['Summit Coworking', -16, 14, 890_000, 8], ['Peak Dental', -36, -6, 142_000, 12], ['Delta Gym', -9, 21, 265_000, 4], ['Fernway Homes', -5, 25, 1_120_000, 9], ['Mango Books', -70, -40, 78_000, 45], ['Kite Studio', -3, 27, 340_000, 2], ['Blue Door Rentals', -20, 10, 495_000, 11], ['Pearl Salon', -28, -13, 84_000, 9], ['Sage Clinic', -1, 29, 560_000, 6]] as const;
-  const bills = [['Timber Yard', 'Teak and ply', -2, 612_000], ['Foam Works', 'Foam and fabric', 1, 410_000], ['Metal Mart', 'Steel legs', 5, 372_800], ['City Power', 'Electricity', 6, 118_400], ['Swift Trucks', 'Deliveries, December', 9, 236_000], ['Slide Works', 'Drawer slides', 13, 185_500], ['Veneer House', 'Walnut veneer', 19, 266_000], ['City Media', 'Mall hoarding', 24, 240_000], ['Timber Yard', 'Teak and ply', 45, 320_000]] as const;
-  const months = [['2026-07', 612, 401], ['2026-08', 655, 480], ['2026-09', 580, 390], ['2026-10', 742, 455], ['2026-11', 690, 512], ['2026-12', 806, 468]] as const;
-  return {
-    bank: 2_860_000,
-    invoices: owed.map(([customer, on, due, amount, slow], i) => ({ id: `INV-${2790 + i}`, customer, day: day(on), due: day(due), amount, paid: i === 4 ? 40_000 : 0, slow })),
-    bills: bills.map(([supplier, what, due, amount], i) => ({ id: `B-${931 + i}`, supplier, what, due: day(due), amount, paid: 0 })),
-    regular: [{ id: 'SAL', what: 'Salaries', dayOfMonth: 31, amount: 1_480_000 }, { id: 'RENT', what: 'Rent, three branches', dayOfMonth: 5, amount: 385_000 }, { id: 'LOAN', what: 'Machine loan', dayOfMonth: 10, amount: 164_000 }],
-    gst: months.map(([month, a, b], i) => ({ month, charged: a * 1000, credit: b * 1000, due: `${plus(`${month}-01`, 31).slice(0, 8)}20`, filed: i < 5 })),
-    lines: [{ id: 'BNK-71', day: day(0), text: 'NEFT ORBIT LABS PVT LTD', amount: 1_190_000, fits: 'INV-2791' }, { id: 'BNK-70', day: day(-1), text: 'UPI 9822XXXX10', amount: 12_500 }, { id: 'BNK-69', day: day(-1), text: 'NEFT PEARL SALON', amount: 84_000, fits: 'INV-2802' }, { id: 'BNK-68', day: day(-2), text: 'BANK CHARGES DEC', amount: -1_770 }, { id: 'BNK-67', day: day(-3), text: 'ACH CITY POWER', amount: -118_400, fits: 'B-934' }, { id: 'BNK-66', day: day(-6), text: 'CHQ 004417', amount: -46_000 }],
-  };
-})();
-
 /** The bank balance for the next eight weeks. Below the safe line it turns red; the lowest day is named. */
 function Balance({ line, low, safe, weeks, picked, onPick }: { line: { day: string; balance: number }[]; low: { day: string; balance: number }; safe: number; weeks: { key: string; full: string; into: number; out: number; end: number }[]; picked?: string; onPick: (key?: string) => void }) {
   const id = React.useId();
@@ -102,7 +85,7 @@ function Balance({ line, low, safe, weeks, picked, onPick }: { line: { day: stri
  * The first screen for whoever keeps the books. Wants the bank balance, bills both ways, the regular payments, GST and unmatched bank lines, and works out the lowest day ahead.
  * `onAct` is called when a bill is paid, a customer reminded, a bank line matched or GST filed; give back new `accounts` when it is saved.
  */
-export default function AccountsOverview({ accounts = DEMO, today = TODAY, safe = 1_000_000, onAct }: { accounts?: Accounts; today?: string; /** The balance you do not want to go below. */ safe?: number; onAct?: (act: Act, id: string) => void }) {
+export default function AccountsOverview({ accounts, today, safe = 1_000_000, onAct }: { accounts: Accounts; today: string; /** The balance you do not want to go below. */ safe?: number; onAct?: (act: Act, id: string) => void }) {
   const [did, setDid] = React.useState<Record<string, Act>>({});
   React.useEffect(() => setDid((d) => Object.fromEntries(Object.entries(d).filter(([, a]) => a === 'remind'))), [accounts]); // new data shows the rest by itself
 

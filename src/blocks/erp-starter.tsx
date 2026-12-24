@@ -18,8 +18,8 @@ import { StockCount } from '@/components/ui/stock-count';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Toaster, toast } from '@/components/ui/toast';
 import { UserMenu } from '@/components/ui/user-menu';
-import AccountsOverview, { type Accounts } from '@/dashboards/accounts-overview';
-import OwnerOverview, { stockAdvice, type Approval, type Order } from '@/dashboards/owner-overview';
+import AccountsOverview, { type Accounts } from '@/blocks/erp-starter/accounts';
+import OwnerOverview, { stockAdvice, type Approval, type Order } from '@/blocks/erp-starter/overview';
 
 /* ---------- The data. Every screen reads this one object, so a payment on a bill shows on the overview and in the accounts too. ---------- */
 

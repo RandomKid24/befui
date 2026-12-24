@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.38.0",
+    "date": "2026-12-24",
+    "title": "Fewer dashboards, the better ones in front",
+    "entries": [
+      { "kind": "removed", "text": "26 dashboards: the six daily work screens (owner, sales, orders, accounts, HR and store day), deal radar, sales dashboard, ecommerce dashboard, campaign performance, lead pipeline, energy day, people wall, ledger ops, finance dashboard, wealth review, invoice deck, control tower, ward board, incident room, bus depot, tower section, turbine check, train loader, order trail and warehouse floor. A copy in your app keeps working. To still add one, take it from 1.37.0: `add block:store-day --from https://raw.githubusercontent.com/RandomKid24/befui/15e60df/public/r`." },
+      { "kind": "changed", "text": "Kitchen pass moved up: it opens the Operations group, right after the app layouts.", "slugs": ["block:kitchen-pass"] },
+      { "kind": "changed", "text": "ERP starter brings its overview and accounts pages in a folder of its own, `blocks/erp-starter`.", "slugs": ["block:erp-starter"] }
+    ]
+  },
+  {
     "version": "1.37.0",
     "date": "2026-12-24",
     "title": "Three app layouts, each with its own idea",
@@ -24,8 +34,8 @@
     "date": "2026-12-24",
     "title": "Adding to an app that has older files",
     "entries": [
-      { "kind": "fixed", "text": "Store day builds in an app that already has the work screen of 1.34.0. The work screen no longer exports `saveCsv`.", "slugs": ["block:store-day", "work-screen"] },
-      { "kind": "changed", "text": "`befui add` keeps the files you have, and now says when one of them is too old for what you added, with the command that shows the difference and the one that replaces it.", "slugs": [] }
+      { "kind": "fixed", "text": "Store day builds in an app that already has the work screen of 1.34.0. The work screen no longer exports `saveCsv`.", "slugs": ["work-screen"] },
+      { "kind": "changed", "text": "`befui add` keeps the files you have, and now says when one of them is too old for what you added, with the command that shows the difference and the one that replaces it." }
     ]
   },
   {
@@ -33,7 +43,7 @@
     "date": "2026-12-24",
     "title": "A shop's day on one clock",
     "entries": [
-      { "kind": "added", "text": "Store day, a dashboard for a chain of shops. Drag the clock back and every number on the page is the one of that hour. It says which shop needs one more person and who could stay, which item runs out and which shop can spare some, and ends on a till receipt to count, print and share.", "slugs": ["block:store-day"] },
+      { "kind": "added", "text": "Store day, a dashboard for a chain of shops. Drag the clock back and every number on the page is the one of that hour. It says which shop needs one more person and who could stay, which item runs out and which shop can spare some, and ends on a till receipt to count, print and share." },
       { "kind": "added", "text": "The work screen exports `saveCsv`: it downloads rows as a file that is safe to open in a spreadsheet.", "slugs": ["work-screen"] },
       { "kind": "changed", "text": "`plural` groups large numbers: 1,250 bills instead of 1250 bills.", "slugs": ["format"] }
     ]
@@ -44,16 +54,16 @@
     "title": "A working ERP to start from",
     "entries": [
       { "kind": "added", "text": "ERP starter: sign in, overview, bills, a bill, a new bill, stock and accounts, joined into one small working app. Add it with `befui add block:erp-starter`.", "slugs": ["block:erp-starter"] },
-      { "kind": "added", "text": "Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people.", "slugs": ["block:sales-overview", "block:orders-overview", "block:accounts-overview", "block:hr-overview"] },
+      { "kind": "added", "text": "Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people." },
       { "kind": "added", "text": "Work screen: the frame those screens share, with a title, figures that open their own rows, a main area and a side column.", "slugs": ["work-screen"] },
       { "kind": "added", "text": "Invoice entry with GST: CGST and SGST or IGST by state, a GSTIN check, discounts, round-off and the amount in words.", "slugs": ["invoice-entry", "amount-words"] },
       { "kind": "added", "text": "Journal entry that shows what is missing until both sides agree, stock count that lists what will change, and entry lines, the keyboard-first grid under all three.", "slugs": ["journal-entry", "stock-count", "entry-lines"] },
       { "kind": "added", "text": "Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes.", "slugs": ["barcode-scan"] },
       { "kind": "added", "text": "Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page.", "slugs": ["print-sheet"] },
       { "kind": "added", "text": "Data table columns can stay in place while the rest scrolls sideways, with `frozen`.", "slugs": ["data-table"] },
-      { "kind": "changed", "text": "Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds.", "slugs": ["block:warehouse-floor", "block:order-trail", "block:deal-radar", "block:revenue-studio", "block:people-wall", "block:invoice-deck"] },
-      { "kind": "changed", "text": "Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner.", "slugs": [] },
-      { "kind": "fixed", "text": "In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it.", "slugs": [] },
+      { "kind": "changed", "text": "Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds.", "slugs": ["block:revenue-studio"] },
+      { "kind": "changed", "text": "Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner." },
+      { "kind": "fixed", "text": "In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it." },
       { "kind": "fixed", "text": "Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines.", "slugs": ["badge"] },
       { "kind": "fixed", "text": "Two toast areas on one page no longer show each message twice, the search field passes `aria-label` on, and the date picker icon can be seen in dark mode.", "slugs": ["toast", "search-input"] }
     ]
@@ -63,12 +73,12 @@
     "date": "2026-12-24",
     "title": "Everything builds in a new app",
     "entries": [
-      { "kind": "fixed", "text": "All components and screens build in a new Vite app. Its default settings refuse unused code, and 77 leftovers in our files stopped `npm run build`.", "slugs": [] },
+      { "kind": "fixed", "text": "All components and screens build in a new Vite app. Its default settings refuse unused code, and 77 leftovers in our files stopped `npm run build`." },
       { "kind": "fixed", "text": "Toasts, the theme switch and the onboarding carousel no longer break a Next.js build, and neither do the dashboards that use them.", "slugs": ["toast", "theme-toggle", "onboarding-carousel"] },
-      { "kind": "changed", "text": "`befui init` finds `src/app/globals.css` in a Next.js app and writes the theme there with `--force`.", "slugs": [] },
-      { "kind": "changed", "text": "Getting started is four commands, for a new Vite app, a new Next.js app, or the app you have.", "slugs": [] },
-      { "kind": "changed", "text": "Pages are shorter on a phone, the HTML and Flutter lists have a search, and pictures of blocks and components are large enough to read.", "slugs": [] },
-      { "kind": "fixed", "text": "Every page has its own name in the browser tab, and a missing page no longer shows the contents of the page before.", "slugs": [] }
+      { "kind": "changed", "text": "`befui init` finds `src/app/globals.css` in a Next.js app and writes the theme there with `--force`." },
+      { "kind": "changed", "text": "Getting started is four commands, for a new Vite app, a new Next.js app, or the app you have." },
+      { "kind": "changed", "text": "Pages are shorter on a phone, the HTML and Flutter lists have a search, and pictures of blocks and components are large enough to read." },
+      { "kind": "fixed", "text": "Every page has its own name in the browser tab, and a missing page no longer shows the contents of the page before." }
     ]
   },
   {
@@ -76,7 +86,7 @@
     "date": "2026-12-24",
     "title": "A dashboard for daily work",
     "entries": [
-      { "kind": "added", "text": "Owner overview: the first screen of an ERP, without boxes. Pick a figure (sales, money received, unpaid bills, orders to send, low stock) and its chart, its rows and a plain sentence follow. A side column lists what needs a decision. It takes your own rows and calls you back for every action.", "slugs": ["block:owner-overview"] }
+      { "kind": "added", "text": "Owner overview: the first screen of an ERP, without boxes. Pick a figure (sales, money received, unpaid bills, orders to send, low stock) and its chart, its rows and a plain sentence follow. A side column lists what needs a decision. It takes your own rows and calls you back for every action." }
     ]
   },
   {
@@ -84,13 +94,13 @@
     "date": "2026-12-23",
     "title": "Six floating dashboards, a new home page, and pages AI tools can read",
     "entries": [
-      { "kind": "added", "text": "Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today.", "slugs": ["block:warehouse-floor", "block:order-trail", "block:deal-radar"] },
-      { "kind": "added", "text": "Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age.", "slugs": ["block:revenue-studio", "block:people-wall", "block:invoice-deck"] },
+      { "kind": "added", "text": "Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today." },
+      { "kind": "added", "text": "Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age.", "slugs": ["block:revenue-studio"] },
       { "kind": "added", "text": "Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it.", "slugs": ["floating-stage"] },
-      { "kind": "added", "text": "Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too.", "slugs": [] },
-      { "kind": "added", "text": "Props tables on every React component page, read from the component's own types.", "slugs": [] },
-      { "kind": "changed", "text": "New home page: screens first, with depth that follows the pointer and the scroll. It holds still if you ask your system for less motion.", "slugs": [] },
-      { "kind": "changed", "text": "Simpler docs: seven links in the header instead of eleven, one search, and component pages in one scroll with no tabs inside tabs. Blocks and dashboards use the full width and open on their own page.", "slugs": [] },
+      { "kind": "added", "text": "Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too." },
+      { "kind": "added", "text": "Props tables on every React component page, read from the component's own types." },
+      { "kind": "changed", "text": "New home page: screens first, with depth that follows the pointer and the scroll. It holds still if you ask your system for less motion." },
+      { "kind": "changed", "text": "Simpler docs: seven links in the header instead of eleven, one search, and component pages in one scroll with no tabs inside tabs. Blocks and dashboards use the full width and open on their own page." },
       { "kind": "changed", "text": "Number stepper takes a label, so screen readers say what the number is.", "slugs": ["number-stepper"] }
     ]
   },
@@ -128,18 +138,12 @@
         "kind": "added",
         "text": "Six dashboards where the thing itself is the screen: a wind turbine cut open, a freight train to scale, an office tower in section, power flowing to a depot of buses, a theatre’s seats, and savings as one hundred dots.",
         "slugs": [
-          "block:turbine-check",
-          "block:train-loader",
-          "block:tower-section",
-          "block:bus-depot",
-          "block:box-office",
-          "block:wealth-review"
+          "block:box-office"
         ]
       },
       {
         "kind": "changed",
-        "text": "Every dashboard can now be added with one command, like a block. Components, blocks and dashboards each have their own page, and every group of components has one too.",
-        "slugs": []
+        "text": "Every dashboard can now be added with one command, like a block. Components, blocks and dashboards each have their own page, and every group of components has one too."
       },
       {
         "kind": "changed",
@@ -178,8 +182,7 @@
       },
       {
         "kind": "added",
-        "text": "Five dashboards, each with its own way of working: Reorg planner (drag teams and see what changes), Kitchen pass (paper orders on a rail), Energy day (a 24-hour clock you turn), Incident room (play an outage back) and Ward board (a hospital floor plan).",
-        "slugs": []
+        "text": "Five dashboards, each with its own way of working: Reorg planner (drag teams and see what changes), Kitchen pass (paper orders on a rail), Energy day (a 24-hour clock you turn), Incident room (play an outage back) and Ward board (a hospital floor plan)."
       }
     ]
   },
@@ -197,8 +200,7 @@
       },
       {
         "kind": "added",
-        "text": "HTML: 45 more components have a ready HTML example, so every component except Motion hooks (hooks only) now has one.",
-        "slugs": []
+        "text": "HTML: 45 more components have a ready HTML example, so every component except Motion hooks (hooks only) now has one."
       },
       {
         "kind": "changed",
@@ -209,18 +211,15 @@
       },
       {
         "kind": "changed",
-        "text": "Flutter: widgets that animate without end (spinner, loaders, skeleton, shimmer, thinking, voice wave, marquee, status dot, streaming text) no longer make the rest of the screen redraw on every frame.",
-        "slugs": []
+        "text": "Flutter: widgets that animate without end (spinner, loaders, skeleton, shimmer, thinking, voice wave, marquee, status dot, streaming text) no longer make the rest of the screen redraw on every frame."
       },
       {
         "kind": "changed",
-        "text": "Home page: families are a list with their components running beside it, and a new section shows one component as React, HTML and Flutter.",
-        "slugs": []
+        "text": "Home page: families are a list with their components running beside it, and a new section shows one component as React, HTML and Flutter."
       },
       {
         "kind": "fixed",
-        "text": "Flutter: the skeleton stands still, and stops using power, when the phone asks for less motion.",
-        "slugs": []
+        "text": "Flutter: the skeleton stands still, and stops using power, when the phone asks for less motion."
       },
       {
         "kind": "fixed",
@@ -252,13 +251,11 @@
     "entries": [
       {
         "kind": "added",
-        "text": "Fonts page in the navbar: the two families befui uses (Onest, JetBrains Mono), which one goes where, the size scale, numbers, and how to load them.",
-        "slugs": []
+        "text": "Fonts page in the navbar: the two families befui uses (Onest, JetBrains Mono), which one goes where, the size scale, numbers, and how to load them."
       },
       {
         "kind": "changed",
-        "text": "Design rules now say which fonts befui uses and where: Onest for all UI text and numbers, JetBrains Mono for code, keys and paths only, how to load them, and which size scale to follow. Also in llms.txt, design.md and the MCP design rules.",
-        "slugs": []
+        "text": "Design rules now say which fonts befui uses and where: Onest for all UI text and numbers, JetBrains Mono for code, keys and paths only, how to load them, and which size scale to follow. Also in llms.txt, design.md and the MCP design rules."
       }
     ]
   },
@@ -1055,10 +1052,7 @@
         "kind": "fixed",
         "text": "Next.js: blocks that pass a function to a chart (finance, analytics, ecommerce and sales dashboards) now start with 'use client'. The check now flags any component that passes a function as a prop.",
         "slugs": [
-          "block:finance-dashboard",
-          "block:analytics-dashboard",
-          "block:ecommerce-dashboard",
-          "block:sales-dashboard"
+          "block:analytics-dashboard"
         ]
       },
       {
@@ -1099,8 +1093,7 @@
         "text": "Marketing and finance pages: a team page, a contact page (form with validation beside an FAQ) and a finance dashboard (balances, cash flow, spending by category, transactions).",
         "slugs": [
           "block:team-page",
-          "block:contact-page",
-          "block:finance-dashboard"
+          "block:contact-page"
         ]
       },
       {
@@ -1121,7 +1114,6 @@
         "text": "Blocks are now checked for accessibility in the test suite. That found and fixed unnamed progress bars in billing, campaign performance, leave approvals and project overview, and an empty table header in employee directory.",
         "slugs": [
           "block:billing-page",
-          "block:campaign-performance",
           "block:leave-approvals",
           "block:project-overview",
           "block:employee-directory"
@@ -1365,7 +1357,6 @@
         "text": "New blocks for common pages: analytics dashboard, ecommerce dashboard, project overview, user management, profile, billing, API keys, invoice, checkout, landing page, inbox, top-nav layout and a 404 page.",
         "slugs": [
           "block:analytics-dashboard",
-          "block:ecommerce-dashboard",
           "block:project-overview",
           "block:user-management",
           "block:profile-page",
@@ -1765,10 +1756,7 @@
       },
       {
         "kind": "added",
-        "text": "Sales dashboard block: KPI cards, revenue line chart, funnel and top deals.",
-        "slugs": [
-          "block:sales-dashboard"
-        ]
+        "text": "Sales dashboard block: KPI cards, revenue line chart, funnel and top deals."
       },
       {
         "kind": "added",
@@ -1900,7 +1888,6 @@
           "block:admin-shell",
           "block:employee-directory",
           "block:leave-approvals",
-          "block:lead-pipeline",
           "block:sign-in"
         ]
       }

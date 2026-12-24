@@ -1,7 +1,7 @@
 // Builds public/r/*.json: one self-contained file per component and block, plus index.json.
 // The CLI (bin/befui.mjs) reads these. Dependencies come from each file's real imports.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { exampleFiles, published, registryText, screenFiles, uiFiles } from './source.mjs';
+import { exampleFiles, published, registryText, screenFiles, screenParts, uiFiles } from './source.mjs';
 import { RAW, jobsOf, readApi, writeAiDocs } from './ai-docs.mjs';
 import { hasDirective, needsClient } from './use-client.mjs';
 
@@ -62,7 +62,8 @@ for (const [kind, sources, prefix] of [['ui', uiFiles(), ''], ['blocks', screenF
     const text = readFileSync(file, 'utf8');
     const content = kind === 'ui' ? published(text) : text.replaceAll("'@/dashboards/", "'@/blocks/"); // in an app every screen lands in blocks/
     const meta = info[`${kind}/${slug}`] ?? { name: slug, group: kind, description: '' };
-    const a = analyse(content);
+    const parts = kind === 'ui' ? [] : screenParts(slug).map((f) => ({ path: f.slice(4), content: readFileSync(f, 'utf8') }));
+    const a = analyse([content, ...parts.map((p) => p.content)].join('\n'));
     const entry = {
       name: `${prefix}${slug}`,
       title: meta.name,
@@ -70,7 +71,7 @@ for (const [kind, sources, prefix] of [['ui', uiFiles(), ''], ['blocks', screenF
       description: meta.description,
       deps: a.deps,
       requires: a.requires,
-      files: [{ path: `${kind === 'ui' ? 'components/ui' : 'blocks'}/${slug}.tsx`, content }],
+      files: [{ path: `${kind === 'ui' ? 'components/ui' : 'blocks'}/${slug}.tsx`, content }, ...parts],
     };
     const exportsList = [...content.matchAll(/^export (?:async )?(?:function|const|class) (\w+)/gm)].map((m) => m[1]);
     let example = '';

@@ -2,11 +2,11 @@
 
 > A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator.
 
-A whole screen, Money. See it work: https://befui.vercel.app/dashboards/property-desk
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/property-desk
 
 ## When to use it
 
-- Money and accounts. Others for this job: `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`.
+- Money and accounts. Others for this job: `block:trading-desk`, `block:cash-ahead` (start here: the bank balance ahead, and which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`.
 
 ## Add it
 

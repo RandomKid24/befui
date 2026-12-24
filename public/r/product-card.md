@@ -7,6 +7,7 @@ Group: Commerce. See it work: https://befui.vercel.app/components/product-card
 ## When to use it
 
 - Shop and payment. Others for this job: `order-summary`, `order-tracker`, `credit-card`, `pricing-card`, `pricing-comparison`.
+- Shop. Others for this job: `block:analytics-dashboard` (start here: sales, customers, products), `block:checkout-page`, `block:invoice-page`.
 
 ## Add it
 

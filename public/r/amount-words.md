@@ -6,7 +6,7 @@ Group: Display. See it work: https://befui.vercel.app/components/amount-words
 
 ## When to use it
 
-- Money and accounts. Others for this job: `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`.
+- Money and accounts. Others for this job: `entry-lines` (typing any list of lines), `print-sheet`, `block:property-desk`, `block:trading-desk`, `block:cash-ahead` (start here: the bank balance ahead, and which payment can wait).
 
 ## Add it
 

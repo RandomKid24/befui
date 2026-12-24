@@ -6,7 +6,7 @@ A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/kit
 
 ## When to use it
 
-- Live operations. Others for this job: `block:ward-board` (beds on a plan), `block:bus-depot`, `block:tower-section`, `block:turbine-check`, `block:incident-room` (an outage played back).
+- Live operations (orders on a rail with a clock).
 
 ## Add it
 

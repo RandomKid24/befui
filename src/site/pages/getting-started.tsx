@@ -136,7 +136,7 @@ export function GettingStarted() {
         <Command>{`${CLI} add button`}</Command>
         <CodeBlock title="page.tsx" code={USE} />
         <p>Or start from a finished screen:</p>
-        <Command>{`${CLI} add block:owner-overview`}</Command>
+        <Command>{`${CLI} add block:office-desk`}</Command>
         <p>Components go to <code className={code}>src/components/ui</code>, screens to <code className={code}>src/blocks</code>, with everything they need.</p>
       </Step>
 

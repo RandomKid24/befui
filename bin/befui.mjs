@@ -297,7 +297,7 @@ async function mcp() {
           const page = await read(`${name.replace(':', '-')}.md`);
           if (!source) return text(page);
           const c = await load(name);
-          return text(`${page}\n## Source (${c.files[0].path})\n\n\`\`\`tsx\n${c.files[0].content}\n\`\`\`\n`);
+          return text(`${page}${c.files.map((f) => `\n## Source (${f.path})\n\n\`\`\`tsx\n${f.content}\n\`\`\`\n`).join('')}`);
         }
         const c = await load(name);
         if (format === 'flutter') {

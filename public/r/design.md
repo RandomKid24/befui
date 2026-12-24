@@ -39,7 +39,7 @@ Do not use one
 - When the screen is mostly used on a phone.
 - When the picture is only decoration. If removing it loses no information, remove it.
 
-Study these before writing one: `block:warehouse-floor` (racks as a floor), `block:order-trail` (papers joined by lines), `block:deal-radar` (distance is time), `block:control-tower` (a map), `block:ward-board` (a floor plan), `block:box-office` (a seat plan).
+Study these before writing one: `block:kitchen-pass` (orders on a rail), `block:cash-ahead` (the balance as the page), `block:office-desk` (records side by side), `block:revenue-studio` (the funnel is the screen), `block:box-office` (a seat plan).
 
 ## Fonts (what befui uses, and where)
 

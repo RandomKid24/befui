@@ -2,11 +2,11 @@
 
 > A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards.
 
-A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-desk
+A whole screen, Operations. See it work: https://befui.vercel.app/dashboards/trading-desk
 
 ## When to use it
 
-- Money and accounts. Others for this job: `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`.
+- Money and accounts. Others for this job: `block:cash-ahead` (start here: the bank balance ahead, and which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
 
 ## Add it
 

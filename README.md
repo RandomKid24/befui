@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-337 copy-paste React components, 389 hand-drawn icons and 76 full-page blocks.<br/>
+337 copy-paste React components, 389 hand-drawn icons and 50 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -57,30 +57,30 @@ That is it. `init` also reminds you of the two config lines to add: the `@` impo
 
 ## A look around
 
-### A dashboard for daily work
+### App layouts, each with its own sidebar, top bar and main screen
 
-<a href="https://befui.vercel.app/dashboards/owner-overview"><img src="public/thumbs/block-owner-overview-light.webp" alt="Owner overview dashboard: five figures, a chart, a table and a list of decisions" width="900"/></a>
+<a href="https://befui.vercel.app/dashboards/office-desk"><img src="public/thumbs/block-office-desk-light.webp" alt="Office desk dashboard: orders and customers open as tabs, two of them side by side" width="900"/></a>
 
-The first screen of an ERP, fed by your own rows: `npx github:RandomKid24/befui add block:owner-overview`.
+Orders, bills, stock and customers in tabs, fed by your own rows: `npx github:RandomKid24/befui add block:office-desk`.
 
 ### Dashboards that take the shape of the job
 
 <table>
 <tr>
-<td width="50%"><a href="https://befui.vercel.app/dashboards/warehouse-floor"><img src="public/thumbs/block-warehouse-floor-light.webp" alt="Warehouse floor dashboard"/></a><br/><b>Warehouse floor</b>: stock as a 3D floor of racks</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/sales-home"><img src="public/thumbs/block-sales-home-light.webp" alt="Sales home dashboard"/></a><br/><b>Sales home</b>: a seller’s day, on a page cut out of its frame</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/cash-ahead"><img src="public/thumbs/block-cash-ahead-light.webp" alt="Cash ahead dashboard"/></a><br/><b>Cash ahead</b>: the bank balance ahead, and which payment can wait</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/kitchen-pass"><img src="public/thumbs/block-kitchen-pass-light.webp" alt="Kitchen pass dashboard"/></a><br/><b>Kitchen pass</b>: paper orders on a rail with a running clock</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/analytics-dashboard"><img src="public/thumbs/block-analytics-dashboard-light.webp" alt="Analytics dashboard dashboard"/></a><br/><b>Analytics dashboard</b>: a board you arrange yourself</td>
+</tr>
+<tr>
 <td width="50%"><a href="https://befui.vercel.app/dashboards/revenue-studio"><img src="public/thumbs/block-revenue-studio-light.webp" alt="Revenue studio dashboard"/></a><br/><b>Revenue studio</b>: a sales funnel you can ask what if</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://befui.vercel.app/dashboards/people-wall"><img src="public/thumbs/block-people-wall-light.webp" alt="People wall dashboard"/></a><br/><b>People wall</b>: leave requests and who would be missing</td>
-<td width="50%"><a href="https://befui.vercel.app/dashboards/invoice-deck"><img src="public/thumbs/block-invoice-deck-light.webp" alt="Invoice deck dashboard"/></a><br/><b>Invoice deck</b>: unpaid invoices in line by age</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://befui.vercel.app/dashboards/deal-radar"><img src="public/thumbs/block-deal-radar-light.webp" alt="Deal radar dashboard"/></a><br/><b>Deal radar</b>: deals around today, near means soon</td>
-<td width="50%"><a href="https://befui.vercel.app/dashboards/order-trail"><img src="public/thumbs/block-order-trail-light.webp" alt="Order trail dashboard"/></a><br/><b>Order trail</b>: one order, its deliveries, bills and payments</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/box-office"><img src="public/thumbs/block-box-office-light.webp" alt="Box office dashboard"/></a><br/><b>Box office</b>: one performance seen as its seats</td>
 </tr>
 </table>
 
-Add one with `npx github:RandomKid24/befui add block:warehouse-floor`. [See them all](https://befui.vercel.app/dashboards).
+Add one with `npx github:RandomKid24/befui add block:kitchen-pass`. [See them all](https://befui.vercel.app/dashboards).
 
 ### Components, each on one page: preview, code, install, props, source
 
@@ -325,7 +325,6 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 ### New in 1.6.0: page blocks
 
 <img src="docs/images/block-analytics-dashboard.png" alt="Analytics dashboard block with animated charts" width="900"/>
-<img src="docs/images/block-ecommerce-dashboard.png" alt="Ecommerce dashboard block" width="900"/>
 <img src="docs/images/block-landing-page.png" alt="Landing page block" width="900"/>
 <img src="docs/images/block-checkout-page.png" alt="Checkout page block" width="900"/>
 <img src="docs/images/block-inbox.png" alt="Inbox block" width="900"/>
@@ -334,7 +333,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (76)
+### Blocks (50)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -371,50 +370,24 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:team-page` | Marketing | Heading, a grid of team members with roles and short bios, and a hiring call to action. |
 | `block:top-nav-layout` | App frames | App frame with a top navigation bar instead of a sidebar, with notifications, theme toggle and user menu. |
 | `block:user-management` | Account | Team members table with search, sort, role and status, row actions (suspend, remove) and an invite dialog with validation. |
-| `block:accounts-overview` | Daily work | The first screen for whoever keeps the books. The bank balance for the next eight weeks with its lowest day, worked out from bills, salaries, GST and how late each customer usually pays. Also bills to collect and pay, GST and bank lines to match. |
 | `block:analytics-dashboard` | Sales | The sales of a business on a board you arrange yourself: drag cards, pull them larger, remove them, and add more from a tray of live previews. Profit against the period before, who it comes from (press one and the whole board follows), the busiest day, customers who came back, best sellers with the days their stock lasts, and a field that answers questions from the same orders. |
-| `block:box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
-| `block:bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
-| `block:campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
+| `block:box-office` | Operations | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `block:cash-ahead` | App layouts | No sidebar: the top of the page is the bank balance from edge to edge, with the bar floating in it, and the figure moves into the bar when you scroll. Slide along the line to any day of the next six weeks. If money runs short, it names the payment that can wait, and the line moves at once. |
-| `block:control-tower` | Operations | A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. |
 | `block:crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
-| `block:deal-radar` | Sales | Open deals circle today: the closer to the middle, the sooner they close, the bigger, the more they are worth. Drag one in or out to change its date, and warm up the ones nobody has called. |
-| `block:ecommerce-dashboard` | Sales | Marketing-style dashboard: KPI tiles, a best-seller tile, sales overview as stacked monthly bars you can pick, a channel donut that follows the pick, recent orders and top products. |
-| `block:energy-day` | Home and health | A solar home drawn as a 24-hour clock. Turn the hand to read any half hour by source, move appliances to other times, and the cost, the battery and the clock are worked out again. |
-| `block:finance-dashboard` | Money | Money overview: a balance card, income against spending bars with a 6 or 12 month switch, recent activity, a working quick transfer, a tip tile that moves money to a goal and savings goals. |
 | `block:home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
-| `block:hr-overview` | Daily work | The first screen for whoever looks after people. Two weeks of who is away, with how many are left each day, and for every leave request how thin the team would get. Also late days, papers that end and open roles. |
 | `block:hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
-| `block:incident-room` | Operations | An outage you can play back. One time cursor drives the service map, a strip of errors for each service and the log, so you see what broke first; roll it back and watch the services recover. |
-| `block:invoice-deck` | Money | Unpaid invoices stand one behind the other, the latest payers in front. Pull one forward, remind them or note the date they promised, and see at once whether the money is there on salary day. |
 | `block:kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
-| `block:lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
-| `block:ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
 | `block:office-desk` | App layouts | Orders, bills, stock and customers open as tabs, and two of them stand side by side. See an order wait for an item, open the item beside it, receive the goods, and watch the order turn ready. The first page shows two weeks of money due above the days and orders to send below them. |
-| `block:order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
-| `block:orders-overview` | Daily work | The first screen for whoever sends and buys. It draws the next four weeks of each item: how long it lasts, when new stock is here and the days without it. Also orders to send, deliveries coming in, sent on time and stock that is not moving. |
-| `block:owner-overview` | Daily work | The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows. |
-| `block:people-wall` | Teams | Leave requests on a wall of solid colour. Pick one and every team shows who would be missing, day by day; if a team falls short, it finds the next dates that work and offers those instead. |
 | `block:project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
-| `block:property-desk` | Money | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
+| `block:property-desk` | Operations | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
 | `block:reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
 | `block:revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
-| `block:sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
 | `block:sales-home` | App layouts | A page cut out of a dark frame: the menu item you are on flows into the page, and the corners of the cards make room for their buttons. Inside is the day of somebody who sells: what is won this month, calls and visits to tick off, and open deals by stage. Press a stage and the list follows; move a deal on and every figure moves with it. |
-| `block:sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
-| `block:store-day` | Daily work | The day of a chain of shops on one clock. Drag it back and every number is the one of that hour. The headline is the filter, shifts are pulled longer when the counter is short, shelves show when they run empty and which shop can help, and the day ends on a till receipt you count, print and share. |
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |
 | `block:task-desk` | Teams | A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off. |
 | `block:team-pulse` | Teams | Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed. |
-| `block:tower-section` | Operations | An office tower cut open. Move the hour to see people come and go, find floors that are lit for nobody, and set the light and cooling timers to match. |
-| `block:trading-desk` | Money | A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards. |
-| `block:train-loader` | Operations | A freight train from the side, to scale. Pick a box and the wagons show where it may stand, or the rule that stops it: weight, sockets for cold boxes, distance between dangerous goods. |
-| `block:turbine-check` | Operations | A wind turbine cut open. Pick a part to read it, then drag the repair over five days of wind: it says when nobody may climb, and what waiting costs in lost power. |
+| `block:trading-desk` | Operations | A dense market terminal with a scrolling tape, a watchlist that drives a candlestick chart, an order book, a buy and sell ticket and open positions. Square corners, monospace figures, no cards. |
 | `block:vitals-hub` | Home and health | A personal health hub with no sidebar: soft floating tiles, activity rings you can pick, sleep and water you can edit, and a dock that switches Today, Week and Month. |
-| `block:ward-board` | Operations | A hospital ward as its floor plan. Pick someone who is waiting and the beds that suit them light up, discharge and clean beds, and see if there will be room tonight. |
-| `block:warehouse-floor` | Operations | Stock as a 3D floor of racks that fills the screen, with panels floating over it. Colour the racks by days left, money tied up or what is not moving, and build an order that fits each rack. |
-| `block:wealth-review` | Money | Savings as one hundred dots, one for each percent. Dots that drifted wear the colour of where they belong, and the trades that fix it are worked out in whole units, with the tax. |
 | `block:wellbeing-desk` | Home and health | A health dashboard with a floating top menu: heart rate, water, medicines, weekly steps and a 30-day habit. |
 <!-- blocks:end -->
 

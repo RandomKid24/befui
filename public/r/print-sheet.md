@@ -6,7 +6,7 @@ Group: Reports. See it work: https://befui.vercel.app/components/print-sheet
 
 ## When to use it
 
-- Money and accounts. Others for this job: `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`, `block:trading-desk`.
+- Money and accounts. Others for this job: `block:property-desk`, `block:trading-desk`, `block:cash-ahead` (start here: the bank balance ahead, and which payment can wait), `invoice-entry` (GST bill), `journal-entry`.
 
 ## Add it
 

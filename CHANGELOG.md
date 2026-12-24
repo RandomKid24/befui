@@ -5,6 +5,19 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.38.0 - 2026-12-24
+
+Fewer dashboards, the better ones in front
+
+- **Removed:** 26 dashboards: the six daily work screens (owner, sales, orders, accounts, HR and store day), deal radar, sales dashboard, ecommerce dashboard, campaign performance, lead pipeline, energy day, people wall, ledger ops, finance dashboard, wealth review, invoice deck, control tower, ward board, incident room, bus depot, tower section, turbine check, train loader, order trail and warehouse floor. A copy in your app keeps working. To still add one, take it from 1.37.0: `add block:store-day --from https://raw.githubusercontent.com/RandomKid24/befui/15e60df/public/r`.
+- **Changed:** Kitchen pass moved up: it opens the Operations group, right after the app layouts. (Kitchen pass)
+- **Changed:** ERP starter brings its overview and accounts pages in a folder of its own, `blocks/erp-starter`. (ERP starter)
+
+```bash
+npx github:RandomKid24/befui add block:kitchen-pass block:erp-starter --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.37.0 - 2026-12-24
 
 Three app layouts, each with its own idea
@@ -35,11 +48,11 @@ npx github:RandomKid24/befui update
 
 Adding to an app that has older files
 
-- **Fixed:** Store day builds in an app that already has the work screen of 1.34.0. The work screen no longer exports `saveCsv`. (Store day, Work screen)
+- **Fixed:** Store day builds in an app that already has the work screen of 1.34.0. The work screen no longer exports `saveCsv`. (Work screen)
 - **Changed:** `befui add` keeps the files you have, and now says when one of them is too old for what you added, with the command that shows the difference and the one that replaces it.
 
 ```bash
-npx github:RandomKid24/befui add block:store-day work-screen --force
+npx github:RandomKid24/befui add work-screen --force
 npx github:RandomKid24/befui update
 ```
 
@@ -47,12 +60,12 @@ npx github:RandomKid24/befui update
 
 A shop's day on one clock
 
-- **Added:** Store day, a dashboard for a chain of shops. Drag the clock back and every number on the page is the one of that hour. It says which shop needs one more person and who could stay, which item runs out and which shop can spare some, and ends on a till receipt to count, print and share. (Store day)
+- **Added:** Store day, a dashboard for a chain of shops. Drag the clock back and every number on the page is the one of that hour. It says which shop needs one more person and who could stay, which item runs out and which shop can spare some, and ends on a till receipt to count, print and share.
 - **Added:** The work screen exports `saveCsv`: it downloads rows as a file that is safe to open in a spreadsheet. (Work screen)
 - **Changed:** `plural` groups large numbers: 1,250 bills instead of 1250 bills. (Format helpers)
 
 ```bash
-npx github:RandomKid24/befui add block:store-day work-screen format --force
+npx github:RandomKid24/befui add work-screen format --force
 npx github:RandomKid24/befui update
 ```
 
@@ -61,21 +74,21 @@ npx github:RandomKid24/befui update
 A working ERP to start from
 
 - **Added:** ERP starter: sign in, overview, bills, a bill, a new bill, stock and accounts, joined into one small working app. Add it with `befui add block:erp-starter`. (ERP starter)
-- **Added:** Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people. (Sales and CRM, Orders and stock, Accounts, HR)
+- **Added:** Four screens for daily work in the calm style of the owner overview: sales, orders and stock, accounts, and people.
 - **Added:** Work screen: the frame those screens share, with a title, figures that open their own rows, a main area and a side column. (Work screen)
 - **Added:** Invoice entry with GST: CGST and SGST or IGST by state, a GSTIN check, discounts, round-off and the amount in words. (GST invoice entry, Amount in words)
 - **Added:** Journal entry that shows what is missing until both sides agree, stock count that lists what will change, and entry lines, the keyboard-first grid under all three. (Journal entry, Stock count, Entry lines)
 - **Added:** Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes. (Barcode scan)
 - **Added:** Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page. (Print sheet)
 - **Added:** Data table columns can stay in place while the rest scrolls sideways, with `frozen`. (Data table)
-- **Changed:** Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds. (Warehouse floor, Order trail, Deal radar, Revenue studio, People wall, Invoice deck)
+- **Changed:** Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds. (Revenue studio)
 - **Changed:** Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner.
 - **Fixed:** In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it.
 - **Fixed:** Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines. (Badge)
 - **Fixed:** Two toast areas on one page no longer show each message twice, the search field passes `aria-label` on, and the date picker icon can be seen in dark mode. (Toast, Search input)
 
 ```bash
-npx github:RandomKid24/befui add block:erp-starter block:sales-overview block:orders-overview block:accounts-overview block:hr-overview work-screen invoice-entry amount-words journal-entry stock-count entry-lines barcode-scan print-sheet data-table block:warehouse-floor block:order-trail block:deal-radar block:revenue-studio block:people-wall block:invoice-deck badge toast search-input --force
+npx github:RandomKid24/befui add block:erp-starter work-screen invoice-entry amount-words journal-entry stock-count entry-lines barcode-scan print-sheet data-table block:revenue-studio badge toast search-input --force
 npx github:RandomKid24/befui update
 ```
 
@@ -99,19 +112,14 @@ npx github:RandomKid24/befui update
 
 A dashboard for daily work
 
-- **Added:** Owner overview: the first screen of an ERP, without boxes. Pick a figure (sales, money received, unpaid bills, orders to send, low stock) and its chart, its rows and a plain sentence follow. A side column lists what needs a decision. It takes your own rows and calls you back for every action. (Owner overview)
-
-```bash
-npx github:RandomKid24/befui add block:owner-overview --force
-npx github:RandomKid24/befui update
-```
+- **Added:** Owner overview: the first screen of an ERP, without boxes. Pick a figure (sales, money received, unpaid bills, orders to send, low stock) and its chart, its rows and a plain sentence follow. A side column lists what needs a decision. It takes your own rows and calls you back for every action.
 
 ## 1.31.0 - 2026-12-23
 
 Six floating dashboards, a new home page, and pages AI tools can read
 
-- **Added:** Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today. (Warehouse floor, Order trail, Deal radar)
-- **Added:** Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age. (Revenue studio, People wall, Invoice deck)
+- **Added:** Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today.
+- **Added:** Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age. (Revenue studio)
 - **Added:** Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it. (Floating stage)
 - **Added:** Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too.
 - **Added:** Props tables on every React component page, read from the component's own types.
@@ -120,7 +128,7 @@ Six floating dashboards, a new home page, and pages AI tools can read
 - **Changed:** Number stepper takes a label, so screen readers say what the number is. (Number stepper)
 
 ```bash
-npx github:RandomKid24/befui add block:warehouse-floor block:order-trail block:deal-radar block:revenue-studio block:people-wall block:invoice-deck floating-stage number-stepper --force
+npx github:RandomKid24/befui add block:revenue-studio floating-stage number-stepper --force
 npx github:RandomKid24/befui update
 ```
 
@@ -131,13 +139,13 @@ Seven components, six dashboards, and everything in its place
 - **Added:** Annotated figure: a drawing or photo with its parts named by labels that never overlap. Seat map: pick seats on a plan, with a finder for seats side by side. Both for React, HTML and Flutter. (Annotated figure, Seat map)
 - **Added:** Editable grid: type, copy, paste and undo as in a spreadsheet, and bad values are marked, never lost. CSV import: match columns to your fields and fix wrong rows in place. Both for React, HTML and Flutter. (Editable grid, CSV import)
 - **Added:** Shift roster: a week of shifts that checks rest time, leave and contract hours. Histogram range: a range filter that shows what it will hide. QR code: drawn without a library. All for React, HTML and Flutter. (Shift roster, Histogram range, QR code)
-- **Added:** Six dashboards where the thing itself is the screen: a wind turbine cut open, a freight train to scale, an office tower in section, power flowing to a depot of buses, a theatre’s seats, and savings as one hundred dots. (Turbine check, Train loader, Tower section, Bus depot, Box office, Wealth review)
+- **Added:** Six dashboards where the thing itself is the screen: a wind turbine cut open, a freight train to scale, an office tower in section, power flowing to a depot of buses, a theatre’s seats, and savings as one hundred dots. (Box office)
 - **Changed:** Every dashboard can now be added with one command, like a block. Components, blocks and dashboards each have their own page, and every group of components has one too.
 - **Changed:** HTML: a value that is a record, such as a roster, is now written back to the tag by itself. (Shift roster)
 - **Fixed:** Soft buttons are a little lighter behind the text, so the words reach the 4.5 to 1 contrast they should. (Button)
 
 ```bash
-npx github:RandomKid24/befui add annotated-figure seat-map editable-grid csv-import shift-roster histogram-range qr-code block:turbine-check block:train-loader block:tower-section block:bus-depot block:box-office block:wealth-review button --force
+npx github:RandomKid24/befui add annotated-figure seat-map editable-grid csv-import shift-roster histogram-range qr-code block:box-office button --force
 npx github:RandomKid24/befui update
 ```
 
@@ -447,13 +455,13 @@ npx github:RandomKid24/befui update
 
 Next.js fixes for four dashboards, safer remove, readable amber and orange
 
-- **Fixed:** Next.js: blocks that pass a function to a chart (finance, analytics, ecommerce and sales dashboards) now start with 'use client'. The check now flags any component that passes a function as a prop. (Finance dashboard, Analytics dashboard, Ecommerce dashboard, Sales dashboard)
+- **Fixed:** Next.js: blocks that pass a function to a chart (finance, analytics, ecommerce and sales dashboards) now start with 'use client'. The check now flags any component that passes a function as a prop. (Analytics dashboard)
 - **Fixed:** befui remove now looks at every source file under your folder (pages, libs, blocks), not just components, handles relative imports, and lets you remove two components that use each other in one command.
 - **Fixed:** Themes: amber and orange use a deeper primary so links and active states are readable on white (4.5:1), and the test now checks primary text on the page background for every theme.
 - **Fixed:** Chat app and calendar app no longer fail on plain http, where crypto.randomUUID does not exist. (Chat app, Calendar app)
 
 ```bash
-npx github:RandomKid24/befui add block:finance-dashboard block:analytics-dashboard block:ecommerce-dashboard block:sales-dashboard block:chat-app block:calendar-app --force
+npx github:RandomKid24/befui add block:analytics-dashboard block:chat-app block:calendar-app --force
 npx github:RandomKid24/befui update
 ```
 
@@ -462,13 +470,13 @@ npx github:RandomKid24/befui update
 Ten new page blocks and befui diff and remove
 
 - **Added:** Account and system pages: OTP verify (six-digit code with a resend countdown), onboarding wizard (four steps with validation), notifications page (All and Unread tabs) and a server error page (500 with a retry and an incident timeline). (OTP verify, Onboarding wizard, Notifications page, Server error page)
-- **Added:** Marketing and finance pages: a team page, a contact page (form with validation beside an FAQ) and a finance dashboard (balances, cash flow, spending by category, transactions). (Team page, Contact page, Finance dashboard)
+- **Added:** Marketing and finance pages: a team page, a contact page (form with validation beside an FAQ) and a finance dashboard (balances, cash flow, spending by category, transactions). (Team page, Contact page)
 - **Added:** App pages: a kanban board page (search, priority filter, task dialog, Alt and arrow keys to move cards), a chat app and a calendar app (add events in a dialog). (Kanban board page, Chat app, Calendar app)
 - **Added:** CLI: befui diff <name> shows how your copy of a component differs from the latest, and befui remove <name> deletes a component's files. Remove refuses while other files import it, unless you pass --force.
-- **Fixed:** Blocks are now checked for accessibility in the test suite. That found and fixed unnamed progress bars in billing, campaign performance, leave approvals and project overview, and an empty table header in employee directory. (Billing page, Campaign performance, Leave approvals, Project overview, Employee directory)
+- **Fixed:** Blocks are now checked for accessibility in the test suite. That found and fixed unnamed progress bars in billing, campaign performance, leave approvals and project overview, and an empty table header in employee directory. (Billing page, Leave approvals, Project overview, Employee directory)
 
 ```bash
-npx github:RandomKid24/befui add block:otp-verify block:onboarding-wizard block:notifications-page block:server-error-page block:team-page block:contact-page block:finance-dashboard block:kanban-board-page block:chat-app block:calendar-app block:billing-page block:campaign-performance block:leave-approvals block:project-overview block:employee-directory --force
+npx github:RandomKid24/befui add block:otp-verify block:onboarding-wizard block:notifications-page block:server-error-page block:team-page block:contact-page block:kanban-board-page block:chat-app block:calendar-app block:billing-page block:leave-approvals block:project-overview block:employee-directory --force
 npx github:RandomKid24/befui update
 ```
 
@@ -538,7 +546,7 @@ npx github:RandomKid24/befui update
 - **Added:** Flow and hierarchy charts: Sankey, chord, treemap, sunburst and streamgraph. Ribbons draw in, tiles spring, rings sweep. (Sankey chart, Chord chart, Treemap, Sunburst chart, Stream chart)
 - **Added:** Circular charts: radial bar, radial line, rose and waffle. The radar (pentagon) chart now grows out from the center too. (Radial bar chart, Radial line chart, Rose chart, Waffle chart, Radar chart)
 - **Added:** Distribution and live charts: box plot, ridgeline, matrix heatmap, punch card, Venn, candlestick, and a live streaming chart that slides as new values arrive. (Box plot chart, Ridgeline chart, Matrix heatmap, Candlestick chart, Live chart, Punch card chart, Venn chart)
-- **Added:** New blocks for common pages: analytics dashboard, ecommerce dashboard, project overview, user management, profile, billing, API keys, invoice, checkout, landing page, inbox, top-nav layout and a 404 page. (Analytics dashboard, Ecommerce dashboard, Project overview, User management, Profile page, Billing page, API keys page, Invoice page, Checkout page, Landing page, Inbox, Top-nav layout, Not found page)
+- **Added:** New blocks for common pages: analytics dashboard, ecommerce dashboard, project overview, user management, profile, billing, API keys, invoice, checkout, landing page, inbox, top-nav layout and a 404 page. (Analytics dashboard, Project overview, User management, Profile page, Billing page, API keys page, Invoice page, Checkout page, Landing page, Inbox, Top-nav layout, Not found page)
 - **Added:** Page building parts: theme toggle, user menu, settings layout, description list, bar list, comparison table, invoice and landing sections (hero, feature grid, stats, FAQ, CTA banner, footer). (Theme toggle, User menu, Settings layout, Description list, Bar list, Comparison table, Invoice, Landing sections)
 - **Added:** More building blocks: uptime bar for status pages, leaderboard with rank badges, rating breakdown for reviews, and a credit card preview that flips in 3D. (Uptime bar, Leaderboard, Rating breakdown, Credit card)
 - **Added:** More everyday parts: week strip for picking a day, order tracker for delivery progress, diff viewer for before and after text, and a day agenda time grid with overlapping events. (Week strip, Order tracker, Diff viewer, Day agenda)
@@ -548,7 +556,7 @@ npx github:RandomKid24/befui update
 - **Fixed:** Stat card: the delta line no longer wraps word by word and the sparkline no longer spills out of a narrow card; it drops below the number instead. Donut chart: the legend wraps under the ring in narrow cards. (Stat card, Charts)
 
 ```bash
-npx github:RandomKid24/befui add charts line-chart radar-chart area-chart treemap sankey-chart box-plot-chart chord-chart pie-chart half-donut-chart stacked-bar-chart histogram-chart lollipop-chart scatter-chart circle-pack-chart word-cloud slope-chart dumbbell-chart bullet-chart butterfly-chart bump-chart pareto-chart waterfall-chart forecast-chart marimekko-chart sunburst-chart stream-chart radial-bar-chart radial-line-chart rose-chart waffle-chart ridgeline-chart matrix-heatmap candlestick-chart live-chart punch-card-chart venn-chart block:analytics-dashboard block:ecommerce-dashboard block:project-overview block:user-management block:profile-page block:billing-page block:api-keys-page block:invoice-page block:checkout-page block:landing-page block:inbox block:top-nav-layout block:not-found-page theme-toggle user-menu settings-layout description-list bar-list comparison-table invoice landing-sections uptime-bar leaderboard rating-breakdown credit-card week-strip order-tracker diff-viewer day-agenda stat-card --force
+npx github:RandomKid24/befui add charts line-chart radar-chart area-chart treemap sankey-chart box-plot-chart chord-chart pie-chart half-donut-chart stacked-bar-chart histogram-chart lollipop-chart scatter-chart circle-pack-chart word-cloud slope-chart dumbbell-chart bullet-chart butterfly-chart bump-chart pareto-chart waterfall-chart forecast-chart marimekko-chart sunburst-chart stream-chart radial-bar-chart radial-line-chart rose-chart waffle-chart ridgeline-chart matrix-heatmap candlestick-chart live-chart punch-card-chart venn-chart block:analytics-dashboard block:project-overview block:user-management block:profile-page block:billing-page block:api-keys-page block:invoice-page block:checkout-page block:landing-page block:inbox block:top-nav-layout block:not-found-page theme-toggle user-menu settings-layout description-list bar-list comparison-table invoice landing-sections uptime-bar leaderboard rating-breakdown credit-card week-strip order-tracker diff-viewer day-agenda stat-card --force
 npx github:RandomKid24/befui update
 ```
 
@@ -633,13 +641,13 @@ Sixty new components, blocks and a smarter CLI
 - **Added:** Forms and settings: schema form (multi-step wizard), rich text editor, notification preferences, saved views. (Schema form, Rich text editor, Notification preferences, Saved views)
 - **Added:** Planning and flow: funnel chart, gantt chart, org chart, approval flow, onboarding checklist, tag manager. (Funnel chart, Gantt chart, Org chart, Approval flow, Onboarding checklist, Tag manager)
 - **Added:** Shortcuts dialog: press ? to open it. Also number formatting helpers. (Shortcuts dialog, Format helpers)
-- **Added:** Sales dashboard block: KPI cards, revenue line chart, funnel and top deals. (Sales dashboard)
+- **Added:** Sales dashboard block: KPI cards, revenue line chart, funnel and top deals.
 - **Added:** CLI: the update command adds missing animations to your index.css; befui add warns when one is missing. befui mcp runs an MCP server for AI tools.
 - **Changed:** Icons everywhere: every component now uses the built-in icon set. lucide-react is no longer installed by init.
 - **Changed:** Docs site: loads demos on demand (main bundle 1.4 MB down to 0.58 MB), and llms.txt is grouped by category with rules and a task map.
 
 ```bash
-npx github:RandomKid24/befui add changelog testimonial-card comment-thread code-block status-dot table-of-contents search-bar currency-input inline-edit filter-bar notification-center cookie-consent permission-matrix tooltip data-table table kanban activity-feed context-menu loader date-picker block:reports-table product-card coupon-input order-summary split-pane sortable-list navbar bottom-nav fab chat mention-input profile-card terminal error-state image-viewer line-chart radar-chart audit-log file-manager swipe-actions pull-to-refresh bottom-sheet datetime-picker image-upload avatar avatar-upload schema-form rich-text-editor notification-preferences saved-views funnel-chart gantt org-chart approval-flow onboarding-checklist tag-manager shortcuts-dialog format block:sales-dashboard --force
+npx github:RandomKid24/befui add changelog testimonial-card comment-thread code-block status-dot table-of-contents search-bar currency-input inline-edit filter-bar notification-center cookie-consent permission-matrix tooltip data-table table kanban activity-feed context-menu loader date-picker block:reports-table product-card coupon-input order-summary split-pane sortable-list navbar bottom-nav fab chat mention-input profile-card terminal error-state image-viewer line-chart radar-chart audit-log file-manager swipe-actions pull-to-refresh bottom-sheet datetime-picker image-upload avatar avatar-upload schema-form rich-text-editor notification-preferences saved-views funnel-chart gantt org-chart approval-flow onboarding-checklist tag-manager shortcuts-dialog format --force
 npx github:RandomKid24/befui update
 ```
 
@@ -664,9 +672,9 @@ First release
 - **Added:** Display and motion: accordion, spotlight card, border beam, marquee, carousel, compare, tilt card, shimmer text, typewriter, confetti, dock, collapsible, tree view. (Accordion, Spotlight card, Border beam, Marquee, Carousel, Image compare, Tilt card, Shimmer text, Typewriter, Confetti, Dock, Collapsible, Tree view)
 - **Added:** Data and layout: data table, gauge, progress ring, number ticker, stat card, charts, sidebar, app shell. (Data table, Gauge, Progress ring, Number ticker, Stat card, Charts, Sidebar, App shell)
 - **Added:** Feedback and overlays: banner, alert, toast, skeleton, dialog and sheet, alert dialog, dropdown menu, popover, tooltip, command palette. (Banner, Alert, Toast, Skeleton, Dialog and Sheet, Alert dialog, Dropdown menu, Popover, Tooltip, Command palette)
-- **Added:** Foundations: a built-in icon set, Storybook, the befui CLI (init, add, list), and HRMS and marketing blocks. (Admin shell, Employee directory, Leave approvals, Lead pipeline, Sign in)
+- **Added:** Foundations: a built-in icon set, Storybook, the befui CLI (init, add, list), and HRMS and marketing blocks. (Admin shell, Employee directory, Leave approvals, Sign in)
 
 ```bash
-npx github:RandomKid24/befui add button input label checkbox switch select combobox calendar segmented slider radio-group rating otp-input tag-input number-stepper chip color-picker accordion spotlight-card border-beam marquee carousel compare tilt-card shimmer-text typewriter confetti dock collapsible tree-view data-table gauge progress-ring number-ticker stat-card charts sidebar app-shell banner alert toast skeleton dialog alert-dialog dropdown-menu popover tooltip command block:admin-shell block:employee-directory block:leave-approvals block:lead-pipeline block:sign-in --force
+npx github:RandomKid24/befui add button input label checkbox switch select combobox calendar segmented slider radio-group rating otp-input tag-input number-stepper chip color-picker accordion spotlight-card border-beam marquee carousel compare tilt-card shimmer-text typewriter confetti dock collapsible tree-view data-table gauge progress-ring number-ticker stat-card charts sidebar app-shell banner alert toast skeleton dialog alert-dialog dropdown-menu popover tooltip command block:admin-shell block:employee-directory block:leave-approvals block:sign-in --force
 npx github:RandomKid24/befui update
 ```

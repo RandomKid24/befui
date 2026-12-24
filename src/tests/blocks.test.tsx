@@ -4,7 +4,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import CalendarApp from '@/blocks/calendar-app';
 import ChatApp from '@/blocks/chat-app';
 import ContactPage from '@/blocks/contact-page';
-import FinanceDashboard from '@/dashboards/finance-dashboard';
 import KanbanBoardPage from '@/blocks/kanban-board-page';
 import NotificationsPage from '@/blocks/notifications-page';
 import OnboardingWizard from '@/blocks/onboarding-wizard';
@@ -114,18 +113,6 @@ it('TeamPage shows at least six members, each with a name and a role', () => {
     expect(within(member).getByRole('heading')).toBeInTheDocument();
     expect(member.querySelector('p')?.textContent).toMatch(/\S/);
   }
-});
-
-it('FinanceDashboard shows the balance, five activity rows and sends a transfer', () => {
-  render(<FinanceDashboard />);
-  expect(screen.getByText(/total balance/i)).toBeInTheDocument();
-  const rows = within(screen.getByRole('main')).getAllByRole('listitem');
-  expect(rows.length).toBeGreaterThanOrEqual(5);
-  const send = screen.getByRole('button', { name: 'Send' });
-  expect(send).toBeDisabled();
-  fireEvent.click(screen.getByRole('button', { name: 'Diya Rao' }));
-  fireEvent.click(send);
-  expect(screen.getByText(/sent to Diya Rao/)).toBeInTheDocument();
 });
 
 it('KanbanBoardPage moves a card with Alt+Arrow, updates the column totals, and filters by priority', () => {

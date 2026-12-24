@@ -98,20 +98,20 @@ describe('MCP server', () => {
     const [a, b, c, d] = await mcp(['select tree', 'tree select', 'crm dashboard', 'invoice unicorn'].map((query) => ['list_components', { query }]));
     expect(first(a!.text)).toBe('tree-select');
     expect(b!.text).toBe(a!.text);
-    expect(c!.text).toContain('block:deal-radar');
+    expect(c!.text).toContain('block:crm-desk');
     expect(d!.text).toMatch(/^Nothing has all of/);
   });
 
   it('returns the page by default, the source only when asked, and helps with a wrong name', async () => {
     const [page, source, html, wrong] = await mcp([
       ['get_component', { name: 'hierarchy' }], ['get_component', { name: 'hierarchy', source: true }],
-      ['get_component', { name: 'hierarchy', format: 'html' }], ['get_component', { name: 'deal-radar' }],
+      ['get_component', { name: 'hierarchy', format: 'html' }], ['get_component', { name: 'crm-desk' }],
     ]);
     expect(page!.text).toContain('## Props');
     expect(page!.text).not.toContain('## Source');
     expect(source!.text).toContain('## Source (components/ui/hierarchy.tsx)');
     expect(html!.text).toContain('<bef-hierarchy');
-    expect(wrong).toMatchObject({ isError: true, text: expect.stringContaining('block:deal-radar') });
+    expect(wrong).toMatchObject({ isError: true, text: expect.stringContaining('block:crm-desk') });
   });
 });
 

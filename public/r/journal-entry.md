@@ -6,7 +6,7 @@ Group: Tables. See it work: https://befui.vercel.app/components/journal-entry
 
 ## When to use it
 
-- Money and accounts. Others for this job: `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs).
+- Money and accounts. Others for this job: `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`, `block:property-desk`, `block:trading-desk`.
 
 ## Add it
 

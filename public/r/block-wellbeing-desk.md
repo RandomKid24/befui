@@ -6,7 +6,7 @@ A whole screen, Home and health. See it work: https://befui.vercel.app/dashboard
 
 ## When to use it
 
-- Home and health. Others for this job: `block:vitals-hub`, `block:energy-day`, `block:home-desk`.
+- Home and health. Others for this job: `block:vitals-hub`, `block:home-desk`.
 
 ## Add it
 

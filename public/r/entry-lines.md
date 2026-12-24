@@ -6,7 +6,7 @@ Group: Tables. See it work: https://befui.vercel.app/components/entry-lines
 
 ## When to use it
 
-- Money and accounts (typing any list of lines). Others for this job: `print-sheet`, `block:invoice-deck` (who owes what, by days late), `block:ledger-ops` (invoices and costs), `block:wealth-review`, `block:property-desk`.
+- Money and accounts (typing any list of lines). Others for this job: `print-sheet`, `block:property-desk`, `block:trading-desk`, `block:cash-ahead` (start here: the bank balance ahead, and which payment can wait), `invoice-entry` (GST bill).
 
 ## Add it
 
