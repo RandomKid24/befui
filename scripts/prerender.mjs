@@ -56,7 +56,7 @@ for (const p of pages) {
   writeFileSync(file, html);
   bytes += html.length;
 }
-writeFileSync(`${dist}/404.html`, page({ path: '', title: 'Page not found · befui', description: 'That page does not exist.' }, await render('/not-found')));
+writeFileSync(`${dist}/404.html`, page({ path: '', title: 'Page not found · befui', description: 'That page does not exist.' }, await render('/not-found')).replace('<div id="root">', '<div id="root" data-404>'));
 writeFileSync(`${dist}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.sameAs).map((p) => `<url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(`${dist}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 rmSync(`${dist}/.vite`, { recursive: true });

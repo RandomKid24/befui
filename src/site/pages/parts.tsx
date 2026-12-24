@@ -93,7 +93,7 @@ export function PrevNext<T extends { slug: string; name: string }>({ list, slug,
 export function NotFound() {
   return (
     <div className="mx-auto max-w-md py-24">
-      <EmptyState icon={<SearchIcon />} title="404, that page does not exist" description="It may have moved. Try the component list." action={<Button asChild variant="outline"><Link to="/components">See all components</Link></Button>} />
+      <EmptyState icon={<SearchIcon />} title="404, that page does not exist" description="It may have moved or been removed." action={<div className="flex flex-wrap justify-center gap-2"><Button asChild variant="outline"><Link to="/dashboards">See the dashboards</Link></Button><Button asChild variant="outline"><Link to="/components">See all components</Link></Button></div>} />
     </div>
   );
 }
