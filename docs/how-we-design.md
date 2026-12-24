@@ -13,7 +13,8 @@ Answer these first. If one has no answer, do not build yet.
 2. **Do we already have it?** Search the components first. A new variant beats a new component.
 3. **What is the one main thing on it?** It gets the most space. Everything else is quieter.
 4. **For a dashboard: what is the shape?** Say it in one sentence, like "the menu is a wheel". If the answer is "a sidebar and cards", start over.
-5. **Does the shape do work?** It should hold rows, records or numbers people use. If removing it loses nothing, it is decoration.
+5. **Does it look like one we have?** Put it next to the pictures of all the others and check it against "Used too often" in section 4.
+6. **Does the shape do work?** It should hold rows, records or numbers people use. If removing it loses nothing, it is decoration.
 
 For dashboards: **make one, show it, and build more only if it is liked.**
 
@@ -56,18 +57,33 @@ For dashboards: **make one, show it, and build more only if it is liked.**
 | Plain sidebar and cards | people overview, task desk, team pulse |
 | A screen that is mostly one number or one bar | goal flood, revenue studio |
 
-The reasons in the second table are our reading. The screens were removed by name, mostly without a reason given. Do not bring them back.
+**Used too often.** Counted by eye in the pictures of all 17 dashboards on 24 December 2026. A new screen uses none of these unless the job needs it:
+
+| Habit | Dashboards |
+|---|---|
+| Blue as the main colour | 12 |
+| Bar chart with one dark bar among pale ones | 7 |
+| "Hello" or "Good morning" with a name as the title | 5 |
+| A half-circle gauge made of small ticks | 4 |
+| A row of four number cards, the first one filled | 4 |
+
+Property desk, CRM desk, Home control desk and Wellbeing desk are close to being the same screen with other words.
+
+The reasons in the table of removed screens are our reading. The screens were removed by name, mostly without a reason given. Do not bring them back.
 
 ## 5. Where we fall short
 
 - Not tried on a real phone or with a real screen reader.
 - New layouts exist in React only. Our own rule says HTML and Flutter should match.
-- CRM desk and Project overview still have the plain sidebar and cards look.
+- The dashboards look too much alike, see "Used too often" in section 4.
+- We often picked the direction alone. The design skill we use asks for several directions and lets the owner choose.
+- CRM desk, Project overview, Property desk and Home control desk still have the plain sidebar and cards look.
 
 ## 6. What changed here
 
 Newest first. One line for each lesson, with the version it came from.
 
+- **After 1.40.0, 24 December 2026:** a new frame is not enough when the colour, the charts and the title inside it are the same as before. Compare with all the others before building.
 - **1.40.0, 24 December 2026:** a giant number is not enough, the shape has to hold work. After removing screens, check the pages and texts that showed them. Show one design before making several.
 - **1.39.0, 24 December 2026:** name the shape in one sentence before building.
 - **1.38.0, 24 December 2026:** fewer and better. 26 dashboards removed.
