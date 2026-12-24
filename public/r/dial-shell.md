@@ -6,7 +6,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/dial-shell
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (the menu is a big wheel). Others for this job: `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar).
+- App frame: sidebar, top bar and page (the menu is a big wheel). Others for this job: `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`.
 
 ## Add it
 

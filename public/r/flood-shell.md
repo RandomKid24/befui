@@ -6,7 +6,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/flood-shell
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (the page is the progress bar). Others for this job: `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
+- App frame: sidebar, top bar and page (the page is the progress bar). Others for this job: `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it).
 
 ## Add it
 

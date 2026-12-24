@@ -1,6 +1,6 @@
 # befui
 
-> 341 React components and 53 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 341 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## Set up a project once
 
@@ -6762,7 +6762,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/dial-shell
 
 ### When to use it
 
-- App frame: sidebar, top bar and page (the menu is a big wheel). Others for this job: `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar).
+- App frame: sidebar, top bar and page (the menu is a big wheel). Others for this job: `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`.
 
 ### Add it
 
@@ -8947,7 +8947,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/flood-shell
 
 ### When to use it
 
-- App frame: sidebar, top bar and page (the page is the progress bar). Others for this job: `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
+- App frame: sidebar, top bar and page (the page is the progress bar). Others for this job: `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it).
 
 ### Add it
 
@@ -19370,7 +19370,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/shelf-shell
 
 ### When to use it
 
-- App frame: sidebar, top bar and page (pages side by side like books, no sidebar). Others for this job: `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it).
+- App frame: sidebar, top bar and page (pages side by side like books, no sidebar). Others for this job: `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain).
 
 ### Add it
 
@@ -25679,7 +25679,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/work-screen
 
 ### When to use it
 
-- ERP or business home screen, company overview (figures, charts, rows and decisions from your own data). Others for this job: `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:team-pulse`, `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead).
+- ERP or business home screen, company overview (figures, charts, rows and decisions from your own data). Others for this job: `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead).
 
 ### Add it
 
@@ -26037,8 +26037,8 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytic
 ### When to use it
 
 - Dashboard people customise, add widget, drag and drop cards (a finished one). Others for this job: `widget-board` (the board and the tray, you bring the cards and save the layout).
-- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:team-pulse`, `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead), `work-screen` (figures, charts, rows and decisions from your own data).
-- CRM. Others for this job: `block:sales-home` (start here: one seller, one day, deals by stage), `block:goal-flood` (the month against its goal), `block:crm-desk` (totals, pipeline and people), `block:revenue-studio` (the funnel as the screen).
+- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead), `work-screen` (figures, charts, rows and decisions from your own data).
+- CRM. Others for this job: `block:sales-home` (start here: one seller, one day, deals by stage), `block:crm-desk` (totals, pipeline and people).
 - Shop (start here: sales, customers, products). Others for this job: `block:checkout-page`, `block:invoice-page`, `product-card`.
 
 ### Add it
@@ -26167,7 +26167,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/ca
 ### When to use it
 
 - App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `shelf-shell` (pages side by side like books, no sidebar), `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar).
-- ERP or business home screen, company overview (the bank balance ahead). Others for this job: `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:team-pulse`, `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side).
+- ERP or business home screen, company overview (the bank balance ahead). Others for this job: `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side).
 - Money and accounts (start here: the bank balance ahead, and which payment can wait). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
 
 ### Add it
@@ -26227,7 +26227,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/crm-desk
 
 ### When to use it
 
-- CRM (totals, pipeline and people). Others for this job: `block:revenue-studio` (the funnel as the screen), `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage), `block:goal-flood` (the month against its goal).
+- CRM (totals, pipeline and people). Others for this job: `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage).
 
 ### Add it
 
@@ -26244,58 +26244,6 @@ import CrmDesk from '@/blocks/crm-desk';
 The file lands in `src/blocks/crm-desk.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [checkbox](https://befui.vercel.app/r/checkbox.md), [desk-kit](https://befui.vercel.app/r/desk-kit.md), [floating-shell](https://befui.vercel.app/r/floating-shell.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [kanban](https://befui.vercel.app/r/kanban.md), [reveal](https://befui.vercel.app/r/reveal.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-crm-desk.json (`files[0].content`).
-
----
-
-## Goal flood (`block:goal-flood`)
-
-> The month against its goal, as large as the screen. The page fills with blue up to where you are and cuts the number in two colours. Every stripe is one day of sales, a dashed line says where today should be, and picking a person moves the flood to their goal.
-
-A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/goal-flood
-
-### When to use it
-
-- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it).
-- CRM (the month against its goal). Others for this job: `block:crm-desk` (totals, pipeline and people), `block:revenue-studio` (the funnel as the screen), `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage).
-
-### Add it
-
-```bash
-npx github:RandomKid24/befui add block:goal-flood
-```
-
-```tsx
-import GoalFlood from '@/blocks/goal-flood';
-
-<GoalFlood />
-```
-
-The file lands in `src/blocks/goal-flood.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [flood-shell](https://befui.vercel.app/r/flood-shell.md), [format](https://befui.vercel.app/r/format.md), [theme-toggle](https://befui.vercel.app/r/theme-toggle.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
-
-### Props
-
-#### GoalFlood
-The month against its goal, as large as the screen. Every stripe of the blue is one day of sales, as wide as what it brought. Pick a person and the flood goes to where they are.
-
-- `data`: `GoalFloodData`
-- `person`: `string`, default `''`
-- `className`: `string`, default `'h-[max(40rem,min(56rem,100dvh-2.5rem))] rounded-[2rem]'`
-
-### Types
-
-```ts
-interface GoalFloodData {
-  name: string; user: string; today: string;
-  people: readonly { id: string; name: string; goal: number }[];
-  sales: readonly { day: string; person: string; amount: number }[];
-}
-```
-
-### Functions
-
-- `demoData(today: string): GoalFloodData`
-
-Source: https://befui.vercel.app/r/block-goal-flood.json (`files[0].content`).
 
 ---
 
@@ -26324,34 +26272,6 @@ import HomeDesk from '@/blocks/home-desk';
 The file lands in `src/blocks/home-desk.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [desk-kit](https://befui.vercel.app/r/desk-kit.md), [floating-shell](https://befui.vercel.app/r/floating-shell.md), [icons](https://befui.vercel.app/r/icons.md), [paint-grid](https://befui.vercel.app/r/paint-grid.md), [reveal](https://befui.vercel.app/r/reveal.md), [smart-home-tiles](https://befui.vercel.app/r/smart-home-tiles.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-home-desk.json (`files[0].content`).
-
----
-
-## People overview (`block:hrms-overview`)
-
-> People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions.
-
-A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/hrms-overview
-
-### When to use it
-
-- People and HR. Others for this job: `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure).
-
-### Add it
-
-```bash
-npx github:RandomKid24/befui add block:hrms-overview
-```
-
-```tsx
-import HrmsOverview from '@/blocks/hrms-overview';
-
-<HrmsOverview />
-```
-
-The file lands in `src/blocks/hrms-overview.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
-
-Source: https://befui.vercel.app/r/block-hrms-overview.json (`files[0].content`).
 
 ---
 
@@ -26392,7 +26312,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/of
 ### When to use it
 
 - App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `shelf-shell` (pages side by side like books, no sidebar), `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel).
-- ERP or business home screen, company overview (start here: orders, bills, stock and customers in tabs, two side by side). Others for this job: `block:cash-ahead` (the bank balance ahead), `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:team-pulse`.
+- ERP or business home screen, company overview (start here: orders, bills, stock and customers in tabs, two side by side). Others for this job: `block:cash-ahead` (the bank balance ahead), `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
 - Stock, orders, delivery (start here: which order waits for which item). Others for this job: `block:order-wheel` (orders by stage, send them on), `stock-count`, `barcode-scan`, `stock-report`, `order-tracker`.
 
 ### Add it
@@ -26455,7 +26375,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/or
 
 ### When to use it
 
-- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`.
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
 - Stock, orders, delivery (orders by stage, send them on). Others for this job: `stock-count`, `barcode-scan`, `stock-report`, `order-tracker`, `order-pipeline-table`.
 
 ### Add it
@@ -26505,8 +26425,8 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/pe
 
 ### When to use it
 
-- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain).
-- People and HR (start here: who is here, time off, hiring, pay). Others for this job: `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`.
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar).
+- People and HR (start here: who is here, time off, hiring, pay). Others for this job: `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure).
 
 ### Add it
 
@@ -26568,7 +26488,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/project-
 
 ### When to use it
 
-- Projects and tasks. Others for this job: `block:task-desk`, `block:studio-planner` (people by weeks), `block:kanban-board-page`, `block:calendar-app`.
+- Projects and tasks. Others for this job: `block:studio-planner` (people by weeks), `block:kanban-board-page`, `block:calendar-app`.
 
 ### Add it
 
@@ -26624,7 +26544,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/reorg-pl
 
 ### When to use it
 
-- People and HR (try a new structure). Others for this job: `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`.
+- People and HR (try a new structure). Others for this job: `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`.
 
 ### Add it
 
@@ -26644,56 +26564,6 @@ Source: https://befui.vercel.app/r/block-reorg-planner.json (`files[0].content`)
 
 ---
 
-## Revenue studio (`block:revenue-studio`)
-
-> The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer.
-
-A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-studio
-
-### When to use it
-
-- CRM (the funnel as the screen). Others for this job: `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage), `block:goal-flood` (the month against its goal), `block:crm-desk` (totals, pipeline and people).
-
-### Add it
-
-```bash
-npx github:RandomKid24/befui add block:revenue-studio
-```
-
-```tsx
-import RevenueStudio from '@/blocks/revenue-studio';
-
-<RevenueStudio />
-```
-
-The file lands in `src/blocks/revenue-studio.tsx`. It comes with: [button](https://befui.vercel.app/r/button.md), [floating-stage](https://befui.vercel.app/r/floating-stage.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [number-stepper](https://befui.vercel.app/r/number-stepper.md), [select](https://befui.vercel.app/r/select.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
-
-### Props
-
-#### RevenueStudio
-Wants the steps in order, with how many got that far. It works out where most stop and what a change would bring.
-
-- `steps`: `Step[]`, default `STEPS`
-- `deal`: `number`, default `550_000`. What one paid order brings in on average
-- `goal`: `number`, default `30_000_000`. What the period should bring in
-- `period`: `string`, default `'This quarter'`
-- `onRemind`: `(step: string) => void`. Someone wants to write to everyone who waits too long at a step
-
-### Types
-
-```ts
-interface Step { name: string; many: string; next: string; n: number; waiting: number[]; why: [string, number][] }
-```
-
-### Functions
-
-- `whatIf(counts: readonly number[], step: number, more: number)`: The whole funnel again if `more` of every 100 at one step went on. Later steps keep their own rate.
-- `bestStep(counts: readonly number[], more: number)`: The step where the same effort brings in the most paid orders.
-
-Source: https://befui.vercel.app/r/block-revenue-studio.json (`files[0].content`).
-
----
-
 ## Sales home (`block:sales-home`)
 
 > A page cut out of a dark frame: the menu item you are on flows into the page, and the corners of the cards make room for their buttons. Inside is the day of somebody who sells: what is won this month, calls and visits to tick off, and open deals by stage. Press a stage and the list follows; move a deal on and every figure moves with it.
@@ -26703,7 +26573,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/sa
 ### When to use it
 
 - App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `shelf-shell` (pages side by side like books, no sidebar).
-- CRM (start here: one seller, one day, deals by stage). Others for this job: `block:goal-flood` (the month against its goal), `block:crm-desk` (totals, pipeline and people), `block:revenue-studio` (the funnel as the screen), `block:analytics-dashboard`.
+- CRM (start here: one seller, one day, deals by stage). Others for this job: `block:crm-desk` (totals, pipeline and people), `block:analytics-dashboard`.
 
 ### Add it
 
@@ -26758,7 +26628,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/studio-p
 
 ### When to use it
 
-- Projects and tasks (people by weeks). Others for this job: `block:kanban-board-page`, `block:calendar-app`, `block:project-overview`, `block:task-desk`.
+- Projects and tasks (people by weeks). Others for this job: `block:kanban-board-page`, `block:calendar-app`, `block:project-overview`.
 
 ### Add it
 
@@ -26775,62 +26645,6 @@ import StudioPlanner from '@/blocks/studio-planner';
 The file lands in `src/blocks/studio-planner.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-studio-planner.json (`files[0].content`).
-
----
-
-## Task desk (`block:task-desk`)
-
-> A personal task list: greeting, a summary strip, this-week and next-week projects whose status you cycle, a schedule you step through by day, and notes you tick off.
-
-A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/task-desk
-
-### When to use it
-
-- Projects and tasks. Others for this job: `block:studio-planner` (people by weeks), `block:kanban-board-page`, `block:calendar-app`, `block:project-overview`.
-
-### Add it
-
-```bash
-npx github:RandomKid24/befui add block:task-desk
-```
-
-```tsx
-import TaskDesk from '@/blocks/task-desk';
-
-<TaskDesk />
-```
-
-The file lands in `src/blocks/task-desk.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
-
-Source: https://befui.vercel.app/r/block-task-desk.json (`files[0].content`).
-
----
-
-## Team pulse (`block:team-pulse`)
-
-> Team progress: three headline numbers, a performance chart against the last period with a tooltip you scrub, current tasks, a profile and a live activity feed.
-
-A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pulse
-
-### When to use it
-
-- ERP or business home screen, company overview. Others for this job: `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead), `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
-
-### Add it
-
-```bash
-npx github:RandomKid24/befui add block:team-pulse
-```
-
-```tsx
-import TeamPulse from '@/blocks/team-pulse';
-
-<TeamPulse />
-```
-
-The file lands in `src/blocks/team-pulse.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
-
-Source: https://befui.vercel.app/r/block-team-pulse.json (`files[0].content`).
 
 ---
 
@@ -27010,7 +26824,7 @@ A whole screen, App pages. See it work: https://befui.vercel.app/blocks/calendar
 
 ### When to use it
 
-- Projects and tasks. Others for this job: `block:project-overview`, `block:task-desk`, `block:studio-planner` (people by weeks), `block:kanban-board-page`.
+- Projects and tasks. Others for this job: `block:project-overview`, `block:studio-planner` (people by weeks), `block:kanban-board-page`.
 
 ### Add it
 
@@ -27241,7 +27055,7 @@ A whole screen, App pages. See it work: https://befui.vercel.app/blocks/kanban-b
 
 ### When to use it
 
-- Projects and tasks. Others for this job: `block:calendar-app`, `block:project-overview`, `block:task-desk`, `block:studio-planner` (people by weeks).
+- Projects and tasks. Others for this job: `block:calendar-app`, `block:project-overview`, `block:studio-planner` (people by weeks).
 
 ### Add it
 
@@ -27297,7 +27111,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-appro
 
 ### When to use it
 
-- People and HR. Others for this job: `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:hrms-overview`.
+- People and HR. Others for this job: `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:employee-directory`.
 
 ### Add it
 
@@ -27325,7 +27139,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-reque
 
 ### When to use it
 
-- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:hrms-overview`, `block:employee-directory`.
+- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:employee-directory`, `block:leave-approvals`.
 
 ### Add it
 
@@ -27353,7 +27167,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/new-hire-fo
 
 ### When to use it
 
-- People and HR. Others for this job: `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`.
+- People and HR. Others for this job: `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`.
 
 ### Add it
 

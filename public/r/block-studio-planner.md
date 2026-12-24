@@ -6,7 +6,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/studio-p
 
 ## When to use it
 
-- Projects and tasks (people by weeks). Others for this job: `block:kanban-board-page`, `block:calendar-app`, `block:project-overview`, `block:task-desk`.
+- Projects and tasks (people by weeks). Others for this job: `block:kanban-board-page`, `block:calendar-app`, `block:project-overview`.
 
 ## Add it
 

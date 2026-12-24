@@ -6,8 +6,8 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/pe
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain).
-- People and HR (start here: who is here, time off, hiring, pay). Others for this job: `block:hrms-overview`, `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`.
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar).
+- People and HR (start here: who is here, time off, hiring, pay). Others for this job: `block:employee-directory`, `block:leave-approvals`, `block:leave-request-form`, `block:new-hire-form`, `block:reorg-planner` (try a new structure).
 
 ## Add it
 

@@ -2,7 +2,7 @@
 // Needs the dev server and cwebp. Run: node scripts/gen-thumbs.mjs [url] [slug ...]
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 
 const [url = 'http://localhost:3010', ...only] = process.argv.slice(2);
 const slugs = only.length ? only : JSON.parse(readFileSync('public/r/index.json', 'utf8')).map((i) => i.name);
@@ -16,8 +16,8 @@ for (const slug of slugs) {
   await page.evaluate((s) => { history.pushState(null, '', `/thumb/${s}`); dispatchEvent(new PopStateEvent('popstate')); }, slug);
   const el = await page.waitForSelector(`[data-thumb="${slug}"][data-missing], [data-thumb="${slug}"] [data-ready]`, { state: 'attached', timeout: 15000 });
   if (await el.getAttribute('data-missing') !== null) continue;
-  // a sign-in form is lost in a wide picture: step closer until the page fills most of the frame
-  if (screen) for (const w of [1360, 1080, 860, 700]) {
+  // a sign-in form is lost in a wide picture: step closer until the page fills most of the frame. A dashboard always gets its wide layout.
+  if (screen && !existsSync(`src/dashboards/${slug.slice(6)}.tsx`)) for (const w of [1360, 1080, 860, 700]) {
     await page.setViewportSize({ width: w, height: Math.round(w * 860 / 1360) });
     await page.waitForTimeout(120);
     if (await page.evaluate(() => Math.max(...[...document.querySelectorAll('[data-ready] *')].filter((e) => !e.children.length).map((e) => e.getBoundingClientRect().bottom)) > innerHeight * 0.8)) break;

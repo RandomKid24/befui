@@ -6,7 +6,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/work-screen
 
 ## When to use it
 
-- ERP or business home screen, company overview (figures, charts, rows and decisions from your own data). Others for this job: `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:team-pulse`, `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead).
+- ERP or business home screen, company overview (figures, charts, rows and decisions from your own data). Others for this job: `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side), `block:cash-ahead` (the bank balance ahead).
 
 ## Add it
 

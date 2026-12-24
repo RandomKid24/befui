@@ -6,7 +6,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/shelf-shell
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (pages side by side like books, no sidebar). Others for this job: `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it).
+- App frame: sidebar, top bar and page (pages side by side like books, no sidebar). Others for this job: `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar), `block:admin-shell` (plain).
 
 ## Add it
 

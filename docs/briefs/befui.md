@@ -171,3 +171,8 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Asked:** more unique designs like the new layouts, the look only.
 - **Idea:** what worked was one strong shape as the frame, not a sidebar with cards. Three new shapes: a shelf of spines, a wheel cut off by the edge, a page that floods with colour.
 - **Rule kept:** the shape carries information. A spine shows its number, the rim of the wheel shows how much is behind a name, a stripe of the flood is one day of sales.
+
+## Round of 24 December 2026, version 1.40.0
+- **Asked:** remove goal flood, revenue studio, people overview, task desk and team pulse.
+- **Decision:** deleted, 17 dashboards stay. The flood shell stays as a component, as the parts of removed screens did before.
+- **Learned:** a screen that is one giant number goes too, however unusual its frame. Order wheel and people shelf stay: the shape there holds rows people work with.

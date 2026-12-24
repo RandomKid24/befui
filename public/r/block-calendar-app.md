@@ -6,7 +6,7 @@ A whole screen, App pages. See it work: https://befui.vercel.app/blocks/calendar
 
 ## When to use it
 
-- Projects and tasks. Others for this job: `block:project-overview`, `block:task-desk`, `block:studio-planner` (people by weeks), `block:kanban-board-page`.
+- Projects and tasks. Others for this job: `block:project-overview`, `block:studio-planner` (people by weeks), `block:kanban-board-page`.
 
 ## Add it
 

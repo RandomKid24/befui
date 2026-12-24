@@ -1,12 +1,21 @@
 [
   {
+    "version": "1.40.0",
+    "date": "2026-12-24",
+    "title": "Five dashboards fewer",
+    "entries": [
+      { "kind": "removed", "text": "Goal flood, revenue studio, people overview, task desk and team pulse. A copy in your app keeps working. To still add one, take it from 1.39.0: `add block:goal-flood --from https://raw.githubusercontent.com/RandomKid24/befui/de3acc2/public/r`. The flood shell itself stays.", "slugs": ["flood-shell"] },
+      { "kind": "fixed", "text": "The pictures of people shelf and trading desk show the wide layout, not the one for phones.", "slugs": ["block:people-shelf", "block:trading-desk"] }
+    ]
+  },
+  {
     "version": "1.39.0",
     "date": "2026-12-24",
     "title": "Three more layouts with a shape of their own",
     "entries": [
       { "kind": "added", "text": "Shelf shell and People shelf: pages stand side by side like books, with their number on the spine. Press one and it opens where it stands.", "slugs": ["shelf-shell", "block:people-shelf"] },
       { "kind": "added", "text": "Dial shell and Order wheel: the menu is a big wheel cut off by the edge of the screen. Press, drag or use the arrow keys, and the orders stand along its curve.", "slugs": ["dial-shell", "block:order-wheel"] },
-      { "kind": "added", "text": "Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge.", "slugs": ["flood-shell", "block:goal-flood"] }
+      { "kind": "added", "text": "Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge.", "slugs": ["flood-shell"] }
     ]
   },
   {
@@ -71,7 +80,7 @@
       { "kind": "added", "text": "Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes.", "slugs": ["barcode-scan"] },
       { "kind": "added", "text": "Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page.", "slugs": ["print-sheet"] },
       { "kind": "added", "text": "Data table columns can stay in place while the rest scrolls sideways, with `frozen`.", "slugs": ["data-table"] },
-      { "kind": "changed", "text": "Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds.", "slugs": ["block:revenue-studio"] },
+      { "kind": "changed", "text": "Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds." },
       { "kind": "changed", "text": "Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner." },
       { "kind": "fixed", "text": "In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it." },
       { "kind": "fixed", "text": "Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines.", "slugs": ["badge"] },
@@ -105,7 +114,7 @@
     "title": "Six floating dashboards, a new home page, and pages AI tools can read",
     "entries": [
       { "kind": "added", "text": "Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today." },
-      { "kind": "added", "text": "Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age.", "slugs": ["block:revenue-studio"] },
+      { "kind": "added", "text": "Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age." },
       { "kind": "added", "text": "Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it.", "slugs": ["floating-stage"] },
       { "kind": "added", "text": "Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too." },
       { "kind": "added", "text": "Props tables on every React component page, read from the component's own types." },

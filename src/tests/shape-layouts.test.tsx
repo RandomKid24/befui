@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, expect, it, vi } from 'vitest';
 import { besideDial } from '@/components/ui/dial-shell';
-import GoalFlood, { demoData as goalDemo } from '@/dashboards/goal-flood';
+import { FloodShell } from '@/components/ui/flood-shell';
 import OrderWheel, { type WheelOrder } from '@/dashboards/order-wheel';
 import PeopleShelf, { demoData as peopleDemo } from '@/dashboards/people-shelf';
 
@@ -66,24 +66,14 @@ describe('order wheel', () => {
   });
 });
 
-describe('goal flood', () => {
-  const people = [{ id: 'a', name: 'Asha Rao', goal: 1000 }, { id: 'b', name: 'Ben Costa', goal: 1000 }], base = { name: 'T', user: 'A B', today: TODAY, people };
-  const sales = [{ day: '2026-07-02', person: 'a', amount: 500 }, { day: '2026-07-09', person: 'b', amount: 1300 }, { day: '2026-06-30', person: 'a', amount: 900 }, { day: '2026-07-20', person: 'a', amount: 900 }];
+describe('flood shell', () => {
   const dry = (c: HTMLElement) => (c.querySelector('[inert]') as HTMLElement).style.getPropertyValue('--dry');
-  it('counts this month up to today, and goes to the person picked', () => {
-    const { container } = render(<GoalFlood data={{ ...base, sales }} />);
-    expect(parseFloat(dry(container))).toBeCloseTo(10);
-    fireEvent.click(screen.getByRole('radio', { name: /Asha Rao/ }));
-    expect(parseFloat(dry(container))).toBeCloseTo(50);
-    fireEvent.click(screen.getByRole('radio', { name: /Ben Costa/ }));
-    expect(parseFloat(dry(container))).toBe(0);
-    expect(screen.getAllByText('Goal reached, 17 days early')).toHaveLength(2); // drawn dry and under water
-  });
-  it('reads once to a screen reader, and holds without sales or on the last day', async () => {
-    const { container, rerender } = render(<GoalFlood data={goalDemo(TODAY)} />);
+  it('fills up to the value, never past the page, and reads once to a screen reader', () => {
+    const page = (value: number) => <FloodShell value={value} brand="Rain"><h1>Tank</h1></FloodShell>;
+    const { container, rerender } = render(page(0.25));
+    expect(dry(container)).toBe('75%');
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect((await axe(container)).violations).toEqual([]);
-    for (const today of ['2026-07-31', '2026-02-01']) { rerender(<GoalFlood data={{ ...base, today, sales: [] }} />); expect(container.innerHTML).not.toMatch(/NaN|Infinity|undefined/); }
-    rerender(<GoalFlood data={{ ...base, people: [], sales: [] }} />); expect(container.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
+    rerender(page(1.4)); expect(dry(container)).toBe('0%');
+    rerender(page(-2)); expect(dry(container)).toBe('100%');
   });
 });

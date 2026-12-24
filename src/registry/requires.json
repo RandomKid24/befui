@@ -258,12 +258,6 @@
     "user-menu",
     "work-screen"
   ],
-  "block:goal-flood": [
-    "avatar",
-    "flood-shell",
-    "format",
-    "theme-toggle"
-  ],
   "block:home-desk": [
     "button",
     "desk-kit",
@@ -273,13 +267,6 @@
     "reveal",
     "smart-home-tiles",
     "toast"
-  ],
-  "block:hrms-overview": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "sidebar"
   ],
   "block:inbox": [
     "avatar",
@@ -461,14 +448,6 @@
     "label",
     "password-input"
   ],
-  "block:revenue-studio": [
-    "button",
-    "floating-stage",
-    "format",
-    "icons",
-    "number-stepper",
-    "select"
-  ],
   "block:sales-home": [
     "avatar",
     "button",
@@ -520,27 +499,11 @@
   "block:studio-planner": [
     "avatar"
   ],
-  "block:task-desk": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
-  ],
   "block:team-page": [
     "avatar",
     "button",
     "card",
     "icons"
-  ],
-  "block:team-pulse": [
-    "app-shell",
-    "avatar",
-    "button",
-    "icons",
-    "segmented",
-    "sidebar"
   ],
   "block:top-nav-layout": [
     "button",

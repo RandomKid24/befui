@@ -7,7 +7,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/ca
 ## When to use it
 
 - App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `shelf-shell` (pages side by side like books, no sidebar), `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it), `flood-shell` (the page is the progress bar).
-- ERP or business home screen, company overview (the bank balance ahead). Others for this job: `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:team-pulse`, `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side).
+- ERP or business home screen, company overview (the bank balance ahead). Others for this job: `work-screen` (figures, charts, rows and decisions from your own data), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:office-desk` (start here: orders, bills, stock and customers in tabs, two side by side).
 - Money and accounts (start here: the bank balance ahead, and which payment can wait). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
 
 ## Add it

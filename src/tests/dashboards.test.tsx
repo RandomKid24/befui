@@ -5,13 +5,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import BoxOffice, { bestPrice, willSell } from '@/dashboards/box-office';
 import KitchenPass from '@/dashboards/kitchen-pass';
 import ReorgPlanner from '@/dashboards/reorg-planner';
-import RevenueStudio from '@/dashboards/revenue-studio';
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe('dashboards', () => {
-  it.each(Object.entries({ BoxOffice, KitchenPass, ReorgPlanner, RevenueStudio }))('%s has no accessibility violations', async (_, Demo: React.ComponentType) => {
+  it.each(Object.entries({ BoxOffice, KitchenPass, ReorgPlanner }))('%s has no accessibility violations', async (_, Demo: React.ComponentType) => {
     const { container } = render(<Demo />);
     expect((await axe(container, { rules: { region: { enabled: false }, 'heading-order': { enabled: false } } })).violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
   });

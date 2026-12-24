@@ -5,16 +5,28 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.40.0 - 2026-12-24
+
+Five dashboards fewer
+
+- **Removed:** Goal flood, revenue studio, people overview, task desk and team pulse. A copy in your app keeps working. To still add one, take it from 1.39.0: `add block:goal-flood --from https://raw.githubusercontent.com/RandomKid24/befui/de3acc2/public/r`. The flood shell itself stays. (Flood shell)
+- **Fixed:** The pictures of people shelf and trading desk show the wide layout, not the one for phones. (People shelf, Trading desk)
+
+```bash
+npx github:RandomKid24/befui add flood-shell block:people-shelf block:trading-desk --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.39.0 - 2026-12-24
 
 Three more layouts with a shape of their own
 
 - **Added:** Shelf shell and People shelf: pages stand side by side like books, with their number on the spine. Press one and it opens where it stands. (Shelf shell, People shelf)
 - **Added:** Dial shell and Order wheel: the menu is a big wheel cut off by the edge of the screen. Press, drag or use the arrow keys, and the orders stand along its curve. (Dial shell, Order wheel)
-- **Added:** Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge. (Flood shell, Goal flood)
+- **Added:** Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge. (Flood shell)
 
 ```bash
-npx github:RandomKid24/befui add shelf-shell block:people-shelf dial-shell block:order-wheel flood-shell block:goal-flood --force
+npx github:RandomKid24/befui add shelf-shell block:people-shelf dial-shell block:order-wheel flood-shell --force
 npx github:RandomKid24/befui update
 ```
 
@@ -94,14 +106,14 @@ A working ERP to start from
 - **Added:** Barcode scan, with a hand scanner anywhere on the page or with the camera where the browser can read codes. (Barcode scan)
 - **Added:** Print sheet: prints one part of a page on A4, A5, Letter or receipt paper, and repeats the header, the footer and the column names on each page. (Print sheet)
 - **Added:** Data table columns can stay in place while the rest scrolls sideways, with `frozen`. (Data table)
-- **Changed:** Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds. (Revenue studio)
+- **Changed:** Warehouse floor, order trail, deal radar, revenue studio, people wall and invoice deck take your own rows, and tell your code about every change. They hold with no rows and with hundreds.
 - **Changed:** Every page of this site has a real address, such as `/components/button`. Old `#/` links still work. First paint on a slow phone line is about one second sooner.
 - **Fixed:** In a Next.js app set up with 1.33.0 the components had no styles, because Tailwind looked for them in the wrong folder. Run `befui update` once to repair it.
 - **Fixed:** Amber, red and blue status text is easy to read in light mode. It was as low as 2.9 to 1 on badges and is now at least 4.5 to 1. `befui update` adds the three theme lines. (Badge)
 - **Fixed:** Two toast areas on one page no longer show each message twice, the search field passes `aria-label` on, and the date picker icon can be seen in dark mode. (Toast, Search input)
 
 ```bash
-npx github:RandomKid24/befui add block:erp-starter work-screen invoice-entry amount-words journal-entry stock-count entry-lines barcode-scan print-sheet data-table block:revenue-studio badge toast search-input --force
+npx github:RandomKid24/befui add block:erp-starter work-screen invoice-entry amount-words journal-entry stock-count entry-lines barcode-scan print-sheet data-table badge toast search-input --force
 npx github:RandomKid24/befui update
 ```
 
@@ -132,7 +144,7 @@ A dashboard for daily work
 Six floating dashboards, a new home page, and pages AI tools can read
 
 - **Added:** Three dashboards that float: stock as a 3D warehouse floor, one order as papers joined by lines, and deals as a radar around today.
-- **Added:** Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age. (Revenue studio)
+- **Added:** Three in solid colour: a sales funnel you can ask what if, leave requests on a wall of teams, and unpaid invoices standing in line by age.
 - **Added:** Floating stage: panels that float over a scene and can be dragged or moved with the arrow keys. On a small screen they stack under it. (Floating stage)
 - **Added:** Every component and screen has a short markdown page with its props, install line and an example. llms.txt is now a small index of those pages, and the MCP server reads them too.
 - **Added:** Props tables on every React component page, read from the component's own types.
@@ -141,7 +153,7 @@ Six floating dashboards, a new home page, and pages AI tools can read
 - **Changed:** Number stepper takes a label, so screen readers say what the number is. (Number stepper)
 
 ```bash
-npx github:RandomKid24/befui add block:revenue-studio floating-stage number-stepper --force
+npx github:RandomKid24/befui add floating-stage number-stepper --force
 npx github:RandomKid24/befui update
 ```
 

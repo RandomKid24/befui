@@ -6,7 +6,7 @@ A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/or
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `flood-shell` (the page is the progress bar), `block:goal-flood` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`.
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `flood-shell` (the page is the progress bar), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
 - Stock, orders, delivery (orders by stage, send them on). Others for this job: `stock-count`, `barcode-scan`, `stock-report`, `order-tracker`, `order-pipeline-table`.
 
 ## Add it
