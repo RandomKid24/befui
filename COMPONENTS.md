@@ -1,22 +1,25 @@
 # Components
 
-Every befui component and block. **338 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **50 page blocks**.
+Every befui component and block. **341 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **53 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
 
-## Layout (13, 0 on Flutter)
+## Layout (16, 0 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
 | `app-shell` | Sidebar, topbar and scrolling content area, plus a page header. | ✓ |  |
 | `cutout-shell` | An app frame where the page is cut out of a dark frame. The menu item you are on is part of the page and slides along when you switch, and the top corner makes room for your buttons. The menu folds, and on a phone it becomes a bar under the page. The same cut works on the corner of any card. |  |  |
+| `dial-shell` | An app frame whose menu is one big wheel, cut off by the edge of the screen. It turns until the page you picked stands in the blue window: press a name, drag the wheel or use the arrow keys. A line on the rim shows how much is behind each name, and rows can follow the curve. On a phone it comes up from the bottom. |  |  |
 | `floating-shell` | Dashboard frame with a see-through menu floating over a soft backdrop: a sidebar that folds to icons or a top bar, a stretching highlight and a phone drawer. | ✓ |  |
 | `floating-stage` | A scene that fills the frame, such as a map or a floor plan, with panels that float over it. Drag a panel by its header or move it with the arrow keys; it stays inside and comes to the front. On a phone the panels stack under the scene. | ✓ |  |
+| `flood-shell` | An app frame where the whole page is the progress bar. Colour fills it from the side up to your value, and text changes colour exactly at the edge, even inside a letter. Your bar and your controls float on top. Flood does the same for a small tile. |  |  |
 | `horizon-shell` | An app frame without a sidebar. The top is one coloured scene, such as a chart, with the bar floating in it. The page slides up over it, and the figure that matters moves into the bar. Menu items with pages unfold the bar itself. On a phone the menu is at the bottom. |  |  |
 | `landing-sections` | Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq, CtaBanner and SiteFooter. Stack them with a Navbar. | ✓ |  |
 | `resizable-panels` | Three panels side by side: drag the left and right panels wider or narrower, or collapse them. For inbox and IDE layouts. | ✓ |  |
 | `settings-layout` | Settings page frame: vertical section list on the left, SettingsSection rows (title and help on the left, controls on the right). | ✓ |  |
+| `shelf-shell` | An app frame where the pages stand side by side like books. The closed ones show their name and their number on a coloured spine, and the one you press opens where it stands. There is no sidebar: the closed pages are the menu. On a phone they lie on top of each other. |  |  |
 | `sidebar` | Collapsible nav with groups, nested links and badges. Icon rail on desktop, slide-over on mobile. | ✓ |  |
 | `split-pane` | Two resizable panels with a draggable divider. Keyboard resizable. Horizontal or vertical. | ✓ |  |
 | `tabs-shell` | An app frame for people with many records open. Each page is a tab that belongs to the sheet under it. Drag a tab onto the page and two pages stand side by side, with one tab for both. Pages keep what was typed in them, and you get the open tabs to save. |  |  |
@@ -413,7 +416,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tilt-card` | 3D card that tilts toward the cursor with a moving sheen. | ✓ |  |
 | `typewriter` | Types, holds and deletes phrases in a loop. Static for reduced motion. | ✓ | ✓ |
 
-## Blocks (50)
+## Blocks (53)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -454,10 +457,13 @@ Full screens built from the components, with mock data you swap for your own API
 | `box-office` | Operations | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `cash-ahead` | App layouts | No sidebar: the top of the page is the bank balance from edge to edge, with the bar floating in it, and the figure moves into the bar when you scroll. Slide along the line to any day of the next six weeks. If money runs short, it names the payment that can wait, and the line moves at once. |
 | `crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
+| `goal-flood` | App layouts | The month against its goal, as large as the screen. The page fills with blue up to where you are and cuts the number in two colours. Every stripe is one day of sales, a dashed line says where today should be, and picking a person moves the flood to their goal. |
 | `home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
 | `hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
 | `kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
 | `office-desk` | App layouts | Orders, bills, stock and customers open as tabs, and two of them stand side by side. See an order wait for an item, open the item beside it, receive the goods, and watch the order turn ready. The first page shows two weeks of money due above the days and orders to send below them. |
+| `order-wheel` | App layouts | The menu is a wheel, cut off by the edge of the screen. Turn it from new to delivered and the orders of that stage stand along its curve, the longest wait first and late ones marked. Pick one, send it on, and the wheel counts again. |
+| `people-shelf` | App layouts | Five pages stand side by side like books, each with its number on the spine: who is here, who is off, who you are hiring, what you pay and what there is to celebrate. Press a spine and it opens where it stands. Say yes to a holiday and the calendar and the numbers follow. |
 | `project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
 | `property-desk` | Operations | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
 | `reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |

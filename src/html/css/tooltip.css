@@ -261,6 +261,22 @@
 .dark *) {
   background-color: #d97706;
 }
+.dark\:bg-\[color-mix\(in_oklab\,
+var\(--primary\)_78\%\,
+black\)\]:where(.dark,
+.dark *) {
+  background-color: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:bg-\[color-mix\(in_oklab\,
+  var\(--primary\)_78\%\,
+  black\)\]:where(.dark,
+  .dark *) {
+    background-color: color-mix(in oklab,var(--primary) 78%,black);
+  }
+}
+
 .dark\:text-amber-300:where(.dark,
 .dark *) {
   color: var(--color-amber-300);
@@ -302,6 +318,22 @@ var\(--primary\)_20\%\,
   \#070b18\)\]:where(.dark,
   .dark *) {
     --frame: color-mix(in oklab,var(--primary) 20%,#070b18);
+  }
+}
+
+.dark\:\[--lit\:color-mix\(in_oklab\,
+var\(--primary\)_78\%\,
+black\)\]:where(.dark,
+.dark *) {
+  --lit: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:\[--lit\:color-mix\(in_oklab\,
+  var\(--primary\)_78\%\,
+  black\)\]:where(.dark,
+  .dark *) {
+    --lit: color-mix(in oklab,var(--primary) 78%,black);
   }
 }
 

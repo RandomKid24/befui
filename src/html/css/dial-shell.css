@@ -1,0 +1,447 @@
+/* The rules this component uses, taken from befui.css. Load befui.css to get all of it; this is for reading, porting or restyling. */
+
+/* Theme variables it reads (set them on :root, or .dark for dark mode) */
+:root {
+  --background: #fff;
+  --color-white: #fff;
+  --default-transition-duration: .15s;
+  --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  --dur-medium: .5s;
+  --dur-slow: .7s;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --radius: .5rem;
+  --spacing: .25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+}
+
+.dark {
+  --background: #0a0c10;
+  --foreground: #e6e9ef;
+  --lit: var(--primary);
+  --primary: #3b82f6;
+}
+
+/* Utility rules */
+.\@container\/dial {
+  container: dial/inline-size;
+}
+.\@container\/page {
+  container: page/inline-size;
+}
+.pointer-events-auto {
+  pointer-events: auto;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.inset-\[28\%\] {
+  top: 28%;
+  right: 28%;
+  bottom: 28%;
+  left: 28%;
+}
+.inset-x-0 {
+  inset-inline: 0;
+}
+.start-\[calc\(50\%-var\(--wide\)\/2\)\] {
+  inset-inline-start: calc(50% - var(--wide) / 2);
+}
+.end-\[9\%\] {
+  inset-inline-end: 9%;
+}
+.top-0 {
+  top: 0;
+}
+.top-3\.5 {
+  top: calc(var(--spacing) * 3.5);
+}
+.z-10 {
+  z-index: 10;
+}
+.order-1 {
+  order: 1;
+}
+.order-2 {
+  order: 2;
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.size-\(--wide\) {
+  width: var(--wide);
+  height: var(--wide);
+}
+.size-full {
+  width: 100%;
+  height: 100%;
+}
+.h-16 {
+  height: calc(var(--spacing) * 16);
+}
+.h-36 {
+  height: calc(var(--spacing) * 36);
+}
+.min-h-0 {
+  min-height: 0;
+}
+.w-fit {
+  width: fit-content;
+}
+.flex-1 {
+  flex: 1;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.-rotate-90 {
+  rotate: -90deg;
+}
+.cursor-grab {
+  cursor: grab;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.touch-none {
+  touch-action: none;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-col-reverse {
+  flex-direction: column-reverse;
+}
+.place-items-center {
+  place-items: center;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-0\.5 {
+  gap: calc(var(--spacing) * .5);
+}
+.gap-1\.5 {
+  gap: calc(var(--spacing) * 1.5);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+.overflow-clip {
+  overflow: clip;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.rounded-full {
+  border-radius: 3.40282e38px;
+}
+.rounded-xl {
+  border-radius: calc(var(--radius) + 6px);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.bg-\[color-mix\(in_oklab\,
+var\(--primary\)_26\%\,
+\#070b18\)\] {
+  background-color: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .bg-\[color-mix\(in_oklab\,
+  var\(--primary\)_26\%\,
+  \#070b18\)\] {
+    background-color: color-mix(in oklab,var(--primary) 26%,#070b18);
+  }
+}
+
+.bg-background,
+.bg-background\/15 {
+  background-color: var(--background);
+}
+.bg-\[conic-gradient\(from_calc\(var\(--step\)\/-2\)\,
+var\(--lit\)_var\(--step\)\,
+transparent_0\)\] {
+  background-image: conic-gradient(from calc(var(--step) / -2),var(--lit) var(--step),transparent 0);
+}
+.px-1\.5 {
+  padding-inline: calc(var(--spacing) * 1.5);
+}
+.py-1 {
+  padding-block: var(--spacing);
+}
+.ps-5 {
+  padding-inline-start: calc(var(--spacing) * 5);
+}
+.pe-4 {
+  padding-inline-end: calc(var(--spacing) * 4);
+}
+.text-start {
+  text-align: start;
+}
+.text-4xl {
+  font-size: var(--text-4xl);
+  line-height: var(--tw-leading,var(--text-4xl--line-height));
+}
+.text-6xl {
+  font-size: var(--text-6xl);
+  line-height: var(--tw-leading,var(--text-6xl--line-height));
+}
+.text-lg {
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading,var(--text-lg--line-height));
+}
+.text-\[13px\] {
+  font-size: 13px;
+}
+.font-medium {
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.tracking-\[-0\.05em\] {
+  --tw-tracking: -.05em;
+  letter-spacing: -.05em;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.text-foreground,
+.text-foreground\/10 {
+  color: var(--foreground);
+}
+.text-white {
+  color: var(--color-white);
+}
+.tabular-nums {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+}
+.transition-\[font-size\] {
+  transition-property: font-size;
+  transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration,var(--default-transition-duration));
+}
+.transition-\[rotate\] {
+  transition-property: rotate;
+  transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration,var(--default-transition-duration));
+}
+.duration-\(--dur-medium\) {
+  --tw-duration: var(--dur-medium);
+  transition-duration: var(--dur-medium);
+}
+.duration-\(--dur-slow\) {
+  --tw-duration: var(--dur-slow);
+  transition-duration: var(--dur-slow);
+}
+.ease-\(--ease-out\) {
+  --tw-ease: var(--ease-out);
+  transition-timing-function: var(--ease-out);
+}
+.outline-none {
+  --tw-outline-style: none;
+  outline-style: none;
+}
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.\[--d\:1\] {
+  --d: 1;
+}
+.\[--lit\:color-mix\(in_oklab\,
+var\(--primary\)_92\%\,
+black\)\] {
+  --lit: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .\[--lit\:color-mix\(in_oklab\,
+  var\(--primary\)_92\%\,
+  black\)\] {
+    --lit: color-mix(in oklab,var(--primary) 92%,black);
+  }
+}
+
+.\[--wide\:max\(34rem\,
+108cqw\)\] {
+  --wide: max(34rem, 108cqw);
+}
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);
+  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
+}
+.focus-visible\:ring-white:focus-visible {
+  --tw-ring-color: var(--color-white);
+}
+.active\:cursor-grabbing:active {
+  cursor: grabbing;
+}
+.data-drag\:transition-none[data-drag] {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .motion-reduce\:transition-none {
+    transition-property: none;
+  }
+}
+
+.rtl\:-scale-x-100:where(:dir(rtl),
+[dir=rtl],
+[dir=rtl] *) {
+  --tw-scale-x: -100% ;
+  scale: var(--tw-scale-x) var(--tw-scale-y);
+}
+.rtl\:rotate-90:where(:dir(rtl),
+[dir=rtl],
+[dir=rtl] *) {
+  rotate: 90deg;
+}
+.rtl\:\[--d\:-1\]:where(:dir(rtl),
+[dir=rtl],
+[dir=rtl] *) {
+  --d: -1;
+}
+.dark\:\[--lit\:color-mix\(in_oklab\,
+var\(--primary\)_78\%\,
+black\)\]:where(.dark,
+.dark *) {
+  --lit: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:\[--lit\:color-mix\(in_oklab\,
+  var\(--primary\)_78\%\,
+  black\)\]:where(.dark,
+  .dark *) {
+    --lit: color-mix(in oklab,var(--primary) 78%,black);
+  }
+}
+
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}

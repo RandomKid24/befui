@@ -7,7 +7,7 @@ Group: Reports. See it work: https://befui.vercel.app/components/stock-report
 ## When to use it
 
 - Reports to read or print. Others for this job: `attendance-report`, `timesheet-report`, `payroll-summary`, `performance-review`, `project-status-report`.
-- Stock, orders, delivery. Others for this job: `order-tracker`, `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `stock-count`, `barcode-scan`.
+- Stock, orders, delivery. Others for this job: `order-tracker`, `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `block:order-wheel` (orders by stage, send them on), `stock-count`.
 
 ## Add it
 

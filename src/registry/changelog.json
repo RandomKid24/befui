@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.39.0",
+    "date": "2026-12-24",
+    "title": "Three more layouts with a shape of their own",
+    "entries": [
+      { "kind": "added", "text": "Shelf shell and People shelf: pages stand side by side like books, with their number on the spine. Press one and it opens where it stands.", "slugs": ["shelf-shell", "block:people-shelf"] },
+      { "kind": "added", "text": "Dial shell and Order wheel: the menu is a big wheel cut off by the edge of the screen. Press, drag or use the arrow keys, and the orders stand along its curve.", "slugs": ["dial-shell", "block:order-wheel"] },
+      { "kind": "added", "text": "Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge.", "slugs": ["flood-shell", "block:goal-flood"] }
+    ]
+  },
+  {
     "version": "1.38.0",
     "date": "2026-12-24",
     "title": "Fewer dashboards, the better ones in front",

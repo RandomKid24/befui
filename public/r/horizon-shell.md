@@ -6,7 +6,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/horizon-shell
 
 ## When to use it
 
-- App frame: sidebar, top bar and page (no sidebar, a chart behind the top bar). Others for this job: `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
+- App frame: sidebar, top bar and page (no sidebar, a chart behind the top bar). Others for this job: `block:cash-ahead` (a finished screen on it), `shelf-shell` (pages side by side like books, no sidebar), `block:people-shelf` (a finished screen on it), `dial-shell` (the menu is a big wheel), `block:order-wheel` (a finished screen on it).
 
 ## Add it
 

@@ -7,7 +7,7 @@ Group: Tables. See it work: https://befui.vercel.app/components/order-pipeline-t
 ## When to use it
 
 - Show rows of data (orders and their stage). Others for this job: `comparison-table` (plans by features), `virtual-list` (thousands of rows), `sortable-list` (reorder by dragging), `data-table` (sort, search, pages, row selection, column menu), `table` (plain parts for a static table).
-- Stock, orders, delivery. Others for this job: `block:office-desk` (start here: which order waits for which item), `stock-count`, `barcode-scan`, `stock-report`, `order-tracker`.
+- Stock, orders, delivery. Others for this job: `block:office-desk` (start here: which order waits for which item), `block:order-wheel` (orders by stage, send them on), `stock-count`, `barcode-scan`, `stock-report`.
 
 ## Add it
 

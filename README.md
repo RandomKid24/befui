@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-337 copy-paste React components, 389 hand-drawn icons and 50 full-page blocks.<br/>
+340 copy-paste React components, 389 hand-drawn icons and 53 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -66,6 +66,14 @@ Orders, bills, stock and customers in tabs, fed by your own rows: `npx github:Ra
 ### Dashboards that take the shape of the job
 
 <table>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/goal-flood"><img src="public/thumbs/block-goal-flood-light.webp" alt="Goal flood dashboard"/></a><br/><b>Goal flood</b>: the month against its goal, as large as the screen</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/order-wheel"><img src="public/thumbs/block-order-wheel-light.webp" alt="Order wheel dashboard"/></a><br/><b>Order wheel</b>: the menu is a wheel, and orders follow its curve</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/people-shelf"><img src="public/thumbs/block-people-shelf-light.webp" alt="People shelf dashboard"/></a><br/><b>People shelf</b>: pages side by side like books</td>
+<td width="50%"><a href="https://befui.vercel.app/dashboards/office-desk"><img src="public/thumbs/block-office-desk-light.webp" alt="Office desk dashboard"/></a><br/><b>Office desk</b>: records in tabs, two side by side</td>
+</tr>
 <tr>
 <td width="50%"><a href="https://befui.vercel.app/dashboards/sales-home"><img src="public/thumbs/block-sales-home-light.webp" alt="Sales home dashboard"/></a><br/><b>Sales home</b>: a seller’s day, on a page cut out of its frame</td>
 <td width="50%"><a href="https://befui.vercel.app/dashboards/cash-ahead"><img src="public/thumbs/block-cash-ahead-light.webp" alt="Cash ahead dashboard"/></a><br/><b>Cash ahead</b>: the bank balance ahead, and which payment can wait</td>
@@ -219,12 +227,12 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (338)
+### Components (341)
 
 <details>
-<summary><b>Layout</b> (13)</summary>
+<summary><b>Layout</b> (16)</summary>
 
-`app-shell` · `cutout-shell` · `floating-shell` · `floating-stage` · `horizon-shell` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `tabs-shell` · `widget-board` · `work-screen`
+`app-shell` · `cutout-shell` · `dial-shell` · `floating-shell` · `floating-stage` · `flood-shell` · `horizon-shell` · `landing-sections` · `resizable-panels` · `settings-layout` · `shelf-shell` · `sidebar` · `split-pane` · `tabs-shell` · `widget-board` · `work-screen`
 
 </details>
 
@@ -333,7 +341,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (50)
+### Blocks (53)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -374,10 +382,13 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:box-office` | Operations | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `block:cash-ahead` | App layouts | No sidebar: the top of the page is the bank balance from edge to edge, with the bar floating in it, and the figure moves into the bar when you scroll. Slide along the line to any day of the next six weeks. If money runs short, it names the payment that can wait, and the line moves at once. |
 | `block:crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
+| `block:goal-flood` | App layouts | The month against its goal, as large as the screen. The page fills with blue up to where you are and cuts the number in two colours. Every stripe is one day of sales, a dashed line says where today should be, and picking a person moves the flood to their goal. |
 | `block:home-desk` | Home and health | A smart home dashboard with a floating sidebar: devices by room, one-tap scenes, a cooling plan you paint, all off and weekly energy use. |
 | `block:hrms-overview` | Teams | People dashboard: a planned-absences timeline with weekends hatched and pending leave you approve in place, upcoming events, onboarding progress and an assistant that answers HR questions. |
 | `block:kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
 | `block:office-desk` | App layouts | Orders, bills, stock and customers open as tabs, and two of them stand side by side. See an order wait for an item, open the item beside it, receive the goods, and watch the order turn ready. The first page shows two weeks of money due above the days and orders to send below them. |
+| `block:order-wheel` | App layouts | The menu is a wheel, cut off by the edge of the screen. Turn it from new to delivered and the orders of that stage stand along its curve, the longest wait first and late ones marked. Pick one, send it on, and the wheel counts again. |
+| `block:people-shelf` | App layouts | Five pages stand side by side like books, each with its number on the spine: who is here, who is off, who you are hiring, what you pay and what there is to celebrate. Press a spine and it opens where it stands. Say yes to a holiday and the calendar and the numbers follow. |
 | `block:project-overview` | Teams | Task management screen: a filled total tile, project analytics with hatched day bars, a reminder, team collaboration, a progress ring and a working time tracker. |
 | `block:property-desk` | Operations | A property investor dashboard with a floating sidebar: portfolio value, rent to chase, value by city, yields, searchable homes and a return calculator. |
 | `block:reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |

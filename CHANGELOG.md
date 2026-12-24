@@ -5,6 +5,19 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.39.0 - 2026-12-24
+
+Three more layouts with a shape of their own
+
+- **Added:** Shelf shell and People shelf: pages stand side by side like books, with their number on the spine. Press one and it opens where it stands. (Shelf shell, People shelf)
+- **Added:** Dial shell and Order wheel: the menu is a big wheel cut off by the edge of the screen. Press, drag or use the arrow keys, and the orders stand along its curve. (Dial shell, Order wheel)
+- **Added:** Flood shell and Goal flood: the page itself is the progress bar, and the big number changes colour exactly at the edge. (Flood shell, Goal flood)
+
+```bash
+npx github:RandomKid24/befui add shelf-shell block:people-shelf dial-shell block:order-wheel flood-shell block:goal-flood --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.38.0 - 2026-12-24
 
 Fewer dashboards, the better ones in front

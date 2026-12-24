@@ -258,6 +258,12 @@
     "user-menu",
     "work-screen"
   ],
+  "block:goal-flood": [
+    "avatar",
+    "flood-shell",
+    "format",
+    "theme-toggle"
+  ],
   "block:home-desk": [
     "button",
     "desk-kit",
@@ -370,11 +376,27 @@
     "stepper",
     "switch"
   ],
+  "block:order-wheel": [
+    "avatar",
+    "button",
+    "dial-shell",
+    "format",
+    "icons",
+    "theme-toggle"
+  ],
   "block:otp-verify": [
     "button",
     "card",
     "icons",
     "otp-input"
+  ],
+  "block:people-shelf": [
+    "avatar",
+    "button",
+    "format",
+    "icons",
+    "shelf-shell",
+    "theme-toggle"
   ],
   "block:pricing-page": [
     "accordion",
@@ -734,6 +756,7 @@
     "floating-shell",
     "number-ticker"
   ],
+  "dial-shell": [],
   "dialog": [
     "icons"
   ],
@@ -814,6 +837,7 @@
   "floating-stage": [
     "icons"
   ],
+  "flood-shell": [],
   "forecast-chart": [
     "area-chart",
     "charts"
@@ -1215,6 +1239,7 @@
   ],
   "separator": [],
   "settings-layout": [],
+  "shelf-shell": [],
   "shift-roster": [
     "icons"
   ],

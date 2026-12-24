@@ -1,6 +1,6 @@
 # befui
 
-> 338 React components and 50 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 341 React components and 53 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 980 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 1000 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -69,14 +69,14 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 ## Start from a finished screen
 
 - Dashboard people customise, add widget, drag and drop cards: widget-board (the board and the tray, you bring the cards and save the layout), block:analytics-dashboard (a finished one)
-- App frame: sidebar, top bar and page: cutout-shell (dark sidebar, the page is cut out of the frame), block:sales-home (a finished screen on it), tabs-shell (records as tabs, two side by side, for ERP), block:office-desk (a finished screen on it), horizon-shell (no sidebar, a chart behind the top bar), block:cash-ahead (a finished screen on it), block:admin-shell (plain), block:top-nav-layout (plain, no sidebar), app-shell
+- App frame: sidebar, top bar and page: cutout-shell (dark sidebar, the page is cut out of the frame), block:sales-home (a finished screen on it), tabs-shell (records as tabs, two side by side, for ERP), block:office-desk (a finished screen on it), horizon-shell (no sidebar, a chart behind the top bar), block:cash-ahead (a finished screen on it), shelf-shell (pages side by side like books, no sidebar), block:people-shelf (a finished screen on it), dial-shell (the menu is a big wheel), block:order-wheel (a finished screen on it), flood-shell (the page is the progress bar), block:goal-flood (a finished screen on it), block:admin-shell (plain), block:top-nav-layout (plain, no sidebar), app-shell
 - A whole small ERP or business app: block:erp-starter (start here: sign in, overview, bills with a GST form and print, stock count, accounts, all on the same data, added with one command)
 - ERP or business home screen, company overview: block:office-desk (start here: orders, bills, stock and customers in tabs, two side by side), block:cash-ahead (the bank balance ahead), work-screen (figures, charts, rows and decisions from your own data), block:analytics-dashboard (cards people arrange themselves, from a list of orders), block:team-pulse
-- CRM: block:sales-home (start here: one seller, one day, deals by stage), block:crm-desk (totals, pipeline and people), block:revenue-studio (the funnel as the screen), block:analytics-dashboard
-- Stock, orders, delivery: block:office-desk (start here: which order waits for which item), stock-count, barcode-scan, stock-report, order-tracker, order-pipeline-table
+- CRM: block:sales-home (start here: one seller, one day, deals by stage), block:goal-flood (the month against its goal), block:crm-desk (totals, pipeline and people), block:revenue-studio (the funnel as the screen), block:analytics-dashboard
+- Stock, orders, delivery: block:office-desk (start here: which order waits for which item), block:order-wheel (orders by stage, send them on), stock-count, barcode-scan, stock-report, order-tracker, order-pipeline-table
 - Shop: block:analytics-dashboard (start here: sales, customers, products), block:checkout-page, block:invoice-page, product-card
 - Money and accounts: block:cash-ahead (start here: the bank balance ahead, and which payment can wait), invoice-entry (GST bill), journal-entry, amount-words, entry-lines (typing any list of lines), print-sheet, block:property-desk, block:trading-desk
-- People and HR: block:hrms-overview (start here), block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
+- People and HR: block:people-shelf (start here: who is here, time off, hiring, pay), block:hrms-overview, block:employee-directory, block:leave-approvals, block:leave-request-form, block:new-hire-form, block:reorg-planner (try a new structure)
 - Projects and tasks: block:project-overview, block:task-desk, block:studio-planner (people by weeks), block:kanban-board-page, block:calendar-app
 - Live operations: block:kitchen-pass (orders on a rail with a clock)
 - Bookings and seats: block:box-office, seat-map, event-calendar
@@ -88,17 +88,20 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Reports list: block:reports-table, report-view
 - Errors: block:not-found-page, block:server-error-page, error-state
 
-## Components (338)
+## Components (341)
 
 ### Layout
 - [app-shell](https://befui.vercel.app/r/app-shell.md): Sidebar, topbar and scrolling content area, plus a page header
 - [cutout-shell](https://befui.vercel.app/r/cutout-shell.md): An app frame where the page is cut out of a dark frame
+- [dial-shell](https://befui.vercel.app/r/dial-shell.md): An app frame whose menu is one big wheel
 - [floating-shell](https://befui.vercel.app/r/floating-shell.md): Dashboard frame with a see-through menu floating over a soft backdrop
 - [floating-stage](https://befui.vercel.app/r/floating-stage.md): A scene that fills the frame, such as a map or a floor plan
+- [flood-shell](https://befui.vercel.app/r/flood-shell.md): An app frame where the whole page is the progress bar
 - [horizon-shell](https://befui.vercel.app/r/horizon-shell.md): An app frame without a sidebar
 - [landing-sections](https://befui.vercel.app/r/landing-sections.md): Marketing page parts: Hero, LogoStrip, FeatureGrid, StatsStrip, Faq
 - [resizable-panels](https://befui.vercel.app/r/resizable-panels.md): Three panels side by side: drag the left and right panels wider
 - [settings-layout](https://befui.vercel.app/r/settings-layout.md): Settings page frame: vertical section list on the left
+- [shelf-shell](https://befui.vercel.app/r/shelf-shell.md): An app frame where the pages stand side by side like books
 - [sidebar](https://befui.vercel.app/r/sidebar.md): Collapsible nav with groups, nested links and badges
 - [split-pane](https://befui.vercel.app/r/split-pane.md): Two resizable panels with a draggable divider
 - [tabs-shell](https://befui.vercel.app/r/tabs-shell.md): An app frame for people with many records open
@@ -456,7 +459,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tilt-card](https://befui.vercel.app/r/tilt-card.md): 3D card that tilts toward the cursor with a moving sheen
 - [typewriter](https://befui.vercel.app/r/typewriter.md): Types, holds and deletes phrases in a loop
 
-## Dashboards (19)
+## Dashboards (22)
 
 Whole work screens, each built around one job.
 
@@ -473,7 +476,10 @@ Whole work screens, each built around one job.
 
 ### App layouts
 - [block:cash-ahead](https://befui.vercel.app/r/block-cash-ahead.md): No sidebar: the top of the page is the bank balance from edge to edge
+- [block:goal-flood](https://befui.vercel.app/r/block-goal-flood.md): The month against its goal, as large as the screen
 - [block:office-desk](https://befui.vercel.app/r/block-office-desk.md): Orders, bills, stock and customers open as tabs
+- [block:order-wheel](https://befui.vercel.app/r/block-order-wheel.md): The menu is a wheel, cut off by the edge of the screen
+- [block:people-shelf](https://befui.vercel.app/r/block-people-shelf.md): Five pages stand side by side like books
 - [block:sales-home](https://befui.vercel.app/r/block-sales-home.md): A page cut out of a dark frame
 
 ### Home and health

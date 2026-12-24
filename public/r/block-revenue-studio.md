@@ -6,7 +6,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-
 
 ## When to use it
 
-- CRM (the funnel as the screen). Others for this job: `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage), `block:crm-desk` (totals, pipeline and people).
+- CRM (the funnel as the screen). Others for this job: `block:analytics-dashboard`, `block:sales-home` (start here: one seller, one day, deals by stage), `block:goal-flood` (the month against its goal), `block:crm-desk` (totals, pipeline and people).
 
 ## Add it
 

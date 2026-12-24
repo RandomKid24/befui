@@ -6,7 +6,7 @@ Group: Inputs. See it work: https://befui.vercel.app/components/barcode-scan
 
 ## When to use it
 
-- Stock, orders, delivery. Others for this job: `stock-report`, `order-tracker`, `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `stock-count`.
+- Stock, orders, delivery. Others for this job: `stock-report`, `order-tracker`, `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `block:order-wheel` (orders by stage, send them on).
 
 ## Add it
 

@@ -166,3 +166,8 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Decision:** the screens are deleted, not hidden. The gallery holds 19: app layouts, operations with kitchen pass first, sales, teams, home and health.
 - **Kept working:** the ERP starter used two of the removed screens. They are now its own parts in `src/blocks/erp-starter/`, travel with it, and are not listed. The components the screens were built from all stay.
 - **Learned:** what stays is either a frame with its own idea or a screen that looks like the thing it is about. Screens on one shared frame, and scenes that need explaining, went.
+
+## Round of 24 December 2026, version 1.39.0
+- **Asked:** more unique designs like the new layouts, the look only.
+- **Idea:** what worked was one strong shape as the frame, not a sidebar with cards. Three new shapes: a shelf of spines, a wheel cut off by the edge, a page that floods with colour.
+- **Rule kept:** the shape carries information. A spine shows its number, the rim of the wheel shows how much is behind a name, a stripe of the flood is one day of sales.

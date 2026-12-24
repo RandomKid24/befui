@@ -7,7 +7,7 @@ Group: Commerce. See it work: https://befui.vercel.app/components/order-tracker
 ## When to use it
 
 - Shop and payment. Others for this job: `credit-card`, `pricing-card`, `pricing-comparison`, `rating-breakdown`, `testimonial-card`.
-- Stock, orders, delivery. Others for this job: `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `stock-count`, `barcode-scan`, `stock-report`.
+- Stock, orders, delivery. Others for this job: `order-pipeline-table`, `block:office-desk` (start here: which order waits for which item), `block:order-wheel` (orders by stage, send them on), `stock-count`, `barcode-scan`.
 
 ## Add it
 

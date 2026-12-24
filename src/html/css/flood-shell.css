@@ -1,0 +1,215 @@
+/* The rules this component uses, taken from befui.css. Load befui.css to get all of it; this is for reading, porting or restyling. */
+
+/* Theme variables it reads (set them on :root, or .dark for dark mode) */
+:root {
+  --background: #fff;
+  --color-white: #fff;
+  --default-transition-duration: .15s;
+  --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  --dur-long: 1s;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --elev-1: 0 1px 2px #0f172a0a, 0 1px 1px #0f172a08;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --spacing: .25rem;
+}
+
+.dark {
+  --background: #0a0c10;
+  --elev-1: 0 1px 2px #0006, inset 0 1px 0 #ffffff0a;
+  --foreground: #e6e9ef;
+  --primary: #3b82f6;
+}
+
+/* Utility rules */
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.isolate {
+  isolation: isolate;
+}
+.-z-10 {
+  z-index: -10;
+}
+.mt-auto {
+  margin-top: auto;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.size-full {
+  width: 100%;
+  height: 100%;
+}
+.h-12 {
+  height: calc(var(--spacing) * 12);
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1 {
+  gap: var(--spacing);
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.rounded-full {
+  border-radius: 3.40282e38px;
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.bg-\[color-mix\(in_oklab\,
+var\(--primary\)_92\%\,
+black\)\] {
+  background-color: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .bg-\[color-mix\(in_oklab\,
+  var\(--primary\)_92\%\,
+  black\)\] {
+    background-color: color-mix(in oklab,var(--primary) 92%,black);
+  }
+}
+
+.bg-background,
+.bg-background\/15 {
+  background-color: var(--background);
+}
+.p-3 {
+  padding: calc(var(--spacing) * 3);
+}
+.px-1 {
+  padding-inline: var(--spacing);
+}
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.text-start {
+  text-align: start;
+}
+.text-foreground,
+.text-foreground\/10 {
+  color: var(--foreground);
+}
+.text-white {
+  color: var(--color-white);
+}
+.shadow-sm {
+  --tw-shadow: var(--elev-1);
+  box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
+}
+.transition-\[clip-path\] {
+  transition-property: clip-path;
+  transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration,var(--default-transition-duration));
+}
+.duration-\(--dur-long\) {
+  --tw-duration: var(--dur-long);
+  transition-duration: var(--dur-long);
+}
+.ease-\(--ease-out\) {
+  --tw-ease: var(--ease-out);
+  transition-timing-function: var(--ease-out);
+}
+.\[clip-path\:inset\(0_var\(--dry\)_0_0\)\] {
+  clip-path: inset(0 var(--dry) 0 0);
+}
+.\[container\:flood\/size\] {
+  container: flood/size;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .motion-reduce\:transition-none {
+    transition-property: none;
+  }
+}
+
+.rtl\:\[clip-path\:inset\(0_0_0_var\(--dry\)\)\]:where(:dir(rtl),
+[dir=rtl],
+[dir=rtl] *) {
+  clip-path: inset(0 0 0 var(--dry));
+}
+.dark\:bg-\[color-mix\(in_oklab\,
+var\(--primary\)_78\%\,
+black\)\]:where(.dark,
+.dark *) {
+  background-color: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:bg-\[color-mix\(in_oklab\,
+  var\(--primary\)_78\%\,
+  black\)\]:where(.dark,
+  .dark *) {
+    background-color: color-mix(in oklab,var(--primary) 78%,black);
+  }
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}

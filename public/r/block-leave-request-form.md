@@ -6,7 +6,7 @@ A whole screen, People. See it work: https://befui.vercel.app/blocks/leave-reque
 
 ## When to use it
 
-- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:hrms-overview` (start here), `block:employee-directory`, `block:leave-approvals`.
+- People and HR. Others for this job: `block:new-hire-form`, `block:reorg-planner` (try a new structure), `block:people-shelf` (start here: who is here, time off, hiring, pay), `block:hrms-overview`, `block:employee-directory`.
 
 ## Add it
 
