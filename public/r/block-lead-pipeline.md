@@ -6,7 +6,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/lead-pip
 
 ## When to use it
 
-- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen).
+- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date).
 
 ## Add it
 

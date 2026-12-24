@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-334 copy-paste React components, 389 hand-drawn icons and 73 full-page blocks.<br/>
+337 copy-paste React components, 389 hand-drawn icons and 76 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -219,12 +219,12 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (335)
+### Components (338)
 
 <details>
-<summary><b>Layout</b> (10)</summary>
+<summary><b>Layout</b> (13)</summary>
 
-`app-shell` · `floating-shell` · `floating-stage` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `widget-board` · `work-screen`
+`app-shell` · `cutout-shell` · `floating-shell` · `floating-stage` · `horizon-shell` · `landing-sections` · `resizable-panels` · `settings-layout` · `sidebar` · `split-pane` · `tabs-shell` · `widget-board` · `work-screen`
 
 </details>
 
@@ -334,7 +334,7 @@ Browse them live with search at the docs site, or run `npx github:RandomKid24/be
 More in `docs/images/block-*.png`: project overview, profile, billing, API keys, invoice, top-nav layout and 404.
 
 <!-- blocks:start -->
-### Blocks (73)
+### Blocks (76)
 
 Full screens built from the components, with mock data you swap for your own API.
 
@@ -376,6 +376,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:box-office` | Sales | One performance seen as its seats. Sell, hold and release on the plan, find seats side by side, and set a price for each part of the house against a forecast of opening night. |
 | `block:bus-depot` | Operations | A night in an electric bus depot, drawn as ribbons of power from the grid to each bus. Change who charges first or the site limit and see which buses leave without enough. |
 | `block:campaign-performance` | Sales | Campaign overview: owner profile, goal tiles with gradient fills, a reach and leads chart you can scrub by month, upcoming sends and channel goals. |
+| `block:cash-ahead` | App layouts | No sidebar: the top of the page is the bank balance from edge to edge, with the bar floating in it, and the figure moves into the bar when you scroll. Slide along the line to any day of the next six weeks. If money runs short, it names the payment that can wait, and the line moves at once. |
 | `block:control-tower` | Operations | A logistics view where the map is the whole screen. Shipments move along their routes while the list, the shipment detail and the status totals float over it. |
 | `block:crm-desk` | Sales | A sales dashboard with a floating sidebar: totals, revenue, the deal closest to closing, tasks, a pipeline you advance and a team ranking. |
 | `block:deal-radar` | Sales | Open deals circle today: the closer to the middle, the sooner they close, the bigger, the more they are worth. Drag one in or out to change its date, and warm up the ones nobody has called. |
@@ -390,6 +391,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:kitchen-pass` | Operations | A restaurant kitchen screen: paper orders hang on a rail with a running clock, dishes are crossed off as they are cooked, and a counter adds up what each station still has to make. |
 | `block:lead-pipeline` | Sales | CRM inbox: a searchable deal list, a conversation with AI suggested replies, and a deal panel where you move the stage from New to Won. |
 | `block:ledger-ops` | Money | A dense finance screen with top navigation: metric strips, revenue and costs with series toggles, costs by category and a filterable, sortable invoice table. |
+| `block:office-desk` | App layouts | Orders, bills, stock and customers open as tabs, and two of them stand side by side. See an order wait for an item, open the item beside it, receive the goods, and watch the order turn ready. The first page shows two weeks of money due above the days and orders to send below them. |
 | `block:order-trail` | Operations | One sales order as papers floating on a canvas: deliveries, invoices and payments joined by lines as thick as the quantity. The missing steps are dashed, and one press makes the next paper. |
 | `block:orders-overview` | Daily work | The first screen for whoever sends and buys. It draws the next four weeks of each item: how long it lasts, when new stock is here and the days without it. Also orders to send, deliveries coming in, sent on time and stock that is not moving. |
 | `block:owner-overview` | Daily work | The first screen of an ERP. Five figures, each with its chart, a plain sentence and its rows: sales, money received, unpaid bills, orders to send and low stock. A side column lists what needs a decision, and works from your own rows. |
@@ -399,6 +401,7 @@ Full screens built from the components, with mock data you swap for your own API
 | `block:reorg-planner` | Teams | Try out a new company structure before you announce it. Drag teams in the tree and see department size against today, teams per lead, and a list of every change you can put back. |
 | `block:revenue-studio` | Sales | The sales funnel as five very large hatched bars. Ask what happens if a few more of every hundred went on at one step, and the money, the goal and the reasons they stop all answer. |
 | `block:sales-dashboard` | Sales | Revenue-first sales report: one large total with change chips, a dark best-deal tile, revenue by rep, a sales streak, deals by source that drive a hatched monthly chart, and weekly sales dynamics. |
+| `block:sales-home` | App layouts | A page cut out of a dark frame: the menu item you are on flows into the page, and the corners of the cards make room for their buttons. Inside is the day of somebody who sells: what is won this month, calls and visits to tick off, and open deals by stage. Press a stage and the list follows; move a deal on and every figure moves with it. |
 | `block:sales-overview` | Daily work | The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost. |
 | `block:store-day` | Daily work | The day of a chain of shops on one clock. Drag it back and every number is the one of that hour. The headline is the filter, shifts are pulled longer when the counter is short, shelves show when they run empty and which shop can help, and the day ends on a till receipt you count, print and share. |
 | `block:studio-planner` | Teams | A resource planner where the timeline is the interface: people down the side, twelve weeks across, bars you select and move, and overlap detection per person. |

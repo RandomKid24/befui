@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.37.0",
+    "date": "2026-12-24",
+    "title": "Three app layouts, each with its own idea",
+    "entries": [
+      { "kind": "added", "text": "Cutout shell: the page is cut out of a dark frame. The menu item you are on flows into it and slides along when you switch, and the top corner makes room for your buttons. `Cut` does the same to the corner of any card.", "slugs": ["cutout-shell"] },
+      { "kind": "added", "text": "Tabs shell: every record people open is a tab that belongs to the sheet under it. Drag a tab onto the page and two pages stand side by side. Pages keep what was typed in them, tabs move with the keyboard too, and you get the open tabs to save.", "slugs": ["tabs-shell"] },
+      { "kind": "added", "text": "Horizon shell: no sidebar. A chart or another scene fills the top with the bar floating in it, the page slides up over it, and the figure that matters moves into the bar. Menu items with pages unfold the bar itself.", "slugs": ["horizon-shell"] },
+      { "kind": "added", "text": "Three working screens on these frames, in a new group called App layouts: sales home (one seller, one day), office desk (orders, bills, stock and customers in tabs that always agree) and cash ahead (six weeks of bank balance, and which payment can wait).", "slugs": ["block:sales-home", "block:office-desk", "block:cash-ahead"] }
+    ]
+  },
+  {
     "version": "1.36.0",
     "date": "2026-12-24",
     "title": "A dashboard you arrange yourself",

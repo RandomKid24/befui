@@ -6,7 +6,7 @@ A whole screen, App frames. See it work: https://befui.vercel.app/blocks/admin-s
 
 ## When to use it
 
-- Admin app with a sidebar. Others for this job: `block:top-nav-layout` (no sidebar), `app-shell`.
+- App frame: sidebar, top bar and page (plain). Others for this job: `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP).
 
 ## Add it
 

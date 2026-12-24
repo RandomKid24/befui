@@ -1,6 +1,6 @@
 ---
 name: befui
-description: Build UI with befui, 335 React components and 73 whole screens on Radix and Tailwind 4 that are copied into the project. Use when adding or changing UI in a project that has befui files in src/components/ui, or when the user asks for befui, a dashboard, a form, a table, a chart or a page in a React and Tailwind project.
+description: Build UI with befui, 338 React components and 76 whole screens on Radix and Tailwind 4 that are copied into the project. Use when adding or changing UI in a project that has befui files in src/components/ui, or when the user asks for befui, a dashboard, a form, a table, a chart or a page in a React and Tailwind project.
 ---
 
 <!-- Made from scripts/agents-snippet.md by npm run registry:build. Edit that file, not this one. -->

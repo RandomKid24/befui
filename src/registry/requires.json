@@ -198,6 +198,15 @@
     "segmented",
     "sidebar"
   ],
+  "block:cash-ahead": [
+    "avatar",
+    "button",
+    "format",
+    "horizon-shell",
+    "icons",
+    "theme-toggle",
+    "toast"
+  ],
   "block:chat-app": [
     "avatar",
     "badge",
@@ -419,6 +428,15 @@
     "icons",
     "tabs"
   ],
+  "block:office-desk": [
+    "avatar",
+    "button",
+    "format",
+    "icons",
+    "tabs-shell",
+    "theme-toggle",
+    "toast"
+  ],
   "block:onboarding-wizard": [
     "button",
     "card",
@@ -540,6 +558,15 @@
     "icons",
     "segmented",
     "sidebar"
+  ],
+  "block:sales-home": [
+    "avatar",
+    "button",
+    "cutout-shell",
+    "format",
+    "icons",
+    "theme-toggle",
+    "toast"
   ],
   "block:sales-overview": [
     "format",
@@ -831,6 +858,10 @@
     "select"
   ],
   "currency-input": [],
+  "cutout-shell": [
+    "icons",
+    "motion-hooks"
+  ],
   "data-table": [
     "button",
     "checkbox",
@@ -984,6 +1015,10 @@
   "histogram-range": [
     "input",
     "range-slider"
+  ],
+  "horizon-shell": [
+    "icons",
+    "motion-hooks"
   ],
   "hover-card": [],
   "icons": [],
@@ -1463,6 +1498,11 @@
   "table": [],
   "table-of-contents": [],
   "tabs": [
+    "motion-hooks"
+  ],
+  "tabs-shell": [
+    "dialog",
+    "icons",
     "motion-hooks"
   ],
   "tag-input": [

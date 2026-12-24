@@ -6,7 +6,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/sal
 
 ## When to use it
 
-- CRM (start here: deals by stage, calls, quotes). Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+- CRM (start here: deals by stage, calls, quotes). Others for this job: `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
 
 ## Add it
 

@@ -7,7 +7,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytic
 ## When to use it
 
 - Dashboard people customise, add widget, drag and drop cards (a finished one). Others for this job: `widget-board` (the board and the tray, you bring the cards and save the layout).
-- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job).
+- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:office-desk` (orders, bills, stock and customers in tabs).
 
 ## Add it
 

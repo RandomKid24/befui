@@ -6,7 +6,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/own
 
 ## When to use it
 
-- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `block:office-desk` (orders, bills, stock and customers in tabs), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`.
 
 ## Add it
 

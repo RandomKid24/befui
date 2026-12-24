@@ -5,6 +5,20 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.37.0 - 2026-12-24
+
+Three app layouts, each with its own idea
+
+- **Added:** Cutout shell: the page is cut out of a dark frame. The menu item you are on flows into it and slides along when you switch, and the top corner makes room for your buttons. `Cut` does the same to the corner of any card. (Cutout shell)
+- **Added:** Tabs shell: every record people open is a tab that belongs to the sheet under it. Drag a tab onto the page and two pages stand side by side. Pages keep what was typed in them, tabs move with the keyboard too, and you get the open tabs to save. (Tabs shell)
+- **Added:** Horizon shell: no sidebar. A chart or another scene fills the top with the bar floating in it, the page slides up over it, and the figure that matters moves into the bar. Menu items with pages unfold the bar itself. (Horizon shell)
+- **Added:** Three working screens on these frames, in a new group called App layouts: sales home (one seller, one day), office desk (orders, bills, stock and customers in tabs that always agree) and cash ahead (six weeks of bank balance, and which payment can wait). (Sales home, Office desk, Cash ahead)
+
+```bash
+npx github:RandomKid24/befui add cutout-shell tabs-shell horizon-shell block:sales-home block:office-desk block:cash-ahead --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.36.0 - 2026-12-24
 
 A dashboard you arrange yourself

@@ -151,3 +151,12 @@ Gaps: Dribbble shots were judged from thumbnails only and Behance refused. Dark 
 - **Colours:** three kinds of customer use blue, teal and orange, checked for colour blindness in light and dark, and each is labelled.
 - **Checked:** 12 tests, with no data, a broken saved layout and over ten thousand orders; axe in light, dark, at 390, while editing and with a customer open; dragging at 60 frames a second on a four times slower processor.
 - **Gaps:** below twelve columns only the height of a card can be pulled; there is no Flutter version; without `onAsk` the answers are simple rules, not an assistant.
+
+## Round of 24 December 2026, version 1.37.0
+- **Asked:** better dashboard layouts, where the sidebar, the top bar and the main screen each have a design of their own.
+- **Looked at:** Dribbble collections of sidebars and navigation. Seen most: a sidebar beside a white page, light or dark, with cards. So the frames had to differ in how the menu and the page meet, not in colour.
+- **Decision:** three frames, one idea each. Cutout: the menu item is part of the page. Tabs: the records people open are the navigation, and two stand side by side. Horizon: the main figure is the top of the page, and moves into the bar.
+- **Each frame has a real screen:** a seller's day, an office desk, the bank balance ahead. In the last two the frame does work: the item beside the order that waits for it, the line that answers when a payment moves.
+- **Rules:** goods go to the order promised first. Money that is late is counted tomorrow. Salaries, rent and tax are never offered as payments that can wait.
+- **Checked:** 13 tests, with nothing in them too; axe in light, dark and at 390; right to left; dragging tabs along and onto the page; every step with the keyboard.
+- **Gaps:** two pages side by side need 50rem, narrower screens show one; there is no Flutter version; the plain admin shell and top-nav layout stay for people who use them.

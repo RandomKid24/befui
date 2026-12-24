@@ -7,7 +7,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/app-shell
 ## When to use it
 
 - Frame and navigation. Others for this job: `sidebar`, `sidebar-workspace`, `sidebar-split`, `sidebar-rail`, `sidebar-settings`.
-- Admin app with a sidebar. Others for this job: `block:admin-shell`, `block:top-nav-layout` (no sidebar).
+- App frame: sidebar, top bar and page. Others for this job: `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar).
 
 ## Add it
 

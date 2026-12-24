@@ -1,6 +1,6 @@
 # befui
 
-> 335 React components and 73 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 338 React components and 76 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## Set up a project once
 
@@ -890,7 +890,7 @@ Group: Layout. See it work: https://befui.vercel.app/components/app-shell
 ### When to use it
 
 - Frame and navigation. Others for this job: `sidebar`, `sidebar-workspace`, `sidebar-split`, `sidebar-rail`, `sidebar-settings`.
-- Admin app with a sidebar. Others for this job: `block:admin-shell`, `block:top-nav-layout` (no sidebar).
+- App frame: sidebar, top bar and page. Others for this job: `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar).
 
 ### Add it
 
@@ -6033,6 +6033,100 @@ Source: https://befui.vercel.app/r/currency-input.json (`files[0].content`).
 
 ---
 
+## Cutout shell (`cutout-shell`)
+
+> An app frame where the page is cut out of a dark frame. The menu item you are on is part of the page and slides along when you switch, and the top corner makes room for your buttons. The menu folds, and on a phone it becomes a bar under the page. The same cut works on the corner of any card.
+
+Group: Layout. See it work: https://befui.vercel.app/components/cutout-shell
+
+### When to use it
+
+- App frame: sidebar, top bar and page (dark sidebar, the page is cut out of the frame). Others for this job: `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add cutout-shell
+```
+
+```tsx
+import { Cut, CutoutShell, onFrame } from '@/components/ui/cutout-shell';
+```
+
+The file lands in `src/components/ui/cutout-shell.tsx`. It comes with: [icons](https://befui.vercel.app/r/icons.md), [motion-hooks](https://befui.vercel.app/r/motion-hooks.md).
+
+### Props
+
+#### Cut
+Takes a bite out of the top corner of its parent and puts its children there. `of` is the colour behind the parent, `r` the size of the curves. The parent needs `relative`. Good for one round button in the corner of a card.
+
+- `children` (required): `React.ReactNode`
+- `of`: `string`, default `'var(--sheet, var(--background))'`
+- `r`: `string`, default `'1.25rem'`
+- `className`: `string`
+
+#### CutoutShell
+A page cut out of a dark frame. The menu item you are on is part of the page: it flows into it with round corners and slides along when you switch. The top bar is no bar, it is the title of the page and one corner taken out for your buttons. On a narrow screen the menu becomes a bar under the page. `--frame` and `--sheet` set the two colours. Give the parent a height, or pass `className="h-dvh"`.
+
+- `brand` (required): `{ mark: React.ReactNode; name: string }`. A mark of about 2rem, and the name beside it. The name goes when the menu is folded
+- `nav` (required): `readonly CutoutItem[]`
+- `value` (required): `string`
+- `onChange` (required): `(id: string) => void`
+- `title` (required): `React.ReactNode`
+- `note`: `React.ReactNode`. One line under the title
+- `actions`: `React.ReactNode`. Goes into the corner. Use `onFrame` for the colours
+- `foot`: `React.ReactNode`. Under the menu, hidden when it is folded and on narrow screens
+- `label`: `string`, default `'Main'`. Accessible name of the menu
+- `children` (required): `React.ReactNode`
+- `className`: `string`
+
+### Types
+
+```ts
+interface CutoutItem { id: string; label: string; icon: React.ReactNode; count?: number }
+```
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { Avatar } from '@/components/ui/avatar';
+import { Cut, CutoutShell, onFrame } from '@/components/ui/cutout-shell';
+import { ArrowUpRightIcon, BellIcon, BoxIcon, HomeIcon, TruckIcon, UsersIcon } from '@/components/ui/icons';
+
+const nav = [
+  { id: 'home', label: 'Home', icon: <HomeIcon /> },
+  { id: 'parcels', label: 'Parcels', icon: <BoxIcon />, count: 12 },
+  { id: 'vans', label: 'Vans', icon: <TruckIcon /> },
+  { id: 'people', label: 'People', icon: <UsersIcon /> },
+];
+
+export default function CutoutShellDemo() {
+  const [page, setPage] = React.useState('parcels');
+  return (
+    <CutoutShell
+      className="h-[30rem] w-full rounded-[2rem]" nav={nav} value={page} onChange={setPage}
+      brand={{ mark: <span className="grid size-8 place-items-center rounded-xl bg-white text-sm font-bold text-[#0b1229]">P</span>, name: 'Parcelry' }}
+      title={nav.find((n) => n.id === page)!.label} note="Switch the page and watch the menu."
+      actions={<><button type="button" aria-label="Notifications" className={`grid size-10 place-items-center rounded-full ${onFrame}`}><BellIcon className="size-4" /></button><Avatar name="Tara Lobo" size="md" className="bg-white" /></>}
+    >
+      <div className="grid gap-4 @xl/page:grid-cols-2">
+        {[['On the road', '84'], ['Delivered today', '216']].map(([name, value]) => (
+          <section key={name} className="relative rounded-[1.75rem] bg-secondary p-5">
+            <Cut><button type="button" aria-label={`Open ${name}`} className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><ArrowUpRightIcon className="size-5" /></button></Cut>
+            <p className="text-sm">{name}</p><p className="mt-10 text-4xl font-semibold tracking-tight tabular-nums">{value}</p>
+          </section>
+        ))}
+      </div>
+    </CutoutShell>
+  );
+}
+```
+
+Source: https://befui.vercel.app/r/cutout-shell.json (`files[0].content`).
+
+---
+
 ## Data table (`data-table`)
 
 > Sortable columns, a search box and pagination, with optional row selection and bulk actions, column visibility menu, sticky header, toolbar slot, row action menus and clickable rows. You pass rows and column definitions.
@@ -9777,6 +9871,92 @@ export default function HistogramRangeDemo() {
 - Flutter: `BefHistogramRange`, added with `npx github:RandomKid24/befui add histogram-range --flutter`
 
 Source: https://befui.vercel.app/r/histogram-range.json (`files[0].content`).
+
+---
+
+## Horizon shell (`horizon-shell`)
+
+> An app frame without a sidebar. The top is one coloured scene, such as a chart, with the bar floating in it. The page slides up over it, and the figure that matters moves into the bar. Menu items with pages unfold the bar itself. On a phone the menu is at the bottom.
+
+Group: Layout. See it work: https://befui.vercel.app/components/horizon-shell
+
+### When to use it
+
+- App frame: sidebar, top bar and page (no sidebar, a chart behind the top bar). Others for this job: `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add horizon-shell
+```
+
+```tsx
+import { HorizonShell, onBar } from '@/components/ui/horizon-shell';
+```
+
+The file lands in `src/components/ui/horizon-shell.tsx`. It comes with: [icons](https://befui.vercel.app/r/icons.md), [motion-hooks](https://befui.vercel.app/r/motion-hooks.md).
+
+### Props
+
+#### HorizonShell
+A frame without a sidebar. The top of the page is one coloured scene from edge to edge, with the bar floating in it. The page slides up over the scene, and once the scene is covered the bar closes around `figure`, so the one number that matters stays in view. Items with pages unfold the bar itself. On a narrow screen the menu is an island at the bottom, in reach of a thumb. `--sky` sets the colour; text on it is white. Give it a height.
+
+- `brand` (required): `{ mark: React.ReactNode; name: string }`
+- `nav` (required): `readonly HorizonItem[]`
+- `value` (required): `string`. The page you are on, or a page under it
+- `onChange` (required): `(id: string) => void`
+- `scene` (required): `React.ReactNode`. The top of the page. Leave the first 5rem free for the bar
+- `figure`: `React.ReactNode`. Takes the place of the name in the bar once the scene is covered. Keep it short
+- `actions`: `React.ReactNode`
+- `label`: `string`, default `'Main'`
+- `children` (required): `React.ReactNode`
+- `className`: `string`
+
+### Types
+
+```ts
+interface HorizonItem extends HorizonPage { /** Pages under this one. The bar unfolds to show them. */ pages?: readonly HorizonPage[] }
+
+interface HorizonPage { id: string; label: string; icon?: React.ReactNode; /** One line under the name, such as "9 payments, ₹8.4L". */ about?: React.ReactNode }
+```
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { HorizonShell, onBar } from '@/components/ui/horizon-shell';
+import { BellIcon, CalendarDaysIcon, HomeIcon, UsersIcon } from '@/components/ui/icons';
+
+const nav = [
+  { id: 'today', label: 'Today', icon: <HomeIcon /> },
+  { id: 'guests', label: 'Guests', icon: <UsersIcon />, pages: [{ id: 'arriving', label: 'Arriving', about: '14 today' }, { id: 'staying', label: 'Staying', about: '62 guests' }] },
+  { id: 'rooms', label: 'Rooms', icon: <CalendarDaysIcon /> },
+];
+const nights = [48, 55, 61, 58, 72, 88, 91, 64, 59, 66, 70, 82, 95, 97];
+const rows = [['Farah Khan', 'Room 12, 2 nights'], ['Tom Dsouza', 'Room 7, 1 night'], ['Ira Menon', 'Room 21, 5 nights'], ['Sam Bose', 'Room 3, 3 nights'], ['Kiran Pillai', 'Room 16, 1 night'], ['Leena Roy', 'Room 9, 2 nights']];
+
+export default function HorizonShellDemo() {
+  const [page, setPage] = React.useState('today'), at = nav.flatMap((n) => [n, ...(n.pages ?? [])]).find((n) => n.id === page)!;
+  return (
+    <HorizonShell
+      className="h-[32rem] w-full rounded-[2rem]" nav={nav} value={page} onChange={setPage} figure="78% full"
+      brand={{ mark: <span aria-hidden className="size-7 rounded-full border-[7px] border-white" />, name: 'Harbour Inn' }}
+      actions={<button type="button" aria-label="Notifications" className={`grid size-10 place-items-center rounded-full ${onBar}`}><BellIcon className="size-4" /></button>}
+      scene={
+        <div className="flex h-72 flex-col justify-between px-7 pt-20">
+          <div><p className="text-5xl font-semibold tracking-tight">78%</p><p className="mt-1 text-sm">of the rooms are taken tonight</p></div>
+          <div aria-hidden className="flex h-28 items-end gap-1.5">{nights.map((n, i) => <span key={i} className={`flex-1 rounded-t-lg ${i === 11 ? 'bg-white' : 'bg-white/25'}`} style={{ height: `${n}%` }} />)}</div>
+        </div>
+      }
+    >
+      <h1 className="mb-2 text-lg font-semibold tracking-tight">{at.label}</h1>
+      <ul className="divide-y text-sm">{rows.map(([who, what]) => <li key={who} className="flex justify-between gap-4 py-3"><span className="font-medium">{who}</span><span className="text-muted-foreground">{what}</span></li>)}</ul>
+    </HorizonShell>
+  );
+}
+```
+
+Source: https://befui.vercel.app/r/horizon-shell.json (`files[0].content`).
 
 ---
 
@@ -22101,6 +22281,89 @@ Source: https://befui.vercel.app/r/table.json (`files[0].content`).
 
 ---
 
+## Tabs shell (`tabs-shell`)
+
+> An app frame for people with many records open. Each page is a tab that belongs to the sheet under it. Drag a tab onto the page and two pages stand side by side, with one tab for both. Pages keep what was typed in them, and you get the open tabs to save.
+
+Group: Layout. See it work: https://befui.vercel.app/components/tabs-shell
+
+### When to use it
+
+- App frame: sidebar, top bar and page (records as tabs, two side by side, for ERP). Others for this job: `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar).
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add tabs-shell
+```
+
+```tsx
+import { TabsShell, openTab, closeTab } from '@/components/ui/tabs-shell';
+```
+
+The file lands in `src/components/ui/tabs-shell.tsx`. It comes with: [dialog](https://befui.vercel.app/r/dialog.md), [icons](https://befui.vercel.app/r/icons.md), [motion-hooks](https://befui.vercel.app/r/motion-hooks.md).
+
+### Props
+
+#### TabsShell
+A desk for people who work in many records at once. Every page they open is a tab that is part of the sheet under it. Pull a tab onto the page, or press the columns button in the menu, and two pages stand side by side; their tabs become one. Pages stay as they were left, also what was typed in them. Tabs can be dragged, closed with the middle button or Delete, and moved with Shift and the arrow keys. On a narrow screen the open pages are a list.
+
+- `brand` (required): `React.ReactNode`
+- `menu` (required): `readonly { label: string; ids: readonly string[] }[]`. The pages in the menu, by id. Records do not have to be in it
+- `page` (required): `(id: string) => TabPage | undefined`. The page of an id. Return undefined when it no longer exists, and it is left out
+- `value` (required): `TabsState`
+- `onChange` (required): `(next: TabsState) => void`
+- `find`: `(words: string) => readonly string[]`. Ids for a search. Without it, the search looks through the menu
+- `actions`: `React.ReactNode`
+- `className`: `string`
+
+### Types
+
+```ts
+interface TabPage { label: string; icon?: React.ReactNode; /** A word beside the label in the menu, such as an amount. */ hint?: React.ReactNode; /** `go` opens another page on the other side when two are open, and here otherwise. `beside` always opens it on the other side. */ body: (go: (id: string) => void, beside: (id: string) => void) => React.ReactNode }
+
+interface TabsState { open: readonly string[]; active: string; beside?: string }
+```
+
+### Functions
+
+- `openTab(s: TabsState, id: string, beside = false): TabsState`: Opens a page, next to the one in front. With `beside`, both stay on screen.
+- `closeTab(s: TabsState, id: string): TabsState`: Closes a page. The page beside it, or else its neighbour, comes to the front.
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { FileTextIcon, HomeIcon, UsersIcon } from '@/components/ui/icons';
+import { TabsShell, type TabPage, type TabsState } from '@/components/ui/tabs-shell';
+
+const people: Record<string, { name: string; about: string }> = { asha: { name: 'Asha Rao', about: 'Leads the Pune office' }, joel: { name: 'Joel Mathew', about: 'Looks after suppliers' }, zoya: { name: 'Zoya Ali', about: 'New since March' } };
+const body = 'p-6 text-sm', link = 'rounded font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring';
+
+// `go` opens a page, `beside` opens it next to this one
+function page(id: string): TabPage | undefined {
+  if (id === 'home') return { label: 'Home', icon: <HomeIcon />, body: (_go, beside) => <div className={body}><h1 className="mb-3 text-xl font-semibold tracking-tight">Team</h1><ul className="grid justify-items-start gap-2">{Object.entries(people).map(([k, p]) => <li key={k}><button type="button" className={link} onClick={() => beside(k)}>{p.name}</button></li>)}</ul></div> };
+  if (id === 'notes') return { label: 'Notes', icon: <FileTextIcon />, body: () => <div className={body}><h1 className="mb-3 text-xl font-semibold tracking-tight">Notes</h1><textarea aria-label="Notes" rows={5} placeholder="Type here, switch tabs, come back" className="w-full rounded-xl border bg-transparent p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div> };
+  const p = people[id];
+  return p && { label: p.name, icon: <UsersIcon />, body: () => <div className={body}><h1 className="text-xl font-semibold tracking-tight">{p.name}</h1><p className="mt-1 text-muted-foreground">{p.about}</p></div> };
+}
+
+export default function TabsShellDemo() {
+  const [tabs, setTabs] = React.useState<TabsState>({ open: ['home', 'asha', 'notes'], active: 'home', beside: 'asha' });
+  return (
+    <TabsShell
+      className="h-[30rem] w-full rounded-[1.75rem]" brand={<span className="font-semibold tracking-tight">Staffroom</span>}
+      menu={[{ label: 'Pages', ids: ['home', 'notes'] }, { label: 'People', ids: Object.keys(people) }]}
+      page={page} value={tabs} onChange={setTabs}
+    />
+  );
+}
+```
+
+Source: https://befui.vercel.app/r/tabs-shell.json (`files[0].content`).
+
+---
+
 ## Tabs (`tabs`)
 
 > Underline or pill tabs on Radix Tabs.
@@ -25558,7 +25821,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/acc
 
 ### When to use it
 
-- Money and accounts (start here: the bank balance ahead, bills, GST). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
+- Money and accounts (start here: the bank balance ahead, bills, GST). Others for this job: `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
 
 ### Add it
 
@@ -25622,7 +25885,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/analytic
 ### When to use it
 
 - Dashboard people customise, add widget, drag and drop cards (a finished one). Others for this job: `widget-board` (the board and the tray, you bring the cards and save the layout).
-- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job).
+- ERP or business home screen, company overview (cards people arrange themselves, from a list of orders). Others for this job: `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:office-desk` (orders, bills, stock and customers in tabs).
 
 ### Add it
 
@@ -25782,7 +26045,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/campaign
 
 ### When to use it
 
-- CRM. Others for this job: `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
+- CRM. Others for this job: `block:sales-overview` (start here: deals by stage, calls, quotes), `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages).
 
 ### Add it
 
@@ -25799,6 +26062,66 @@ import CampaignPerformance from '@/blocks/campaign-performance';
 The file lands in `src/blocks/campaign-performance.tsx`. It comes with: [app-shell](https://befui.vercel.app/r/app-shell.md), [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md), [sidebar](https://befui.vercel.app/r/sidebar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-campaign-performance.json (`files[0].content`).
+
+---
+
+## Cash ahead (`block:cash-ahead`)
+
+> No sidebar: the top of the page is the bank balance from edge to edge, with the bar floating in it, and the figure moves into the bar when you scroll. Slide along the line to any day of the next six weeks. If money runs short, it names the payment that can wait, and the line moves at once.
+
+A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/cash-ahead
+
+### When to use it
+
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it).
+- Money and accounts (which payment can wait). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:cash-ahead
+```
+
+```tsx
+import CashAhead from '@/blocks/cash-ahead';
+
+<CashAhead />
+```
+
+The file lands in `src/blocks/cash-ahead.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md), [horizon-shell](https://befui.vercel.app/r/horizon-shell.md), [icons](https://befui.vercel.app/r/icons.md), [theme-toggle](https://befui.vercel.app/r/theme-toggle.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### CashAhead
+What the bank will hold in the next six weeks. Move along the line to any day, let a payment wait a week, and the line shows at once whether that is enough.
+
+- `data`: `CashAheadData`
+- `page`: `string`, default `'home'`
+- `onNavigate`: `(page: string) => void`
+- `shifts`: `Shifts`. Payments that wait, in days. Save them to keep the plan
+- `onShifts`: `(next: Shifts) => void`
+- `onAct`: `(act: CashAheadAct) => void`
+- `className`: `string`, default `'h-[max(40rem,min(60rem,100dvh-2.5rem))] rounded-[2rem]'`
+
+### Types
+
+```ts
+interface CashAheadData { name: string; user: string; today: string; /** What the bank held at the end of each past day. The last one is now. */ past: readonly number[]; moves: readonly Move[]; /** You do not want to go below this. */ keep: number }
+
+interface Move { id: string; who: string; what: string; day: string; amount: number; fixed?: boolean }
+
+type Shifts = Readonly<Record<string, number>>;
+
+type CashAheadAct = { kind: 'shift'; move: string; days: number };
+```
+
+### Functions
+
+- `ahead(data: Pick<CashAheadData, 'today' | 'past' | 'moves'>, shifts: Shifts = {}, days = AHEAD): number[]`: What the bank holds at the end of each day from today on. Money that is late, or due today, is counted tomorrow.
+- `fix(data: CashAheadData, shifts: Shifts = {}): { move: Move; days: number } | undefined`: The smallest wait that keeps the bank above `keep`: one payment, one to four weeks.
+- `demoData(today: string): CashAheadData`
+
+Source: https://befui.vercel.app/r/block-cash-ahead.json (`files[0].content`).
 
 ---
 
@@ -25838,7 +26161,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/crm-desk
 
 ### When to use it
 
-- CRM. Others for this job: `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages).
+- CRM. Others for this job: `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen).
 
 ### Add it
 
@@ -25973,7 +26296,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/finance-
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:office-desk` (orders, bills, stock and customers in tabs), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
 
 ### Add it
 
@@ -26228,7 +26551,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/lead-pip
 
 ### When to use it
 
-- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen).
+- CRM (inbox and stages). Others for this job: `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date).
 
 ### Add it
 
@@ -26256,7 +26579,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/ledger-o
 
 ### When to use it
 
-- Money and accounts (invoices and costs). Others for this job: `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill).
+- Money and accounts (invoices and costs). Others for this job: `block:wealth-review`, `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait).
 
 ### Add it
 
@@ -26273,6 +26596,69 @@ import LedgerOps from '@/blocks/ledger-ops';
 The file lands in `src/blocks/ledger-ops.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
 
 Source: https://befui.vercel.app/r/block-ledger-ops.json (`files[0].content`).
+
+---
+
+## Office desk (`block:office-desk`)
+
+> Orders, bills, stock and customers open as tabs, and two of them stand side by side. See an order wait for an item, open the item beside it, receive the goods, and watch the order turn ready. The first page shows two weeks of money due above the days and orders to send below them.
+
+A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/office-desk
+
+### When to use it
+
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain), `block:top-nav-layout` (plain, no sidebar), `app-shell`.
+- ERP or business home screen, company overview (orders, bills, stock and customers in tabs). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:office-desk
+```
+
+```tsx
+import OfficeDesk from '@/blocks/office-desk';
+
+<OfficeDesk />
+```
+
+The file lands in `src/blocks/office-desk.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [tabs-shell](https://befui.vercel.app/r/tabs-shell.md), [theme-toggle](https://befui.vercel.app/r/theme-toggle.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### OfficeDesk
+The desk of a small trading company. Every order, bill, item and customer opens in a tab, and two of them can stand side by side: see an order wait for an item, open the item next to it, order more, and watch the order get its goods. One set of records, so both sides always agree.
+
+- `data`: `OfficeDeskData`
+- `tabs`: `TabsState`. The open pages. Save them, and people find their desk as they left it
+- `onTabs`: `(next: TabsState) => void`
+- `onAct`: `(act: OfficeDeskAct) => void`
+- `className`: `string`, default `'h-[max(38rem,min(60rem,100dvh-2.5rem))] rounded-[1.75rem]'`
+
+### Types
+
+```ts
+interface OfficeDeskData { name: string; user: string; today: string; items: readonly DeskItem[]; customers: readonly DeskCustomer[]; orders: readonly DeskOrder[]; bills: readonly DeskBill[] }
+
+interface DeskItem { id: string; name: string; unit: string; stock: number; /** On its way from the supplier. */ coming?: number; price: number }
+
+interface DeskCustomer { id: string; name: string; person: string; phone: string }
+
+interface DeskOrder { id: string; customer: string; day: string; /** Day it was promised for. */ due: string; lines: readonly { item: string; qty: number }[]; sent?: boolean }
+
+interface DeskBill { id: string; customer: string; order?: string; due: string; amount: number; paid: number }
+
+interface TabsState { open: readonly string[]; active: string; beside?: string }
+
+type OfficeDeskAct = { kind: 'send'; order: string } | { kind: 'restock'; item: string; qty: number } | { kind: 'paid'; bill: string; amount: number };
+```
+
+### Functions
+
+- `share(items: readonly DeskItem[], orders: readonly DeskOrder[])`: What each open order can get from the shelf, first promised first served. `short` is what is still missing.
+- `demoData(today: string): OfficeDeskData`
+
+Source: https://befui.vercel.app/r/block-office-desk.json (`files[0].content`).
 
 ---
 
@@ -26391,7 +26777,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/own
 
 ### When to use it
 
-- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`, `block:team-pulse`.
+- ERP or business home screen, company overview (start here: figures, chart, table and a list of decisions, from your own rows). Others for this job: `block:office-desk` (orders, bills, stock and customers in tabs), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`.
 
 ### Add it
 
@@ -26532,7 +26918,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/property
 
 ### When to use it
 
-- Money and accounts. Others for this job: `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`, `amount-words`.
+- Money and accounts. Others for this job: `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`.
 
 ### Add it
 
@@ -26588,7 +26974,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/revenue-
 
 ### When to use it
 
-- CRM (the funnel as the screen). Others for this job: `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:deal-radar` (deals by closing date).
+- CRM (the funnel as the screen). Others for this job: `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`, `block:sales-overview` (start here: deals by stage, calls, quotes), `block:sales-home` (one seller, one day).
 
 ### Add it
 
@@ -26638,7 +27024,7 @@ A whole screen, Sales. See it work: https://befui.vercel.app/dashboards/sales-da
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders).
+- ERP or business home screen, company overview. Others for this job: `block:finance-dashboard`, `block:team-pulse`, `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:office-desk` (orders, bills, stock and customers in tabs), `work-screen` (the same frame for any other job).
 
 ### Add it
 
@@ -26658,6 +27044,62 @@ Source: https://befui.vercel.app/r/block-sales-dashboard.json (`files[0].content
 
 ---
 
+## Sales home (`block:sales-home`)
+
+> A page cut out of a dark frame: the menu item you are on flows into the page, and the corners of the cards make room for their buttons. Inside is the day of somebody who sells: what is won this month, calls and visits to tick off, and open deals by stage. Press a stage and the list follows; move a deal on and every figure moves with it.
+
+A whole screen, App layouts. See it work: https://befui.vercel.app/dashboards/sales-home
+
+### When to use it
+
+- App frame: sidebar, top bar and page (a finished screen on it). Others for this job: `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it), `horizon-shell` (no sidebar, a chart behind the top bar), `block:cash-ahead` (a finished screen on it), `block:admin-shell` (plain).
+- CRM (one seller, one day). Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add block:sales-home
+```
+
+```tsx
+import SalesHome from '@/blocks/sales-home';
+
+<SalesHome />
+```
+
+The file lands in `src/blocks/sales-home.tsx`. It comes with: [avatar](https://befui.vercel.app/r/avatar.md), [button](https://befui.vercel.app/r/button.md), [cutout-shell](https://befui.vercel.app/r/cutout-shell.md), [format](https://befui.vercel.app/r/format.md), [icons](https://befui.vercel.app/r/icons.md), [theme-toggle](https://befui.vercel.app/r/theme-toggle.md), [toast](https://befui.vercel.app/r/toast.md). The data at the top of the file is made up: replace it with your own and keep the shapes.
+
+### Props
+
+#### SalesHome
+The home screen of somebody who sells: what was won, where the open deals stand, which one to move today. Press a stage and the list follows.
+
+- `data`: `SalesHomeData`
+- `page`: `string`, default `'home'`
+- `onNavigate`: `(page: string) => void`. Called with the menu item. Without it the menu shows the same data as a list
+- `onAct`: `(act: SalesHomeAct) => void`
+- `className`: `string`, default `'h-[max(40rem,min(58rem,100dvh-2.5rem))] rounded-[2rem]'`
+
+### Types
+
+```ts
+interface SalesHomeData { name: string; user: string; today: string; deals: readonly Deal[]; tasks: readonly Task[]; /** Won in each of the last months, this one last. */ won: readonly { label: string; value: number }[] }
+
+interface Deal { id: string; who: string; person: string; what: string; value: number; /** Place in STAGES. */ stage: number; /** Day it should close, '2026-03-14'. */ close: string; next: string }
+
+interface Task { id: string; at: string; who: string; what: string; done?: boolean }
+
+type SalesHomeAct = { kind: 'stage'; deal: string; stage: number } | { kind: 'won'; deal: string } | { kind: 'done'; task: string; done: boolean };
+```
+
+### Functions
+
+- `demoData(today: string): SalesHomeData`
+
+Source: https://befui.vercel.app/r/block-sales-home.json (`files[0].content`).
+
+---
+
 ## Sales and CRM (`block:sales-overview`)
 
 > The first screen for whoever sells. Every open deal is a block as wide as its amount on the stage it has reached, the quiet ones are marked, and beside it are the calls to make, the quotes to chase and why deals were lost.
@@ -26666,7 +27108,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/sal
 
 ### When to use it
 
-- CRM (start here: deals by stage, calls, quotes). Others for this job: `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`, `block:campaign-performance`.
+- CRM (start here: deals by stage, calls, quotes). Others for this job: `block:sales-home` (one seller, one day), `block:deal-radar` (deals by closing date), `block:revenue-studio` (the funnel as the screen), `block:lead-pipeline` (inbox and stages), `block:crm-desk`.
 
 ### Add it
 
@@ -26867,7 +27309,7 @@ A whole screen, Teams. See it work: https://befui.vercel.app/dashboards/team-pul
 
 ### When to use it
 
-- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`, `block:finance-dashboard`.
+- ERP or business home screen, company overview. Others for this job: `block:owner-overview` (start here: figures, chart, table and a list of decisions, from your own rows), `block:office-desk` (orders, bills, stock and customers in tabs), `work-screen` (the same frame for any other job), `block:analytics-dashboard` (cards people arrange themselves, from a list of orders), `block:sales-dashboard`.
 
 ### Add it
 
@@ -26937,7 +27379,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/trading-
 
 ### When to use it
 
-- Money and accounts. Others for this job: `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
+- Money and accounts. Others for this job: `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`.
 
 ### Add it
 
@@ -27146,7 +27588,7 @@ A whole screen, Money. See it work: https://befui.vercel.app/dashboards/wealth-r
 
 ### When to use it
 
-- Money and accounts. Others for this job: `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `invoice-entry` (GST bill), `journal-entry`.
+- Money and accounts. Others for this job: `block:property-desk`, `block:trading-desk`, `block:accounts-overview` (start here: the bank balance ahead, bills, GST), `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill).
 
 ### Add it
 
@@ -27207,7 +27649,7 @@ A whole screen, App frames. See it work: https://befui.vercel.app/blocks/admin-s
 
 ### When to use it
 
-- Admin app with a sidebar. Others for this job: `block:top-nav-layout` (no sidebar), `app-shell`.
+- App frame: sidebar, top bar and page (plain). Others for this job: `block:top-nav-layout` (plain, no sidebar), `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP).
 
 ### Add it
 
@@ -28026,7 +28468,7 @@ A whole screen, App frames. See it work: https://befui.vercel.app/blocks/top-nav
 
 ### When to use it
 
-- Admin app with a sidebar (no sidebar). Others for this job: `app-shell`, `block:admin-shell`.
+- App frame: sidebar, top bar and page (plain, no sidebar). Others for this job: `app-shell`, `cutout-shell` (dark sidebar, the page is cut out of the frame), `block:sales-home` (a finished screen on it), `tabs-shell` (records as tabs, two side by side, for ERP), `block:office-desk` (a finished screen on it).
 
 ### Add it
 

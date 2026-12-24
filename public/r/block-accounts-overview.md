@@ -6,7 +6,7 @@ A whole screen, Daily work. See it work: https://befui.vercel.app/dashboards/acc
 
 ## When to use it
 
-- Money and accounts (start here: the bank balance ahead, bills, GST). Others for this job: `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines), `print-sheet`.
+- Money and accounts (start here: the bank balance ahead, bills, GST). Others for this job: `block:cash-ahead` (which payment can wait), `invoice-entry` (GST bill), `journal-entry`, `amount-words`, `entry-lines` (typing any list of lines).
 
 ## Add it
 

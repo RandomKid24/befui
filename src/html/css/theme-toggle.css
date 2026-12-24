@@ -11,6 +11,11 @@
   --color-violet-300: oklch(81.1% .111 293.571);
   --default-transition-duration: .15s;
   --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  --primary: #2563eb;
+}
+
+.dark {
+  --primary: #3b82f6;
 }
 
 /* Utility rules */
@@ -63,6 +68,38 @@
 .dark *) {
   color: var(--color-violet-300);
 }
+.dark\:\[--frame\:color-mix\(in_oklab\,
+var\(--primary\)_20\%\,
+\#070b18\)\]:where(.dark,
+.dark *) {
+  --frame: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:\[--frame\:color-mix\(in_oklab\,
+  var\(--primary\)_20\%\,
+  \#070b18\)\]:where(.dark,
+  .dark *) {
+    --frame: color-mix(in oklab,var(--primary) 20%,#070b18);
+  }
+}
+
+.dark\:\[--sky\:color-mix\(in_oklab\,
+var\(--primary\)_66\%\,
+\#050b1c\)\]:where(.dark,
+.dark *) {
+  --sky: var(--primary);
+}
+
+@supports (color:color-mix(in lab,red,red)) {
+  .dark\:\[--sky\:color-mix\(in_oklab\,
+  var\(--primary\)_66\%\,
+  \#050b1c\)\]:where(.dark,
+  .dark *) {
+    --sky: color-mix(in oklab,var(--primary) 66%,#050b1c);
+  }
+}
+
 :root,
 .light {
   color-scheme: light;
