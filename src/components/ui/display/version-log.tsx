@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Badge } from '@/components/ui/badge';
+import { ChangelogText } from '@/components/ui/changelog';
 import { ChevronDownIcon } from '@/components/ui/icons';
 import { Segmented } from '@/components/ui/segmented';
 import { cn } from '@/lib/utils';
@@ -21,85 +21,47 @@ export interface VersionRelease {
   entries: VersionEntry[];
 }
 
-const badge = { added: 'success', changed: 'info', fixed: 'warning', removed: 'danger' } as const;
-const dot = { added: 'bg-success', changed: 'bg-info', fixed: 'bg-warning', removed: 'bg-destructive' } as const;
-/** "Label: details" text gets a bold label, so a long list can be skimmed. */
-function lead(text: React.ReactNode) {
-  const m = typeof text === 'string' ? text.match(/^([^:.]{3,48}):\s+([\s\S]+)$/) : null;
-  return m ? <><strong className="font-semibold text-foreground">{m[1]}.</strong> <span className="text-muted-foreground">{m[2]}</span></> : <span className="text-foreground/90">{text}</span>;
-}
+const tone = { added: 'text-success', changed: 'text-info', fixed: 'text-warning', removed: 'text-destructive' } as const;
 const kinds: VersionKind[] = ['added', 'changed', 'fixed', 'removed'];
-const fmtDate = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : d);
+const label = (k: string) => k[0]!.toUpperCase() + k.slice(1);
+const fmtDate = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : d);
 
-/** True once the element has scrolled into view. */
-function useSeen<T extends HTMLElement>(threshold = 0.1) {
-  const ref = React.useRef<T>(null);
-  const [seen, setSeen] = React.useState(false);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return setSeen(true);
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), { threshold });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-  return [ref, seen] as const;
-}
-
-function Release({ r, latest, open, onToggle, kind, active, id }: { r: VersionRelease; latest: boolean; open: boolean; onToggle: () => void; kind: 'all' | VersionKind; active: boolean; id: string }) {
-  const [ref, seen] = useSeen<HTMLLIElement>(0.08);
-  const shown = r.entries.filter((e) => kind === 'all' || e.kind === kind);
-  const counts = kinds.map((k) => [k, r.entries.filter((e) => e.kind === k).length] as const).filter(([, n]) => n > 0);
-  if (!shown.length) return null;
-  const ease = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
-
+function Release({ r, latest, open, onToggle, kind }: { r: VersionRelease; latest: boolean; open: boolean; onToggle: () => void; kind: 'all' | VersionKind }) {
+  const id = React.useId();
+  const groups = kinds.map((k) => [k, r.entries.filter((e) => e.kind === k && (kind === 'all' || kind === k))] as const).filter(([, list]) => list.length > 0);
+  if (!groups.length) return null;
   return (
-    <li ref={ref} id={id} className="relative scroll-mt-24 pl-8 sm:pl-10">
-      {/* the rail: draws downward when the release appears */}
-      <span aria-hidden className={cn('absolute bottom-[-2.5rem] left-[11px] top-3 w-px origin-top bg-border transition-transform duration-(--dur-long) motion-reduce:transition-none', ease)} style={{ transform: seen ? 'scaleY(1)' : 'scaleY(0)' }} />
-      <span aria-hidden className={cn('absolute left-0 top-1.5 grid size-6 place-items-center rounded-full border-2 bg-background transition-[transform,opacity,border-color] duration-(--dur-medium) motion-reduce:transition-none', ease, active || latest ? 'border-primary' : 'border-border')} style={{ transform: seen ? 'scale(1)' : 'scale(0.3)', opacity: seen ? 1 : 0 }}>
-        <span className={cn('size-2 rounded-full transition-colors', active || latest ? 'bg-primary' : 'bg-muted-foreground/40')} />
-        {latest && <span className="absolute inset-0 animate-ping rounded-full border border-primary/40 [animation-duration:2.4s] motion-reduce:hidden" />}
-      </span>
-
-      <button type="button" aria-expanded={open} onClick={onToggle} className="group flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg py-1 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
-        <span className="font-mono text-xl font-semibold tracking-tight">{r.version}</span>
-        {latest && <Badge variant="primary">Latest</Badge>}
-        <time className="text-xs text-muted-foreground">{fmtDate(r.date)}</time>
-        <span className="ml-auto hidden items-center gap-1.5 sm:flex">
-          {counts.map(([k, n]) => <Badge key={k} variant={badge[k]} className="capitalize">{n} {k}</Badge>)}
-        </span>
-        <ChevronDownIcon className={cn('size-4 text-muted-foreground transition-transform duration-(--dur-base)', open && 'rotate-180')} />
-      </button>
-      {r.title && <h3 className="text-base font-medium">{r.title}</h3>}
-
-      <div className={cn('grid transition-[grid-template-rows] duration-(--dur-medium) motion-reduce:transition-none', ease)} style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
-        <div className="overflow-hidden">
-          <div className="grid gap-6 pb-2 pt-5">
-            {kinds.map((k) => {
-              const group = shown.filter((e) => e.kind === k);
-              if (!group.length) return null;
-              const before = shown.filter((e) => kinds.indexOf(e.kind) < kinds.indexOf(k)).length;
-              return (
-                <section key={k} aria-label={`${r.version} ${k}`} className="grid gap-3">
-                  <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    <span className={cn('size-2 rounded-full', dot[k])} /> {k}
-                    <span className="rounded-full bg-secondary px-1.5 py-px text-[10px] tabular-nums normal-case tracking-normal">{group.length}</span>
-                  </h4>
-                  <ul className="grid gap-4 border-s ps-4">
-                    {group.map((e, i) => (
-                      <li
-                        key={`${kind}-${k}-${i}`}
-                        className="grid gap-2 transition-[opacity,transform] duration-(--dur-medium) motion-reduce:transition-none"
-                        style={{ opacity: seen && open ? 1 : 0, transform: seen && open ? 'none' : 'translateX(-12px)', transitionDelay: `${Math.min(before + i, 10) * 70 + 150}ms`, transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
-                      >
-                        <p className="text-[15px] leading-relaxed">{lead(e.text)}</p>
-                        {e.extra}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
+    <li className="border-t last:border-b">
+      <h3>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-0.5 rounded-md py-4 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring/40 @xl:grid-cols-[6.5rem_minmax(0,1fr)_auto]">
+          <span className="flex items-baseline gap-2.5 @xl:block">
+            <span className="font-mono text-[15px] font-semibold">{r.version}</span>
+            <span className="text-[13px] font-normal text-muted-foreground @xl:block"><time>{fmtDate(r.date)}</time></span>
+            {latest && <span className="text-[13px] font-medium text-primary @xl:block">Latest</span>}
+          </span>
+          <span className="min-w-0 @max-xl:col-start-1 @max-xl:row-start-2">
+            <span className="block text-balance text-lg font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary">{r.title ?? `Version ${r.version}`}</span>
+            <span className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] font-normal text-muted-foreground">{groups.map(([k, list]) => <span key={k} className="tabular-nums">{list.length} {k}</span>)}</span>
+          </span>
+          <ChevronDownIcon className={cn('size-4 self-center text-muted-foreground transition-transform duration-(--dur-base) motion-reduce:transition-none @max-xl:col-start-2 @max-xl:row-span-2 @max-xl:row-start-1', open && 'rotate-180')} />
+        </button>
+      </h3>
+      <div id={id} inert={!open} className="grid transition-[grid-template-rows] duration-(--dur-medium) ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
+        <div className={cn('overflow-hidden transition-opacity duration-(--dur-medium) motion-reduce:transition-none', !open && 'opacity-0')}>
+          <div className="grid gap-5 pb-7 pt-1 @xl:ps-[7.5rem]">
+            {groups.map(([k, list]) => (
+              <section key={k} aria-label={`${label(k)}, ${r.version}`} className="grid gap-x-3 gap-y-1 @xl:grid-cols-[4.75rem_minmax(0,1fr)]">
+                <h4 className={cn('text-sm font-semibold leading-6', tone[k])}>{label(k)}</h4>
+                <ul className="grid gap-3">
+                  {list.map((e, i) => (
+                    <li key={i} className="grid gap-1.5 text-[15px] leading-6 text-foreground/90 [overflow-wrap:anywhere]">
+                      <p><ChangelogText>{e.text}</ChangelogText></p>
+                      {e.extra}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
         </div>
       </div>
@@ -108,58 +70,29 @@ function Release({ r, latest, open, onToggle, kind, active, id }: { r: VersionRe
 }
 
 /**
- * Animated version history. The rail draws and the dots pop as each release scrolls in, entries slide in one after another,
- * and releases fold open and closed. A filter narrows to added, changed, fixed or removed, and a version strip jumps between releases.
- * `openCount` releases start open (the newest first). Motion is off for people who prefer reduced motion.
+ * Version history as one line per release: version, date, title and how much changed. Open a line to read it.
+ * The filter keeps only what was added, changed, fixed or removed, and opens every release that has some.
+ * `openCount` releases start open (the newest first). For release notes with pictures that people read top to bottom, use Changelog.
  */
-export function VersionLog({ releases, openCount = 2, showFilter = true, className }: { releases: VersionRelease[]; openCount?: number; showFilter?: boolean; className?: string }) {
-  const uid = React.useId().replace(/:/g, '');
+export function VersionLog({ releases, openCount = 1, showFilter = true, className }: { releases: VersionRelease[]; openCount?: number; showFilter?: boolean; className?: string }) {
   const [kind, setKind] = React.useState<'all' | VersionKind>('all');
-  const [open, setOpen] = React.useState<Set<string>>(() => new Set(releases.slice(0, openCount).map((r) => r.version)));
-  const [active, setActive] = React.useState(releases[0]?.version);
-  const list = React.useRef<HTMLOListElement>(null);
-  const idOf = (v: string) => `${uid}-v${v.replace(/\./g, '-')}`;
+  const first = () => new Set(releases.slice(0, openCount).map((r) => r.version));
+  const [open, setOpen] = React.useState<Set<string>>(first);
   const present = kinds.filter((k) => releases.some((r) => r.entries.some((e) => e.kind === k)));
-
-  React.useEffect(() => {
-    const els = [...(list.current?.querySelectorAll<HTMLElement>('li[id]') ?? [])];
-    if (typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((hits) => {
-      const top = hits.filter((h) => h.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      const hit = top && releases.find((r) => idOf(r.version) === top.target.id);
-      if (hit) setActive(hit.version);
-    }, { rootMargin: '-20% 0px -65% 0px' });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  });
-
-  const flip = (v: string) => setOpen((s) => { const n = new Set(s); n.has(v) ? n.delete(v) : n.add(v); return n; });
-  const jump = (v: string) => {
-    setOpen((s) => new Set(s).add(v));
-    document.getElementById(idOf(v))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  };
+  const flip = (v: string) => setOpen((s) => { const n = new Set(s); if (!n.delete(v)) n.add(v); return n; });
+  // someone who asks for the fixes wants to read them, not open them one by one
+  const pick = (k: 'all' | VersionKind) => { setKind(k); setOpen(k === 'all' ? first() : new Set(releases.map((r) => r.version))); };
 
   return (
-    <div className={cn('grid grid-cols-[minmax(0,1fr)] gap-8', className)}>
-      <div className="sticky top-14 z-10 -mx-1 flex flex-wrap items-center gap-3 bg-background/85 px-1 py-2 backdrop-blur">
-        <nav aria-label="Versions" className="flex max-w-full gap-1 overflow-x-auto">
-          {releases.filter((r) => kind === 'all' || r.entries.some((e) => e.kind === kind)).map((r) => (
-            <button key={r.version} type="button" onClick={() => jump(r.version)} aria-current={active === r.version ? 'true' : undefined} className={cn('shrink-0 rounded-full border px-2.5 py-1 font-mono text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', active === r.version ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground')}>{r.version}</button>
-          ))}
-        </nav>
-        {showFilter && present.length > 1 && (
-          <Segmented<'all' | VersionKind>
-            className="ml-auto max-w-full overflow-x-auto"
-            value={kind}
-            onValueChange={setKind}
-            options={[{ value: 'all', label: 'Everything' }, ...present.map((k) => ({ value: k, label: k[0].toUpperCase() + k.slice(1) }))]}
-          />
-        )}
-      </div>
-      <ol ref={list} className="grid gap-10">
-        {releases.map((r, i) => (
-          <Release key={r.version} r={r} latest={i === 0} open={open.has(r.version)} onToggle={() => flip(r.version)} kind={kind} active={active === r.version} id={idOf(r.version)} />
-        ))}
+    <div className={cn('@container w-full', className)}>
+      {showFilter && present.length > 1 && (
+        <Segmented<'all' | VersionKind>
+          aria-label="Kind of change" className="mb-4 max-w-full overflow-x-auto" value={kind} onValueChange={pick}
+          options={[{ value: 'all', label: 'Everything' }, ...present.map((k) => ({ value: k, label: label(k) }))]}
+        />
+      )}
+      <ol>
+        {releases.map((r, i) => <Release key={r.version} r={r} latest={i === 0} open={open.has(r.version)} onToggle={() => flip(r.version)} kind={kind} />)}
       </ol>
     </div>
   );

@@ -172,7 +172,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `brand-icons` | Logos of popular services as single-colour SVGs that follow the text colour, for sign-in buttons and integration lists. | ✓ |  |
 | `card` | Bordered surface with header, content and footer parts. | ✓ | ✓ |
 | `carousel` | Scroll-snap slides with arrows and animated dots. | ✓ | ✓ |
-| `changelog` | Release notes: version and date on the left, tagged New, Improved, Fixed or Removed changes on the right. | ✓ |  |
+| `changelog` | Release notes to read top to bottom: the version stays beside each release, with room for a picture, changes grouped by kind, and a line that marks where the reader left off. | ✓ |  |
 | `chat` | Message bubbles with avatars, timestamps, a typing indicator and a composer. Enter sends. | ✓ | ✓ |
 | `code-block` | Code with a title, optional line numbers and a copy button. No highlighter dependency. | ✓ | ✓ |
 | `collapsible` | One section that opens with a smooth height animation. | ✓ | ✓ |
@@ -197,7 +197,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tag-manager` | Create, rename, recolor and delete labels, with usage counts. | ✓ |  |
 | `terminal` | Dark terminal window with prompt lines and output. Optional typing animation. | ✓ |  |
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
-| `version-log` | Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter. | ✓ |  |
+| `version-log` | Version history as one line per release, with how much was added, changed, fixed and removed. Open a line to read it, or filter to one kind and all of them open. | ✓ |  |
 
 ## Tables (30, 4 on Flutter)
 

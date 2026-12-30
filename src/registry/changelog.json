@@ -1,5 +1,45 @@
 [
   {
+    "version": "1.42.0",
+    "date": "2026-12-30",
+    "title": "Release notes worth reading",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Changelog: `seen` takes the last version a person has read and marks where they left off. A release can have a `summary`, a picture or a working demo in `media`, and a `footer`. `labels` changes the words, and `anchors` makes every version a link.",
+        "slugs": [
+          "changelog"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "Changelog has a new look: the version stays beside the release while you read it, titles are large, and changes are grouped by kind instead of one badge on every line. It follows the width it is given, so it also fits a narrow panel.",
+        "slugs": [
+          "changelog"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "Version log is one line per release, with how much was added, changed, fixed and removed. Choosing a kind opens every release that has some. One release starts open instead of two; set `openCount` to change it.",
+        "slugs": [
+          "version-log"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "The changelog on this site shows everything without opening rows, with pictures, search, and a list of what is newer than the version you have."
+      },
+      {
+        "kind": "removed",
+        "text": "The row of version buttons and the scroll animation in Version log."
+      },
+      {
+        "kind": "fixed",
+        "text": "The changelog on this site links the dashboards a release names, and shows code as code."
+      }
+    ]
+  },
+  {
     "version": "1.41.0",
     "date": "2026-12-24",
     "title": "Fields that look like fields",

@@ -14,7 +14,7 @@ it('shows every version, and links every component, block and dashboard it names
     const row = document.getElementById(`v${r.version}`)!;
     const links = new Set([...row.querySelectorAll('a')].map((a) => a.getAttribute('href')!.split('/').pop()));
     for (const s of r.entries.flatMap((e) => (e as { slugs?: string[] }).slugs ?? [])) expect(links, `${r.version} ${s}`).toContain(s.replace('block:', ''));
-    expect([...row.querySelectorAll('p')].some((p) => p.textContent!.includes('`')), r.version).toBe(false);
+    expect(row.textContent, r.version).not.toContain('`');
   }
 });
 

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
+import { Changelog, ChangelogText, type ChangelogKind } from '@/components/ui/changelog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ChevronDownIcon, SearchIcon } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
@@ -18,7 +19,9 @@ interface Release { version: string; date: string; title: string; entries: Chang
 const releases = data as Release[];
 const KINDS: Kind[] = ['added', 'changed', 'fixed', 'removed'];
 const label = (k: string) => k[0]!.toUpperCase() + k.slice(1);
-const tone = { added: 'text-success', changed: 'text-info', fixed: 'text-warning', removed: 'text-destructive' } as const;
+// the release notes in the repo say added and changed, the component says new and improved
+const AS: Record<Kind, ChangelogKind> = { added: 'new', changed: 'improved', fixed: 'fixed', removed: 'removed' };
+const LABELS = { new: 'Added', improved: 'Changed' };
 
 // the date is a plain day, so it is written in UTC: the server and every browser then agree on it
 const say = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
@@ -35,14 +38,17 @@ const find = (slug: string) => {
 type Item = NonNullable<ReturnType<typeof find>>;
 const itemsOf = (entries: Change[]) => [...new Set(entries.flatMap((e) => e.slugs ?? []))].map(find).filter((x): x is Item => !!x);
 
-/** Text between backticks is code; "Label: details" gets a bold label, so a long list can be skimmed. */
-function Prose({ text }: { text: string }) {
-  const lead = /^([^:.`]{3,48}):\s/.exec(text);
-  const rest = lead ? text.slice(lead[0].length) : text;
+/** The names in a change, as links to their pages. */
+function Links({ items }: { items: Item[] }) {
+  if (!items.length) return null;
   return (
-    <p className="text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
-      {lead && <strong className="font-semibold text-foreground">{lead[1]}: </strong>}
-      {rest.split('`').map((t, i) => (i % 2 ? <code key={i} className="rounded bg-secondary px-1 py-0.5 font-mono text-[0.86em]">{t}</code> : t))}
+    <p className="mt-0.5 text-[13px] leading-6 text-muted-foreground">
+      {items.map((x, i) => (
+        <React.Fragment key={x.slug}>
+          {i > 0 && ', '}
+          <Link to={x.to} className="rounded-sm underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring/50">{x.name}</Link>
+        </React.Fragment>
+      ))}
     </p>
   );
 }
@@ -53,7 +59,7 @@ function Pictures({ items }: { items: Item[] }) {
   if (!shown.length) return null;
   const img = 'size-full object-cover object-top';
   return (
-    <ul className={cn('mt-5 grid gap-3', shown.length === 1 ? 'max-w-lg' : shown.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3')}>
+    <ul className={cn('grid gap-3', shown.length === 1 ? 'max-w-lg' : shown.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3')}>
       {shown.map((x, i) => (
         <li key={x.slug} className={cn(i === 2 && 'max-sm:hidden')}>
           <Link to={x.to} className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -73,64 +79,31 @@ function Pictures({ items }: { items: Item[] }) {
   );
 }
 
-function ReleaseRow({ r, entries, latest }: { r: Release; entries: Change[]; latest: boolean }) {
-  const all = itemsOf(r.entries).map((x) => x.slug); // the command is for the whole release, whatever the filter shows
-  const id = `v${r.version}`;
+/** The command for everything a release touched, whatever the filter shows. */
+function Get({ version, all }: { version: string; all: string[] }) {
   return (
-    <li id={id} className="scroll-mt-20 border-t py-8 sm:scroll-mt-36 md:grid md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-x-6">
-      <div className="flex items-baseline gap-x-3 self-start md:sticky md:top-36 md:block">
-        <a href={`#${id}`} aria-label={`Link to version ${r.version}`} className="rounded font-mono text-base font-semibold outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50">{r.version}</a>
-        <p className="text-[13px] text-muted-foreground md:mt-0.5"><time dateTime={r.date}>{day(r.date)}</time>{latest && <span className="font-medium text-primary"> · Latest</span>}</p>
+    <details className="group/get">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded text-sm font-medium outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+        <ChevronDownIcon className="size-4 -rotate-90 text-muted-foreground transition-transform group-open/get:rotate-0" />
+        Get {all.length === 1 ? 'this component' : `these ${all.length} components`}<span className="sr-only"> from {version}</span>
+      </summary>
+      <div className="mt-3 grid gap-2">
+        <Command>{`npx github:RandomKid24/befui add ${all.join(' ')} --force`}</Command>
+        <Command>npx github:RandomKid24/befui update</Command>
+        <p className="text-[13px] leading-relaxed text-muted-foreground">The first command replaces your copies, and the components they depend on, with the newest version. Commit your work before you run it. The second adds any new animations to your <code className="font-mono">index.css</code>.</p>
       </div>
-      <div className="min-w-0 max-md:mt-2">
-        <h3 className="text-balance text-xl font-semibold leading-snug tracking-tight">{r.title}</h3>
-        <Pictures items={itemsOf(entries.filter((e) => e.kind === 'added'))} />
-        <div className="mt-5 grid gap-6">
-          {KINDS.map((k) => {
-            const group = entries.filter((e) => e.kind === k);
-            return group.length > 0 && (
-              <section key={k} aria-label={`${label(k)} in ${r.version}`} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[4.5rem_minmax(0,1fr)]">
-                <h4 className={cn('text-sm font-semibold leading-[1.55rem]', tone[k])}>{label(k)}</h4>
-                <ul className="grid gap-4">
-                  {group.map((e) => {
-                    const links = itemsOf([e]);
-                    return (
-                      <li key={e.text}>
-                        <Prose text={e.text} />
-                        {links.length > 0 && (
-                          <p className="mt-1 text-[13px] leading-6 text-muted-foreground">
-                            {links.map((x, i) => (
-                              <React.Fragment key={x.slug}>
-                                {i > 0 && ', '}
-                                <Link to={x.to} className="rounded-sm underline decoration-border underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring/50">{x.name}</Link>
-                              </React.Fragment>
-                            ))}
-                          </p>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-        {all.length > 0 && (
-          <details className="group/get mt-6">
-            <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded text-sm font-medium outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-              <ChevronDownIcon className="size-4 -rotate-90 text-muted-foreground transition-transform group-open/get:rotate-0" />
-              Get {all.length === 1 ? 'this component' : `these ${all.length} components`}<span className="sr-only"> from {r.version}</span>
-            </summary>
-            <div className="mt-3 grid gap-2">
-              <Command>{`npx github:RandomKid24/befui add ${all.join(' ')} --force`}</Command>
-              <Command>npx github:RandomKid24/befui update</Command>
-              <p className="text-[13px] leading-relaxed text-muted-foreground">The first command replaces your copies, and the components they depend on, with the newest version. Commit your work before you run it. The second adds any new animations to your <code className="font-mono">index.css</code>.</p>
-            </div>
-          </details>
-        )}
-      </div>
-    </li>
+    </details>
   );
+}
+
+function toRelease({ r, entries }: { r: Release; entries: Change[] }) {
+  const all = itemsOf(r.entries).map((x) => x.slug), arrived = itemsOf(entries.filter((e) => e.kind === 'added'));
+  return {
+    version: r.version, date: day(r.date), title: r.title,
+    media: arrived.length > 0 && <Pictures items={arrived} />,
+    changes: entries.map((e) => ({ type: AS[e.kind], text: <><ChangelogText>{e.text}</ChangelogText><Links items={itemsOf([e])} /></> })),
+    footer: all.length > 0 && <Get version={r.version} all={all} />,
+  };
 }
 
 export function ChangelogPage() {
@@ -187,9 +160,7 @@ export function ChangelogPage() {
       {months.map((m) => (
         <section key={m} aria-label={m} className="mt-6">
           <h2 className="scroll-mt-32 pb-3 text-sm font-medium text-muted-foreground">{m}</h2>
-          <ol>
-            {shown.filter((x) => month(x.r.date) === m).map((x) => <ReleaseRow key={x.r.version} r={x.r} entries={x.entries} latest={x.r === releases[0]} />)}
-          </ol>
+          <Changelog anchors latest={releases[0]!.version} labels={LABELS} releases={shown.filter((x) => month(x.r.date) === m).map(toRelease)} className="border-t pt-8 [--changelog-top:6rem] sm:[--changelog-top:9rem]" />
         </section>
       ))}
     </article>

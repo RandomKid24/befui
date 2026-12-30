@@ -5,6 +5,22 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.42.0 - 2026-12-30
+
+Release notes worth reading
+
+- **Added:** Changelog: `seen` takes the last version a person has read and marks where they left off. A release can have a `summary`, a picture or a working demo in `media`, and a `footer`. `labels` changes the words, and `anchors` makes every version a link. (Changelog)
+- **Changed:** Changelog has a new look: the version stays beside the release while you read it, titles are large, and changes are grouped by kind instead of one badge on every line. It follows the width it is given, so it also fits a narrow panel. (Changelog)
+- **Changed:** Version log is one line per release, with how much was added, changed, fixed and removed. Choosing a kind opens every release that has some. One release starts open instead of two; set `openCount` to change it. (Version log)
+- **Changed:** The changelog on this site shows everything without opening rows, with pictures, search, and a list of what is newer than the version you have.
+- **Removed:** The row of version buttons and the scroll animation in Version log.
+- **Fixed:** The changelog on this site links the dashboards a release names, and shows code as code.
+
+```bash
+npx github:RandomKid24/befui add changelog version-log --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.41.0 - 2026-12-24
 
 Fields that look like fields

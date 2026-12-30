@@ -53,7 +53,7 @@ export const files: Record<string, string> = {
   "carousel": "Carousel",
   "cascader": "Cascader",
   "challenge-tracker": "ChallengeTracker",
-  "changelog": "Changelog",
+  "changelog": "ChangelogText Changelog",
   "chart-skeleton": "ChartSkeleton",
   "charts": "Sparkline BarChart DonutChart",
   "chat": "Chat",

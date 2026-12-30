@@ -1,6 +1,6 @@
 # Version log (`version-log`)
 
-> Animated version history: the rail draws and dots pop as releases scroll in, entries slide in one by one, releases fold open, with a version jump strip and a kind filter.
+> Version history as one line per release, with how much was added, changed, fixed and removed. Open a line to read it, or filter to one kind and all of them open.
 
 Group: Display. See it work: https://befui.vercel.app/components/version-log
 
@@ -18,15 +18,15 @@ npx github:RandomKid24/befui add version-log
 import { VersionLog } from '@/components/ui/version-log';
 ```
 
-The file lands in `src/components/ui/version-log.tsx`. It comes with: [badge](https://befui.vercel.app/r/badge.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md).
+The file lands in `src/components/ui/version-log.tsx`. It comes with: [changelog](https://befui.vercel.app/r/changelog.md), [icons](https://befui.vercel.app/r/icons.md), [segmented](https://befui.vercel.app/r/segmented.md).
 
 ## Props
 
 ### VersionLog
-Animated version history. The rail draws and the dots pop as each release scrolls in, entries slide in one after another, and releases fold open and closed. A filter narrows to added, changed, fixed or removed, and a version strip jumps between releases. `openCount` releases start open (the newest first). Motion is off for people who prefer reduced motion.
+Version history as one line per release: version, date, title and how much changed. Open a line to read it. The filter keeps only what was added, changed, fixed or removed, and opens every release that has some. `openCount` releases start open (the newest first). For release notes with pictures that people read top to bottom, use Changelog.
 
 - `releases` (required): `VersionRelease[]`
-- `openCount`: `number`, default `2`
+- `openCount`: `number`, default `1`
 - `showFilter`: `boolean`, default `true`
 - `className`: `string`
 
@@ -54,14 +54,13 @@ type VersionKind = 'added' | 'changed' | 'fixed' | 'removed';
 ## Example
 
 ```tsx
-import { Badge } from '@/components/ui/badge';
 import { VersionLog, type VersionRelease } from '@/components/ui/version-log';
 
 const releases: VersionRelease[] = [
   {
     version: '2.1.0', date: '2026-10-08', title: 'Boards and reports',
     entries: [
-      { kind: 'added', text: 'Kanban board with keyboard moves.', extra: <div className="flex gap-1.5"><Badge variant="outline">kanban</Badge><Badge variant="outline">sortable-list</Badge></div> },
+      { kind: 'added', text: 'Kanban board with keyboard moves.' },
       { kind: 'added', text: 'Reports table block with a details drawer.' },
       { kind: 'changed', text: 'Data table rows can be clicked and have an actions menu.' },
       { kind: 'fixed', text: 'Combobox kept the old highlight after filtering.' },
@@ -85,7 +84,7 @@ const releases: VersionRelease[] = [
 ];
 
 export default function VersionLogDemo() {
-  return <VersionLog className="w-full max-w-2xl" releases={releases} openCount={2} />;
+  return <VersionLog releases={releases} openCount={1} />;
 }
 ```
 

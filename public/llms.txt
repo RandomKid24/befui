@@ -239,7 +239,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [brand-icons](https://befui.vercel.app/r/brand-icons.md): Logos of popular services as single-colour SVGs that follow the text
 - [card](https://befui.vercel.app/r/card.md): Bordered surface with header, content and footer parts
 - [carousel](https://befui.vercel.app/r/carousel.md): Scroll-snap slides with arrows and animated dots
-- [changelog](https://befui.vercel.app/r/changelog.md): Release notes: version and date on the left, tagged New, Improved
+- [changelog](https://befui.vercel.app/r/changelog.md): Release notes to read top to bottom
 - [chat](https://befui.vercel.app/r/chat.md): Message bubbles with avatars, timestamps
 - [code-block](https://befui.vercel.app/r/code-block.md): Code with a title, optional line numbers and a copy button
 - [collapsible](https://befui.vercel.app/r/collapsible.md): One section that opens with a smooth height animation
@@ -264,7 +264,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tag-manager](https://befui.vercel.app/r/tag-manager.md): Create, rename, recolor and delete labels, with usage counts
 - [terminal](https://befui.vercel.app/r/terminal.md): Dark terminal window with prompt lines and output
 - [timeline](https://befui.vercel.app/r/timeline.md): Vertical activity feed with tone-colored markers
-- [version-log](https://befui.vercel.app/r/version-log.md): Animated version history: the rail draws and dots pop as releases
+- [version-log](https://befui.vercel.app/r/version-log.md): Version history as one line per release, with how much was added
 
 ### Tables
 - [audit-log](https://befui.vercel.app/r/audit-log.md): Every event on one row: time, who, action

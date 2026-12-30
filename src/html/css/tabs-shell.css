@@ -606,7 +606,8 @@ var\(--sheet\)_var\(--r\)\)\] {
   content: var(--tw-content);
   border-radius: 3.40282e38px;
 }
-.before\:bg-primary:before {
+.before\:bg-primary:before,
+.before\:bg-primary\/40:before {
   content: var(--tw-content);
   background-color: var(--primary);
 }

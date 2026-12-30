@@ -591,9 +591,7 @@
     "format",
     "icons"
   ],
-  "changelog": [
-    "badge"
-  ],
+  "changelog": [],
   "chart-skeleton": [
     "skeleton"
   ],
@@ -1433,7 +1431,7 @@
     "charts"
   ],
   "version-log": [
-    "badge",
+    "changelog",
     "icons",
     "segmented"
   ],
