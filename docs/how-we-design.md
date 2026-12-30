@@ -3,7 +3,7 @@
 How we think before, during and after making a component or a dashboard, and what we learned on the way.
 Exact values (colours, sizes, timings) are in [`DESIGN.md`](../DESIGN.md). The story of each round is in [`docs/briefs/befui.md`](briefs/befui.md).
 
-Last updated: 30 December 2026, version 1.44.0.
+Last updated: 30 December 2026, version 1.45.0.
 
 ## 1. Before building
 
@@ -89,6 +89,7 @@ The reasons in the table of removed screens are our reading. The screens were re
 
 Newest first. One line for each lesson, with the version it came from.
 
+- **1.45.0, 30 December 2026:** the owner showed the What is new popup they already liked: version and date, blue headings with icons, points that start in bold. We kept that shape and fixed the spacing, the capitals and losing your place while scrolling. Ask for a picture of something they like before the second try, not after the third.
 - **1.44.0, 30 December 2026:** simple and easy to understand wins. The first Update brief (1.43.0) had a to-do list, a before and after table, departments and owners, copied from how SAP and Oracle publish updates, and was rejected at once. Discord, Slack and Notion show a date, a picture and a bold name with one sentence. Start there, and add only what someone asks for.
 - **1.42.0, 30 December 2026:** we looked at eight known changelogs (Linear, Vercel, Resend, Raycast, Cursor, GitHub, Stripe, Tailwind). Most share a quiet date in the margin, a large title and few badges, and several lead with a picture. Ours had a badge on every line and no picture. A badge on every line marks nothing: group under a word instead.
 - **1.42.0, 30 December 2026:** the changelog was a row of version pills over folded rows, so you had to open each one to learn anything, and links to dashboards were silently missing. Now everything is open, the version stays beside what you read, pictures show what arrived, and "Newer than" answers the question people come with. A link that cannot be drawn should fail a test, not disappear.

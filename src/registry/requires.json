@@ -1416,7 +1416,9 @@
   ],
   "typewriter": [],
   "update-brief": [
-    "button"
+    "changelog",
+    "dialog",
+    "icons"
   ],
   "update-progress": [],
   "uptime-bar": [

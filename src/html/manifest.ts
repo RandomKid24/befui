@@ -323,7 +323,7 @@ export const files: Record<string, string> = {
   "tree-view": "TreeView",
   "treemap": "Treemap",
   "typewriter": "Typewriter",
-  "update-brief": "UpdateBrief",
+  "update-brief": "UpdateBrief UpdateBriefDialog",
   "update-progress": "UpdateProgress",
   "uptime-bar": "UptimeBar",
   "usage-meter": "UsageMeter",

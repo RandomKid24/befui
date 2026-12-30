@@ -1,0 +1,5 @@
+<script type="module">
+  const popup = document.querySelector('bef-update-brief-dialog');
+  document.querySelector('bef-button').addEventListener('click', () => popup.setAttribute(':open', 'true'));
+  popup.addEventListener('bef:open-change', (e) => popup.setAttribute(':open', String(e.detail)));
+</script>

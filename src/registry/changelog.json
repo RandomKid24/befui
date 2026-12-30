@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.45.0",
+    "date": "2026-12-30",
+    "title": "A What is new popup for your app",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "`UpdateBriefDialog` shows Update brief as a popup over your app.",
+        "slugs": [
+          "update-brief"
+        ]
+      },
+      {
+        "kind": "changed",
+        "text": "Update brief now shows your versions one after the other, each with its date, headings with icons, and short points that start in bold. The version you are reading stays at the top, and older ones can load as you scroll. If you added it before, its settings are different now: `releases`, `onMore` and `onClose`.",
+        "slugs": [
+          "update-brief"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.44.0",
     "date": "2026-12-30",
     "title": "What is new, in one small card",

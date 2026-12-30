@@ -1,30 +1,51 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
-import { UpdateBrief } from '@/components/ui/update-brief';
+import { CalendarIcon, FileTextIcon, UsersIcon } from '@/components/ui/icons';
+import { UpdateBrief, UpdateBriefDialog, type UpdateRelease } from '@/components/ui/update-brief';
 
-/** The new thing itself, small: tax that is already there. */
-const Invoice = () => (
-  <dl className="grid grid-cols-[1fr_auto] gap-y-2 rounded-lg bg-primary/10 p-5 text-[15px] tabular-nums">
-    <dt>Teak planks, 40</dt><dd className="text-end">₹74,000</dd>
-    <dt className="font-medium text-primary">Tax, filled in for you</dt><dd className="text-end font-medium text-primary">₹13,320</dd>
-    <dt className="border-t border-primary/30 pt-2 font-semibold">Total</dt><dd className="border-t border-primary/30 pt-2 text-end font-semibold">₹87,320</dd>
-  </dl>
-);
+const releases: UpdateRelease[] = [
+  {
+    version: 'v3.2.0', date: '18 December 2026', title: 'Leave is easier to ask for and to approve',
+    sections: [
+      {
+        icon: <CalendarIcon />, title: 'Leave',
+        note: 'Your old requests and your balance are all still here. Nothing to set up.',
+        items: [
+          { title: 'See your balance first.', text: 'The form shows how many days you have left before you ask.' },
+          { title: 'Half days.', text: 'Choose morning or afternoon.' },
+          { title: 'Know who else is away.', text: 'A small calendar shows your team while you pick the dates.' },
+        ],
+      },
+      {
+        icon: <UsersIcon />, title: 'For managers',
+        items: [
+          { title: 'Approve from the list.', text: 'You no longer have to open each request.' },
+          { title: 'Reminders.', text: 'You get one message a day, not one for every request.' },
+        ],
+      },
+    ],
+  },
+  {
+    version: 'v3.1.0', date: '2 December 2026', title: 'Payslips you can find',
+    sections: [
+      {
+        icon: <FileTextIcon />, title: 'Payslips',
+        items: [
+          { title: 'All in one place.', text: 'Every payslip since you joined, sorted by month.' },
+          { title: 'Download a whole year.', text: 'One file, ready for your tax return.' },
+        ],
+      },
+    ],
+  },
+];
 
 export default function UpdateBriefDemo() {
-  const [open, setOpen] = React.useState(true);
-  if (!open) return <Button variant="outline" onClick={() => setOpen(true)}>What's new</Button>;
+  const [open, setOpen] = React.useState(false);
   return (
-    <UpdateBrief
-      date="Sunday 10 January"
-      media={<Invoice />}
-      items={[
-        { title: 'Invoices', text: 'Tax fills in by itself. You can still change it.' },
-        { title: 'Stock transfers', text: 'See what is on the way to your store.' },
-        { title: 'Payslips', text: 'Download yours from your profile.' },
-      ]}
-      todo={<span><strong className="font-semibold">Before Sunday:</strong> finish your open stock counts.</span>}
-      onDone={() => setOpen(false)}
-    />
+    <div className="grid w-full max-w-2xl justify-items-center gap-4">
+      <UpdateBrief releases={releases} />
+      <Button variant="outline" onClick={() => setOpen(true)}>Open it as a popup</Button>
+      <UpdateBriefDialog open={open} onOpenChange={setOpen} releases={releases} />
+    </div>
   );
 }

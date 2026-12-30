@@ -197,7 +197,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tag-manager` | Create, rename, recolor and delete labels, with usage counts. | ✓ |  |
 | `terminal` | Dark terminal window with prompt lines and output. Optional typing animation. | ✓ |  |
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
-| `update-brief` | What is new, in one small card: a date, a picture, a few short lines and a button. For an ERP or any app, on a page or in a dialog. | ✓ |  |
+| `update-brief` | A "What is new" popup or panel for your app: each version with its date, headings with icons, and short points that start in bold. The version you are reading stays at the top, and older ones load as you scroll. | ✓ |  |
 | `version-log` | Version history as one line per release, with how much was added, changed, fixed and removed. Open a line to read it, or filter to one kind and all of them open. | ✓ |  |
 
 ## Tables (30, 4 on Flutter)

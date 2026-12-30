@@ -5,6 +5,18 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.45.0 - 2026-12-30
+
+A What is new popup for your app
+
+- **Added:** `UpdateBriefDialog` shows Update brief as a popup over your app. (Update brief)
+- **Changed:** Update brief now shows your versions one after the other, each with its date, headings with icons, and short points that start in bold. The version you are reading stays at the top, and older ones can load as you scroll. If you added it before, its settings are different now: `releases`, `onMore` and `onClose`. (Update brief)
+
+```bash
+npx github:RandomKid24/befui add update-brief --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.44.0 - 2026-12-30
 
 What is new, in one small card
