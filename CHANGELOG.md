@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.44.0 - 2026-12-30
+
+What is new, in one small card
+
+- **Changed:** Update brief is much simpler: a date, a picture, a few short lines and one button. The to-do list, the table and the departments are gone. If you added it from 1.43.0, its settings are different now: `date`, `items`, `media`, `todo` and `onDone`. (Update brief)
+
+```bash
+npx github:RandomKid24/befui add update-brief --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.43.0 - 2026-12-30
 
 Release notes for an ERP

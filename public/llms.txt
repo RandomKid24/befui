@@ -264,7 +264,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tag-manager](https://befui.vercel.app/r/tag-manager.md): Create, rename, recolor and delete labels, with usage counts
 - [terminal](https://befui.vercel.app/r/terminal.md): Dark terminal window with prompt lines and output
 - [timeline](https://befui.vercel.app/r/timeline.md): Vertical activity feed with tone-colored markers
-- [update-brief](https://befui.vercel.app/r/update-brief.md): Release notes for people who work in an ERP or another business system
+- [update-brief](https://befui.vercel.app/r/update-brief.md): What is new, in one small card: a date, a picture
 - [version-log](https://befui.vercel.app/r/version-log.md): Version history as one line per release, with how much was added
 
 ### Tables

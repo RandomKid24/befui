@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.44.0",
+    "date": "2026-12-30",
+    "title": "What is new, in one small card",
+    "entries": [
+      {
+        "kind": "changed",
+        "text": "Update brief is much simpler: a date, a picture, a few short lines and one button. The to-do list, the table and the departments are gone. If you added it from 1.43.0, its settings are different now: `date`, `items`, `media`, `todo` and `onDone`.",
+        "slugs": [
+          "update-brief"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.43.0",
     "date": "2026-12-30",
     "title": "Release notes for an ERP",
