@@ -1415,6 +1415,13 @@
     "charts"
   ],
   "typewriter": [],
+  "update-brief": [
+    "button",
+    "changelog",
+    "checkbox",
+    "icons",
+    "segmented"
+  ],
   "update-progress": [],
   "uptime-bar": [
     "charts"

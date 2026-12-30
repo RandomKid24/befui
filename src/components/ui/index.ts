@@ -24,6 +24,7 @@ export * from './inputs/calendar';
 export * from './display/card';
 export * from './display/carousel';
 export * from './display/changelog';
+export * from './display/update-brief';
 export * from './charts/charts';
 export * from './display/chat';
 export * from './inputs/checkbox';

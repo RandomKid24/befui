@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.43.0 - 2026-12-30
+
+Release notes for an ERP
+
+- **Added:** Update brief: tells the people who work in a business system what an update means for them. What to do before it goes live, by when and who, with late work first. Then every screen as it is now and as it will be, and what stays off until an admin turns it on. It opens on the reader's own department and can ask them to confirm that they read it. (Update brief)
+
+```bash
+npx github:RandomKid24/befui add update-brief --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.42.0 - 2026-12-30
 
 Release notes worth reading

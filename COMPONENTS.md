@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **341 React components**, **332 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **48 page blocks**.
+Every befui component and block. **342 React components**, **333 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **48 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -159,7 +159,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `toast` | Call toast.success() from anywhere. No provider needed. | ✓ | ✓ |
 | `update-progress` | App updater card: app and target version, large monospace percent, status line, segmented bar and a fetch, apply, reopen step row, with a Hide button. | ✓ |  |
 
-## Display (35, 19 on Flutter)
+## Display (36, 19 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -197,6 +197,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `tag-manager` | Create, rename, recolor and delete labels, with usage counts. | ✓ |  |
 | `terminal` | Dark terminal window with prompt lines and output. Optional typing animation. | ✓ |  |
 | `timeline` | Vertical activity feed with tone-colored markers. | ✓ | ✓ |
+| `update-brief` | Release notes for people who work in an ERP or another business system: what to do before the update, by when and who, then every screen as it is now and as it will be, per department. | ✓ |  |
 | `version-log` | Version history as one line per release, with how much was added, changed, fixed and removed. Open a line to read it, or filter to one kind and all of them open. | ✓ |  |
 
 ## Tables (30, 4 on Flutter)

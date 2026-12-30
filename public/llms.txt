@@ -1,6 +1,6 @@
 # befui
 
-> 341 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 332 components are also HTML tags, and 130 are also Flutter widgets.
+> 342 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 333 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -28,7 +28,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 
 ## Optional
 
-- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 1010 KB. Too long to read for one component
+- [Everything in one file](https://befui.vercel.app/llms-full.txt): all pages together, about 1020 KB. Too long to read for one component
 - [Names as JSON](https://befui.vercel.app/r/index.json): name, group, description and keywords, for your own search
 - [Changelog](https://raw.githubusercontent.com/RandomKid24/befui/main/CHANGELOG.md)
 
@@ -88,7 +88,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Reports list: block:reports-table, report-view
 - Errors: block:not-found-page, block:server-error-page, error-state
 
-## Components (341)
+## Components (342)
 
 ### Layout
 - [app-shell](https://befui.vercel.app/r/app-shell.md): Sidebar, topbar and scrolling content area, plus a page header
@@ -264,6 +264,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [tag-manager](https://befui.vercel.app/r/tag-manager.md): Create, rename, recolor and delete labels, with usage counts
 - [terminal](https://befui.vercel.app/r/terminal.md): Dark terminal window with prompt lines and output
 - [timeline](https://befui.vercel.app/r/timeline.md): Vertical activity feed with tone-colored markers
+- [update-brief](https://befui.vercel.app/r/update-brief.md): Release notes for people who work in an ERP or another business system
 - [version-log](https://befui.vercel.app/r/version-log.md): Version history as one line per release, with how much was added
 
 ### Tables
