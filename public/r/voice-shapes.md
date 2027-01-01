@@ -6,7 +6,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-shapes
 
 ## When to use it
 
-- AI features. Others for this job: `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`, `streaming-text`.
+- AI features. Others for this job: `voice-orb`, `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`.
 
 ## Add it
 

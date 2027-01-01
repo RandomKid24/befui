@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.47.0",
+    "date": "2027-01-01",
+    "title": "A voice assistant in full colour",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Voice orb: a ball of coloured liquid in glass. It swells and ripples with the voice, stirs into a whirl while thinking, and fills up like a glass as a job runs. Comes in four colour sets, takes your own four colours, and sits on any background.",
+        "slugs": [
+          "voice-orb"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.46.0",
     "date": "2027-01-01",
     "title": "Four ways to draw a voice assistant",

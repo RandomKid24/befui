@@ -1,0 +1,27 @@
+<script type="module">
+  const orb = document.querySelector('bef-voice-orb');
+  const line = document.querySelector('p');
+  const swatches = [...document.querySelectorAll('button[title]')];
+  const lines = { idle: 'Hi Maya, what can I do?', listening: 'Move my 3 pm with Sam to Friday', speaking: 'Sam is free on Friday at 11. Shall I move it?', thinking: 'Looking at both calendars', progress: 'Moving the meeting' };
+  let state = 'speaking', started = performance.now();
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started = performance.now();
+    orb.setAttribute('state', state);
+    line.textContent = lines[state];
+  });
+  swatches.forEach((swatch) => swatch.addEventListener('click', () => {
+    orb.setAttribute('palette', swatch.title);
+    swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === swatch)));
+  }));
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started) / 1000;
+    if (state === 'speaking' || state === 'listening') orb.setAttribute(':level', String(Math.max(0, 0.45 + 0.4 * Math.sin(t * 7) * Math.sin(t * 1.9))));
+    if (state === 'progress') {
+      const done = Math.min(1, (t / 7) % 1.2);
+      orb.setAttribute(':done', String(done));
+      line.textContent = `${lines.progress} ${Math.round(done * 100)}%`;
+    }
+  }, 50);
+</script>

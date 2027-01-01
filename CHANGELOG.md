@@ -5,6 +5,17 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.47.0 - 2027-01-01
+
+A voice assistant in full colour
+
+- **Added:** Voice orb: a ball of coloured liquid in glass. It swells and ripples with the voice, stirs into a whirl while thinking, and fills up like a glass as a job runs. Comes in four colour sets, takes your own four colours, and sits on any background. (Voice orb)
+
+```bash
+npx github:RandomKid24/befui add voice-orb --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.46.0 - 2027-01-01
 
 Four ways to draw a voice assistant

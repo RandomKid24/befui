@@ -4,7 +4,7 @@
 
 **Interfaces people actually enjoy using.**
 
-343 copy-paste React components, 389 hand-drawn icons and 48 full-page blocks.<br/>
+344 copy-paste React components, 389 hand-drawn icons and 48 full-page blocks.<br/>
 Plus **130 Flutter widgets** for Android and iOS, and every component as a `<bef-*>` HTML tag.<br/>
 Built on Radix, Tailwind 4 and CSS variables. The CLI copies the source into your project.
 
@@ -222,7 +222,7 @@ Add a `## x.y.z` section to `CHANGELOG.md`, then `npm version minor` (checks the
 Some components (loader, bottom sheet, toast...) need keyframes from `index.css`. After adding components, run `npx github:RandomKid24/befui update` to append any your project is missing (`--check` only reports, handy in CI). `add` also prints a warning when something is missing.
 
 <!-- components:start -->
-### Components (344)
+### Components (345)
 
 <details>
 <summary><b>Layout</b> (16)</summary>
@@ -309,9 +309,9 @@ Some components (loader, bottom sheet, toast...) need keyframes from `index.css`
 </details>
 
 <details>
-<summary><b>AI</b> (19)</summary>
+<summary><b>AI</b> (20)</summary>
 
-`agent-trace` · `ai-chat` · `ai-message` · `artifact-panel` · `attachment` · `citation-popover` · `eval-table` · `message-feedback` · `model-picker` · `prompt-input` · `prompt-suggestions` · `sources` · `streaming-text` · `thinking` · `token-meter` · `tool-call` · `voice-shapes` · `voice-thread` · `voice-wave`
+`agent-trace` · `ai-chat` · `ai-message` · `artifact-panel` · `attachment` · `citation-popover` · `eval-table` · `message-feedback` · `model-picker` · `prompt-input` · `prompt-suggestions` · `sources` · `streaming-text` · `thinking` · `token-meter` · `tool-call` · `voice-orb` · `voice-shapes` · `voice-thread` · `voice-wave`
 
 </details>
 
