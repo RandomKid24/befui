@@ -1,0 +1,27 @@
+<script type="module">
+  const ribbon = document.querySelector('bef-voice-ribbon');
+  const line = document.querySelector('p');
+  const swatches = [...document.querySelectorAll('button[title]')];
+  const lines = { idle: 'Good morning. Ready when you are', listening: 'Read me the news while I make coffee', speaking: 'Three stories this morning. First, the trains', thinking: 'Picking the stories you follow', progress: 'Saving them for the drive' };
+  let state = 'speaking', started = performance.now();
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started = performance.now();
+    ribbon.setAttribute('state', state);
+    line.textContent = lines[state];
+  });
+  swatches.forEach((swatch) => swatch.addEventListener('click', () => {
+    ribbon.setAttribute('palette', swatch.title);
+    swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === swatch)));
+  }));
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started) / 1000;
+    if (state === 'speaking' || state === 'listening') ribbon.setAttribute(':level', String(Math.max(0, 0.45 + 0.4 * Math.sin(t * 7) * Math.sin(t * 1.9))));
+    if (state === 'progress') {
+      const done = Math.min(1, (t / 7) % 1.2);
+      ribbon.setAttribute(':done', String(done));
+      line.textContent = `${lines.progress} ${Math.round(done * 100)}%`;
+    }
+  }, 50);
+</script>

@@ -1,6 +1,6 @@
 # Components
 
-Every befui component and block. **345 React components**, **336 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **48 page blocks**.
+Every befui component and block. **346 React components**, **337 with an HTML tag** (`<bef-*>`), **130 Flutter widgets**, and **48 page blocks**.
 (Generated from the registry by `npm run registry:build`. Do not edit by hand.)
 
 Install a React component with `npx github:RandomKid24/befui add <name>`, the Flutter version with `npx github:RandomKid24/befui add <name> --flutter`.
@@ -379,7 +379,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `week-strip` | Seven day pills with previous and next week arrows, a selected day and dots under days that have something. Arrow keys move the day. | ✓ | ✓ |
 | `world-clock` | Cities with live local time, a day or night icon and the hour difference from you. | ✓ |  |
 
-## AI (20, 12 on Flutter)
+## AI (21, 12 on Flutter)
 
 | Component | What it is | HTML | Flutter |
 |---|---|:-:|:-:|
@@ -400,6 +400,7 @@ Install a React component with `npx github:RandomKid24/befui add <name>`, the Fl
 | `token-meter` | How much of a model context window is used: a bar that turns amber and red as it fills, token counts, an optional cost, and a split by prompt, files and reply. | ✓ | ✓ |
 | `tool-call` | A card for one tool or function call an AI made: name, running, done or failed, how long it took, and its input and output to expand. | ✓ | ✓ |
 | `voice-orb` | A voice assistant as a ball of coloured liquid in glass: it ripples with the voice, stirs into a whirl while thinking and fills up as a job runs. Four colour sets, or your own. | ✓ |  |
+| `voice-ribbon` | A voice assistant as a wide band of coloured silk: it billows with the voice, winds into a tight twist while thinking and rolls out from start to finish as a job runs. | ✓ |  |
 | `voice-shapes` | Three more ways to draw a voice assistant: a ring at avatar size, a braid of three strands and a field of dots. Each follows the voice, moves while thinking and shows how far a job is. | ✓ |  |
 | `voice-thread` | A voice assistant drawn as one glowing line: it follows the voice, curls into travelling loops while thinking, and gathers the loops at the point reached while a job runs. | ✓ |  |
 | `voice-wave` | Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle. | ✓ | ✓ |

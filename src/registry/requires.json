@@ -1442,6 +1442,9 @@
   ],
   "virtual-list": [],
   "voice-orb": [],
+  "voice-ribbon": [
+    "voice-orb"
+  ],
   "voice-shapes": [],
   "voice-thread": [],
   "voice-wave": [],

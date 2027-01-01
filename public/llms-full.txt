@@ -1,6 +1,6 @@
 # befui
 
-> 345 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 336 components are also HTML tags, and 130 are also Flutter widgets.
+> 346 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 337 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## Set up a project once
 
@@ -7979,7 +7979,7 @@ Group: AI. See it work: https://befui.vercel.app/components/eval-table
 
 ### When to use it
 
-- AI features. Others for this job: `voice-wave`, `voice-thread`, `voice-shapes`, `voice-orb`, `ai-chat`.
+- AI features. Others for this job: `voice-wave`, `voice-thread`, `voice-shapes`, `voice-orb`, `voice-ribbon`.
 
 ### Add it
 
@@ -25591,7 +25591,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-orb
 
 ### When to use it
 
-- AI features. Others for this job: `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`, `streaming-text`.
+- AI features. Others for this job: `voice-ribbon`, `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`.
 
 ### Add it
 
@@ -25600,20 +25600,32 @@ npx github:RandomKid24/befui add voice-orb
 ```
 
 ```tsx
-import { VoiceOrb, voiceOrbPalettes } from '@/components/ui/voice-orb';
+import { VoiceShader, VoiceOrb, voiceOrbPalettes } from '@/components/ui/voice-orb';
 ```
 
 The file lands in `src/components/ui/voice-orb.tsx`.
 
 ### Props
 
-#### VoiceOrb
-A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking, and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
+#### VoiceShader
+What Voice orb and Voice ribbon are drawn on. It eases every value, pauses out of view and stands still for people who ask for less motion. `fallback` is shown where WebGL is missing.
 
 - `state`: `'idle' | 'listening' | 'speaking' | 'thinking' | 'progress'`, default `'idle'`
 - `level`: `number`, default `0`. How loud the voice is, 0 to 1. Used while listening and speaking
 - `done`: `number`, default `0`. How much of the job is done, 0 to 1. Used in progress
 - `palette`: `VoiceOrbPalette | VoiceOrbColors`, default `'aurora'`. A named colour set, or your own four hex colours like `#5b4bff`
+- `label`: `string`. What a screen reader says. Defaults to the state
+- `className`: `string`
+- `fragment` (required): `string`. A GLSL fragment shader
+- `fallback` (required): `(colors: VoiceOrbColors) => React.ReactNode`. Draws the still version from the four colours
+
+#### VoiceOrb
+A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking, and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
+
+- `state`: `'idle' | 'listening' | 'speaking' | 'thinking' | 'progress'`
+- `level`: `number`. How loud the voice is, 0 to 1. Used while listening and speaking
+- `done`: `number`. How much of the job is done, 0 to 1. Used in progress
+- `palette`: `VoiceOrbPalette | VoiceOrbColors`. A named colour set, or your own four hex colours like `#5b4bff`
 - `label`: `string`. What a screen reader says. Defaults to the state
 - `className`: `string`
 
@@ -25682,9 +25694,115 @@ export default function VoiceOrbDemo() {
 
 ### Without React
 
-- HTML and htmx: `<bef-voice-orb>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/voice-orb.json
+- HTML and htmx: `<bef-voice-shader>`, `<bef-voice-orb>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/voice-orb.json
 
 Source: https://befui.vercel.app/r/voice-orb.json (`files[0].content`).
+
+---
+
+## Voice ribbon (`voice-ribbon`)
+
+> A voice assistant as a wide band of coloured silk: it billows with the voice, winds into a tight twist while thinking and rolls out from start to finish as a job runs.
+
+Group: AI. See it work: https://befui.vercel.app/components/voice-ribbon
+
+### When to use it
+
+- AI features. Others for this job: `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`, `streaming-text`.
+
+### Add it
+
+```bash
+npx github:RandomKid24/befui add voice-ribbon
+```
+
+```tsx
+import { VoiceRibbon } from '@/components/ui/voice-ribbon';
+```
+
+The file lands in `src/components/ui/voice-ribbon.tsx`. It comes with: [voice-orb](https://befui.vercel.app/r/voice-orb.md).
+
+### Props
+
+#### VoiceRibbon
+A voice assistant as a wide band of coloured silk. It billows with `level` (0 to 1), winds into a tight twist while thinking, and rolls out from start to finish with `done` (0 to 1). See-through around the silk, so it sits on any background. Takes the same palettes as Voice orb.
+
+- `state`: `'idle' | 'listening' | 'speaking' | 'thinking' | 'progress'`
+- `level`: `number`. How loud the voice is, 0 to 1. Used while listening and speaking
+- `done`: `number`. How much of the job is done, 0 to 1. Used in progress
+- `palette`: `VoiceOrbPalette | VoiceOrbColors`. A named colour set, or your own four hex colours like `#5b4bff`
+- `label`: `string`. What a screen reader says. Defaults to the state
+- `className`: `string`
+
+### Types
+
+```ts
+type VoiceOrbPalette = keyof typeof voiceOrbPalettes;
+
+type VoiceOrbColors = [string, string, string, string];
+```
+
+### Example
+
+```tsx
+import * as React from 'react';
+import { Segmented } from '@/components/ui/segmented';
+import { voiceOrbPalettes, type VoiceOrbPalette, type VoiceOrbState } from '@/components/ui/voice-orb';
+import { VoiceRibbon } from '@/components/ui/voice-ribbon';
+
+const LINES: Record<VoiceOrbState, string> = {
+  idle: 'Good morning. Ready when you are',
+  listening: 'Read me the news while I make coffee',
+  speaking: 'Three stories this morning. First, the trains',
+  thinking: 'Picking the stories you follow',
+  progress: 'Saving them for the drive',
+};
+
+export default function VoiceRibbonDemo() {
+  const [state, setState] = React.useState<VoiceOrbState>('speaking');
+  const [palette, setPalette] = React.useState<VoiceOrbPalette>('sunset');
+  const [level, setLevel] = React.useState(0.5);
+  const [done, setDone] = React.useState(0);
+
+  // Made-up speech and progress. In your app, pass the real loudness and the real share of the job that is done.
+  React.useEffect(() => {
+    if (state === 'idle' || state === 'thinking') return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const started = performance.now();
+    const timer = setInterval(() => {
+      const t = (performance.now() - started) / 1000;
+      setLevel(still ? 0.5 : Math.max(0, 0.45 + 0.4 * Math.sin(t * 7) * Math.sin(t * 1.9) + 0.15 * Math.sin(t * 13)));
+      setDone(Math.min(1, (t / 7) % 1.2));
+    }, 50);
+    return () => { clearInterval(timer); setDone(0); };
+  }, [state]);
+
+  return (
+    <div className="flex w-full max-w-xl flex-col items-center gap-3">
+      <VoiceRibbon state={state} level={level} done={done} palette={palette} />
+      <p className="text-center text-base font-medium">{LINES[state]}{state === 'progress' && <span className="tabular-nums text-muted-foreground"> {Math.round(done * 100)}%</span>}</p>
+      <div className="flex gap-1" role="group" aria-label="Colours">
+        {(Object.keys(voiceOrbPalettes) as VoiceOrbPalette[]).map((name) => (
+          <button key={name} type="button" aria-label={name} title={name} aria-pressed={palette === name} onClick={() => setPalette(name)} className="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground">
+            <span className="size-6 rounded-full" style={{ background: `conic-gradient(${[...voiceOrbPalettes[name], voiceOrbPalettes[name][0]].join(', ')})` }} />
+          </button>
+        ))}
+      </div>
+      <Segmented
+        value={state}
+        onValueChange={setState}
+        options={[{ value: 'idle', label: 'Idle' }, { value: 'listening', label: 'Listen' }, { value: 'speaking', label: 'Speak' }, { value: 'thinking', label: 'Think' }, { value: 'progress', label: 'Progress' }]}
+      />
+    </div>
+  );
+}
+```
+
+### Without React
+
+- HTML and htmx: `<bef-voice-ribbon>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/voice-ribbon.json
+
+Source: https://befui.vercel.app/r/voice-ribbon.json (`files[0].content`).
 
 ---
 
@@ -25696,7 +25814,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-shapes
 
 ### When to use it
 
-- AI features. Others for this job: `voice-orb`, `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`.
+- AI features. Others for this job: `voice-orb`, `voice-ribbon`, `ai-chat`, `ai-message`, `prompt-input`.
 
 ### Add it
 
@@ -25795,7 +25913,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-thread
 
 ### When to use it
 
-- AI features. Others for this job: `voice-shapes`, `voice-orb`, `ai-chat`, `ai-message`, `prompt-input`.
+- AI features. Others for this job: `voice-shapes`, `voice-orb`, `voice-ribbon`, `ai-chat`, `ai-message`.
 
 ### Add it
 
@@ -25874,7 +25992,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-wave
 
 ### When to use it
 
-- AI features. Others for this job: `voice-thread`, `voice-shapes`, `voice-orb`, `ai-chat`, `ai-message`.
+- AI features. Others for this job: `voice-thread`, `voice-shapes`, `voice-orb`, `voice-ribbon`, `ai-chat`.
 
 ### Add it
 

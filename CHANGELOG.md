@@ -5,6 +5,18 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.48.0 - 2027-01-01
+
+The assistant as silk
+
+- **Added:** Voice ribbon: a wide band of coloured silk with a front and a back. It billows with the voice, winds into a tight twist while thinking, and rolls out from start to finish as a job runs. Takes the same settings and colour sets as Voice orb. (Voice ribbon)
+- **Added:** `VoiceShader` in Voice orb: the canvas both are drawn on, so you can bring your own shader and keep the easing, the pause out of view and the still version. (Voice orb)
+
+```bash
+npx github:RandomKid24/befui add voice-ribbon voice-orb --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.47.0 - 2027-01-01
 
 A voice assistant in full colour

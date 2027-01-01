@@ -83,11 +83,11 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v || 0));
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
 /** Compiles the shader and returns a function that draws one picture, or null where WebGL is missing. */
-function createOrb(canvas: HTMLCanvasElement) {
+function createPainter(canvas: HTMLCanvasElement, fragment: string) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]] as const) {
     const shader = gl.createShader(type);
     if (!shader) return null;
     gl.shaderSource(shader, source);
@@ -102,24 +102,22 @@ function createOrb(canvas: HTMLCanvasElement) {
   const corner = gl.getAttribLocation(program, 'p');
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  const at = Object.fromEntries(['flow', 'spin', 'height', 'loops', 'guided', 'done', 'pixel', 'a', 'b', 'c', 'd'].map((name) => [name, gl.getUniformLocation(program, name)]));
+  const at = Object.fromEntries(['flow', 'spin', 'height', 'loops', 'guided', 'done', 'pixel', 'aspect', 'a', 'b', 'c', 'd'].map((name) => [name, gl.getUniformLocation(program, name)]));
   return (values: Pose & { flow: number; spin: number }, colors: number[][]) => {
-    const size = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
-    if (!size) return;
-    if (canvas.width !== size) canvas.width = canvas.height = size;
-    gl.viewport(0, 0, size, size);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const wide = Math.round(canvas.clientWidth * dpr), high = Math.round(canvas.clientHeight * dpr);
+    if (!wide || !high) return;
+    if (canvas.width !== wide || canvas.height !== high) { canvas.width = wide; canvas.height = high; }
+    gl.viewport(0, 0, wide, high);
     for (const [name, value] of Object.entries(values)) gl.uniform1f(at[name]!, value);
-    gl.uniform1f(at.pixel!, 2 / size);
+    gl.uniform1f(at.pixel!, 2 / high);
+    gl.uniform1f(at.aspect!, wide / high);
     ['a', 'b', 'c', 'd'].forEach((name, i) => gl.uniform3fv(at[name]!, colors[i]!));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }
 
-/**
- * A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking,
- * and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
- */
-export function VoiceOrb({ state = 'idle', level = 0, done = 0, palette = 'aurora', label, className }: {
+export interface VoiceShaderProps {
   state?: VoiceOrbState;
   /** How loud the voice is, 0 to 1. Used while listening and speaking. */
   level?: number;
@@ -130,6 +128,14 @@ export function VoiceOrb({ state = 'idle', level = 0, done = 0, palette = 'auror
   /** What a screen reader says. Defaults to the state. */
   label?: string;
   className?: string;
+}
+
+/** What Voice orb and Voice ribbon are drawn on. It eases every value, pauses out of view and stands still for people who ask for less motion. `fallback` is shown where WebGL is missing. */
+export function VoiceShader({ fragment, fallback, state = 'idle', level = 0, done = 0, palette = 'aurora', label, className }: VoiceShaderProps & {
+  /** A GLSL fragment shader. */
+  fragment: string;
+  /** Draws the still version from the four colours. */
+  fallback: (colors: VoiceOrbColors) => React.ReactNode;
 }) {
   const ref = React.useRef<HTMLCanvasElement>(null);
   const [plain, setPlain] = React.useState(false);
@@ -142,7 +148,7 @@ export function VoiceOrb({ state = 'idle', level = 0, done = 0, palette = 'auror
   React.useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const draw = createOrb(canvas);
+    const draw = createPainter(canvas, fragment);
     if (!draw) { setPlain(true); return; }
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pose: Pose = { height: 0, loops: 0, guided: 0, done: 0 };
@@ -170,14 +176,28 @@ export function VoiceOrb({ state = 'idle', level = 0, done = 0, palette = 'auror
     const lost = () => setPlain(true);
     canvas.addEventListener('webglcontextlost', lost);
     return () => { seen.disconnect(); cancelAnimationFrame(request); canvas.removeEventListener('webglcontextlost', lost); };
-  }, []);
+  }, [fragment]);
 
   const role = working ? { role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(clamp(done) * 100) } : { role: 'img' };
   return (
-    <div {...role} aria-label={label ?? LABELS[state]} className={cn('relative aspect-square w-56', className)}>
+    <div {...role} aria-label={label ?? LABELS[state]} className={cn('relative', className)}>
       <canvas ref={ref} aria-hidden="true" className={cn('block size-full', plain && 'hidden')} />
-      {/* without WebGL: the same colours, standing still */}
-      {plain && <span aria-hidden="true" className="absolute inset-[16%] rounded-full" style={{ background: `conic-gradient(from 40deg, ${[...colors, colors[0]].join(', ')})` }} />}
+      {plain && fallback(colors)}
     </div>
+  );
+}
+
+/**
+ * A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking,
+ * and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
+ */
+export function VoiceOrb({ className, ...props }: VoiceShaderProps) {
+  return (
+    <VoiceShader
+      {...props}
+      fragment={FRAGMENT}
+      className={cn('aspect-square w-56', className)}
+      fallback={(colors) => <span aria-hidden="true" className="absolute inset-[16%] rounded-full" style={{ background: `conic-gradient(from 40deg, ${[...colors, colors[0]].join(', ')})` }} />}
+    />
   );
 }

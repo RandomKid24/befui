@@ -1,0 +1,46 @@
+<div class="flex w-full max-w-xl flex-col items-center gap-3">
+  <bef-voice-ribbon state="speaking" :level="0.5" :done="0" palette="sunset"></bef-voice-ribbon>
+  <p class="text-center text-base font-medium">Three stories this morning. First, the trains</p>
+  <div class="flex gap-1" role="group" aria-label="Colours">
+    <button type="button" aria-label="aurora" title="aurora" aria-pressed="false" class="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground">
+      <span class="size-6 rounded-full" style="background:conic-gradient(#5b4bff, #18c8ff, #ff5fc4, #ffd27a, #5b4bff)"></span>
+    </button>
+    <button type="button" aria-label="sunset" title="sunset" aria-pressed="true" class="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground">
+      <span class="size-6 rounded-full" style="background:conic-gradient(#ff3d77, #ff8a3d, #ffd24d, #a23dff, #ff3d77)"></span>
+    </button>
+    <button type="button" aria-label="lagoon" title="lagoon" aria-pressed="false" class="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground">
+      <span class="size-6 rounded-full" style="background:conic-gradient(#0a5cff, #12c2f2, #5ff5c0, #7b6bff, #0a5cff)"></span>
+    </button>
+    <button type="button" aria-label="meadow" title="meadow" aria-pressed="false" class="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground">
+      <span class="size-6 rounded-full" style="background:conic-gradient(#00a86b, #9be22d, #ffd633, #17c3d9, #00a86b)"></span>
+    </button>
+  </div>
+  <bef-segmented value="speaking" :options='[{"value":"idle","label":"Idle"},{"value":"listening","label":"Listen"},{"value":"speaking","label":"Speak"},{"value":"thinking","label":"Think"},{"value":"progress","label":"Progress"}]' emit="value-change"></bef-segmented>
+</div>
+<script type="module">
+  const ribbon = document.querySelector('bef-voice-ribbon');
+  const line = document.querySelector('p');
+  const swatches = [...document.querySelectorAll('button[title]')];
+  const lines = { idle: 'Good morning. Ready when you are', listening: 'Read me the news while I make coffee', speaking: 'Three stories this morning. First, the trains', thinking: 'Picking the stories you follow', progress: 'Saving them for the drive' };
+  let state = 'speaking', started = performance.now();
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started = performance.now();
+    ribbon.setAttribute('state', state);
+    line.textContent = lines[state];
+  });
+  swatches.forEach((swatch) => swatch.addEventListener('click', () => {
+    ribbon.setAttribute('palette', swatch.title);
+    swatches.forEach((s) => s.setAttribute('aria-pressed', String(s === swatch)));
+  }));
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started) / 1000;
+    if (state === 'speaking' || state === 'listening') ribbon.setAttribute(':level', String(Math.max(0, 0.45 + 0.4 * Math.sin(t * 7) * Math.sin(t * 1.9))));
+    if (state === 'progress') {
+      const done = Math.min(1, (t / 7) % 1.2);
+      ribbon.setAttribute(':done', String(done));
+      line.textContent = `${lines.progress} ${Math.round(done * 100)}%`;
+    }
+  }, 50);
+</script>

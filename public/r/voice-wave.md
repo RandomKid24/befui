@@ -6,7 +6,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-wave
 
 ## When to use it
 
-- AI features. Others for this job: `voice-thread`, `voice-shapes`, `voice-orb`, `ai-chat`, `ai-message`.
+- AI features. Others for this job: `voice-thread`, `voice-shapes`, `voice-orb`, `voice-ribbon`, `ai-chat`.
 
 ## Add it
 

@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.48.0",
+    "date": "2027-01-01",
+    "title": "The assistant as silk",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Voice ribbon: a wide band of coloured silk with a front and a back. It billows with the voice, winds into a tight twist while thinking, and rolls out from start to finish as a job runs. Takes the same settings and colour sets as Voice orb.",
+        "slugs": [
+          "voice-ribbon"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "`VoiceShader` in Voice orb: the canvas both are drawn on, so you can bring your own shader and keep the easing, the pause out of view and the still version.",
+        "slugs": [
+          "voice-orb"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.47.0",
     "date": "2027-01-01",
     "title": "A voice assistant in full colour",

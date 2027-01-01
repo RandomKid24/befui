@@ -3,7 +3,7 @@
 How we think before, during and after making a component or a dashboard, and what we learned on the way.
 Exact values (colours, sizes, timings) are in [`DESIGN.md`](../DESIGN.md). The story of each round is in [`docs/briefs/befui.md`](briefs/befui.md).
 
-Last updated: 1 January 2027, version 1.47.0.
+Last updated: 1 January 2027, version 1.48.0.
 
 ## 1. Before building
 
@@ -89,6 +89,7 @@ The reasons in the table of removed screens are our reading. The screens were re
 
 Newest first. One line for each lesson, with the version it came from.
 
+- **1.48.0, 1 January 2027:** Voice orb was liked and its silk version asked for. Voice ribbon shares the orb's colours and settings but not its form: it is wide where the orb is round, and the colour comes from a front and a back turning over.
 - **1.47.0, 1 January 2027:** "more like this" meant better and more colourful, not the same orange line in three new outlines. Voice orb changes the material, the colour and the background at once: liquid in glass, four colour sets, no black box. When someone asks for more, change what it is made of, not only its outline.
 - **1.46.0, 1 January 2027:** Voice thread was liked, and more like it were asked for. What makes it work: one living shape that bends from state to state and never swaps to another picture, and a finished job that changes the shape itself (loops gather, a braid gets woven, a circle closes). These shapes keep their own warm colour on black in both themes, because the glow needs it. That is an exception to the one blue accent, for the assistant only.
 - **1.45.0, 30 December 2026:** the owner showed the What is new popup they already liked: version and date, blue headings with icons, points that start in bold. We kept that shape and fixed the spacing, the capitals and losing your place while scrolling. Ask for a picture of something they like before the second try, not after the third.

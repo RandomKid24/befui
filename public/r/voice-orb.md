@@ -6,7 +6,7 @@ Group: AI. See it work: https://befui.vercel.app/components/voice-orb
 
 ## When to use it
 
-- AI features. Others for this job: `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`, `streaming-text`.
+- AI features. Others for this job: `voice-ribbon`, `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`.
 
 ## Add it
 
@@ -15,20 +15,32 @@ npx github:RandomKid24/befui add voice-orb
 ```
 
 ```tsx
-import { VoiceOrb, voiceOrbPalettes } from '@/components/ui/voice-orb';
+import { VoiceShader, VoiceOrb, voiceOrbPalettes } from '@/components/ui/voice-orb';
 ```
 
 The file lands in `src/components/ui/voice-orb.tsx`.
 
 ## Props
 
-### VoiceOrb
-A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking, and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
+### VoiceShader
+What Voice orb and Voice ribbon are drawn on. It eases every value, pauses out of view and stands still for people who ask for less motion. `fallback` is shown where WebGL is missing.
 
 - `state`: `'idle' | 'listening' | 'speaking' | 'thinking' | 'progress'`, default `'idle'`
 - `level`: `number`, default `0`. How loud the voice is, 0 to 1. Used while listening and speaking
 - `done`: `number`, default `0`. How much of the job is done, 0 to 1. Used in progress
 - `palette`: `VoiceOrbPalette | VoiceOrbColors`, default `'aurora'`. A named colour set, or your own four hex colours like `#5b4bff`
+- `label`: `string`. What a screen reader says. Defaults to the state
+- `className`: `string`
+- `fragment` (required): `string`. A GLSL fragment shader
+- `fallback` (required): `(colors: VoiceOrbColors) => React.ReactNode`. Draws the still version from the four colours
+
+### VoiceOrb
+A voice assistant as a ball of coloured liquid in glass. It swells and ripples with `level` (0 to 1), stirs into a whirl while thinking, and fills up like a glass with `done` (0 to 1). See-through around the edge, so it sits on any background. Pick a `palette` or pass four hex colours.
+
+- `state`: `'idle' | 'listening' | 'speaking' | 'thinking' | 'progress'`
+- `level`: `number`. How loud the voice is, 0 to 1. Used while listening and speaking
+- `done`: `number`. How much of the job is done, 0 to 1. Used in progress
+- `palette`: `VoiceOrbPalette | VoiceOrbColors`. A named colour set, or your own four hex colours like `#5b4bff`
 - `label`: `string`. What a screen reader says. Defaults to the state
 - `className`: `string`
 
@@ -97,6 +109,6 @@ export default function VoiceOrbDemo() {
 
 ## Without React
 
-- HTML and htmx: `<bef-voice-orb>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/voice-orb.json
+- HTML and htmx: `<bef-voice-shader>`, `<bef-voice-orb>`. Props become kebab-case attributes. Example: `get_component` with `format: "html"`, or `htmlExample` in https://befui.vercel.app/r/voice-orb.json
 
 Source: https://befui.vercel.app/r/voice-orb.json (`files[0].content`).
