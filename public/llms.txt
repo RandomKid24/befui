@@ -1,6 +1,6 @@
 # befui
 
-> 342 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 333 components are also HTML tags, and 130 are also Flutter widgets.
+> 344 React components and 48 whole screens on Radix, Tailwind 4 and CSS variables. The CLI copies the source files into the project, where they are edited like any other file. 335 components are also HTML tags, and 130 are also Flutter widgets.
 
 ## How to work with it
 
@@ -59,7 +59,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Group content: card, accordion, collapsible, description-list (label and value pairs), separator, carousel, image-gallery, media-player, code-block, terminal, markdown, kbd, brand-icons, qr-code (drawn in the page, no service)
 - Guide a new user: tour (spotlight steps), coachmark (one hint), onboarding-checklist, onboarding-carousel (mobile)
 - People and conversation: avatar, profile-card, chat, comment-thread, review-inbox, team-invite, swipe-actions
-- AI features: ai-chat, ai-message, prompt-input, prompt-suggestions, streaming-text, thinking, tool-call, agent-trace, sources, citation-popover, attachment, artifact-panel, message-feedback, token-meter, eval-table, voice-wave
+- AI features: ai-chat, ai-message, prompt-input, prompt-suggestions, streaming-text, thinking, tool-call, agent-trace, sources, citation-popover, attachment, artifact-panel, message-feedback, token-meter, eval-table, voice-wave, voice-thread, voice-shapes
 - Shop and payment: product-card, order-summary, order-tracker, credit-card, pricing-card, pricing-comparison, rating-breakdown, testimonial-card, tag-manager
 - Reports to read or print: report-view (from data to a full report), invoice, income-statement, balance-sheet, sales-report, expense-report, stock-report, attendance-report, timesheet-report, payroll-summary, performance-review, project-status-report, sprint-report, incident-report, audit-report, inspection-report, test-report, lab-report, feedback-report, report-card, leaderboard
 - Developer settings: api-key-manager, feature-flag-table, webhook-log, kv-editor
@@ -88,7 +88,7 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - Reports list: block:reports-table, report-view
 - Errors: block:not-found-page, block:server-error-page, error-state
 
-## Components (342)
+## Components (344)
 
 ### Layout
 - [app-shell](https://befui.vercel.app/r/app-shell.md): Sidebar, topbar and scrolling content area, plus a page header
@@ -445,6 +445,8 @@ Over MCP (`npx github:RandomKid24/befui mcp`) these are `list_components`, `get_
 - [thinking](https://befui.vercel.app/r/thinking.md): A shimmering "Thinking" status with bouncing dots
 - [token-meter](https://befui.vercel.app/r/token-meter.md): How much of a model context window is used
 - [tool-call](https://befui.vercel.app/r/tool-call.md): A card for one tool or function call an AI made: name, running
+- [voice-shapes](https://befui.vercel.app/r/voice-shapes.md): Three more ways to draw a voice assistant: a ring at avatar size
+- [voice-thread](https://befui.vercel.app/r/voice-thread.md): A voice assistant drawn as one glowing line: it follows the voice
 - [voice-wave](https://befui.vercel.app/r/voice-wave.md): Audio level bars for a voice input
 
 ### Motion

@@ -331,6 +331,8 @@ export const files: Record<string, string> = {
   "venn-chart": "VennChart",
   "version-log": "VersionLog",
   "virtual-list": "VirtualList",
+  "voice-shapes": "VoiceRing VoiceBraid VoiceDots",
+  "voice-thread": "VoiceThread",
   "voice-wave": "VoiceWave",
   "waffle-chart": "WaffleChart",
   "waterfall-chart": "WaterfallChart",

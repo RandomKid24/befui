@@ -1,0 +1,16 @@
+<script type="module">
+  const thread = document.querySelector('bef-voice-thread');
+  const started = { at: performance.now() };
+  let state = 'thinking';
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started.at = performance.now();
+    thread.setAttribute('state', state);
+  });
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started.at) / 1000;
+    if (state === 'speaking') thread.setAttribute(':level', String(Math.max(0, 0.45 + 0.35 * Math.sin(t * 9) * Math.sin(t * 2.3))));
+    if (state === 'progress') thread.setAttribute(':done', String(Math.min(1, (t / 8) % 1.1)));
+  }, 50);
+</script>

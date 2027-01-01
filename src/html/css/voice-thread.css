@@ -1,0 +1,28 @@
+/* The rules this component uses, taken from befui.css. Load befui.css to get all of it; this is for reading, porting or restyling. */
+
+/* Theme variables it reads (set them on :root, or .dark for dark mode) */
+:root {
+  --color-black: #000;
+  --radius-2xl: 1rem;
+  --spacing: .25rem;
+}
+
+/* Utility rules */
+.block {
+  display: block;
+}
+.h-16 {
+  height: calc(var(--spacing) * 16);
+}
+.w-full {
+  width: 100%;
+}
+.max-w-\[480px\] {
+  max-width: 480px;
+}
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+.bg-black {
+  background-color: var(--color-black);
+}

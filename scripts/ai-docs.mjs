@@ -35,7 +35,7 @@ export const TASKS = {
   'Group content': 'card; accordion; collapsible; description-list (label and value pairs); separator; carousel; image-gallery; media-player; code-block; terminal; markdown; kbd; brand-icons; qr-code (drawn in the page, no service)',
   'Guide a new user': 'tour (spotlight steps); coachmark (one hint); onboarding-checklist; onboarding-carousel (mobile)',
   'People and conversation': 'avatar; profile-card; chat; comment-thread; review-inbox; team-invite; swipe-actions',
-  'AI features': 'ai-chat; ai-message; prompt-input; prompt-suggestions; streaming-text; thinking; tool-call; agent-trace; sources; citation-popover; attachment; artifact-panel; message-feedback; token-meter; eval-table; voice-wave',
+  'AI features': 'ai-chat; ai-message; prompt-input; prompt-suggestions; streaming-text; thinking; tool-call; agent-trace; sources; citation-popover; attachment; artifact-panel; message-feedback; token-meter; eval-table; voice-wave; voice-thread; voice-shapes',
   'Shop and payment': 'product-card; order-summary; order-tracker; credit-card; pricing-card; pricing-comparison; rating-breakdown; testimonial-card; tag-manager',
   'Reports to read or print': 'report-view (from data to a full report); invoice; income-statement; balance-sheet; sales-report; expense-report; stock-report; attendance-report; timesheet-report; payroll-summary; performance-review; project-status-report; sprint-report; incident-report; audit-report; inspection-report; test-report; lab-report; feedback-report; report-card; leaderboard',
   'Developer settings': 'api-key-manager; feature-flag-table; webhook-log; kv-editor',

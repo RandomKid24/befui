@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.46.0",
+    "date": "2027-01-01",
+    "title": "Four ways to draw a voice assistant",
+    "entries": [
+      {
+        "kind": "added",
+        "text": "Voice thread: one glowing line that follows the voice, curls into travelling loops while thinking, and gathers the loops at the point reached while a job runs.",
+        "slugs": [
+          "voice-thread"
+        ]
+      },
+      {
+        "kind": "added",
+        "text": "Voice shapes: the same idea as a ring at avatar size, a braid of three strands and a field of dots. All take the same `state`, `level` and `done`, so you can swap one for another.",
+        "slugs": [
+          "voice-shapes"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.45.0",
     "date": "2026-12-30",
     "title": "A What is new popup for your app",

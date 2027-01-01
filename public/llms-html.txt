@@ -4784,6 +4784,59 @@ document.getElementById("g1").props = {
 </script>
 ```
 
+## Voice shapes (voice-shapes)
+Three more ways to draw a voice assistant: a ring at avatar size, a braid of three strands and a field of dots. Each follows the voice, moves while thinking and shows how far a job is.
+```html
+<div class="flex w-full max-w-[480px] flex-col items-center gap-4">
+  <bef-voice-ring state="thinking" :level="0" :done="0"></bef-voice-ring>
+  <bef-voice-braid state="thinking" :level="0" :done="0"></bef-voice-braid>
+  <bef-voice-dots state="thinking" :level="0" :done="0"></bef-voice-dots>
+  <bef-segmented value="thinking" :options='[{"value":"idle","label":"Idle"},{"value":"speaking","label":"Speaking"},{"value":"thinking","label":"Thinking"},{"value":"progress","label":"Progress"}]' emit="value-change"></bef-segmented>
+</div>
+<script type="module">
+  const shapes = document.querySelectorAll('bef-voice-ring, bef-voice-braid, bef-voice-dots');
+  const set = (name, value) => shapes.forEach((shape) => shape.setAttribute(name, value));
+  const started = { at: performance.now() };
+  let state = 'thinking';
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started.at = performance.now();
+    set('state', state);
+  });
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started.at) / 1000;
+    if (state === 'speaking') set(':level', String(Math.max(0, 0.45 + 0.35 * Math.sin(t * 9) * Math.sin(t * 2.3))));
+    if (state === 'progress') set(':done', String(Math.min(1, (t / 8) % 1.1)));
+  }, 50);
+</script>
+```
+
+## Voice thread (voice-thread)
+A voice assistant drawn as one glowing line: it follows the voice, curls into travelling loops while thinking, and gathers the loops at the point reached while a job runs.
+```html
+<div class="flex w-full max-w-[480px] flex-col items-center gap-4">
+  <bef-voice-thread state="thinking" :level="0" :done="0"></bef-voice-thread>
+  <bef-segmented value="thinking" :options='[{"value":"idle","label":"Idle"},{"value":"speaking","label":"Speaking"},{"value":"thinking","label":"Thinking"},{"value":"progress","label":"Progress"}]' emit="value-change"></bef-segmented>
+</div>
+<script type="module">
+  const thread = document.querySelector('bef-voice-thread');
+  const started = { at: performance.now() };
+  let state = 'thinking';
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started.at = performance.now();
+    thread.setAttribute('state', state);
+  });
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started.at) / 1000;
+    if (state === 'speaking') thread.setAttribute(':level', String(Math.max(0, 0.45 + 0.35 * Math.sin(t * 9) * Math.sin(t * 2.3))));
+    if (state === 'progress') thread.setAttribute(':done', String(Math.min(1, (t / 8) % 1.1)));
+  }, 50);
+</script>
+```
+
 ## Voice wave (voice-wave)
 Audio level bars for a voice input: they dance while listening and settle to a line when paused. Drive them with a real level or leave them idle.
 ```html

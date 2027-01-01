@@ -6,7 +6,7 @@ Group: AI. See it work: https://befui.vercel.app/components/artifact-panel
 
 ## When to use it
 
-- AI features. Others for this job: `message-feedback`, `token-meter`, `eval-table`, `voice-wave`, `ai-chat`.
+- AI features. Others for this job: `message-feedback`, `token-meter`, `eval-table`, `voice-wave`, `voice-thread`.
 
 ## Add it
 

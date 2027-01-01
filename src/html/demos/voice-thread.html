@@ -1,0 +1,20 @@
+<div class="flex w-full max-w-[480px] flex-col items-center gap-4">
+  <bef-voice-thread state="thinking" :level="0" :done="0"></bef-voice-thread>
+  <bef-segmented value="thinking" :options='[{"value":"idle","label":"Idle"},{"value":"speaking","label":"Speaking"},{"value":"thinking","label":"Thinking"},{"value":"progress","label":"Progress"}]' emit="value-change"></bef-segmented>
+</div>
+<script type="module">
+  const thread = document.querySelector('bef-voice-thread');
+  const started = { at: performance.now() };
+  let state = 'thinking';
+  document.querySelector('bef-segmented').addEventListener('bef:value-change', (e) => {
+    state = e.detail;
+    started.at = performance.now();
+    thread.setAttribute('state', state);
+  });
+  // made-up speech and progress: send the real loudness and the real share of the job that is done
+  setInterval(() => {
+    const t = (performance.now() - started.at) / 1000;
+    if (state === 'speaking') thread.setAttribute(':level', String(Math.max(0, 0.45 + 0.35 * Math.sin(t * 9) * Math.sin(t * 2.3))));
+    if (state === 'progress') thread.setAttribute(':done', String(Math.min(1, (t / 8) % 1.1)));
+  }, 50);
+</script>

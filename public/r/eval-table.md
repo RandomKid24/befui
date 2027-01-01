@@ -6,7 +6,7 @@ Group: AI. See it work: https://befui.vercel.app/components/eval-table
 
 ## When to use it
 
-- AI features. Others for this job: `voice-wave`, `ai-chat`, `ai-message`, `prompt-input`, `prompt-suggestions`.
+- AI features. Others for this job: `voice-wave`, `voice-thread`, `voice-shapes`, `ai-chat`, `ai-message`.
 
 ## Add it
 

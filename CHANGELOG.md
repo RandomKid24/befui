@@ -5,6 +5,18 @@ All notable changes to befui. Versions follow [semver](https://semver.org): new 
 
 Each release ends with a command that copies its components into your app. `--force` replaces your copies of them **and of every component they depend on**, so commit first, or swap `add` for `diff` and drop `--force` to compare without changing anything. `update` adds any new animations to your `index.css`. The command always fetches the latest version of each file.
 
+## 1.46.0 - 2027-01-01
+
+Four ways to draw a voice assistant
+
+- **Added:** Voice thread: one glowing line that follows the voice, curls into travelling loops while thinking, and gathers the loops at the point reached while a job runs. (Voice thread)
+- **Added:** Voice shapes: the same idea as a ring at avatar size, a braid of three strands and a field of dots. All take the same `state`, `level` and `done`, so you can swap one for another. (Voice shapes)
+
+```bash
+npx github:RandomKid24/befui add voice-thread voice-shapes --force
+npx github:RandomKid24/befui update
+```
+
 ## 1.45.0 - 2026-12-30
 
 A What is new popup for your app
