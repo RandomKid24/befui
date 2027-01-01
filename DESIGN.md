@@ -86,7 +86,7 @@ Only `transform` and `opacity` are animated in loops or on scroll, so nothing re
 The site is built from the library, so it is the first test of every component.
 
 - **Home:** screens first, then the parts, then the command that copies one. The hero is ink in both themes: headline, working components standing at different depths, and a window with a real dashboard that lifts upright as you scroll. Depth comes from the pointer and from CSS scroll timelines (`src/site/shell/site.css`), never from a loop, and it is off for reduced motion.
-- **Docs pages:** seven links in the header, nothing listed twice. Pages you read have the sidebar; whole screens get the full width. A component page is one scroll in a fixed order: see it, install it, its variants, its props, its source. No tabs that hide content, except where a reader picks one of two ways to do the same thing.
+- **Docs pages:** eight links in the header. Each one acts out its own word once when you point at it, and the word stays readable. Pages you read have the sidebar; whole screens get the full width. A component page is one scroll in a fixed order: see it, install it, its variants, its props, its source. No tabs that hide content, except where a reader picks one of two ways to do the same thing.
 - **Per component:** React, HTML and Flutter tabs, each on its own page with its own sidebar. Flutter pages have a working preview at phone width and a phone-frame view.
 - **Speed budget:** the first load is the shell and the home page; every other page loads on demand. Long lists use `content-visibility` and lazy-mounted previews so they stay smooth.
 

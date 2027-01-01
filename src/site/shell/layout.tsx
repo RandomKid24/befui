@@ -59,7 +59,7 @@ function useTheme() {
 }
 
 type Icon = typeof BookIcon;
-/** The seven places in the header. Everything else is one step in, under Docs, so no page is listed twice. */
+/** The eight places in the header. Everything else is one step in, under Docs. */
 export const NAV: [to: string, label: string, icon: Icon][] = [
   ['/docs', 'Docs', BookIcon],
   ['/components', 'Components', ComponentsIcon],
@@ -68,6 +68,7 @@ export const NAV: [to: string, label: string, icon: Icon][] = [
   ['/themes', 'Themes', PaletteIcon],
   ['/icons', 'Icons', SparkleIcon],
   ['/ai', 'For AI', ZapIcon],
+  ['/changelog', 'Changelog', ClockIcon],
 ];
 export const DOCS: { title: string; links: [to: string, label: string, icon: Icon][] }[] = [
   { title: 'Start', links: [['/docs', 'Getting started', BookIcon], ['/recipes', 'Step by step', LayersIcon], ['/fonts', 'Fonts', TypeIcon], ['/changelog', 'Changelog', ClockIcon]] },
@@ -76,7 +77,7 @@ export const DOCS: { title: string; links: [to: string, label: string, icon: Ico
 ];
 const isDocs = (path: string) => DOCS.some((g) => g.links.some(([to]) => path === to));
 /** Which header link is lit for an address. A component's HTML and Flutter pages belong to Components. */
-export const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' ? '/ai' : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
+export const section = (path: string) => (/^\/(components|groups|html\/|flutter\/)/.test(path) ? '/components' : path === '/ai' || path === '/changelog' ? path : isDocs(path) || path.startsWith('/recipes') ? '/docs' : `/${path.split('/')[1]}`);
 
 export const sideLink = (on: boolean) => cn('flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground');
 
@@ -256,10 +257,11 @@ export function Shell({ path, sidebar, toc = true, children }: { path: string; s
             {NAV.map(([to, label]) => (
               // the section you are in gets a filled tab and a bar in the brand colour on the header's bottom edge
               <Link
-                key={to} to={to} aria-current={here === to ? 'page' : undefined}
-                className="font-display relative rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground outline-none transition-colors after:absolute after:inset-x-2.5 after:-bottom-[0.6875rem] after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-(--dur-base) hover:bg-secondary/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:bg-secondary aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
+                key={to} to={to} aria-current={here === to ? 'page' : undefined} aria-label={label} data-word={to.slice(1)}
+                className="nav-word font-display relative rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground outline-none transition-colors after:absolute after:inset-x-2.5 after:-bottom-[0.6875rem] after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-(--dur-base) hover:bg-secondary/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:bg-secondary aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
               >
-                {label}
+                {/* one span a letter, so each word can act out what it means on hover (site.css) */}
+                {[...label].map((letter, i) => <span key={i} aria-hidden="true" style={{ '--i': i } as React.CSSProperties}>{letter}</span>)}
               </Link>
             ))}
           </nav>
